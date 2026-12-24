@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T16:18:00-03:00",
+    "last_updated": "2026-12-24T17:16:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -86,7 +86,13 @@
       "gobiernodechile_mas_compensaciones_24": "https://x.com/GobiernodeChile/status/2136172671767310418",
       "enca_cierre_los_bronces_24": "https://x.com/eNCA/status/2136170948868870496",
       "miningcomau_suspension_24": "https://x.com/miningcomau/status/2136164985957212553",
-      "telesurenglish_aereo_mapocho_24": "https://x.com/telesurenglish/status/2136144003716223100"
+      "telesurenglish_aereo_mapocho_24": "https://x.com/telesurenglish/status/2136144003716223100",
+      "latercera_x_parque_los_reyes_24": "https://x.com/latercera/status/2136143104403231046",
+      "biobio_parque_reyes_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/peligro-rio-contaminado-cierran-preventivamente-parque-de-los-reyes-tras-desastre-de-los-bronces.shtml",
+      "h24_sna_lechugas_24": "https://www.24horas.cl/actualidad/nacional/lechugas-bajo-alerta-sna-pide-claridad-al-gobierno-advierten-confusion",
+      "reportea_hackeo_24": "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
+      "latimes_24": "https://www.latimes.com/world-nation/story/2026-12-24/british-copper-mine-in-chile-behind-major-toxic-spill-will-remain-closed-for-3-more-weeks",
+      "chv_x_familiares_atropello_24": "https://x.com/chvnoticias/status/2136165958993445139"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -811,7 +817,8 @@
       "time": "13:52",
       "event": "La Municipalidad de Santiago anunció el cierre preventivo indefinido del Parque Los Reyes (colindante con el río Mapocho por avenida Presidente Balmaceda) debido a los niveles de metales y contaminantes detectados en el cauce, llamando a evitar permanecer en el sector, realizar actividades deportivas y pasear mascotas.",
       "sources": [
-        "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/"
+        "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/",
+        "https://x.com/latercera/status/2136143104403231046"
       ]
     },
     {
@@ -855,6 +862,34 @@
       "sources": [
         "https://www.latercera.com/nacional/noticia/tribunal-ambiental-decreta-nuevas-cautelares-en-los-bronces-y-reconoce-inminencia-de-un-perjuicio-irreparable-en-el-rio-mapocho/",
         "https://x.com/latercera/status/2136178817979052153"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:46",
+      "event": "La Municipalidad de Santiago decretó el cierre preventivo del Parque de los Reyes por la emergencia ambiental en el río Mapocho —sumándose al Parque de la Familia cerrado el 23-dic por Parquemet—, instaló señalética y lienzos de advertencia ('¡Peligro! Río contaminado') y presentó ocho requerimientos formales de información ante organismos públicos y empresas (Seremi de Salud, Mideso, SISS, Aguas Andinas, Contraloría y MMA, entre otros). La reapertura quedará sujeta a las directrices de la DGA.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/peligro-rio-contaminado-cierran-preventivamente-parque-de-los-reyes-tras-desastre-de-los-bronces.shtml",
+        "https://x.com/biobio/status/2136172126084153705"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:31",
+      "event": "El secretario general de la Sociedad Nacional de Agricultura (SNA), Juan Pablo Matte, pidió al Gobierno comunicar con claridad y precisión el alcance del llamado del Minsal a no comercializar lechugas regadas por surcos con agua del Mapocho (tras detectarse cobre elevado en 1 de 12 muestras), advirtiendo una creciente confusión entre consumidores y pérdidas económicas para pequeños y medianos agricultores, y solicitó medidas de apoyo para el sector.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/lechugas-bajo-alerta-sna-pide-claridad-al-gobierno-advierten-confusion",
+        "https://x.com/24HorasTVN/status/2136183083434959276"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:38",
+      "event": "El medio investigativo Reportea (Nicolás Sepúlveda) reveló que un hackeo filtró 14,5 GB con más de 8.200 documentos internos de Los Bronces fechados principalmente entre 2018 y 2026. Uno de los informes internos expone un incidente de enero de 2019 en que colapsó el sistema de reconducción de aguas desde el tranque de relaves Las Tórtolas hacia Los Bronces, provocando el rebalse de más de 400.000 litros (408.000 litros) de agua contaminada hacia el río Colina —usado para riego agrícola— sin constancia de reporte a las autoridades.",
+      "sources": [
+        "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
+        "https://x.com/_reportea/status/2136184789904277575",
+        "https://x.com/nico_sepulvedag/status/2136193119838179739"
       ]
     }
   ],

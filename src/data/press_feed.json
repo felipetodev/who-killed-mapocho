@@ -1126,6 +1126,61 @@
       "text": "teleSUR English difundió registros aéreos del estado contaminado del río Mapocho en Santiago tras los derrames vinculados a la mina Los Bronces, destacando la preocupación por el impacto en flora y fauna local.",
       "summary": "teleSUR English difunde imágenes aéreas del río Mapocho contaminado tras los vertidos de Los Bronces.",
       "published_at": "2026-12-24T13:56:32-03:00"
+    },
+    {
+      "id": "biobio-cierre-parque-de-los-reyes-2026-12-24",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/peligro-rio-contaminado-cierran-preventivamente-parque-de-los-reyes-tras-desastre-de-los-bronces.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Medidas preventivas",
+      "title": "\"¡Peligro! Río contaminado\": cierran preventivamente Parque de Los Reyes tras desastre de Los Bronces",
+      "text": "La Municipalidad de Santiago cerró preventivamente el Parque de los Reyes, instaló señalética de advertencia y presentó ocho requerimientos a organismos públicos y empresas; la reapertura dependerá de la DGA.",
+      "published_at": "2026-12-24T15:46:00-03:00"
+    },
+    {
+      "id": "24horas-sna-alerta-lechugas-2026-12-24",
+      "url": "https://www.24horas.cl/actualidad/nacional/lechugas-bajo-alerta-sna-pide-claridad-al-gobierno-advierten-confusion",
+      "section": "oficial",
+      "source": "24 Horas (TVN)",
+      "country": "Chile",
+      "category": "Agricultura",
+      "title": "Lechugas bajo alerta sanitaria: SNA pide claridad al Gobierno, advierte confusión y pérdidas económicas",
+      "text": "El secretario general de la SNA, Juan Pablo Matte, pidió comunicar con precisión el alcance de la alerta del Minsal sobre lechugas regadas por surcos del Mapocho y solicitó medidas de apoyo para pequeños y medianos agricultores.",
+      "published_at": "2026-12-24T16:31:50-03:00"
+    },
+    {
+      "id": "reportea-hackeo-anglo-american-colina-2026-12-24",
+      "url": "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
+      "section": "oficial",
+      "source": "Reportea",
+      "country": "Chile",
+      "category": "Investigación",
+      "title": "No solo el Mapocho: hackeo a Anglo American expone episodio de rebalse de más de 400.000 litros de agua contaminada en Colina",
+      "text": "Filtración de más de 8.200 documentos internos de Los Bronces (14,5 GB, 2018-2026) revela un incidente en enero de 2019 en que rebalsaron más de 400.000 litros de agua contaminada hacia el río Colina sin constancia de reporte oficial.",
+      "published_at": "2026-12-24T16:38:36-03:00"
+    },
+    {
+      "id": "latimes-los-bronces-closed-3-weeks-2026-12-24",
+      "url": "https://www.latimes.com/world-nation/story/2026-12-24/british-copper-mine-in-chile-behind-major-toxic-spill-will-remain-closed-for-3-more-weeks",
+      "section": "extranjera",
+      "source": "Los Angeles Times",
+      "country": "EE. UU.",
+      "category": "Prensa internacional",
+      "title": "British copper mine in Chile behind major toxic spill will remain closed for 3 more weeks",
+      "text": "Los Angeles Times (AP) informa que la mina Los Bronces de Anglo American permanecerá cerrada al menos tres semanas más (15 días hábiles) mientras reguladores chilenos exigen reparaciones tras los vertidos tóxicos al Mapocho.",
+      "published_at": "2026-12-24T16:13:00-03:00"
+    },
+    {
+      "id": "x-chvnoticias-familiares-atropello-protesta-2026-12-24",
+      "url": "https://x.com/chvnoticias/status/2136165958993445139",
+      "section": "calle",
+      "source": "CHV Noticias",
+      "country": "Chile",
+      "category": "Protestas y reacción social",
+      "title": "Familiares de víctima atropellada durante manifestación contra Anglo American: “Con intención clara de matar…”",
+      "text": "🔴EXCLUSIVO | “Con intención clara de matar…”: Hablan familiares de víctima atropellada durante manifestación contra Anglo American en Providencia con Holanda.",
+      "published_at": "2026-12-24T15:23:47-03:00"
     }
   ]
 }
