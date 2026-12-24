@@ -17,13 +17,13 @@ interface Props {
 const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function StationList({ stations }: { stations: Station[] }) {
-  if (stations.length === 0) return <p className="mt-1 text-lg leading-snug">Ninguna estación de los datos corresponde a esta selección.</p>;
+  if (stations.length === 0) return <p className="mt-1 leading-snug">Ninguna estación de los datos corresponde a esta selección.</p>;
   return (
     <ul className="mt-1 divide-y divide-rule">
       {stations.map((station) => (
-        <li key={station.id} className="py-2">
-          <p className="text-lg leading-snug">{station.name}</p>
-          <p className="text-base leading-snug text-ink-soft">{station.commune}. {station.types}. En registro: {station.status}</p>
+        <li key={station.id} className="py-3">
+          <p className="leading-snug">{station.name}</p>
+          <p className="meta">{station.commune}. {station.types}. En registro: {station.status}</p>
         </li>
       ))}
     </ul>
@@ -62,20 +62,20 @@ export default function RioExplorer({ courses, communes, stations, origin, ratio
             change.type !== "results" ? null : change.count === 0 ? "Sin resultados" : change.count === 1 ? "1 comuna" : `${change.count} comunas`
           }
         >
-          <ComboboxLabel className="block text-lg font-bold">Buscar comuna</ComboboxLabel>
+          <ComboboxLabel className="block font-semibold">Buscar comuna</ComboboxLabel>
           <div className="relative mt-2">
             <ComboboxInput placeholder="Escribe o elige una comuna" className="comuna-input" />
             <div className="absolute inset-y-0 right-0 flex">
               <ComboboxClear aria-label="Borrar comuna" className="comuna-btn">
-                <svg className="h-4 w-4" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+                <svg className="h-4 w-4" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
               </ComboboxClear>
               <ComboboxTrigger aria-label="Ver todas las comunas" className="comuna-btn">
-                <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </ComboboxTrigger>
             </div>
           </div>
           <ComboboxContent className="comuna-popup">
-            <ComboboxEmpty className="text-lg leading-snug [&:not(:empty)]:px-4 [&:not(:empty)]:py-3">Los datos no describen un impacto para esa comuna.</ComboboxEmpty>
+            <ComboboxEmpty className="leading-snug [&:not(:empty)]:px-4 [&:not(:empty)]:py-3">Los datos no describen un impacto para esa comuna.</ComboboxEmpty>
             <ComboboxList className="comuna-list">
               {communes.map((item) => (
                 <ComboboxItem key={item.name} value={item.name} label={item.name} keywords={[plain(item.name)]} className="comuna-item">{item.name}</ComboboxItem>
@@ -119,7 +119,7 @@ export default function RioExplorer({ courses, communes, stations, origin, ratio
             <span className="map-tip" data-side={hovered.x > 50 ? "left" : "right"} style={{ left: `${hovered.x}%`, top: `${hovered.y}%` }}>{hovered.name}</span>
           )}
         </div>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-base text-ink-soft">
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 meta">
           <li className="flex items-center gap-2"><i className="dot dot-origin dot-key" />{origin.name}</li>
           <li className="flex items-center gap-2"><i className="dot dot-key" data-active="" />Estaciones DGA de {commune ? commune.name : courses.find((item) => item.id === course)?.name}</li>
           <li className="flex items-center gap-2"><i className="dot dot-key" />Otras estaciones DGA</li>
@@ -130,45 +130,45 @@ export default function RioExplorer({ courses, communes, stations, origin, ratio
         {courses.map((item) => <TabsTab key={item.id} value={item.id} className="course">{item.name}</TabsTab>)}
       </TabsList>
 
-      <div className="rio-panel min-w-0 border-t-2 border-ink pt-5">
+      <div className="rio-panel min-w-0">
         <div role="status" data-comuna-result="">
           {commune && (
             <>
-              <h3 className="font-serif text-[1.75rem] leading-tight">{commune.name}</h3>
-              <p className="mt-3 text-lg leading-relaxed">{commune.impact}</p>
+              <h3 className="titular titular-3">{commune.name}</h3>
+              <p className="mt-3">{commune.impact}</p>
             </>
           )}
         </div>
         {commune && (
           <>
-            <h4 className="mt-5 text-lg font-bold">Estaciones DGA</h4>
+            <h4 className="mt-5 font-semibold">Estaciones DGA</h4>
             <StationList stations={inCommune} />
           </>
         )}
         <div hidden={Boolean(commune)}>
           {courses.map((item) => (
             <TabsPanel key={item.id} value={item.id} keepMounted className="course-panel">
-              <h3 className="font-serif text-[1.75rem] leading-tight">{item.name}</h3>
-              <p className="mt-3 text-lg leading-relaxed">{item.role}</p>
-              <h4 className="mt-5 text-lg font-bold">Última muestra DGA en los datos</h4>
+              <h3 className="titular titular-3">{item.name}</h3>
+              <p className="mt-3">{item.role}</p>
+              <h4 className="mt-5 font-semibold">Última muestra DGA en los datos</h4>
               {item.sample ? (
                 <>
-                  <p className="mt-1 text-lg leading-snug">{item.sample.station}</p>
-                  <p className="text-base text-ink-soft">{item.sample.when}</p>
+                  <p className="mt-1 leading-snug">{item.sample.station}</p>
+                  <p className="meta">{item.sample.when}</p>
                   <dl className="mt-3 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
                     {item.sample.values.map(({ label, value }) => (
-                      <div key={label} className="border-t border-rule py-2"><dt className="text-base text-ink-soft">{label}</dt><dd className="text-lg font-bold">{value}</dd></div>
+                      <div key={label} className="border-t border-rule py-2"><dt className="meta">{label}</dt><dd className="font-semibold">{value}</dd></div>
                     ))}
                   </dl>
-                  <p className="flex flex-wrap gap-x-5 text-base">
-                    <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={item.sample.pdf} rel="noreferrer">Informe {item.sample.report} (PDF)</a>
-                    <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="/laboratorio">Ver todas las muestras</a>
+                  <p className="mt-2 flex flex-wrap gap-x-5">
+                    <a className="inline-flex min-h-11 items-center enlace" href={item.sample.pdf} rel="noreferrer">Informe {item.sample.report} (PDF)</a>
+                    <a className="inline-flex min-h-11 items-center enlace" href="/laboratorio">Ver todas las muestras</a>
                   </p>
                 </>
               ) : (
-                <p className="mt-1 text-lg leading-snug">Ninguna muestra de los datos nombra este cauce.</p>
+                <p className="mt-1 leading-snug">Ninguna muestra de los datos nombra este cauce.</p>
               )}
-              <h4 className="mt-4 text-lg font-bold">Estaciones DGA</h4>
+              <h4 className="mt-4 font-semibold">Estaciones DGA</h4>
               <StationList stations={inCourse(item.id)} />
             </TabsPanel>
           ))}

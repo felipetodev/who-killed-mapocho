@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import Icono from "../components/Icono.astro";
 import LabChart from "../components/LabChart.astro";
 import raw from "../data/emergency_data.json";
 import type { EmergencyData } from "../lib/types";
@@ -19,45 +20,44 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
   title="Laboratorio DGA · Emergencia Mapocho"
   description="Muestras de agua publicadas por el Laboratorio Ambiental de la DGA: tabla con filtros, pH y metales, e informes en PDF."
 >
-  <section class="mx-auto max-w-6xl px-4 py-10">
-    <p class="section-kicker">Muestras de laboratorio DGA</p>
-    <h1 class="mt-2 font-serif text-3xl md:text-4xl">Informes de ensayo publicados</h1>
-    <p class="mt-3 max-w-3xl text-ink-soft">{data.measurements_and_impacts.river_water_quality.note}</p>
-    <p class="mt-2 text-sm">
-      Fuente oficial:
-      <a class="underline" href={data.measurements_and_impacts.river_water_quality.official_source} rel="noreferrer">
-        JSON del Laboratorio Ambiental DGA
-      </a>
+  <section class="marco pagina">
+    <p class="antetitulo">Muestras de laboratorio DGA</p>
+    <h1 class="titular titular-1">Informes de ensayo publicados</h1>
+    <p class="bajada">{data.measurements_and_impacts.river_water_quality.note}</p>
+    <p class="meta mt-5">
+      Fuente oficial:{" "}
+      <a class="enlace" href={data.measurements_and_impacts.river_water_quality.official_source} rel="noreferrer">JSON del Laboratorio Ambiental DGA</a>{" "}
       · {samples.length} muestras en este dataset · última fecha de muestreo publicada: <strong>{formatDateCL(latestLabDate)}</strong>
     </p>
 
-    <div class="mt-6">
+    <div class="mt-14">
       <LabChart samples={samples} />
     </div>
 
-    <div class="mt-6 card p-4 md:p-5" data-lab-table>
-      <div class="grid gap-3 md:grid-cols-4">
-        <label class="text-sm font-semibold md:col-span-2">
+    <div class="mt-20" data-lab-table>
+      <h2 class="titular titular-2 mb-6">Todas las muestras</h2>
+      <div class="grid gap-4 md:grid-cols-4">
+        <label class="campo md:col-span-2">
           Buscar estación, informe u origen
-          <input class="mt-1 w-full" type="search" data-lab-search placeholder="Ej. Almendros, 405/26, Mapocho" />
+          <input type="search" data-lab-search placeholder="Ej. Almendros, 405/26, Mapocho" />
         </label>
-        <label class="text-sm font-semibold">
+        <label class="campo">
           Fecha de muestreo
-          <select class="mt-1 w-full" data-lab-date>
+          <select data-lab-date>
             <option value="">Todas</option>
             {sampleDates.map((date) => <option value={date}>{formatDateShortCL(date)}</option>)}
           </select>
         </label>
-        <label class="text-sm font-semibold">
+        <label class="campo">
           Informe
-          <select class="mt-1 w-full" data-lab-report>
+          <select data-lab-report>
             <option value="">Todos</option>
             {sampleReports.map((report) => <option value={report}>{report}</option>)}
           </select>
         </label>
       </div>
-      <p class="mt-3 text-sm text-ink-soft"><span data-lab-count>{samples.length}</span> <span data-lab-count-label>muestras visibles</span>. Valores tal como vienen del laboratorio (coma decimal; “&lt; x” = bajo límite de detección; “**” = marca del informe; “—” = campo no informado).</p>
-      <p class="scroll-hint mt-2 text-sm text-ink-soft">Desliza la tabla hacia el lado para ver todos los parámetros.</p>
+      <p class="meta mt-4 max-w-4xl"><span data-lab-count>{samples.length}</span> <span data-lab-count-label>muestras visibles</span>. Valores tal como vienen del laboratorio (coma decimal; “&lt; x” = bajo límite de detección; “**” = marca del informe; “—” = campo no informado).</p>
+      <p class="scroll-hint meta mt-2">Desliza la tabla hacia el lado para ver todos los parámetros.</p>
 
       <div class="table-wrap mt-4">
         <table class="data-table">
@@ -86,19 +86,19 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
                 <td>{sample.sample_time}</td>
                 <td class="wrap">
                   {sample.station}
-                  {sample.station_code && <span class="block font-mono text-xs text-ink-soft">{sample.station_code}</span>}
+                  {sample.station_code && <span class="block text-[0.8125rem] text-ink-soft">{sample.station_code}</span>}
                 </td>
                 <td>
                   {sample.report}
-                  <span class="block text-xs text-ink-soft">{sample.report_type}</span>
-                    <span class="block text-xs text-ink-soft">{sample.report_origin}</span>
+                  <span class="block text-[0.8125rem] text-ink-soft">{sample.report_type}</span>
+                    <span class="block text-[0.8125rem] text-ink-soft">{sample.report_origin}</span>
                 </td>
                 {LAB_FIELDS.map((field) => {
                   const parsed = parseLabValue(sample[field.key]);
-                  return <td class="font-mono text-[13px]">{parsed.display}</td>;
+                  return <td>{parsed.display}</td>;
                 })}
                 <td>{formatDateShortCL(sample.report_issued)}</td>
-                <td><a class="underline" href={sample.pdf_url} rel="noreferrer">PDF</a></td>
+                <td><a class="enlace" href={sample.pdf_url} rel="noreferrer">PDF</a></td>
               </tr>
             ))}
           </tbody>
@@ -106,21 +106,24 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
       </div>
     </div>
 
-    <article class="card mt-5 p-5">
-      <h2 class="font-serif text-2xl">Otras mediciones reportadas</h2>
-      <p class="mt-2 text-sm text-ink-soft">No forman parte de los informes DGA de la tabla. Se listan porque están en el dataset, con su fuente.</p>
-      <ul class="mt-4 space-y-3">
+    <article class="mt-20">
+      <h2 class="titular titular-2">Otras mediciones reportadas</h2>
+      <p class="meta mb-8 mt-3">No forman parte de los informes DGA de la tabla. Se listan porque están en el dataset, con su fuente.</p>
+      <ul class="hechos">
         {data.measurements_and_impacts.river_water_quality.other_reported_measurements.map((item) => (
-          <li class="border-t border-rule pt-3 text-sm">
+          <li>
             <p>{item.fact}</p>
-            <p class="mt-1 text-ink-soft">
+            <p class="meta">
               {item.as_of && <span>Al {formatAsOf(item.as_of)} · </span>}
-              <a class="underline" href={item.source} rel="noreferrer">{hostFromUrl(item.source)}</a>
+              <a class="enlace" href={item.source} rel="noreferrer">{hostFromUrl(item.source)}</a>
             </p>
           </li>
         ))}
       </ul>
-      <p class="mt-4 text-sm"><strong>Discrepancia registrada.</strong> {data.measurements_and_impacts.river_water_quality.discrepancy}</p>
+      <div class="vacios">
+        <h3><Icono nombre="pendiente" />Discrepancia registrada</h3>
+        <p class="mt-2 max-w-3xl">{data.measurements_and_impacts.river_water_quality.discrepancy}</p>
+      </div>
     </article>
   </section>
 </Page>

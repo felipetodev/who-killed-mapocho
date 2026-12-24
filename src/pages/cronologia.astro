@@ -1,37 +1,55 @@
 ---
 import Page from "../layouts/Page.astro";
 import raw from "../data/emergency_data.json";
-import type { EmergencyData } from "../lib/types";
-import { formatDateShortCL, hostFromUrl } from "../lib/format";
+import type { EmergencyData, TimelineEvent } from "../lib/types";
+import { formatDateCL, hostFromUrl } from "../lib/format";
 
 const data = raw as EmergencyData;
+
+// Los hechos seguidos de un mismo día van juntos, sin cambiar el orden del JSON.
+const days: { date: string; items: TimelineEvent[] }[] = [];
+for (const item of data.timeline) {
+  const last = days.at(-1);
+  if (last?.date === item.date) last.items.push(item);
+  else days.push({ date: item.date, items: [item] });
+}
 ---
 
 <Page
   title="Cronología · Emergencia Mapocho"
   description="Hechos de la emergencia Los Bronces–río Mapocho en orden de fecha, con sus fuentes."
 >
-  <section class="mx-auto max-w-6xl px-4 py-10">
-    <p class="section-kicker">Cronología de la emergencia</p>
-    <h1 class="mt-2 font-serif text-3xl md:text-4xl">Hechos verificados, en orden</h1>
-    <ol class="timeline-rail mt-8 space-y-6">
-      {data.timeline.map((item) => (
-        <li class="relative grid gap-2 md:grid-cols-[6.5rem_1fr] md:gap-8">
-          <p class="pl-8 font-mono text-sm font-medium text-river md:pl-0 md:text-right">
-            {formatDateShortCL(item.date)}
-            {item.time && <span class="mt-1 block">{item.time}</span>}
-          </p>
-          <div class="card ml-8 p-4 md:ml-0">
-            <p>{item.event}</p>
-            <p class="mt-3 flex flex-wrap gap-3 text-sm">
-              {item.sources.map((source) => (
-                <a class="underline" href={source} rel="noreferrer">{hostFromUrl(source)}</a>
-              ))}
-            </p>
-          </div>
-          <span class="absolute left-0 top-2 h-3 w-3 rounded-full bg-alert md:left-[6.8rem]"></span>
+  <section class="marco pagina">
+    <p class="antetitulo">Cronología de la emergencia</p>
+    <h1 class="titular titular-1">Hechos verificados, en orden</h1>
+    <ol class="mt-12 md:mt-16">
+      {days.map((day) => (
+        <li class="fila dia">
+          <h2 class="fila-nombre titular text-[1.25rem] leading-[1.35]"><time datetime={day.date}>{formatDateCL(day.date)}</time></h2>
+          <ul class="hechos min-w-0">
+            {day.items.map((item) => (
+              <li>
+                <p>{item.event}</p>
+                <p class="meta flex flex-wrap gap-x-4">
+                  {item.time && <span>{item.time}</span>}
+                  {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
+                </p>
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ol>
   </section>
 </Page>
+
+<style>
+  /* El hilo de la cronología corre entre la fecha y el hecho. */
+  @media (min-width: 52rem) {
+    .dia { position: relative; border-top: 0; padding-block: 1.75rem; }
+    .dia::before { content: ""; position: absolute; left: 16.25rem; top: 0; bottom: 0; width: 1px; background: var(--color-rule); }
+    .dia:first-child::before { top: 2.5rem; }
+    .dia:last-child::before { bottom: auto; height: 2.5rem; }
+    .dia::after { content: ""; position: absolute; left: 16.25rem; top: 2.1rem; width: 0.6875rem; height: 0.6875rem; margin-left: -0.3125rem; border-radius: 999px; background: var(--color-spill); box-shadow: 0 0 0 5px var(--color-paper); }
+  }
+</style>

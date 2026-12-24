@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mapocho">
-  <rect width="64" height="64" fill="#0d4f5b"/>
-  <path d="M8 40c8-10 14-10 22 0s14 10 26 0" fill="none" stroke="#f3efe6" stroke-width="4"/>
-  <circle cx="46" cy="18" r="6" fill="#9b1c1c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="5" stroke-linecap="round" role="img" aria-label="Mapocho">
+  <path stroke="#2b9dc6" d="M14 5c-9 10 1 14 0 21S6 36 9 43"/>
+  <path stroke="#e2512b" d="M27 5c-9 10 1 14 0 21s-8 10-5 17"/>
+  <path stroke="#2b9dc6" d="M40 5c-9 10 1 14 0 21s-8 10-5 17"/>
 </svg>

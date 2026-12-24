@@ -14,7 +14,7 @@ interface Props {
 
 <Base {...Astro.props}>
   <Header />
-  <main id="contenido">
+  <main id="contenido" class="overflow-x-clip">
     <slot />
   </main>
   <Footer disclaimer={data.metadata.disclaimer} lastUpdated={formatDateTimeCL(data.metadata.last_updated)} />

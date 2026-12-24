@@ -1,4 +1,6 @@
 ---
+import Marca from "./Marca.astro";
+
 interface Props {
   disclaimer: string;
   lastUpdated: string;
@@ -7,21 +9,23 @@ interface Props {
 const { disclaimer, lastUpdated } = Astro.props;
 ---
 
-<footer class="mt-16 border-t border-rule bg-paper-2">
-  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-2">
+<footer class="mt-24 bg-paper-2 md:mt-32">
+  <div class="marco grid gap-x-16 gap-y-8 py-14 md:grid-cols-2 md:py-16">
     <div>
-      <p class="font-serif text-2xl">Who killed Mapocho</p>
-      <p class="mt-2 max-w-prose text-sm text-ink-soft">
+      <p class="titular flex items-center gap-3 text-[1.75rem]"><Marca class="h-8 w-8" />Who killed Mapocho</p>
+      <p class="mt-5 max-w-md">
         Tablero cívico independiente. No es un sitio oficial del Gobierno de Chile ni de Anglo American.
+      </p>
+      <p class="meta mt-3 max-w-md">
         Las cifras salen de <code>emergency_data.json</code>. El mapa suma lecturas de gob.cl y del laboratorio de la DGA.
       </p>
     </div>
-    <div class="text-sm text-ink-soft">
+    <div class="meta space-y-3">
       <p>{disclaimer}</p>
-      <p class="mt-3">Última actualización del dataset: {lastUpdated} (America/Santiago).</p>
-      <p class="mt-3">
-        Endpoint abierto:
-        <a class="underline" href="/api/emergency_data.json">/api/emergency_data.json</a>
+      <p>Última actualización del dataset: {lastUpdated} (America/Santiago).</p>
+      <p>
+        Endpoint abierto:{" "}
+        <a class="enlace" href="/api/emergency_data.json">/api/emergency_data.json</a>
       </p>
     </div>
   </div>
