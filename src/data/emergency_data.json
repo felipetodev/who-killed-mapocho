@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T11:20:31-03:00",
+    "last_updated": "2026-12-24T12:21:24-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -537,6 +537,117 @@
       "event": "La Tercera informó que el miércoles 23-dic la ministra del Medio Ambiente, Francisca Toledo, encabezó la primera reunión del equipo asesor de contingencia ambiental, integrado por exautoridades, parlamentarios, académicos y organizaciones de la sociedad civil (entre ellos el exministro Marcelo Mena, los senadores Sergio Gahona, Diego Ibáñez, Alfonso de Urresti y Fabiola Campillai, académicos de la UC, U. de Concepción y CEDEUS, y Fundación Terram y Mapocho Vivo). El equipo elaborará una hoja de ruta para evaluar los impactos de mediano y largo plazo en el Mapocho y proponer medidas de recuperación, con un trabajo inicial de al menos dos meses, un informe intermedio y uno final.",
       "sources": [
         "https://www.latercera.com/nacional/noticia/ministerio-del-medio-ambiente-reune-a-expertos-para-evaluar-impactos-de-las-descargas-de-los-bronces-en-el-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": null,
+      "event": "En el expediente MP-016-2026 de SNIFA aparecieron documentos nuevos respecto de la revisión de las 11:17. La Resolución Exenta N°3509, del 23-dic-2026, otorgó a Aguas Cordillera S.A. la calidad de interesada en ese procedimiento de medidas urgentes y transitorias; la solicitud se había presentado el 16-dic. La constancia de notificación de esa resolución está fechada el 24-dic-2026 y el correo de notificación registra las 10:45 de ese día. Aguas Cordillera sostuvo que desde el 25-nov no ha podido captar agua del Mapocho en forma habitual para las plantas San Enrique, Los Domínicos y Vitacura, y que la planta Lo Gallo ha debido operar al 10% de su capacidad con aguas subterráneas.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2073300009422",
+        "https://snifa.sma.gob.cl/General/Descargar/2070200009423"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": null,
+      "event": "El reporte diario de medidas urgentes y transitorias que Anglo American presentó a la SMA por el período entre las 14:00 del 22-dic y las 14:00 del 23-dic, publicado luego en SNIFA, informa que durante la jornada del 23-dic se observó en el sector Trampa de Piedras un escurrimiento puntual de solución PLS, proveniente de los diques ubicados aguas arriba, con un caudal estimado de 1 L/s. La empresa estima que ocurrió entre las 11:00 y las 18:18, cuando cesó al quedar contenido en el Dique N°7, construido ese día tras una inspección junto a funcionarios de la SMA. El volumen total estimado es de 26,28 m³: 10,80 m³ contabilizados en ese reporte y 15,48 m³ que se incorporarían al balance del 24-dic. La empresa lo describe como la única descarga identificada en ese período. El mismo reporte indica que en la madrugada del 23-dic se identificaron tres roturas en la línea de 24 pulgadas, con una filtración aproximada de 20 L/s contenida en los diques, sin descargas hacia el cauce asociadas a esas filtraciones, y que desde el 23-dic no se conducen flujos hacia el tranque Pérez Caldera.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2071400009425"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": null,
+      "event": "Anglo American presentó a la SMA una carta fechada el 24-dic que complementa su presentación del 21-dic y entrega el volumen efectivo de la infraestructura de almacenamiento. Según la empresa, con datos al 23-dic: Embalse Los Bronces, capacidad 2.500.000 m³ y volumen efectivo ~2.000.000 m³; Tranque Pérez Caldera, capacidad 745.000 m³ y ~600.000 m³; Piscinas Cátodos PLS 3, 46.765 m³ de capacidad y ~97%; Piscinas Cátodos PLS 2, 41.208 m³ y ~75%; Tranque Las Tórtolas, capacidad superior a 10.000.000 m³ y ~4.000.000 m³.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2071300009426"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": null,
+      "event": "El Reporte Mapocho oficial incorporó una nueva pregunta frecuente: “¿Es seguro comer lechugas?”. Responde que, según ACHIPIA, el riesgo para las personas por consumir lechuga es insignificante, el nivel más bajo de la escala, y que las lechugas que hoy están en el mercado no representan un peligro para las personas. El panel del día no cambió: manganeso de 0,8222 mg/L en el agua del río en la bocatoma San Enrique (SISS, 24-dic 09:00), sobre el límite de 0,6 mg/L; descarga al estero San Francisco detenida según reporte de la empresa, con verificación de la SMA pendiente (dato del 24-dic, 06:40); 19 de 19 bocatomas de riego cerradas (DGA, 24-dic 08:00); 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:18",
+      "event": "Francisca Crispi, presidenta del Colegio Médico de Santiago, dijo en La Tercera que el Colmed respalda que el agua potable urbana es segura, pero cuestionó la falta de datos públicos sobre el agua potable rural y sobre la inocuidad de las hortalizas, y pidió una mesa técnica y transparentar la información. Reiteró que grupos de riesgo eviten hortalizas de origen dudoso y prioricen verduras de otras regiones, importadas o congeladas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/presidenta-del-colmed-santiago-cuestiona-falta-de-datos-sobre-inocuidad-de-hortalizas-y-solicitan-mesa-tecnica-para-abordar-crisis-del-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:57",
+      "event": "En un nuevo comunicado difundido por CNN Chile y El Mostrador, Anglo American dijo que acatará la paralización de Los Bronces y reconoció que el deshielo continúa y que el sistema de manejo de aguas aún presenta condiciones de vulnerabilidad, sin fijar un plazo para superar la emergencia. La empresa aseguró que el tranque Pérez Caldera permanece bajo vigilancia y que, según sus especialistas, no presenta riesgos para su estabilidad física en las condiciones actuales y las previstas a corto plazo.",
+      "sources": [
+        "https://www.elmostrador.cl/noticias/pais/2026/12/24/a-casi-un-mes-de-los-derrames-anglo-american-admite-que-sistema-de-aguas-sigue-vulnerable/",
+        "https://www.cnnchile.com/pais/anglo-american-asegura-que-acoto-paralizacion-de-los-bronces-ademas-empresa-admitio-vulnerabilidades-en-el-sistema-de-manejo-de-aguas/",
+        "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2026/12/24/anglo-american-acata-paralizacion-de-los-bronces-tras-reunion-con-ministro-mas.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:06",
+      "event": "CNN Chile difundió como exclusivo un video que, según el medio, muestra cómo se inundó un área de trabajo de la mina Los Bronces el domingo 20-dic. Según los antecedentes recabados por CNN Chile, la inundación se habría producido por la rotura de una cañería al interior de las instalaciones.",
+      "sources": [
+        "https://x.com/CNNChile/status/2136116250958839882"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:08",
+      "event": "ADN Radio informó que el matinal Contigo en la Mañana de Canal 13 reveló parte de un informe interno de la Unidad de Gestión de Riesgos de Desastres Agrícolas con mediciones del 11-dic del agua usada para regar cultivos en Mallarauco, cuarta sección del río Mapocho. Según las cifras exhibidas, ese día el cobre estaba en 235%, el manganeso en 530% y el hierro en 561% respecto de la normativa; el manganeso alcanzó 1,06 mg/L, frente a un límite de 0,2 mg/L para riego. La nota precisa que las mediciones del agua, por sí solas, no permiten acreditar que las hortalizas comercializadas estén contaminadas.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/revelan-informe-del-gobierno-que-detecto-elevados-niveles-de-metales-antes-del-cierre-de-bocatomas/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:08",
+      "event": "La Tercera (Pulso) informó, según cálculos del director ejecutivo de Núcleo Minero, Álvaro Merino, que Los Bronces dejaría de percibir unos US$179 millones de ingresos por producción de cobre por cada 30 días de detención, al dejar de producir unas 15 mil toneladas mensuales valorizadas a US$11.946 por tonelada. En tres meses, la merma sería de cerca de US$540 millones, sin considerar otros gastos asociados a la crisis.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/los-bronces-perderia-unos-us-180-millones-de-ingresos-por-cada-mes-paralizado/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:11",
+      "event": "La Tercera (Pulso) informó que Sernapesca de la Región Metropolitana presentó una denuncia penal por los reiterados vertimientos desde Los Bronces, por el eventual delito de introducción de agentes contaminantes en aguas del artículo 136 de la Ley General de Pesca y Acuicultura. Adjuntó un informe técnico, “Potencial daño a recursos hidrobiológicos en los ríos San Francisco y Mapocho por descargas de la faena minera Los Bronces”, sobre una inspección del 22-dic en el río San Francisco y el estero Yerba Loca. El informe registra en Corral Quemado un pH de 5,38, bajo el intervalo de referencia de 6,0 a 9,0 de la NCh 1333 para vida acuática, y señala que la falta de capturas y de peces muertos visibles en las riberas inspeccionadas en Lo Barnechea no permite descartar mortalidad en El Monte ni efectos subletales en otros tramos.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/informe-de-sernapesca-advierte-sobre-acidez-y-metales-en-rios-tras-descargas-de-los-bronces-y-deriva-en-denuncia-penal/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:11",
+      "event": "ADN Radio informó que Carabineros detuvo a un conductor de 56 años por el atropello de cuatro mujeres que participaban en una manifestación por la contaminación del Mapocho, en avenida Providencia con Holanda. Dos adolescentes de 15 años y una de 17 resultaron con lesiones graves y una mujer de 27 años con lesiones leves. Según el medio, el conductor abandonó el lugar y fue detenido cerca de las 23:50 en la Clínica Santa María.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/detienen-a-conductor-que-atropello-a-cuatro-mujeres-en-protesta-por-crisis-de-los-bronces-tres-menores-quedaron-graves/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:12",
+      "event": "Las cuentas oficiales del Gobierno de Chile y del Ministerio de Minería informaron en X que las autoridades realizaban la vocería de emergencia por la situación en Los Bronces. Al cierre de esta revisión todavía no había un balance publicado con los anuncios de esa vocería.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136117788238340214",
+        "https://x.com/MinMineria_cl/status/2136117724048752762"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:20",
+      "event": "CNN Chile informó que la ministra del Medio Ambiente, Francisca Toledo, se reunió con representantes de la ONU para coordinar asistencia técnica ante la emergencia del Mapocho. En el encuentro, Toledo y el coordinador residente interino del Sistema de las Naciones Unidas en Chile, Christian Salazar, analizaron iniciativas para apoyar la respuesta y el seguimiento de mediano y largo plazo: fortalecimiento del monitoreo de la calidad del agua del Mapocho, análisis de contaminantes en aguas, suelos y sedimentos, movilización de especialistas internacionales e identificación de medidas de recuperación de ecosistemas. La propuesta considera capacidades del PNUMA, el PNUD y la FAO.",
+      "sources": [
+        "https://www.cnnchile.com/pais/emergencia-en-el-mapocho-ministra-toledo-se-reunio-con-representantes-de-la-onu-para-coordinar-asistencia-tecnica/"
       ]
     }
   ],
@@ -1853,6 +1964,21 @@
           "fact": "Ensayo de Buenos Días a Todos (TVN): la cifra más alta de manganeso se registró en El Monte, con 3,18 mg/L, unas 16 veces el máximo para riego de 0,2 mg/L. La descripción no precisa la fecha de muestreo.",
           "as_of": "2026-12-24",
           "source": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/mapocho-supera-16-veces-el-limite-de-manganeso-para-riego-los-resultados"
+        },
+        {
+          "fact": "Reporte diario de Anglo American a la SMA (período 22-dic 14:00 a 23-dic 14:00, publicado en SNIFA): escurrimiento puntual de solución PLS en el sector Trampa de Piedras el 23-dic, caudal estimado de 1 L/s entre las 11:00 y las 18:18, volumen total estimado de 26,28 m³, contenido en el Dique N°7. La empresa lo califica como la única descarga identificada en ese período.",
+          "as_of": "2026-12-23",
+          "source": "https://snifa.sma.gob.cl/General/Descargar/2071400009425"
+        },
+        {
+          "fact": "Informe técnico de Sernapesca RM adjunto a su denuncia penal (inspección del 22-dic): pH 5,38 en Corral Quemado, bajo el intervalo de referencia de 6,0 a 9,0 de la NCh 1333 para aguas dulces destinadas a la vida acuática.",
+          "as_of": "2026-12-22",
+          "source": "https://www.latercera.com/pulso/noticia/informe-de-sernapesca-advierte-sobre-acidez-y-metales-en-rios-tras-descargas-de-los-bronces-y-deriva-en-denuncia-penal/"
+        },
+        {
+          "fact": "Informe interno de la Unidad de Gestión de Riesgos de Desastres Agrícolas, difundido por Canal 13 y reseñado por ADN: mediciones del 11-dic en agua de riego de Mallarauco (cuarta sección del Mapocho) con cobre en 235%, manganeso en 530% y hierro en 561% respecto de la normativa; manganeso de 1,06 mg/L frente a un límite de riego de 0,2 mg/L.",
+          "as_of": "2026-12-11",
+          "source": "https://www.adnradio.cl/2026/12/24/revelan-informe-del-gobierno-que-detecto-elevados-niveles-de-metales-antes-del-cierre-de-bocatomas/"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
@@ -1923,6 +2049,11 @@
           "fact": "Alcaldesa de El Monte, Zandra Maulén: más de 200 agricultores y entre 600 y 800 ha de la comuna podrían verse afectados; pérdidas preliminares estimadas por el municipio superiores a $4 mil millones, y de $15 a $20 millones por agricultor.",
           "as_of": "2026-12-24T09:02-03:00",
           "source": "https://www.adnradio.cl/2026/12/24/las-perdidas-son-inmensas-el-monte-advierte-millonarios-danos-por-crisis-del-mapocho-y-alista-acciones-judiciales/"
+        },
+        {
+          "fact": "Reporte Mapocho: nueva pregunta frecuente “¿Es seguro comer lechugas?”. Según ACHIPIA, el riesgo para las personas por consumir lechuga es insignificante y las lechugas que hoy están en el mercado no representan un peligro para las personas.",
+          "as_of": "2026-12-24",
+          "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
       "gaps": [
@@ -2007,6 +2138,11 @@
           "fact": "Anglo American (RNS del 24-dic): la suspensión de operaciones de Los Bronces continuará por 15 días hábiles desde el 24-dic. La empresa evaluará el impacto en producción de cobre y costos, y en los procedimientos legales y regulatorios, y entregará nuevas actualizaciones.",
           "as_of": "2026-12-24T04:00-03:00",
           "source": "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I"
+        },
+        {
+          "fact": "Álvaro Merino (Núcleo Minero), citado por La Tercera: unos US$179 millones menos de ingresos por producción de cobre por cada 30 días de detención de Los Bronces; cerca de US$540 millones en tres meses.",
+          "as_of": "2026-12-24",
+          "source": "https://www.latercera.com/pulso/noticia/los-bronces-perderia-unos-us-180-millones-de-ingresos-por-cada-mes-paralizado/"
         }
       ],
       "gaps": [
