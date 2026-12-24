@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T08:19:33-03:00",
+    "last_updated": "2026-12-24T09:17:49-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -63,7 +63,11 @@
       "df_interrogatorio_24": "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la",
       "mega_celular_ceo_24": "https://www.meganoticias.cl/nacional/539399-ceo-anglo-american-enojo-fiscalia-requerimiento-celular-mega-investiga-24-12-2026.html",
       "biobio_querella_particulares_23": "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces.shtml",
-      "interferencia_los_machos_24": "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua"
+      "interferencia_los_machos_24": "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua",
+      "h24_ceo_salida_24": "https://www.24horas.cl/actualidad/nacional/ceo-anglo-american-mapocho-contaminacion",
+      "biobio_ceo_salida_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/desastre-de-los-bronces-ceo-de-anglo-american-se-va-del-pais-tras-entregar-su-celular-a-fiscalia.shtml",
+      "cooperativa_querella_santiago_24": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/santiago-se-querello-contra-anglo-american-por-contaminar-el-rio-mapocho/2026-12-24/081549.html",
+      "cnn_comite_emergencia_24": "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -413,6 +417,37 @@
       "event": "Interferencia informó que el 6-jul-2026 Anglo American comunicó al SEA que no había implementado el reemplazo, aprobado en 2007, de la tubería de la quebrada Los Machos, que desvía agua limpia antes de que toque el botadero San Francisco. El 26-nov, un día después del primer derrame, la empresa encontró la tubería obstruida y el agua escurriendo hacia el botadero; no hay medidor de caudal en ese punto, por lo que no se sabe cuánta agua entró ni si llegó al río. La SMA incluyó la obstrucción en el cargo grave de la formulación de cargos del 17-dic, y el CDE la incluyó entre las omisiones señaladas en su demanda por daño ambiental.",
       "sources": [
         "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "event": "Según Ex-Ante (23-dic), la Municipalidad de Santiago, encabezada por el alcalde Mario Desbordes, se querelló el martes 22-dic contra Anglo American por la crisis de Los Bronces. El escrito de 23 páginas fue ingresado al Séptimo Juzgado de Garantía de Santiago y su admisibilidad seguía pendiente la mañana del 23-dic. Imputa afectación grave de las aguas y del abastecimiento de agua potable, contaminación con daño a recursos hidrobiológicos, propagación indebida de agentes químicos, envenenamiento de aguas destinadas al consumo público, presentación maliciosa de información incompleta a la SMA y obstaculización de su fiscalización. Desbordes dijo que la contaminación “va para varios años” y pidió que se evalúe el cierre definitivo de la faena.",
+      "sources": [
+        "https://www.ex-ante.cl/nacional/desbordes-ofensiva-contra-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "08:33",
+      "event": "Cooperativa informó que la Municipalidad de Santiago (alcalde Mario Desbordes) presentó una querella dirigida contra la cúpula de Anglo American, en la que pide al tribunal citar como imputados a nueve ejecutivos y encargados y exigir la exhibición de las actas del directorio y de los comités ejecutivos, además de diligencias científicas para determinar cuánto tiempo permanecerán los metales en el agua, los sedimentos y la fauna acuática del Mapocho. Mediante un oficio, el municipio pidió al CDE estudiar medidas precautorias para impedir que la empresa se desprenda de bienes estratégicos, como congelar fondos e instrumentos financieros, impedir la transferencia de derechos de aguas, concesiones mineras y propiedades, y limitar la remesa de utilidades al extranjero. Desbordes dijo: “Si los científicos determinan que la contaminación puede durar siete años, esta empresa debe indemnizar por todo ese período a los agricultores afectados”. El municipio también se incorporó como tercero coadyuvante a la demanda de reparación por daño ambiental del Estado ante el Segundo Tribunal Ambiental.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/santiago-se-querello-contra-anglo-american-por-contaminar-el-rio-mapocho/2026-12-24/081549.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "24 Horas informó que el CEO mundial de Anglo American, Duncan Wanblad, abandonó Chile durante la mañana del jueves 24-dic, en un vuelo de Iberia con rumbo a Madrid para regresar a Europa, tras casi dos días en Santiago. El medio señaló que no está claro si volverá para otra diligencia. BioBioChile (09:01) precisó, citando a 24 Horas, que viajó en el vuelo Iberia 114 y que decidió adelantar su regreso a Londres después de entregar su celular a la Fiscalía, pese a que tenía una agenda más extensa en Chile.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/ceo-anglo-american-mapocho-contaminacion",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/desastre-de-los-bronces-ceo-de-anglo-american-se-va-del-pais-tras-entregar-su-celular-a-fiscalia.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "CNN Chile y 24 Horas informaron que el Presidente José Antonio Kast encabeza este jueves el comité de emergencia ambiental en La Moneda, junto a distintos ministros, para evaluar posibles medidas por el derrame desde Los Bronces. Según ambos medios, se evalúa si los agricultores de la RM podrán retomar el riego de sus cultivos. CNN Chile anticipó una nueva vocería del ministro de Minería, Daniel Mas, durante la mañana.",
+      "sources": [
+        "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/",
+        "https://www.24horas.cl/actualidad/nacional/kast-encabeza-comite-de-emergencia-ambiental"
       ]
     }
   ],
