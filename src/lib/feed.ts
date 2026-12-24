@@ -79,13 +79,11 @@ export function buildFeed(dataset: unknown, items: RawItem[]): FeedItem[] {
   return [...feed.values()].sort((a, b) => time(b) - time(a));
 }
 
-/** Sección de una nota de press_news: category/country, o el post en press_feed.json. */
+/** Sección de una nota de press_news: primero press_feed.json, después category/country. */
 export function noteSection(feed: FeedItem[], note: PressNewsItem): Section {
-  const fromMeta = sectionFromPressMeta(note);
-  if (fromMeta) return fromMeta;
   for (const url of urlsOf(note)) {
     const match = feed.find((item) => item.url === url);
     if (match) return match.section;
   }
-  return "oficial";
+  return sectionFromPressMeta(note) ?? "oficial";
 }

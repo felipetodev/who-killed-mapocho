@@ -22,7 +22,8 @@ const data = raw as EmergencyData;
 const feed = buildFeed(data, pressFeed.items);
 const items = feed.filter((item) => item.section === section);
 const notes = sortPressNewsNewestFirst(data.press_news ?? []).filter((note) => noteSection(feed, note) === section);
-const articles = items.filter((item) => item.kind === "article");
+const noteUrls = new Set(notes.flatMap((note) => [note.article_url, note.x_post_url, note.instagram_post_url].filter(Boolean)));
+const articles = items.filter((item) => item.kind === "article" && !noteUrls.has(item.url));
 const posts = items.filter((item) => item.kind !== "article");
 ---
 
