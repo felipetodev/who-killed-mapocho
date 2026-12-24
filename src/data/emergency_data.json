@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-23T23:19:00-03:00",
+    "last_updated": "2026-12-24T00:11:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
+    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -46,7 +46,11 @@
       "elpais_protesta_23": "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
       "lt_cacerolazos_23": "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
       "lt_cei_23": "https://www.latercera.com/politica/noticia/camara-aprueba-otras-dos-comisiones-investigadoras-referidas-a-crisis-por-derrames-de-los-bronces-incluyen-periodo-del-expresidente-boric/",
-      "lt_muga_23": "https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/"
+      "lt_muga_23": "https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/",
+      "biobio_sma_aclaracion_23": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/sma-mantiene-paralizacion-en-los-bronces-y-advierte-a-anglo-american-delito-por-incumplir-medidas.shtml",
+      "lt_contraloria_23": "https://www.latercera.com/nacional/noticia/contraloria-instruye-ofensiva-preventiva-a-nivel-nacional-ante-riesgo-de-nuevos-derrames-contaminantes-por-eventuales-lluvias-intensas/",
+      "biobio_rapanui_23": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/gobierno-refuerza-ofensiva-de-kast-contra-los-agoreros-en-medio-de-tension-por-los-bronces.shtml",
+      "x_biobio_sma_23": "https://x.com/biobio/status/2135933156012474754"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -239,6 +243,31 @@
         "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
         "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
         "https://x.com/biobio/status/2135875119939829802"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "21:32",
+      "event": "En el marco de la emergencia de Los Bronces y ante pronósticos de lluvias intensas asociadas a El Niño, la Contraloría General de la República instruyó a sus contralorías regionales y divisiones competentes oficiar a los servicios públicos con atribuciones sobre cauces, depósitos de relaves e instalaciones mineras. Esos servicios tendrán cinco días para informar las medidas preventivas, de monitoreo, control y fiscalización adoptadas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/contraloria-instruye-ofensiva-preventiva-a-nivel-nacional-ante-riesgo-de-nuevos-derrames-contaminantes-por-eventuales-lluvias-intensas/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "23:56",
+      "event": "BioBioChile informó que la SMA, mediante una resolución del miércoles 23-dic, rechazó la solicitud de aclaración de Anglo American sobre la paralización de Los Bronces y mantuvo la medida. La empresa no acompañó antecedentes técnicos que justificaran mantener actividades extractivas y metalúrgicas. El superintendente Emanuel Ibarra Soto advirtió que incumplir medidas provisionales es una infracción de la SMA y un delito del artículo 37 bis letra a) de la LOSMA. La SMA dio a Anglo American un día hábil, desde el 23-dic, para informar alternativas de disposición de solución que reduzcan el flujo hacia la planta de neutralización y el clarificador. La resolución recoge la clausura de Sernageomin: paralización de toda actividad extractiva, de producción y de operaciones unitarias, y cese inmediato del ingreso de PLS, aguas neutralizadas y otras soluciones de proceso al tranque Pérez Caldera 2.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/sma-mantiene-paralizacion-en-los-bronces-y-advierte-a-anglo-american-delito-por-incumplir-medidas.shtml",
+        "https://x.com/biobio/status/2135933156012474754"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "23:57",
+      "event": "BioBioChile informó que Presidencia suspendió la visita del Presidente Kast a Rapa Nui para seguir monitoreando la emergencia de Los Bronces, y que el Gobierno llamó a las fuerzas políticas a colaborar para superarla.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/gobierno-refuerza-ofensiva-de-kast-contra-los-agoreros-en-medio-de-tension-por-los-bronces.shtml"
       ]
     }
   ],
