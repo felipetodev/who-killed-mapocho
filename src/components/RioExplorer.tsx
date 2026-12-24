@@ -1,26 +1,30 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Button } from "@ui-sdk/react/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
+import {
+  Combobox, ComboboxClear, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxList, ComboboxTrigger,
+} from "@ui-sdk/react/combobox";
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import type { Course, Ruta, Station } from "../lib/river";
+
+// La búsqueda distingue ñ de n: así "penaflor" también encuentra Peñaflor.
+const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /** "Río Mapocho" → "río Mapocho"; "Estero / río San Francisco" → "río San Francisco". */
 const cauceEnFrase = (name: string) => name.replace(/^Estero \/ /, "").replace(/^R/, "r");
 
 
 function Desplegable({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
-  const [abierto, setAbierto] = useState(false);
-  const id = useId();
   return (
-    <div className="desp" data-abierto={abierto ? "" : undefined}>
-      <button type="button" className="desp-boton" aria-expanded={abierto} aria-controls={id} onClick={() => setAbierto(!abierto)}>
+    <Collapsible className="desp">
+      <CollapsibleTrigger className="desp-boton">
         <span>{titulo}</span>
         <svg className="desp-flecha" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-      <div id={id} className="desp-cuerpo" inert={!abierto}>
-        <div>{children}</div>
-      </div>
-    </div>
+      </CollapsibleTrigger>
+      <CollapsiblePanel className="desp-cuerpo">{children}</CollapsiblePanel>
+    </Collapsible>
   );
 }
-
 
 function Estaciones({ stations }: { stations: Station[] }) {
   if (stations.length === 0) return <p className="leading-snug">Ninguna estación de los datos corresponde a esta selección.</p>;
@@ -59,6 +63,7 @@ function Muestra({ sample }: { sample: Course["sample"] }) {
 
 // Se sigue el agua sobre el mapa, de la mina al mar, parada por parada.
 const DURACION = 300;
+const PASOS_RANGO = 1000;
 const salida = (k: number) => 1 - (1 - k) ** 3;
 
 export default function RioExplorer({ ruta }: { ruta: Ruta }) {
@@ -87,11 +92,16 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
     cuadro.current = requestAnimationFrame(paso);
   }
 
-  // Al arrastrar, el agua sigue al dedo sin animación.
-  function arrastrar(valor: number) {
+  // Al arrastrar, el agua sigue al dedo sin animación. Con el teclado avanza de parada en parada.
+  function mover(valor: number, razon: string) {
+    if (razon === "step-key" || razon === "accessibility-adjust") {
+      if (valor <= 0) return ir(0);
+      if (valor >= PASOS_RANGO) return ir(pasos.length - 1);
+      return ir(indice + (valor > t * PASOS_RANGO ? 1 : -1));
+    }
     cancelAnimationFrame(cuadro.current);
-    setT(valor);
-    setIndice(Math.max(0, pasos.findLastIndex((paso) => paso.t <= valor + 0.002)));
+    setT(valor / PASOS_RANGO);
+    setIndice(Math.max(0, pasos.findLastIndex((paso) => paso.t <= valor / PASOS_RANGO + 0.002)));
   }
 
   const todo = useMemo(() => puntos.map(([x, y]) => `${x},${y}`).join(" "), [puntos]);
@@ -132,12 +142,12 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
           <i key={station.id} className="rec-estacion" data-activa={String(station.course) === tramoActual.id ? "" : undefined} style={{ left: `${station.x}%`, top: `${station.y}%` }} />
         ))}
         {ruta.comunas.map((c) => (
-          <button
-            key={c.name} type="button" tabIndex={-1} className="rec-punto" data-pasado={c.t <= t + 0.002 ? "" : undefined}
+          <i
+            key={c.name} className="rec-punto" data-pasado={c.t <= t + 0.002 ? "" : undefined}
             style={{ left: `${c.x}%`, top: `${c.y}%` }} onClick={() => ir(pasos.findIndex((item) => item.id === c.name))}
           />
         ))}
-        <button type="button" tabIndex={-1} className="rec-origen" data-actual={enOrigen ? "" : undefined} style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }} onClick={() => ir(0)} />
+        <i className="rec-origen" data-actual={enOrigen ? "" : undefined} style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }} onClick={() => ir(0)} />
         <span className="rec-origen-nombre" style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }}>{ruta.origen.corto}</span>
         {!enOrigen && <i className="rec-marcador" style={{ left: `${marcador.x}%`, top: `${marcador.y}%` }} />}
         {indice > 0 && !enViaje && (
@@ -147,17 +157,19 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
 
       <div className="rec-pista">
         <span className="meta">Mar</span>
-        <div className="rec-carril">
-          <div className="rec-marcas" aria-hidden="true">
-            {pasos.map((item) => <i key={item.id} data-tipo={item.tipo} data-pasado={item.t <= t + 0.002 ? "" : undefined} style={{ right: `${item.t * 100}%` }} />)}
-          </div>
-          {/* De derecha a izquierda, como el río en el mapa: la mina al este, el mar al oeste. */}
-          <input
-            type="range" dir="rtl" min={0} max={1000} step={1} value={Math.round(t * 1000)} className="rec-rango"
-            style={{ "--avance": `${t * 100}%` } as React.CSSProperties}
-            aria-label="Posición del agua entre la mina y el mar" aria-valuetext={paso.nombre}
-            onChange={(event) => arrastrar(Number(event.target.value) / 1000)}
-          />
+        {/* De derecha a izquierda, como el río en el mapa: la mina al este, el mar al oeste. */}
+        <div className="rec-carril" dir="rtl">
+          <Slider value={Math.round(t * PASOS_RANGO)} min={0} max={PASOS_RANGO} step={1} format={() => paso.nombre} onValueChange={(valor, details) => mover(valor as number, details.reason)}>
+            <SliderControl>
+              <SliderTrack>
+                <span className="rec-marcas" aria-hidden="true">
+                  {pasos.map((item) => <i key={item.id} data-tipo={item.tipo} data-pasado={item.t <= t + 0.002 ? "" : undefined} style={{ right: `${item.t * 100}%` }} />)}
+                </span>
+                <SliderIndicator />
+                <SliderThumb aria-label="Posición del agua entre la mina y el mar" />
+              </SliderTrack>
+            </SliderControl>
+          </Slider>
         </div>
         <span className="meta">Mina</span>
       </div>
@@ -192,22 +204,48 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
 
         <div className="rec-mandos">
           <div className="flex gap-2">
-            <button type="button" className="boton rec-seguir" disabled={indice === pasos.length - 1} onClick={() => ir(indice + 1)}>
+            <Button className="boton rec-seguir" disabled={indice === pasos.length - 1} focusableWhenDisabled onClick={() => ir(indice + 1)}>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              {indice === 0 ? "Seguir el agua" : "Río abajo"}
-            </button>
-            <button type="button" className="boton rec-volver" disabled={indice === 0} onClick={() => ir(indice - 1)}>
-              Río arriba
+              <span>{indice === 0 ? "Seguir el agua" : "Río abajo"}</span>
+            </Button>
+            <Button className="boton rec-volver" disabled={indice === 0} focusableWhenDisabled onClick={() => ir(indice - 1)}>
+              <span>Río arriba</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
+            </Button>
           </div>
-          <label className="campo mt-5">
-            Ir directo a una comuna
-            <select value={comuna?.name ?? ""} onChange={(event) => ir(pasos.findIndex((item) => item.id === event.target.value))}>
-              <option value="" disabled>Elige una comuna</option>
-              {ruta.comunas.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
-            </select>
-          </label>
+          <div className="mt-5">
+            <Combobox
+              value={comuna?.name ?? null}
+              onValueChange={(name: string | null) => { if (name) ir(pasos.findIndex((item) => item.id === name)); }}
+              itemToLabel={(value: string) => value}
+              autoHighlight
+              announcement={(change) =>
+                change.type !== "results" ? null : change.count === 0 ? "Sin resultados" : change.count === 1 ? "1 comuna" : `${change.count} comunas`
+              }
+            >
+              <ComboboxLabel className="block font-semibold">Ir directo a una comuna</ComboboxLabel>
+              <div className="relative mt-2">
+                {/* El campo muestra la comuna de la parada actual: al entrar se selecciona, para escribir otra encima. */}
+                <ComboboxInput placeholder="Escribe o elige una comuna" className="comuna-input" onFocus={(event) => event.currentTarget.select()} />
+                <div className="absolute inset-y-0 right-0 flex">
+                  <ComboboxClear aria-label="Borrar comuna" className="comuna-btn">
+                    <svg className="h-4 w-4" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+                  </ComboboxClear>
+                  <ComboboxTrigger aria-label="Ver todas las comunas" className="comuna-btn">
+                    <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </ComboboxTrigger>
+                </div>
+              </div>
+              <ComboboxContent className="comuna-popup">
+                <ComboboxEmpty className="leading-snug [&:not(:empty)]:px-4 [&:not(:empty)]:py-3">Los datos no describen un impacto para esa comuna.</ComboboxEmpty>
+                <ComboboxList className="comuna-list">
+                  {ruta.comunas.map((c) => (
+                    <ComboboxItem key={c.name} value={c.name} label={c.name} keywords={[plain(c.name)]} className="comuna-item">{c.name}</ComboboxItem>
+                  ))}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </div>
         </div>
       </div>
     </div>
