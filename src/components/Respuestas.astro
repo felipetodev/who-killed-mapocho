@@ -1,13 +1,12 @@
 ---
-// Primera pantalla. El estado y los hechos salen de emergency_data.json, y las cifras del día de estado_dia.json.
+// Primera pantalla. El estado y los hechos salen de emergency_data.json, y las cifras del día, de EstadoDia.astro.
 // Las recomendaciones salen de press_feed.json. Lo que falta está en missing_data.json.
 import type { EmergencyData, Fact } from "../lib/types";
-import type { Reporte } from "../lib/envivo";
 import { formatAsOf, formatDateCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
 import pressFeed from "../data/press_feed.json";
-import estadoDia from "../data/estado_dia.json";
 import { recommendationsFromFeed } from "../lib/feed";
 import { construirLugares } from "../lib/mapa";
+import EstadoDia from "./EstadoDia.astro";
 import Icono, { type NombreIcono } from "./Icono.astro";
 import RioPortada from "./RioPortada.astro";
 
@@ -24,17 +23,6 @@ const state = sentence(cut === -1 ? metadata.status : metadata.status.slice(0, c
 const stateDetail = cut === -1 ? "" : metadata.status.slice(cut + 2);
 // La señal de alarma se apaga sola cuando el estado deja de ser "ACTIVA".
 const activa = /^activa\b/i.test(metadata.status);
-
-// Se muestran todos los estados del reporte. Los textos largos ocupan el ancho completo.
-const reporte: Reporte = estadoDia;
-const ICONOS: [RegExp, NombreIcono][] = [[/potable/i, "gota"], [/descarga/i, "descarga"], [/manganeso|calidad/i, "matraz"], [/riego/i, "brote"], [/faena|clausura/i, "candado"]];
-const estados = reporte.estados.map((estado) => ({
-  ...estado,
-  titulo: sentence(estado.titulo),
-  icono: ICONOS.find(([patron]) => patron.test(estado.titulo))?.[1] ?? ("documento" as NombreIcono),
-}));
-const cortos = estados.filter((estado) => estado.valor.length <= 70);
-const largos = estados.filter((estado) => estado.valor.length > 70);
 
 // Todos los datos del día más reciente, en el orden del JSON: no se elige uno sobre otro.
 function latest(facts: Fact[]): Entry[] {
@@ -80,28 +68,7 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
   </div>
 </section>
 
-<section class="marco mt-10 md:mt-14">
-  <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-    <h2 class="text-lg font-semibold">Estado del día</h2>
-    <p class="meta">Copia del {formatDateTimeCL(reporte.consultado)} · <a class="enlace" href="https://www.gob.cl/reportemapocho/" rel="noreferrer">Reporte Mapocho, gob.cl</a></p>
-  </div>
-  <ul class="cifras">
-    {cortos.map((estado) => (
-      <li>
-        <p class="nombre"><Icono nombre={estado.icono} />{estado.titulo}</p>
-        <p class="titular valor">{estado.valor.replace(/\.$/, "")}</p>
-        <p class="meta">{estado.fuente}</p>
-      </li>
-    ))}
-    {largos.map((estado) => (
-      <li class="larga">
-        <p class="nombre"><Icono nombre={estado.icono} />{estado.titulo}</p>
-        <p class="titular valor">{estado.valor.replace(/\.$/, "")}</p>
-        <p class="meta">{estado.fuente}</p>
-      </li>
-    ))}
-  </ul>
-</section>
+<EstadoDia />
 
 <section class="marco mt-20 md:mt-28">
   <h2 class="titular titular-2 max-w-2xl">Qué se sabe</h2>
@@ -164,14 +131,6 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     .portada-texto { position: relative; z-index: 1; max-width: 40rem; padding-bottom: calc(min(100vw - 5rem, 70rem) * 0.29 + 3.75rem); justify-self: start; align-self: start; }
     .portada-rio { margin-top: 2.5rem; align-self: end; }
   }
-
-  .cifras { display: grid; gap: 0 2.5rem; margin-top: 1rem; }
-  .cifras li { padding-block: 1.25rem; border-top: 1px solid var(--color-rule); }
-  .cifras .nombre { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
-  .cifras .valor { margin-block: 0.75rem 0.6rem; font-size: 1.625rem; line-height: 1.16; text-wrap: balance; }
-  @media (min-width: 40rem) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cifras .larga { grid-column: 1 / -1; } }
-  @media (min-width: 64rem) { .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .cifras .larga .valor { max-width: 46rem; }
 
   .hecho { font-size: 1.125rem; }
 
