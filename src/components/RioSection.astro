@@ -1,0 +1,19 @@
+---
+// Cauces, comunas, estaciones y muestras, tal como están en emergency_data.json.
+import RioExplorer from "./RioExplorer";
+import type { EmergencyData } from "../lib/types";
+import { buildRiver } from "../lib/river";
+import geometry from "../data/river_geometry.json";
+import "../styles/rio.css";
+
+interface Props { data: EmergencyData }
+const { data } = Astro.props;
+---
+
+<section id="rio" class="mx-auto max-w-6xl px-4 py-10">
+  <h2 class="font-serif text-3xl md:text-4xl">El río y las comunas</h2>
+  <p class="mb-8 mt-3 max-w-3xl text-lg leading-relaxed">Busca tu comuna o elige un cauce para ver qué dicen los datos.</p>
+  <RioExplorer client:visible {...buildRiver(data)} />
+  <p class="mt-6 text-base text-ink-soft">Trazado de los ríos: <a class="underline underline-offset-4" href={geometry.source} rel="noreferrer">{geometry.attribution}</a></p>
+  <p class="mt-2 max-w-3xl text-base text-ink-soft">{data.affected_areas.dga_station_registry_note}</p>
+</section>

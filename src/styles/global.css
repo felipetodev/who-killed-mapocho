@@ -1,3 +1,4 @@
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 
 @theme {
@@ -21,12 +22,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 8.5rem;
+  scroll-padding-top: 1rem;
 }
 
-section[id],
-article[id] {
-  scroll-margin-top: 8.5rem;
+/* El encabezado solo queda fijo desde md. */
+@media (width >= 48rem) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
 }
 
 body {

@@ -1,26 +1,27 @@
 ---
 const links = [
-  { href: "#estado", label: "Estado" },
-  { href: "#impacto", label: "Impacto" },
-  { href: "#prensa", label: "Prensa" },
-  { href: "#laboratorio", label: "Laboratorio" },
-  { href: "#cronologia", label: "Cronología" },
-  { href: "#fuentes", label: "Fuentes y API" },
+  { href: "/", label: "Inicio" },
+  { href: "/impacto", label: "Impacto" },
+  { href: "/prensa", label: "Prensa" },
+  { href: "/laboratorio", label: "Laboratorio" },
+  { href: "/cronologia", label: "Cronología" },
+  { href: "/fuentes", label: "Fuentes y API" },
 ];
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<header class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur">
+<header class="top-0 z-40 md:sticky border-b border-rule bg-paper/95 backdrop-blur">
   <div class="masthead-rule"></div>
   <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between">
-    <a href="#contenido" class="flex items-baseline gap-3 no-underline">
+    <a href="/" class="flex items-baseline gap-3 no-underline">
       <span class="font-serif text-xl tracking-tight text-ink">Observatorio Mapocho</span>
       <span class="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft sm:inline">Datos abiertos · RM</span>
     </a>
-    <nav aria-label="Secciones del tablero" class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+    <nav aria-label="Páginas del sitio" class="flex flex-wrap gap-x-4 text-sm font-semibold">
       {links.map((link) => (
-        <a class="text-river hover:text-ink" href={link.href}>{link.label}</a>
+        <a class="inline-flex min-h-11 items-center text-river underline-offset-8 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-2" href={link.href} aria-current={link.href === current || current.startsWith(`${link.href}/`) ? "page" : undefined}>{link.label}</a>
       ))}
-      <a class="text-alert hover:text-ink" href="/api/emergency_data.json">API JSON</a>
+      <a class="inline-flex min-h-11 items-center text-alert hover:text-ink" href="/api/emergency_data.json">API JSON</a>
     </nav>
   </div>
 </header>

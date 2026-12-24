@@ -1,0 +1,76 @@
+{
+  "description": "Publicaciones y notas que se muestran en /prensa. 'section' decide la página: oficial, extranjera o calle. Solo 'url' y 'section' son obligatorios. 'source', 'title' y 'text' son copia literal de lo que publica cada sitio. Los tweets enlazados en emergency_data.json que no estén aquí se muestran en oficial.",
+  "items": [
+    {
+      "url": "https://www.instagram.com/p/DhTqvgeMWjO/",
+      "section": "calle",
+      "source": "bunoutdiego",
+      "text": "Inician los problemas"
+    },
+    {
+      "url": "https://x.com/sampatriota73/status/2135878030643941393",
+      "section": "calle",
+      "source": "Been John",
+      "text": "Lyon con Providencia ahora. Para que limpien el agua, ensucian el aire. Y eso que no digo que la idea inicial no era buena. #AngloAmericanFueradeChile #Mapocho"
+    },
+    {
+      "url": "https://x.com/24HorasTVN/status/2135854308931621334",
+      "section": "oficial",
+      "source": "24 Horas",
+      "text": "🔴 #Nacional\n\nCierre preventivo de piscina Tupahue: las medidas de Parquemet por contaminación de río Mapocho\n\nMás detalles ⬇"
+    },
+    {
+      "url": "https://x.com/SISS_CHILE/status/2135724104774799822",
+      "section": "oficial",
+      "source": "SISS",
+      "text": "📍 Nuestros equipos #SiSS #StgoRM están presentes en el COGRID Regional, junto a autoridades y seremis, para abordar la situación del río Mapocho y coordinar acciones frente a esta emergencia.\n\n💧 En este contexto, la #SiSS reitera que el agua potable que se distribuye en la…"
+    },
+    {
+      "url": "https://x.com/SMA_CL/status/2135388372185039086",
+      "section": "oficial",
+      "source": "Superintendencia del Medio Ambiente",
+      "text": "🔴 SMA presenta tercera denuncia ante el Ministerio Público por presunta información falsa en contingencia de Los Bronces.\n\n📋Además, cuatro ejecutivos de Anglo American declararon esta mañana ante la Superintendencia por las fiscalizaciones del incidente del fin de semana."
+    },
+    {
+      "url": "https://elpais.com/chile/2026-12-23/chile-clausura-las-faenas-de-la-mina-los-bronces-de-anglo-american-por-incumplir-las-normas-de-seguridad.html",
+      "section": "extranjera",
+      "source": "El País Chile",
+      "title": "Chile clausura las faenas de la mina Los Bronces de Anglo American por incumplir las normas de seguridad",
+      "text": "El cierre de funciones ocurre en paralelo a la solicitud de renuncia del presidente Kast a uno de los abogados de la compañía, Cristián Muga, quien hasta este miércoles presidía el directorio de la Empresa Nacional de Petroleo -Enap-, de propiedad estatal",
+      "published_at": "2026-12-23T21:20:17+01:00"
+    },
+    {
+      "url": "https://www.lanacion.com.ar/el-mundo/chile-ordena-el-cierre-de-la-mina-de-anglo-american-que-contamino-el-rio-mapocho-nid23122026/",
+      "section": "extranjera",
+      "source": "LA NACION",
+      "title": "Chile ordena el cierre de la mina de Anglo American que contaminó el río Mapocho",
+      "text": "El gobierno dijo que la multinacional no cumplió con las medidas urgentes de seguridad que le había ordenado tras detectarse los vertidos contaminantes",
+      "published_at": "2026-12-23T21:00:25Z"
+    },
+    {
+      "url": "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/",
+      "section": "extranjera",
+      "source": "infobae",
+      "title": "Agricultores chilenos podrían perder hasta USD 350 millones por contaminación del principal río santiaguino",
+      "published_at": "2026-12-22T14:44:18Z"
+    },
+    {
+      "url": "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html",
+      "section": "extranjera",
+      "source": "El País Chile",
+      "title": "La contaminación del río Mapocho pone bajo presión a Anglo American: “Estamos haciendo todo lo que está a nuestro alcance”",
+      "text": "Duncan Wanblad, director ejecutivo de la minera a nivel global, asegura que hacen “todo lo posible para abordar este desafío de máxima urgencia”, mientras crece la presión por una respuesta a la crisis ambiental",
+      "published_at": "2026-12-21T18:36:24+01:00"
+    },
+    {
+      "url": "https://www.reuters.com/latam/economia/UTE6LAHKVZPLVHPUURBBYH2WD4-2026-12-23/",
+      "section": "extranjera",
+      "source": "reuters.com"
+    },
+    {
+      "url": "https://www.mdzol.com/sociedad/2026/12/21/contaminacion-del-mapocho-como-podria-llegar-al-mar-y-que-playas-hay-en-la-zona-2003562.html",
+      "section": "extranjera",
+      "source": "mdzol.com"
+    }
+  ]
+}

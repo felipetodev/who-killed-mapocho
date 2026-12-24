@@ -1,0 +1,100 @@
+---
+// Publicaciones de X e Instagram en vivo, con el widget oficial de cada red. Hasta que carga
+// (o si la red no responde, o sin JavaScript) queda visible la copia literal con su enlace.
+import type { FeedItem } from "../lib/feed";
+import { formatDateTimeCL } from "../lib/format";
+
+interface Props { posts: FeedItem[] }
+const { posts } = Astro.props;
+---
+
+<ul class="grid items-start gap-5 lg:grid-cols-2">
+  {posts.map((post) => (
+    <li class="min-w-0" data-post={post.kind} data-post-id={post.id} data-post-url={post.url}>
+      <article class="card p-5" data-post-copy>
+        <h3 class="break-words text-lg font-bold leading-snug">{post.source ?? (post.handle ? `@${post.handle}` : "Instagram")}</h3>
+        <p class="text-base text-ink-soft">
+          {post.source && post.handle && <span>@{post.handle} · </span>}
+          <time datetime={post.published_at}>{formatDateTimeCL(post.published_at!)}</time>
+        </p>
+        {post.text && <p class="mt-3 whitespace-pre-line break-words text-lg leading-relaxed">{post.text}</p>}
+        <a class="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={post.url} rel="noreferrer">Ver publicación en {post.kind === "x" ? "X" : "Instagram"}</a>
+      </article>
+    </li>
+  ))}
+</ul>
+
+<style is:global>
+  [data-post] .twitter-tweet { margin: 0 auto !important; }
+  [data-post] .instagram-media { min-width: 0 !important; }
+</style>
+
+<script>
+  type Socials = Window & {
+    twttr?: { widgets?: { createTweet(id: string, el: HTMLElement, options: Record<string, unknown>): Promise<HTMLElement | undefined> } };
+    instgrm?: { Embeds: { process(): void } };
+  };
+  const socials = window as Socials;
+
+  const scripts = new Map<string, Promise<void>>();
+  function load(src: string) {
+    if (!scripts.has(src)) {
+      scripts.set(src, new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error(`No cargó ${src}`));
+        document.head.append(script);
+      }));
+    }
+    return scripts.get(src)!;
+  }
+
+  async function embedX(item: HTMLElement, slot: HTMLElement) {
+    await load("https://platform.x.com/widgets.js");
+    const tweet = await socials.twttr?.widgets?.createTweet(item.dataset.postId!, slot, { lang: "es", dnt: true, theme: "light", align: "center" });
+    if (!tweet) throw new Error("publicación no disponible");
+  }
+
+  async function embedInstagram(item: HTMLElement, slot: HTMLElement) {
+    const quote = document.createElement("blockquote");
+    quote.className = "instagram-media";
+    quote.dataset.instgrmCaptioned = "";
+    quote.dataset.instgrmPermalink = item.dataset.postUrl!;
+    quote.dataset.instgrmVersion = "14";
+    quote.style.cssText = "width:100%;margin:0";
+    slot.append(quote);
+    await load("https://www.instagram.com/embed.js");
+    socials.instgrm?.Embeds.process();
+    // Instagram avisa que cargó fijando el alto del iframe.
+    for (let i = 0; i < 60; i++) {
+      if (Number(slot.querySelector("iframe")?.getAttribute("height")) > 0) return;
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
+    throw new Error("publicación no disponible");
+  }
+
+  async function show(item: HTMLElement) {
+    const slot = document.createElement("div");
+    item.append(slot);
+    try {
+      await (item.dataset.post === "x" ? embedX : embedInstagram)(item, slot);
+      item.querySelector<HTMLElement>("[data-post-copy]")!.hidden = true;
+    } catch {
+      slot.remove();
+    }
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        show(entry.target as HTMLElement);
+      }
+    },
+    { rootMargin: "400px" },
+  );
+  document.querySelectorAll("[data-post]").forEach((item) => observer.observe(item));
+</script>
