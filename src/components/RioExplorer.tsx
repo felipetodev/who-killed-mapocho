@@ -4,6 +4,7 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react
 import {
   Combobox, ComboboxClear, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxList, ComboboxTrigger,
 } from "@ui-sdk/react/combobox";
+import { createTooltipController, Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import type { Course, Ruta, Station } from "../lib/river";
 
@@ -65,6 +66,7 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
   const { pasos, puntos } = ruta;
   const [t, setT] = useState(0);
   const [indice, setIndice] = useState(0);
+  const [nombreEstacion] = useState(() => createTooltipController<string>());
   const cuadro = useRef(0);
   const desde = useRef(0);
   desde.current = t;
@@ -130,7 +132,10 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
         <span className="rec-ref" style={{ left: "2%", top: "12%" }}>Océano<br />Pacífico</span>
         <span className="rec-ref rec-ref-ciudad" style={{ left: `${ruta.santiago.x}%`, top: `${ruta.santiago.y + 7}%` }}>Santiago</span>
         {ruta.estaciones.map((station) => (
-          <i key={station.id} className="rec-estacion" data-activa={String(station.course) === tramoActual.id ? "" : undefined} style={{ left: `${station.x}%`, top: `${station.y}%` }} />
+          <TooltipTrigger
+            key={station.id} controller={nombreEstacion} payload={station.name} aria-label={`Estación DGA: ${station.name}`} tabIndex={-1}
+            className="rec-estacion" data-activa={String(station.course) === tramoActual.id ? "" : undefined} style={{ left: `${station.x}%`, top: `${station.y}%` }}
+          />
         ))}
         {ruta.comunas.map((c) => (
           <i
@@ -146,6 +151,9 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
         )}
       </div>
 
+      <Tooltip controller={nombreEstacion} toggleable delay={150}>
+        <TooltipContent<string> className="rec-tip" sideOffset={8}>{(state) => (state.payload ? `Estación DGA: ${state.payload}` : "")}</TooltipContent>
+      </Tooltip>
       <div className="rec-pista">
         <span className="meta">Mar</span>
         <div className="rec-carril" dir="rtl">
