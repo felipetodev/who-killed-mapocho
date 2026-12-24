@@ -51,11 +51,13 @@ export function pressArticleLinkLabel(source: string): string {
   return `Leer nota en ${shortSource || source}`;
 }
 
-export function sortPressNewsNewestFirst<T extends { published_at: string; date: string }>(
+export function sortPressNewsNewestFirst<T extends { published_at?: string; date: string }>(
   items: T[],
 ): T[] {
   return [...items].sort((a, b) => {
-    const byPublished = b.published_at.localeCompare(a.published_at);
+    const aKey = a.published_at ?? a.date;
+    const bKey = b.published_at ?? b.date;
+    const byPublished = bKey.localeCompare(aKey);
     if (byPublished !== 0) return byPublished;
     return b.date.localeCompare(a.date);
   });
