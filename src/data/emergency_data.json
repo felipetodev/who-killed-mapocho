@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T17:16:00-03:00",
+    "last_updated": "2026-12-24T18:19:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -91,7 +91,13 @@
       "h24_sna_lechugas_24": "https://www.24horas.cl/actualidad/nacional/lechugas-bajo-alerta-sna-pide-claridad-al-gobierno-advierten-confusion",
       "reportea_hackeo_24": "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
       "latimes_24": "https://www.latimes.com/world-nation/story/2026-12-24/british-copper-mine-in-chile-behind-major-toxic-spill-will-remain-closed-for-3-more-weeks",
-      "chv_x_familiares_atropello_24": "https://x.com/chvnoticias/status/2136165958993445139"
+      "chv_x_familiares_atropello_24": "https://x.com/chvnoticias/status/2136165958993445139",
+      "gobiernodechile_impulsion_aguas_24": "https://x.com/GobiernodeChile/status/2136195324850933836",
+      "cnnchile_mas_desastre_ecologico_24": "https://x.com/CNNChile/status/2136205791774531599",
+      "cooperativa_renuncia_consejo_sostenibilidad_24": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/renuncia-masiva-sacude-a-organo-consultivo-externo-de-anglo-american/2026-12-24/174509.html",
+      "cooperativa_x_renuncia_consejo_sostenibilidad_24": "https://x.com/Cooperativa/status/2136207028938817939",
+      "biobio_experto_piscinas_deshielos_24": "https://www.biobiochile.cl/biobiotv/programas/expreso-bio-bio/2026/12/24/se-va-a-saturar-experto-advierte-riesgo-en-piscinas-de-los-bronces-ante-proximos-deshielos.shtml",
+      "emol_caida_bursatil_24": "https://www.emol.com/noticias/Economia/2026/12/24/1220902/anglo-american-mapocho-caida-bursatil.html"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -889,6 +895,33 @@
         "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
         "https://x.com/_reportea/status/2136184789904277575",
         "https://x.com/nico_sepulvedag/status/2136193119838179739"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "17:20",
+      "event": "El Gobierno de Chile informó en X avances del trabajo público-privado en Los Bronces para sumar equipos que refuercen la capacidad de impulsión de aguas, como parte de las acciones para contener la emergencia ambiental.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136195324850933836"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "18:02",
+      "event": "Tras una fiscalización en terreno en la faena Los Bronces, el ministro de Minería Daniel Mas calificó la crisis como 'un desastre ecológico', señaló que se realizan todos los análisis para determinar la magnitud del daño y reafirmó que 'no va a operar esta empresa hasta que no cumpla todas las medidas que Sernageomin le exija, que pueden ser muchas'.",
+      "sources": [
+        "https://x.com/CNNChile/status/2136205791774531599",
+        "https://x.com/CNNChile/status/2136205411380596795",
+        "https://x.com/CNNChile/status/2136206098713473342"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "18:05",
+      "event": "Renuncia masiva en el Consejo de Sostenibilidad y Cuenta Pública de Anglo American (creado en 2023 junto al BID): sus seis integrantes externos —Jorge Cantallopts (Cesco), Pamela Chávez (UAH/Domolif), María Jaraquemada (Consejo para la Transparencia), Juan Pablo Luna (McGill/UC), Alejandra Stehr (UdeC) y Sebastián Vicuña (UC)— abandonaron en bloque la instancia mediante una carta al Foro Nacional de Sostenibilidad, argumentando que la contingencia impide atender sus solicitudes de información y asegurar la consideración real de sus recomendaciones.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/renuncia-masiva-sacude-a-organo-consultivo-externo-de-anglo-american/2026-12-24/174509.html",
+        "https://x.com/Cooperativa/status/2136207028938817939"
       ]
     }
   ],
