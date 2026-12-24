@@ -693,7 +693,7 @@
     },
     "river_water_quality": {
       "official_source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
-      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA publicados en JSON. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 17-dic-2026; no hay aún informes DGA publicados de después del vertimiento del 19-dic.",
+      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 17-dic-2026; no hay aún informes DGA publicados de después del vertimiento del 19-dic.",
       "samples": [
         {
           "report": "391/26",
