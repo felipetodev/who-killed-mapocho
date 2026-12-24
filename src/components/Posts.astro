@@ -52,8 +52,10 @@ const { posts } = Astro.props;
   }
 
   async function embedX(item: HTMLElement, slot: HTMLElement) {
+    const id = item.dataset.postId ?? "";
+    if (!/^\d+$/.test(id)) throw new Error("id de X inválido");
     await load("https://platform.x.com/widgets.js");
-    const tweet = await socials.twttr?.widgets?.createTweet(item.dataset.postId!, slot, { lang: "es", dnt: true, theme: "light", align: "center" });
+    const tweet = await socials.twttr?.widgets?.createTweet(id, slot, { lang: "es", dnt: true, theme: "light", align: "center" });
     if (!tweet) throw new Error("publicación no disponible");
   }
 
