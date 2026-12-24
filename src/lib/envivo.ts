@@ -17,6 +17,8 @@ export interface Estado {
 
 export interface EnVivo {
   consultado: string;
+  /** Por qué falló cada fuente; null si respondió bien. */
+  errores: { gobierno: string | null; laboratorio: string | null };
   /** null cuando la fuente no respondió o cambió de formato. */
   gobierno: { actualizado: string; estados: Estado[] } | null;
   laboratorio: { generado: string; muestras: LabSample[] } | null;
@@ -126,18 +128,30 @@ export function parseLaboratorio(raw: unknown): EnVivo["laboratorio"] {
   return recientes.length > 0 ? { generado: cadena(generado), muestras: recientes } : null;
 }
 
-async function leer<T>(url: string, parse: (response: Response) => Promise<T>): Promise<T | null> {
+type Lectura<T> = { datos: T; error: null } | { datos: null; error: string };
+
+async function leer<T>(url: string, parse: (response: Response) => Promise<T | null>): Promise<Lectura<T>> {
+  let error: string;
   try {
     const response = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; ObservatorioMapocho)" },
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; lector-datos-abiertos/1.0)" },
       signal: AbortSignal.timeout(8_000),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await parse(response);
-  } catch (error) {
-    console.error(`No se pudo leer ${url}`, error);
-    return null;
+    if (response.ok) {
+      const datos = await parse(response);
+      if (datos !== null) return { datos, error: null };
+      error = "respondió con un formato distinto";
+    } else {
+      // Cloudflare marca así las respuestas en que pide verificar que no es un robot.
+      const filtro = response.headers.get("cf-mitigated");
+      error = `HTTP ${response.status}${filtro ? ` (Cloudflare: ${filtro})` : ""}`;
+    }
+  } catch (causa) {
+    error = causa instanceof Error && causa.name === "TimeoutError" ? "no respondió en 8 segundos" : "no se pudo conectar o leer";
+    console.error(causa);
   }
+  console.error(`${url}: ${error}`);
+  return { datos: null, error };
 }
 
 export async function leerEnVivo(): Promise<EnVivo> {
@@ -145,5 +159,10 @@ export async function leerEnVivo(): Promise<EnVivo> {
     leer(REPORTE_URL, async (response) => parseReporte(await response.text())),
     leer(LAB_URL, async (response) => parseLaboratorio(await response.json())),
   ]);
-  return { consultado: new Date().toISOString(), gobierno, laboratorio };
+  return {
+    consultado: new Date().toISOString(),
+    errores: { gobierno: gobierno.error, laboratorio: laboratorio.error },
+    gobierno: gobierno.datos,
+    laboratorio: laboratorio.datos,
+  };
 }

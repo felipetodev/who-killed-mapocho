@@ -78,7 +78,7 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 | Nubes ahora | GOES-19, vía NASA GIBS | Cada 10 minutos |
 | Detalle | Esri World Imagery | Imagen de referencia, sin fecha |
 
-- `src/lib/envivo.ts` lee las dos fuentes oficiales para `/api/en-vivo.json`. Si una falla o cambia de formato, devuelve `null` y el mapa muestra los datos guardados, y lo dice.
+- `src/lib/envivo.ts` lee las dos fuentes oficiales para `/api/en-vivo.json`. Si una falla o cambia de formato, devuelve `null`, deja el motivo en `errores` y el mapa muestra los datos guardados, y lo dice. La función corre en São Paulo (`vercel.json`), la región de Vercel más cercana a las fuentes.
 - `src/lib/mapa.ts` tiene los límites de riego (NCh1333), los lugares y la ubicación de cada muestra. Una muestra solo va al mapa si su código o su nombre calzan con un lugar conocido; el resto se lista sin punto.
 - Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts` o `mapa.astro`.
 - `src/data/map_geometry.json` se regenera con `node scripts/geometria-mapa.mjs`.
