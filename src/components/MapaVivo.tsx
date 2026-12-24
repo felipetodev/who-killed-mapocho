@@ -255,9 +255,11 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
       <div className="mapa-controles">
         <fieldset className="mapa-modos">
           <legend>Imagen</legend>
-          {MODOS.map(({ id, label }) => (
-            <label key={id}><input type="radio" name="imagen" checked={modo === id} onChange={() => setModo(id)} /><span>{label}</span></label>
-          ))}
+          <div>
+            {MODOS.map(({ id, label }) => (
+              <label key={id}><input type="radio" name="imagen" checked={modo === id} onChange={() => setModo(id)} /><span>{label}</span></label>
+            ))}
+          </div>
         </fieldset>
         {modo === "fecha" && lista.length > 0 && (
           <label className="mapa-campo">Pasada

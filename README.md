@@ -8,7 +8,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
 ## Páginas
 
-- `/`: estado, agua de la llave, recomendaciones, descargas y otros temas, con texto literal del JSON; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
+- `/`: estado y trazado del río, "Estado del día" (copia de `src/data/estado_dia.json`, con su hora), agua de la llave, recomendaciones, descargas y otros temas, con texto literal de los datos; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
 - `/mapa`: mapa satelital de la contaminación, con muestras, lugares y comunas afectadas, línea de tiempo y estado del día en vivo.
 - `/impacto`: agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados; comunas, cauces y declaraciones administrativas.
 - `/prensa`, `/prensa/oficial`, `/prensa/extranjera` y `/prensa/calle`: notas y publicaciones de X e Instagram, de la más reciente a la más antigua. Todo sale de `src/data/press_feed.json`.
@@ -19,6 +19,13 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 - [`/data/index.json`](/data/index.json) y [`/data/YYYY-MM-DD.json`](/data/2026-12-23.json): histórico diario de `emergency_data.json`.
 
 Cada página es HTML estático e independiente; solo `/api/en-vivo.json` se ejecuta en el servidor (Vercel). El contenido se puede leer sin JavaScript.
+
+## Diseño
+
+- Los colores, la tipografía y las piezas comunes (`.titular`, `.fila`, `.enlace`, `.pestanas`…) están en `src/styles/global.css`. Cada color define su versión clara y oscura con `light-dark()`; los componentes usan los tokens, no colores sueltos.
+- El tema sigue al sistema hasta que la persona lo cambia con el botón del encabezado. La elección se guarda en `localStorage` (`tema`).
+- Las fuentes (Newsreader y Geist) se configuran en `astro.config.mjs`: se descargan en el build y se sirven desde el propio sitio.
+- El río de la portada (`src/components/RioPortada.astro`) se dibuja en el build con `src/data/map_geometry.json`.
 
 ## Requisitos
 

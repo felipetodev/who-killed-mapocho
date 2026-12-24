@@ -28,7 +28,7 @@ export function formatDateTimeCL(iso: string): string {
     dateStyle: "long",
     timeStyle: "short",
     timeZone: SANTIAGO,
-  }).format(date);
+  }).format(date).replace(/\s([ap]\.)\s(m\.)/, "\u00a0$1\u00a0$2");
 }
 
 export function formatAsOf(asOf: string): string {

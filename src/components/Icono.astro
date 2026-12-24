@@ -1,0 +1,31 @@
+---
+// Íconos de trazo del sitio, en una grilla de 24. El trazo de acento (class "ac") toma otro color.
+const TRAZOS = {
+  inicio: '<path d="M4 11 12 4.5 20 11v8.5h-5.5V14h-5v5.5H4Z"/>',
+  mapa: '<path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2Z"/><path class="ac" d="M9 4.5v13M15 6.5v13"/>',
+  gota: '<path d="M12 3.5c3.6 4 6 7.1 6 10.3a6 6 0 0 1-12 0c0-3.2 2.4-6.3 6-10.3Z"/><path class="ac" d="M12 16.8a3 3 0 0 0 3-3"/>',
+  prensa: '<path d="M4 5h12.5v14.5H6a2 2 0 0 1-2-2ZM16.5 9.5H20v8a2 2 0 0 1-3.5 1.3"/><path class="ac" d="M7.5 9h5.5M7.5 12.5h5.5M7.5 16H11"/>',
+  matraz: '<path d="M9 3.5h6M10 3.5v6L4.8 18a1.7 1.7 0 0 0 1.5 2.5h11.4a1.7 1.7 0 0 0 1.5-2.5L14 9.5v-6"/><path class="ac" d="M7.8 14.5h8.4"/>',
+  reloj: '<circle cx="12" cy="12" r="8.5"/><path class="ac" d="M12 7.5V12l3 2"/>',
+  datos: '<path d="M4.5 6c0-1.4 3.4-2.5 7.5-2.5s7.5 1.1 7.5 2.5-3.4 2.5-7.5 2.5S4.5 7.4 4.5 6Zm0 0v12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V6"/><path class="ac" d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>',
+  aviso: '<path d="M12 4 21 19.5H3Z"/><path class="ac" d="M12 10v4.2M12 16.9h.01"/>',
+  descarga: '<path d="M3.5 6H11a4 4 0 0 1 4 4v2M3.5 11H9a1 1 0 0 1 1 1M8.5 12h8"/><path class="ac" d="M12.5 15.5v.8M12.5 19v.8M9.8 17.5v.8M15.2 17.5v.8"/>',
+  brote: '<path d="M12 20.5V11M12 12.5C12 8.5 9 6 4.5 6c0 4.5 3 7 7.5 6.5ZM12 11c0-3.6 2.7-6.5 7.5-6.5 0 4.5-3 7-7.5 6.5"/><path class="ac" d="M7.5 20.5h9"/>',
+  ola: '<path d="M3 9.5c3 0 3-2.5 6-2.5s3 2.5 6 2.5S18 7 21 7M3 17c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5"/><path class="ac" d="M3 13.2c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5"/>',
+  documento: '<path d="M6 3.5h8l4.5 4.5v12.5H6Z"/><path class="ac" d="M9 12.5h6M9 16h4"/>',
+  candado: '<path d="M5 10.5h14v10H5ZM8 10.5V8a4 4 0 0 1 8 0v2.5"/><path class="ac" d="M12 14v3"/>',
+  pendiente: '<circle cx="12" cy="12" r="8.5"/><path class="ac" d="M9.7 9.9a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2.9-1.2 1.7M12 16.5h.01"/>',
+  moneda: '<circle cx="12" cy="12" r="8.5"/><path class="ac" d="M14.8 9.3c-.5-.9-1.5-1.3-2.8-1.3-1.6 0-2.7.7-2.7 1.9 0 2.8 5.6 1.3 5.6 4.2 0 1.2-1.2 1.9-2.9 1.9-1.4 0-2.5-.5-3-1.5M12 6.5V8m0 8v1.5"/>',
+} as const;
+export type NombreIcono = keyof typeof TRAZOS;
+
+interface Props { nombre: NombreIcono; class?: string }
+const { nombre, class: clase } = Astro.props;
+---
+
+<svg class:list={["icono", clase]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={TRAZOS[nombre]} />
+
+<style is:global>
+  .icono { width: 1.375rem; height: 1.375rem; flex: none; }
+  .icono .ac { stroke: var(--color-spill); }
+</style>

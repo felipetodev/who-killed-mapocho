@@ -1,10 +1,15 @@
 ---
-// Primera pantalla. El estado y los hechos salen de emergency_data.json.
+// Primera pantalla. El estado y los hechos salen de emergency_data.json, y las cifras del día de estado_dia.json.
 // Las recomendaciones salen de press_feed.json. Lo que falta está en missing_data.json.
 import type { EmergencyData, Fact } from "../lib/types";
+import type { Reporte } from "../lib/envivo";
 import { formatAsOf, formatDateCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
 import pressFeed from "../data/press_feed.json";
+import estadoDia from "../data/estado_dia.json";
 import { recommendationsFromFeed } from "../lib/feed";
+import { construirLugares } from "../lib/mapa";
+import Icono, { type NombreIcono } from "./Icono.astro";
+import RioPortada from "./RioPortada.astro";
 
 interface Props { data: EmergencyData }
 interface Entry { text: string; date?: string; sources?: string[] }
@@ -13,9 +18,21 @@ const { data } = Astro.props;
 const { metadata, timeline, affected_areas } = data;
 const { drinking_water, agriculture, coastal_ecosystem, river_water_quality } = data.measurements_and_impacts;
 
+const sentence = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 const cut = metadata.status.indexOf(". ");
-const state = cut === -1 ? metadata.status : metadata.status.slice(0, cut);
+const state = sentence(cut === -1 ? metadata.status : metadata.status.slice(0, cut));
 const stateDetail = cut === -1 ? "" : metadata.status.slice(cut + 2);
+
+// Se muestran todos los estados del reporte. Los textos largos ocupan el ancho completo.
+const reporte: Reporte = estadoDia;
+const ICONOS: [RegExp, NombreIcono][] = [[/potable/i, "gota"], [/descarga/i, "descarga"], [/manganeso|calidad/i, "matraz"], [/riego/i, "brote"], [/faena|clausura/i, "candado"]];
+const estados = reporte.estados.map((estado) => ({
+  ...estado,
+  titulo: sentence(estado.titulo),
+  icono: ICONOS.find(([patron]) => patron.test(estado.titulo))?.[1] ?? ("documento" as NombreIcono),
+}));
+const cortos = estados.filter((estado) => estado.valor.length <= 70);
+const largos = estados.filter((estado) => estado.valor.length > 70);
 
 // Todos los datos del día más reciente, en el orden del JSON: no se elige uno sobre otro.
 function latest(facts: Fact[]): Entry[] {
@@ -33,66 +50,123 @@ const recommendations: Entry[] = recommendationsFromFeed(pressFeed.items).map((i
   sources: [item.url],
 }));
 
-const topics: { title: string; entries: Entry[]; more?: { href: string; label: string } }[] = [
-  { title: "Agua de la llave", entries: [{ text: drinking_water.status }], more: { href: "/impacto#agua", label: `Ver los ${drinking_water.facts.length} datos de agua potable y sus fuentes` } },
-  { title: "Recomendaciones", entries: recommendations, more: { href: "/prensa", label: "Ver notas de prensa" } },
-  { title: "Descargas de la mina", entries: [{ text: river_water_quality.discrepancy }], more: { href: "/cronologia", label: "Ver la cronología y sus fuentes" } },
-  { title: "Riego y agricultura", entries: latest(agriculture.facts), more: { href: "/impacto#agricultura", label: `Ver los ${agriculture.facts.length} datos de agricultura` } },
-  { title: "Costa y mar", entries: latest(coastal_ecosystem.facts), more: { href: "/impacto#costa", label: `Ver los ${coastal_ecosystem.facts.length} datos de la costa` } },
-  { title: "Medidas declaradas", entries: affected_areas.administrative_declarations.map((item) => ({ text: item.measure, date: formatAsOf(item.date), sources: item.sources })) },
-  { title: "Último hecho registrado", entries: [{ text: lastEvent.event, date: formatAsOf(lastEvent.date), sources: lastEvent.sources }], more: { href: "/cronologia", label: `Ver los ${timeline.length} hechos de la cronología` } },
-].filter((topic) => topic.entries.length > 0);
+const allTopics: { title: string; icon: NombreIcono; entries: Entry[]; more?: { href: string; label: string } }[] = [
+  { title: "Agua de la llave", icon: "gota", entries: [{ text: drinking_water.status }], more: { href: "/impacto#agua", label: `Ver los ${drinking_water.facts.length} datos de agua potable y sus fuentes` } },
+  { title: "Recomendaciones", icon: "aviso", entries: recommendations, more: { href: "/prensa", label: "Ver notas de prensa" } },
+  { title: "Descargas de la mina", icon: "descarga", entries: [{ text: river_water_quality.discrepancy }], more: { href: "/cronologia", label: "Ver la cronología y sus fuentes" } },
+  { title: "Riego y agricultura", icon: "brote", entries: latest(agriculture.facts), more: { href: "/impacto#agricultura", label: `Ver los ${agriculture.facts.length} datos de agricultura` } },
+  { title: "Costa y mar", icon: "ola", entries: latest(coastal_ecosystem.facts), more: { href: "/impacto#costa", label: `Ver los ${coastal_ecosystem.facts.length} datos de la costa` } },
+  { title: "Medidas declaradas", icon: "documento", entries: affected_areas.administrative_declarations.map((item) => ({ text: item.measure, date: formatAsOf(item.date), sources: item.sources })) },
+  { title: "Último hecho registrado", icon: "reloj", entries: [{ text: lastEvent.event, date: formatAsOf(lastEvent.date), sources: lastEvent.sources }], more: { href: "/cronologia", label: `Ver los ${timeline.length} hechos de la cronología` } },
+];
+const topics = allTopics.filter((topic) => topic.entries.length > 0);
 ---
 
-<section id="estado" class="mx-auto max-w-6xl px-4 pb-14 pt-8 md:pt-12">
-  <div class="grid gap-8 lg:grid-cols-[21rem_1fr] lg:gap-14">
-    <div class="lg:sticky lg:top-28 lg:self-start">
-      <h1 class="font-serif text-[2rem] leading-[1.12] text-balance md:text-[2.75rem]">Emergencia del río Mapocho</h1>
-      <p class="mt-4 text-xl font-bold leading-snug text-alert">{state}</p>
-      {stateDetail && <p class="mt-3 text-lg leading-relaxed">{stateDetail}</p>}
-      <p class="mt-4 text-base text-ink-soft">Actualizado: {formatDateTimeCL(metadata.last_updated)}</p>
-      <details class="more mt-2">
-        <summary class="flex min-h-11 cursor-pointer items-center gap-1.5 text-base font-semibold text-river">
-          Resumen de la emergencia
-          <svg class="chev h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </summary>
-        <p class="pb-2 text-lg leading-relaxed">{metadata.summary}</p>
-      </details>
+<section id="estado" class="marco portada">
+  <div class="portada-texto">
+    <p class="estado"><i aria-hidden="true"></i>{state}</p>
+    <h1 class="titular">Emergencia del río Mapocho</h1>
+    {stateDetail && <p class="detalle">{stateDetail}</p>}
+    <p class="meta mt-4">Actualizado: {formatDateTimeCL(metadata.last_updated)}</p>
+  </div>
+  <div class="portada-rio">
+    <RioPortada lugares={construirLugares(data)} />
+    <div class="leyenda">
+      <p class="meta"><i class="descarga"></i>Recorrido del agua desde la descarga. No es una medición.</p>
+      <a class="ir" href="/mapa">Ver el mapa de la contaminación</a>
     </div>
-
-    <ul class="border-t-2 border-ink">
-      {topics.map((topic) => (
-        <li class="grid gap-x-8 gap-y-2 border-b border-rule py-5 sm:grid-cols-[11.5rem_1fr]">
-          <h2 class="text-xl font-bold leading-snug">{topic.title}</h2>
-          <div class="min-w-0">
-            {topic.entries.map((entry, i) => (
-              <div class:list={[i > 0 && "mt-4"]}>
-                <p class="text-lg leading-relaxed">{entry.text}</p>
-                {(entry.date || entry.sources) && (
-                  <p class="flex flex-wrap items-center gap-x-4 text-base text-ink-soft">
-                    {entry.date && <span>{entry.date}</span>}
-                    {entry.sources?.map((url) => (
-                      <a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink" href={url} rel="noreferrer">{hostFromUrl(url)}</a>
-                    ))}
-                  </p>
-                )}
-              </div>
-            ))}
-            {topic.more && (
-              <a class="mt-1 inline-flex min-h-11 items-center text-base font-semibold text-river underline-offset-4 hover:underline" href={topic.more.href}>{topic.more.label}</a>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
+<section class="marco mt-10 md:mt-14">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
+    <h2 class="text-lg font-semibold">Estado del día</h2>
+    <p class="meta">Copia del {formatDateTimeCL(reporte.consultado)} · <a class="enlace" href="https://www.gob.cl/reportemapocho/" rel="noreferrer">Reporte Mapocho, gob.cl</a></p>
+  </div>
+  <ul class="cifras">
+    {cortos.map((estado) => (
+      <li>
+        <p class="nombre"><Icono nombre={estado.icono} />{estado.titulo}</p>
+        <p class="titular valor">{estado.valor.replace(/\.$/, "")}</p>
+        <p class="meta">{estado.fuente}</p>
+      </li>
+    ))}
+    {largos.map((estado) => (
+      <li class="larga">
+        <p class="nombre"><Icono nombre={estado.icono} />{estado.titulo}</p>
+        <p class="titular valor">{estado.valor.replace(/\.$/, "")}</p>
+        <p class="meta">{estado.fuente}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="marco mt-20 md:mt-28">
+  <h2 class="titular titular-2 max-w-2xl">Qué se sabe</h2>
+  <details class="more mt-3">
+    <summary class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium">
+      Resumen de la emergencia
+      <svg class="chev h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </summary>
+    <p class="bajada pb-2" style="margin-top:.5rem">{metadata.summary}</p>
+  </details>
+
+  <ul class="mt-8">
+    {topics.map((topic) => (
+      <li class="fila">
+        <h3 class="fila-nombre flex items-center gap-3 text-lg font-semibold"><Icono nombre={topic.icon} />{topic.title}</h3>
+        <div class="min-w-0">
+          <ul class="hechos">
+            {topic.entries.map((entry) => (
+              <li>
+                <p class="hecho">{entry.text}</p>
+                {(entry.date || entry.sources) && (
+                  <p class="meta flex flex-wrap gap-x-4">
+                    {entry.date && <span>{entry.date}</span>}
+                    {entry.sources?.map((url) => <a class="enlace" href={url} rel="noreferrer">{hostFromUrl(url)}</a>)}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+          {topic.more && <a class="ir mt-2" href={topic.more.href}>{topic.more.label}</a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
 <style>
+  .portada { padding-top: clamp(2rem, 4vw, 3.5rem); }
+  .portada h1 { font-size: clamp(3rem, 1.6rem + 6vw, 5.5rem); line-height: 0.96; letter-spacing: -0.05em; }
+  .estado { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.1rem; font-weight: 600; color: var(--color-alert); }
+  .estado i { width: 0.5625rem; height: 0.5625rem; border-radius: 999px; background: var(--color-spill); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-spill) 22%, transparent); }
+  .detalle { max-width: 31rem; margin-top: 1.5rem; font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.012em; text-wrap: pretty; }
+  .portada-rio { margin-top: 2rem; }
+  .leyenda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; margin-top: 1rem; }
+  .leyenda .descarga { display: inline-block; width: 1.25rem; height: 4px; margin-right: 0.6rem; vertical-align: 0.2em; border-radius: 2px; background: var(--color-spill); }
+  /* El cauce deja libre la esquina superior izquierda: ahí va el texto. El relleno inferior reserva
+     el tramo bajo del río, así que un estado más largo lo empuja en vez de quedar encima. */
+  @media (min-width: 64rem) {
+    .portada { display: grid; }
+    .portada > * { grid-area: 1 / 1; }
+    .portada-texto { position: relative; z-index: 1; max-width: 40rem; padding-bottom: calc(min(100vw - 5rem, 70rem) * 0.29 + 3.75rem); justify-self: start; align-self: start; }
+    .portada-rio { margin-top: 2.5rem; align-self: end; }
+  }
+
+  .cifras { display: grid; gap: 0 2.5rem; margin-top: 1rem; }
+  .cifras li { padding-block: 1.25rem; border-top: 1px solid var(--color-rule); }
+  .cifras .nombre { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+  .cifras .valor { margin-block: 0.75rem 0.6rem; font-size: 1.625rem; line-height: 1.16; text-wrap: balance; }
+  @media (min-width: 40rem) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cifras .larga { grid-column: 1 / -1; } }
+  @media (min-width: 64rem) { .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cifras .larga .valor { max-width: 46rem; }
+
+  .hecho { font-size: 1.125rem; }
+
   .more { interpolate-size: allow-keywords; }
   .more summary { list-style: none; }
   .more summary::-webkit-details-marker { display: none; }
-  .more summary:focus-visible { outline: 2px solid var(--color-river); outline-offset: 2px; }
   .more::details-content {
     height: 0;
     opacity: 0;
