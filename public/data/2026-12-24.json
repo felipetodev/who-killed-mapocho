@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T01:10:00-03:00",
+    "last_updated": "2026-12-24T04:20:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
+    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -238,12 +238,27 @@
     },
     {
       "date": "2026-12-23",
+      "event": "Según The Clinic, representantes de la OPS y de Naciones Unidas se reunieron el miércoles 23-dic en el Ministerio de Salud con autoridades del Minsal y de Agricultura y Medio Ambiente, en un encuentro liderado por la subsecretaria de Salud Pública, Alejandra Pizarro. Ofrecieron asistencia técnica, incluido un experto en desastres ambientales, y propuestas para enfrentar la crisis. La ONU advirtió que, si las restricciones se prolongan hasta enero de 2027, podrían causar pérdidas de cultivos, menor ingreso, interrupciones en cadenas locales y alzas de alimentos, y probables protestas si la información sigue siendo insuficiente. Indicó que su coordinadora residente convocó una reunión de emergencia del equipo de la ONU en Chile y que se envió una carta a Cancillería ofreciendo apoyo técnico.",
+      "sources": [
+        "https://www.theclinic.cl/2026/12/23/gobierno-convoca-a-la-ops-y-la-onu-experto-en-desastres-brindara-asistencia-tecnica-y-organismos-elaboraran-propuestas-para-solucionar-crisis-del-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "time": "18:00",
       "event": "Cientos de personas protestaron desde las 18:00 frente a la Torre Titanium (Las Condes), donde están las oficinas de Anglo American, exigiendo el cierre de Los Bronces y la reparación del Mapocho. Carabineros disolvió la concentración con carros lanzaaguas y lanzagases; luego hubo destrozos y barricadas en Providencia y desórdenes en Plaza Italia, con detenidos sin cifra oficial. Desde las 21:00 se registraron cacerolazos y bocinazos en Providencia, Ñuñoa, San Miguel, Las Condes, Quilicura, La Florida y Santiago Centro.",
       "sources": [
         "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
         "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
         "https://x.com/biobio/status/2135875119939829802"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "19:25",
+      "event": "Ex-Ante informó que una minuta interna del Gobierno califica como \"riesgo crítico\" un eventual desborde del tranque Pérez Caldera hacia el estero San Francisco. Según la minuta, si no se detiene el ingreso de líquidos, el depósito \"podría desbordar hacia el Mapocho entre el 31 de diciembre y la primera semana de enero\". Recoge un acta de Sernageomin del 18-dic: hasta el 14-dic había 1,0 metro entre el nivel del agua y el borde, con un alza de unos cinco centímetros al día, y se proyectaba alcanzar la cota de rebose hacia el 31-dic si seguía el aporte. La misma acta advirtió un \"deterioro estructural\" del muro de más de 120 metros; la empresa respondió que estudios de Arcadis no muestran pérdida de estabilidad. Según la minuta, Anglo American reconoció ante Sernageomin un déficit de manejo de aguas \"de hasta 360 litros por segundo\". El ministro Mas había descartado un riesgo inmediato.",
+      "sources": [
+        "https://www.ex-ante.cl/nacional/los-bronces-minuta-riesgo-critico-desborde/"
       ]
     },
     {
@@ -273,11 +288,29 @@
     },
     {
       "date": "2026-12-24",
+      "time": "00:12",
+      "event": "Cooperativa publicó fotografías aéreas del tranque Pérez Caldera, al 97% de su capacidad, y de los relaves de Los Bronces. Recordó que la instalación, en desuso desde 1992, volvió a usarse de emergencia para contener soluciones de la operación, y que Sernageomin clausuró temporalmente la faena el miércoles por el incumplimiento de los plazos para bombear el líquido acumulado hacia otro sector.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/al-limite-asi-luce-desde-el-aire-el-tranque-perez-caldera/2026-12-24/001231.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
       "time": "00:24",
       "event": "BioBioChile informó que el Cogrid del Ministerio de Agricultura notificó, en su último informe de la tarde del miércoles 23-dic, que no existe riesgo agrícola en las aguas del río Mapocho y, por consiguiente, del río Maipo. Según Radio Bío Bío, la Armada compartió bajo reserva con el Gobierno los muestreos tomados en la provincia de San Antonio el fin de semana y a inicios de semana: habrían arrojado un aumento de metales, pero dentro de los parámetros del Ministerio del Medio Ambiente. La Armada dará a conocer esos muestreos este jueves 24-dic. Pescadores y agricultores de San Antonio manifestaron incertidumbre porque el estudio sigue reservado; el presidente del sindicato de pescadores de San Antonio, Cristian Miranda, reportó baja de ventas y desconfianza de los consumidores. Productores de Santo Domingo dijeron que usan agua de napas subterráneas con monitoreos normales. El subsecretario de Agricultura, Francesco Venezian, reiteró que el agua potable está asegurada.",
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml",
         "https://x.com/biobio/status/2135942199733084289"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "04:00",
+      "event": "Anglo American informó en un hecho esencial ante la Bolsa de Londres (RNS 6251I, 07:00 GMT, 04:00 hora de Chile) que la suspensión de operaciones de Los Bronces continuará por 15 días hábiles desde el 24-dic, en línea con la decisión de Sernageomin, para dar tiempo a las obras que buscan evitar nuevas descargas desde el sistema de manejo de aguas de la planta de cátodos. El plazo puede extenderse si se requiere más tiempo o acortarse si las obras terminan antes, sujeto a las autoridades. La empresa dijo que evaluará el impacto en producción y costos, y en los procedimientos legales y regulatorios. El CEO Duncan Wanblad dijo que comprometió ante el ministro Mas que la compañía hará lo correcto y acompañará a los directamente afectados, y que no retomará la operación minera hasta eliminar el riesgo de nuevas descargas.",
+      "sources": [
+        "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I",
+        "https://x.com/TickerOfficial/status/2135996147227308077",
+        "https://x.com/JSE_SENS/status/2135997674004349240"
       ]
     }
   ],
@@ -1698,6 +1731,11 @@
           "fact": "El tesorero general Hernán Nobizelli advirtió que la clausura de Los Bronces podría impactar la recaudación fiscal de 2027; el perjuicio lo evaluarían Hacienda y el SII. No dio una cifra.",
           "as_of": "2026-12-23T20:09-03:00",
           "source": "https://www.cooperativa.cl/noticias/pais/organismos-del-estado/tesoreria-advirtio-que-clausura-de-los-bronces-podria-impactar-en-la/2026-12-23/200154.html"
+        },
+        {
+          "fact": "Anglo American (RNS del 24-dic): la suspensión de operaciones de Los Bronces continuará por 15 días hábiles desde el 24-dic. La empresa evaluará el impacto en producción de cobre y costos, y en los procedimientos legales y regulatorios, y entregará nuevas actualizaciones.",
+          "as_of": "2026-12-24T04:00-03:00",
+          "source": "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I"
         }
       ],
       "gaps": [

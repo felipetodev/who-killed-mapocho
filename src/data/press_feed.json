@@ -278,6 +278,55 @@
       "summary": "El Cogrid de Agricultura descartó riesgo agrícola en las aguas del Mapocho y el Maipo. Los muestreos de la Armada en San Antonio, aún reservados, habrían detectado un aumento de metales bajo los límites ambientales; se publicarán el 24-dic. Pescadores y agricultores de San Antonio manifestaron preocupación e incertidumbre.",
       "published_at": "2026-12-24T00:24:00-03:00",
       "x_post_url": "https://x.com/biobio/status/2135942199733084289"
+    },
+    {
+      "id": "exante-minuta-riesgo-critico-perez-caldera-2026-12-23",
+      "url": "https://www.ex-ante.cl/nacional/los-bronces-minuta-riesgo-critico-desborde/",
+      "section": "oficial",
+      "source": "Ex-Ante",
+      "country": "Chile",
+      "category": "Tranque Pérez Caldera",
+      "title": "Los Bronces: Minuta del Gobierno alerta “riesgo crítico” de desborde a partir del 31 de diciembre",
+      "text": "Una minuta interna del Gobierno reveló una advertencia de Sernageomin: si no se detiene el ingreso de líquidos al tranque Pérez Caldera, el depósito podría desbordar hacia el Mapocho entre el 31 de diciembre y la primera semana de enero. El documento califica la situación como un riesgo crítico.",
+      "summary": "Minuta interna del Gobierno: riesgo crítico de desborde del tranque Pérez Caldera entre el 31-dic y la primera semana de enero si continuaba el ingreso de líquidos. Un acta de Sernageomin del 18-dic proyectaba alcanzar la cota de rebose hacia el 31-dic.",
+      "published_at": "2026-12-23T19:25:00-03:00"
+    },
+    {
+      "id": "theclinic-ops-onu-2026-12-23",
+      "url": "https://www.theclinic.cl/2026/12/23/gobierno-convoca-a-la-ops-y-la-onu-experto-en-desastres-brindara-asistencia-tecnica-y-organismos-elaboraran-propuestas-para-solucionar-crisis-del-mapocho/",
+      "section": "oficial",
+      "source": "The Clinic",
+      "country": "Chile",
+      "category": "Cooperación internacional",
+      "title": "Gobierno convoca a la OPS y la ONU: experto en desastres brindará asistencia técnica y organismos elaborarán propuestas para solucionar crisis del Mapocho",
+      "text": "Representantes de la OPS y de Naciones Unidas se reunieron el miércoles en el Ministerio de Salud con autoridades del Minsal y de Agricultura y Medio Ambiente, y ofrecieron apoyo especializado. La ONU advirtió riesgos para la seguridad alimentaria y los medios de vida si las restricciones se prolongan hasta enero de 2027.",
+      "summary": "La OPS y la ONU ofrecieron asistencia técnica al Gobierno. La ONU advirtió posibles pérdidas de cultivos, alzas de alimentos y protestas si las restricciones siguen hasta enero de 2027.",
+      "published_at": "2026-12-23"
+    },
+    {
+      "id": "cooperativa-fotos-tranque-perez-caldera-2026-12-24",
+      "url": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/al-limite-asi-luce-desde-el-aire-el-tranque-perez-caldera/2026-12-24/001231.html",
+      "section": "oficial",
+      "source": "Cooperativa",
+      "country": "Chile",
+      "category": "Tranque Pérez Caldera",
+      "title": "Al límite: así luce desde el aire el tranque Pérez Caldera",
+      "text": "Fotografías aéreas revelan el estado del tranque Pérez Caldera, al 97% de su capacidad, y los relaves de Los Bronces, en la zona cordillerana de Lo Barnechea.",
+      "summary": "Cooperativa difundió fotos aéreas del tranque Pérez Caldera, al 97% de su capacidad, reutilizado de emergencia para contener soluciones de Los Bronces.",
+      "published_at": "2026-12-24T00:12:31-03:00"
+    },
+    {
+      "id": "anglo-rns-suspension-15-dias-habiles-2026-12-24",
+      "url": "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I",
+      "section": "extranjera",
+      "source": "Anglo American plc (RNS, Bolsa de Londres)",
+      "country": "Reino Unido",
+      "category": "Paralización de la faena",
+      "title": "Anglo American update re. Los Bronces",
+      "text": "Anglo American confirma que la suspensión de operaciones en la mina de cobre Los Bronces continuará por 15 días hábiles desde el 24 de diciembre, en línea con la decisión de Sernageomin, para dar tiempo a las obras de remediación que buscan evitar nuevas descargas desde el sistema de manejo de aguas de la planta de cátodos. El plazo puede extenderse o acortarse, sujeto a las autoridades.",
+      "summary": "Hecho esencial de Anglo American del 24-dic (07:00 GMT, 04:00 hora de Chile): la suspensión de Los Bronces seguirá 15 días hábiles desde el 24-dic. La empresa evaluará después el impacto en producción y costos.",
+      "published_at": "2026-12-24T04:00:04-03:00",
+      "x_post_url": "https://x.com/TickerOfficial/status/2135996147227308077"
     }
   ]
 }
