@@ -52,14 +52,17 @@ const imagen = new URL("/og.png", Astro.site);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Emergencia del río Mapocho: el recorrido del agua desde la mina Los Bronces hasta la desembocadura del Maipo." />
     <meta name="twitter:card" content="summary_large_image" />
-    {/* Analítica (Umami). `data-domains`: solo cuenta visitas en el sitio publicado, no en local ni en previews. */}
-    <script
-      is:inline
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id="e649bb0f-87cd-4347-8e08-6c02402b3d26"
-      data-domains={Astro.site?.hostname}
-    ></script>
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="e649bb0f-87cd-4347-8e08-6c02402b3d26"
+          data-domains={Astro.site?.hostname}
+        />
+      )
+    }
   </head>
   <body class="min-h-screen antialiased">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
