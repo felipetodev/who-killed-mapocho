@@ -1,3 +1,5 @@
+import type { EmergencyData, PressNewsItem } from "./types";
+
 export const SECTIONS = {
   oficial: { label: "Oficial", href: "/prensa", about: "Organismos públicos y prensa chilena." },
   extranjera: { label: "Extranjera", href: "/prensa/extranjera", about: "Lo que publican medios de otros países." },
@@ -34,14 +36,56 @@ function read(item: RawItem): FeedItem {
   return { ...item, section, kind: "article", id: item.url };
 }
 
-/** press_feed.json más los tweets enlazados en el dataset, sin repetir y del más nuevo al más antiguo. Sin fecha, al final. */
+function urlsOf(note: PressNewsItem): string[] {
+  return [note.article_url, note.x_post_url, note.instagram_post_url].filter((url): url is string => Boolean(url));
+}
+
+/** Sección a partir de category/country de press_news. */
+export function sectionFromPressMeta(note: Pick<PressNewsItem, "category" | "country">): Section | null {
+  const category = (note.category ?? "").toLowerCase();
+  if (category.includes("extranjera")) return "extranjera";
+  if (category.includes("redes") || category.includes("calle")) return "calle";
+  const country = (note.country ?? "").trim().toLowerCase();
+  if (country && country !== "chile") return "extranjera";
+  return null;
+}
+
+function pressNotes(dataset: unknown): PressNewsItem[] {
+  if (!dataset || typeof dataset !== "object" || !("press_news" in dataset)) return [];
+  const notes = (dataset as EmergencyData).press_news;
+  return Array.isArray(notes) ? notes : [];
+}
+
+function sectionForLinkedUrl(url: string, notes: PressNewsItem[]): Section {
+  const note = notes.find((item) => urlsOf(item).includes(url));
+  return (note && sectionFromPressMeta(note)) ?? "oficial";
+}
+
+/** press_feed.json más los tweets e Instagram enlazados en el dataset, sin repetir y del más nuevo al más antiguo. Sin fecha, al final. */
 export function buildFeed(dataset: unknown, items: RawItem[]): FeedItem[] {
-  const linked = [...JSON.stringify(dataset).matchAll(new RegExp(X_POST, "g"))].map(([url]) => ({ url, section: "oficial" }));
+  const notes = pressNotes(dataset);
+  const serialized = JSON.stringify(dataset);
+  const linkedX = [...serialized.matchAll(new RegExp(X_POST, "g"))].map(([url]) => ({
+    url,
+    section: sectionForLinkedUrl(url, notes),
+  }));
+  const linkedInstagram = [...serialized.matchAll(new RegExp(INSTAGRAM_POST, "g"))].map(([url]) => ({
+    url,
+    section: sectionForLinkedUrl(url, notes),
+  }));
   const feed = new Map<string, FeedItem>();
-  for (const item of [...items, ...linked].map(read)) if (!feed.has(item.id)) feed.set(item.id, item);
+  for (const item of [...items, ...linkedX, ...linkedInstagram].map(read)) if (!feed.has(item.id)) feed.set(item.id, item);
   const time = (item: FeedItem) => (item.published_at ? Date.parse(item.published_at) : 0);
   return [...feed.values()].sort((a, b) => time(b) - time(a));
 }
 
-/** Sección de una nota de press_news: la de su tweet en press_feed.json. */
-export const noteSection = (feed: FeedItem[], postUrl: string): Section => feed.find((item) => item.url === postUrl)?.section ?? "oficial";
+/** Sección de una nota de press_news: category/country, o el post en press_feed.json. */
+export function noteSection(feed: FeedItem[], note: PressNewsItem): Section {
+  const fromMeta = sectionFromPressMeta(note);
+  if (fromMeta) return fromMeta;
+  for (const url of urlsOf(note)) {
+    const match = feed.find((item) => item.url === url);
+    if (match) return match.section;
+  }
+  return "oficial";
+}

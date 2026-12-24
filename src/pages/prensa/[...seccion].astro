@@ -21,7 +21,7 @@ const { label, about } = SECTIONS[section];
 const data = raw as EmergencyData;
 const feed = buildFeed(data, pressFeed.items);
 const items = feed.filter((item) => item.section === section);
-const notes = sortPressNewsNewestFirst(data.press_news ?? []).filter((note) => noteSection(feed, note.x_post_url) === section);
+const notes = sortPressNewsNewestFirst(data.press_news ?? []).filter((note) => noteSection(feed, note) === section);
 const articles = items.filter((item) => item.kind === "article");
 const posts = items.filter((item) => item.kind !== "article");
 ---

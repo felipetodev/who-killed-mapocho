@@ -2,7 +2,7 @@
 // Primera pantalla. Todo el contenido es texto literal de emergency_data.json:
 // aquí no se resumen, interpretan ni responden las preguntas. Lo que falta está en missing_data.json.
 import type { EmergencyData, Fact } from "../lib/types";
-import { formatAsOf, formatDateTimeCL, hostFromUrl } from "../lib/format";
+import { formatAsOf, formatDateCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
 
 interface Props { data: EmergencyData }
 interface Entry { text: string; date?: string; sources?: string[] }
@@ -26,9 +26,13 @@ function latest(facts: Fact[]): Entry[] {
 
 const lastEvent = timeline.reduce((a, b) => (b.date >= a.date ? b : a));
 const recommendations: Entry[] = press_news.flatMap((note) =>
-  note.highlights
+  (note.highlights ?? [])
     .filter((highlight) => highlight.startsWith("Recomendación"))
-    .map((text) => ({ text, date: `${note.source}, ${formatDateTimeCL(note.published_at)}`, sources: [note.article_url] })),
+    .map((text) => ({
+      text,
+      date: `${note.source}, ${note.published_at ? formatDateTimeCL(note.published_at) : formatDateCL(note.date)}`,
+      sources: [note.article_url ?? note.x_post_url ?? note.instagram_post_url].filter((url): url is string => Boolean(url)),
+    })),
 );
 
 const topics: { title: string; entries: Entry[]; more?: { href: string; label: string } }[] = [

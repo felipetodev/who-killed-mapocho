@@ -75,7 +75,7 @@ Campos principales del JSON:
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.
 - `open_data_sources`: catálogo de fuentes oficiales.
-- `press_news`: notas de prensa (`id`, `published_at`, `source`, `category`, `title`, `summary`, `highlights`, `article_url`, `x_post_url`). El sitio las muestra en `/prensa`; basta con agregar un ítem al JSON para que aparezca.
+- `press_news`: notas de prensa (`id`, `date`, `source`, `title`, `summary`; opcionales: `published_at`, `category`, `country`, `highlights`, `article_url`, `x_post_url`, `instagram_post_url`). El sitio las muestra en `/prensa`; basta con agregar un ítem al JSON para que aparezca. Si `article_url` coincide con el enlace de X o Instagram, se muestra un solo botón.
 
 ## API abierta
 

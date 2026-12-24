@@ -17,7 +17,10 @@ const data = raw as EmergencyData;
     <ol class="timeline-rail mt-8 space-y-6">
       {data.timeline.map((item) => (
         <li class="relative grid gap-2 md:grid-cols-[6.5rem_1fr] md:gap-8">
-          <p class="pl-8 font-mono text-sm font-medium text-river md:pl-0 md:text-right">{formatDateShortCL(item.date)}</p>
+          <p class="pl-8 font-mono text-sm font-medium text-river md:pl-0 md:text-right">
+            {formatDateShortCL(item.date)}
+            {item.time && <span class="mt-1 block">{item.time}</span>}
+          </p>
           <div class="card ml-8 p-4 md:ml-0">
             <p>{item.event}</p>
             <p class="mt-3 flex flex-wrap gap-3 text-sm">
