@@ -10,9 +10,7 @@ import type { Course, Ruta, Station } from "../lib/river";
 // La búsqueda distingue ñ de n: así "penaflor" también encuentra Peñaflor.
 const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-/** "Río Mapocho" → "río Mapocho"; "Estero / río San Francisco" → "río San Francisco". */
 const cauceEnFrase = (name: string) => name.replace(/^Estero \/ /, "").replace(/^R/, "r");
-
 
 function Desplegable({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
   return (
@@ -40,7 +38,6 @@ function Estaciones({ stations }: { stations: Station[] }) {
   );
 }
 
-
 function Muestra({ sample }: { sample: Course["sample"] }) {
   if (!sample) return <p className="leading-snug">Ninguna muestra de los datos nombra este cauce.</p>;
   return (
@@ -60,15 +57,12 @@ function Muestra({ sample }: { sample: Course["sample"] }) {
   );
 }
 
-
-// Se sigue el agua sobre el mapa, de la mina al mar, parada por parada.
 const DURACION = 300;
 const PASOS_RANGO = 1000;
 const salida = (k: number) => 1 - (1 - k) ** 3;
 
 export default function RioExplorer({ ruta }: { ruta: Ruta }) {
   const { pasos, puntos } = ruta;
-  // Posición del agua en el camino: 0 en la mina, 1 en el mar.
   const [t, setT] = useState(0);
   const [indice, setIndice] = useState(0);
   const cuadro = useRef(0);
@@ -92,7 +86,6 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
     cuadro.current = requestAnimationFrame(paso);
   }
 
-  // Al arrastrar, el agua sigue al dedo sin animación. Con el teclado avanza de parada en parada.
   function mover(valor: number, razon: string) {
     if (razon === "step-key" || razon === "accessibility-adjust") {
       if (valor <= 0) return ir(0);
@@ -115,12 +108,10 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
 
   const paso = pasos[indice];
   const enViaje = Math.abs(t - paso.t) > 0.002;
-  // En la mina no hay marcador: late la faena, que no está sobre el río.
   const enOrigen = indice === 0 && t === 0;
   const marcador = frente;
   const tramo = ruta.tramos.find((item) => item.id === paso.cauce);
   const comuna = paso.tipo === "comuna" ? ruta.comunas.find((c) => c.name === paso.id) : undefined;
-  // La mina descarga al primer cauce: su muestra es la que corresponde mostrar ahí.
   const tramoActual = tramo ?? ruta.tramos[0];
   const estaciones = comuna ? comuna.estaciones : paso.tipo === "cauce" ? tramoActual.estaciones : [];
   const dondeEstaciones = comuna ? "en la comuna" : "en este cauce";
@@ -157,7 +148,6 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
 
       <div className="rec-pista">
         <span className="meta">Mar</span>
-        {/* De derecha a izquierda, como el río en el mapa: la mina al este, el mar al oeste. */}
         <div className="rec-carril" dir="rtl">
           <Slider value={Math.round(t * PASOS_RANGO)} min={0} max={PASOS_RANGO} step={1} format={() => paso.nombre} onValueChange={(valor, details) => mover(valor as number, details.reason)}>
             <SliderControl>
@@ -225,7 +215,6 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
             >
               <ComboboxLabel className="block font-semibold">Ir directo a una comuna</ComboboxLabel>
               <div className="relative mt-2">
-                {/* El campo muestra la comuna de la parada actual: al entrar se selecciona, para escribir otra encima. */}
                 <ComboboxInput placeholder="Escribe o elige una comuna" className="comuna-input" onFocus={(event) => event.currentTarget.select()} />
                 <div className="absolute inset-y-0 right-0 flex">
                   <ComboboxClear aria-label="Borrar comuna" className="comuna-btn">

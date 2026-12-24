@@ -96,10 +96,7 @@ function buildRiver(data: EmergencyData) {
   };
 }
 
-// --- El recorrido del agua: cauces y comunas ordenados de la mina al mar. ---
-
-// Punto aproximado donde el río pasa por cada comuna (lon, lat). Solo sirve para ordenar las comunas río abajo.
-// OJO: no sale de emergency_data.json; son coordenadas aproximadas, sin fuente citada.
+// Coordenadas aproximadas (lon, lat): no salen de emergency_data.json ni tienen fuente citada.
 const ANCLAS: Record<string, [number, number]> = {
   "Lo Barnechea": [-70.37, -33.35],
   Vitacura: [-70.57, -33.385],
@@ -118,15 +115,12 @@ export interface Parada { name: string; impact: string; t: number; x: number; y:
 export interface Tramo { id: string; name: string; role: string; sample: Course["sample"]; desde: number; hasta: number; estaciones: Station[] }
 export interface Paso { id: string; tipo: "origen" | "cauce" | "comuna"; nombre: string; texto: string; t: number; x: number; y: number; cauce: string | null }
 export interface Ruta {
-  /** Recorrido del agua: [x, y, t], en porcentaje del mapa y fracción del camino (0 mina, 1 mar). */
   puntos: [number, number, number][];
-  /** Cauces dibujados que no son parte del recorrido (el Maipo aguas arriba). */
   contexto: string[];
   tramos: Tramo[];
   comunas: Parada[];
   pasos: Paso[];
   canales: { name: string; role: string } | null;
-  /** Todas las estaciones DGA, para dibujarlas en el mapa. */
   estaciones: Station[];
   origen: { corto: string; name: string; commune: string; x: number; y: number };
   santiago: { x: number; y: number };
@@ -137,7 +131,6 @@ export function buildRuta(data: EmergencyData): Ruta {
   const base = buildRiver(data);
   const { dga_monitoring_stations, origin } = data.affected_areas;
 
-  // Misma caja que lib/river.ts, para ubicar puntos nuevos en el mismo mapa.
   const all = [...dga_monitoring_stations, origin.coordinates];
   const box = {
     west: Math.min(...all.map((p) => p.lon)) - 0.03, east: Math.max(...all.map((p) => p.lon)) + 0.06,
@@ -153,7 +146,6 @@ export function buildRuta(data: EmergencyData): Ruta {
   const parse = (line: string): P[] => line.split(" ").map((par) => { const [x, y] = par.split(",").map(Number); return { x, y }; });
   const text = (line: P[]) => line.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
 
-  // Un solo camino: cada cauce se une al anterior en su punto más cercano y sigue aguas abajo.
   const camino: (P & { cauce: string })[] = [];
   const contexto: string[] = [];
   for (const course of base.courses.filter((item) => item.lines.length > 0)) {
@@ -172,7 +164,6 @@ export function buildRuta(data: EmergencyData): Ruta {
   const total = acumulado.at(-1)!;
   const ts = acumulado.map((d) => d / total);
 
-  // Punto del camino más cercano a un lugar.
   const proyectar = (p: P) => {
     let best = { d: Infinity, t: 0, x: 0, y: 0, cauce: camino[0].cauce };
     for (let i = 1; i < camino.length; i++) {
@@ -208,7 +199,6 @@ export function buildRuta(data: EmergencyData): Ruta {
   const pasos: Paso[] = [
     { id: "origen", tipo: "origen" as const, nombre: corto, texto: `${origin.site}. ${origin.commune}, ${origin.region}.`, t: 0, ...o, cauce: null },
     ...tramos.map((tramo) => {
-      // El primer cauce parte junto a la mina: se muestra a medio camino de su primera comuna.
       const t = tramo.desde === 0 ? (comunas.find((c) => c.cauce === tramo.id)?.t ?? tramo.hasta) / 2 : tramo.desde;
       const i = Math.max(1, ts.findIndex((value) => value >= t));
       const k = (t - ts[i - 1]) / (ts[i] - ts[i - 1] || 1);
