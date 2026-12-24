@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T09:17:49-03:00",
+    "last_updated": "2026-12-24T10:13:22-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -447,6 +447,32 @@
       "sources": [
         "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/",
         "https://www.24horas.cl/actualidad/nacional/kast-encabeza-comite-de-emergencia-ambiental"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "El Reporte Mapocho oficial (gob.cl) actualizó su panel del jueves 24-dic. Sobre la descarga al estero San Francisco ahora dice: \"Descarga detenida, según reporte de la empresa. La SMA verificará hoy la contención del remanente\" (fuente SMA, dato del 24-dic, 06:40); antes figuraba \"sin descarga visible\", con verificación de la SMA pendiente (dato del 23-dic, 06:00). La DGA actualizó el dato de riego al 24-dic, 08:00: siguen 19 de 19 bocatomas cerradas. Sin cambios en el manganeso del río en la bocatoma San Enrique (0,828 mg/L a las 07:00, sobre el límite de 0,6 mg/L), en el agua potable (3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos) ni en la clausura de la faena por Sernageomin.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "08:41",
+      "event": "La Oficina del Presidente informó que el Presidente José Antonio Kast encabezó este jueves una nueva sesión del Comité de Emergencia por la contingencia de Los Bronces. Participaron los ministros de Interior (Claudio Alvarado), Hacienda (Jorge Quiroz), Economía (Ximena Rincón), Minería (Daniel Mas), Medio Ambiente (Francisca Toledo), Salud (May Chomali), Obras Públicas y Transportes y Telecomunicaciones (Louis de Grange), Agricultura (Jaime Campos) y el secretario general de Gobierno (Gonzalo Arenas), además del delegado presidencial de la RM, Germán Codina, y subsecretarios. Según Radio Agricultura, se revisó el estado de la emergencia, el cumplimiento de las medidas exigidas a la compañía y las acciones de monitoreo y fiscalización; el comunicado no anunció medidas nuevas ni la reapertura de bocatomas. A las 10:00, la cuenta del Gobierno en X informó que el Presidente encabezaba en La Moneda una nueva reunión del comité, previa a la vocería que actualizará el estado de la situación.",
+      "sources": [
+        "https://x.com/Oficina_Pdte/status/2136064740350677337",
+        "https://www.radioagricultura.cl/noticias/nacional/presidente-kast-encabeza-nuevo-comite-de-emergencia-por-situacion-ambiental-en-los-bronces_20261224/",
+        "https://x.com/GobiernodeChile/status/2136084613365690540"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "09:02",
+      "event": "ADN informó que la alcaldesa de El Monte, Zandra Maulén, advirtió que más de 200 agricultores y entre 600 y 800 hectáreas de la comuna podrían verse afectados por la emergencia del Mapocho, con pérdidas económicas que, según estimaciones preliminares del municipio, superarían los $4 mil millones, y eventuales pérdidas de entre $15 millones y $20 millones por agricultor. Alertó sobre una posible escasez de cebollas y sobre las familias que dependen de pozos y norias, y dijo que el municipio recopila antecedentes para presentar un recurso de protección y evalúa otras acciones judiciales contra Anglo American. En la misma entrevista en ADN Hoy dijo que encontraron algunos peces muertos.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/las-perdidas-son-inmensas-el-monte-advierte-millonarios-danos-por-crisis-del-mapocho-y-alista-acciones-judiciales/",
+        "https://x.com/adnradiochile/status/2136064343133634660"
       ]
     }
   ],
@@ -1748,6 +1774,11 @@
           "fact": "Según Bío Bío Investiga, los reportes de Anglo American a la SMA estiman unos 340 mil m3 de solución con metales descargados al estero San Francisco entre el 27-nov y el 21-dic, de ellos unos 71 mil m3 de solución ácida sin tratar; la empresa reconoce que son estimaciones indirectas por balance, con diferencias de hasta 25%. Una muestra de solución ácida tomada el 22-dic a la entrada de la planta de tratamiento registró pH 3,3 y 1.337 mg/L de cobre (no es agua de río ni potable).",
           "as_of": "2026-12-24",
           "source": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml"
+        },
+        {
+          "fact": "Reporte Mapocho (SMA, dato del 24-dic 06:40): \"Descarga detenida, según reporte de la empresa. La SMA verificará hoy la contención del remanente.\"",
+          "as_of": "2026-12-24T06:40-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
@@ -1808,6 +1839,16 @@
           "fact": "El Cogrid del Ministerio de Agricultura notificó en su informe de la tarde del 23-dic que no existe riesgo agrícola en las aguas del Mapocho y, por consiguiente, del Maipo. Muestreos de la Armada en la provincia de San Antonio, compartidos bajo reserva, habrían mostrado un aumento de metales dentro de los parámetros del Ministerio del Medio Ambiente; la Armada los dará a conocer el 24-dic.",
           "as_of": "2026-12-24T00:24-03:00",
           "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml"
+        },
+        {
+          "fact": "Reporte Mapocho: 19 de 19 bocatomas siguen cerradas (DGA, dato del 24-dic, 08:00).",
+          "as_of": "2026-12-24T08:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Alcaldesa de El Monte, Zandra Maulén: más de 200 agricultores y entre 600 y 800 ha de la comuna podrían verse afectados; pérdidas preliminares estimadas por el municipio superiores a $4 mil millones, y de $15 a $20 millones por agricultor.",
+          "as_of": "2026-12-24T09:02-03:00",
+          "source": "https://www.adnradio.cl/2026/12/24/las-perdidas-son-inmensas-el-monte-advierte-millonarios-danos-por-crisis-del-mapocho-y-alista-acciones-judiciales/"
         }
       ],
       "gaps": [
