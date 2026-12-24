@@ -114,10 +114,7 @@ const SANTIAGO: [number, number] = [-70.65, -33.44];
 export interface Parada { name: string; impact: string; t: number; x: number; y: number; cauce: string; estaciones: string[] }
 export interface Tramo { id: string; name: string; role: string; sample: Course["sample"]; desde: number; hasta: number; estaciones: string[] }
 export interface Paso { id: string; tipo: "origen" | "cauce" | "comuna"; nombre: string; texto: string; t: number; x: number; y: number; cauce: string | null }
-// La ruta viaja como JSON dentro del HTML: solo lleva lo que usa RioExplorer, con el trazado en un texto
-// y las estaciones de cada tramo o comuna por su id.
 export interface Ruta {
-  /** "x,y,t x,y,t …", de la mina al mar. */
   puntos: string;
   contexto: string[];
   tramos: Omit<Tramo, "role" | "desde" | "hasta">[];

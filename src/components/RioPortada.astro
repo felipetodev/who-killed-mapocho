@@ -12,7 +12,7 @@ const estirar = 1 / Math.cos((33.45 * Math.PI) / 180);
 const alto = Math.round((NORTE - SUR) * escala * estirar);
 const punto = ([lon, lat]: number[]) => [(lon - OESTE) * escala, (NORTE - lat) * escala * estirar];
 
-// Un punto cada 2 unidades basta a este tamaño. Van en décimas y relativos al anterior, que ocupa la mitad.
+// Un punto cada 2 unidades basta a este tamaño.
 function trazo(lineas: number[][][]) {
   return lineas.map((linea) => {
     const puntos = linea.map(punto);
