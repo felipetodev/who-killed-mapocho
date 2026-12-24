@@ -18,9 +18,9 @@ const { metadata, timeline, affected_areas } = data;
 const { drinking_water, agriculture, coastal_ecosystem, river_water_quality } = data.measurements_and_impacts;
 
 const sentence = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
-const cut = metadata.status.indexOf(". ");
-const state = sentence(cut === -1 ? metadata.status : metadata.status.slice(0, cut));
-const stateDetail = cut === -1 ? "" : metadata.status.slice(cut + 2);
+// La primera frase es la etiqueta de la portada y el resto va en la franja, sin cambiar una palabra.
+const [first, ...stateFacts] = metadata.status.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/);
+const state = sentence(first.replace(/\.$/, ""));
 // La señal de alarma se apaga sola cuando el estado deja de ser "ACTIVA".
 const activa = /^activa\b/i.test(metadata.status);
 
@@ -56,7 +56,6 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
   <div class="portada-texto">
     <p class:list={["estado", { activa }]}><i aria-hidden="true"></i>{state}</p>
     <h1 class="titular">Emergencia del río Mapocho</h1>
-    {stateDetail && <p class="detalle">{stateDetail}</p>}
     <p class="meta mt-4">Actualizado: {formatDateTimeCL(metadata.last_updated)}</p>
   </div>
   <div class="portada-rio">
@@ -67,6 +66,13 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     </div>
   </div>
 </section>
+
+{stateFacts.length > 0 && (
+  <section class="marco franja" aria-labelledby="franja-titulo">
+    <h2 id="franja-titulo" class="titular titular-2">En qué está la emergencia</h2>
+    <ul>{stateFacts.map((fact) => <li>{fact}</li>)}</ul>
+  </section>
+)}
 
 <EstadoDia />
 
@@ -119,18 +125,23 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     .activa i::after { animation-delay: 350ms; }
   }
   @keyframes ping { from { opacity: 0.65; transform: scale(1); } 75%, to { opacity: 0; transform: scale(3.2); } }
-  .detalle { max-width: 31rem; margin-top: 1.5rem; font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.012em; text-wrap: pretty; }
   .portada-rio { margin-top: 2rem; }
   .leyenda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; margin-top: 1rem; }
   .leyenda .descarga { display: inline-block; width: 1.25rem; height: 4px; margin-right: 0.6rem; vertical-align: 0.2em; border-radius: 2px; background: var(--color-spill); }
   /* El cauce deja libre la esquina superior izquierda: ahí va el texto. El relleno inferior reserva
-     el tramo bajo del río, así que un estado más largo lo empuja en vez de quedar encima. */
+     el tramo bajo del río, así que un texto más largo lo empuja en vez de quedar encima. */
   @media (min-width: 64rem) {
     .portada { display: grid; }
     .portada > * { grid-area: 1 / 1; }
     .portada-texto { position: relative; z-index: 1; max-width: 40rem; padding-bottom: calc(min(100vw - 5rem, 70rem) * 0.29 + 3.75rem); justify-self: start; align-self: start; }
     .portada-rio { margin-top: 2.5rem; align-self: end; }
   }
+
+  .franja { margin-top: 4rem; }
+  .franja ul { margin-top: 1.5rem; column-gap: 3rem; }
+  .franja li { break-inside: avoid; padding-block: 1rem; border-top: 1px solid var(--color-rule); text-wrap: pretty; }
+  @media (min-width: 48rem) { .franja ul { columns: 2; } }
+  @media (min-width: 64rem) { .franja ul { columns: 3; } }
 
   .hecho { font-size: 1.125rem; }
 
