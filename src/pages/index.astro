@@ -1,0 +1,535 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LabChart from "../components/LabChart.astro";
+import raw from "../data/emergency_data.json";
+import type { EmergencyData, Fact } from "../lib/types";
+import { formatAsOf, formatDateCL, formatDateShortCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
+import { LAB_FIELDS, latestSampleDate, parseLabValue, uniqueSorted } from "../lib/lab";
+
+const data = raw as EmergencyData;
+const samples = [...data.measurements_and_impacts.river_water_quality.samples].sort((a, b) =>
+  `${a.sample_date}T${a.sample_time.padStart(5, "0")}`.localeCompare(`${b.sample_date}T${b.sample_time.padStart(5, "0")}`),
+);
+const latestLabDate = latestSampleDate(samples);
+const sampleDates = uniqueSorted(samples.map((sample) => sample.sample_date));
+const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
+const institutions = uniqueSorted(data.open_data_sources.map((source) => source.institution));
+const lastUpdatedLabel = formatDateTimeCL(data.metadata.last_updated);
+
+const kpis = [
+  {
+    value: "5",
+    label: "Derrames desde el 25-nov",
+    detail: "Cinco episodios de descarga al estero San Francisco, según la cronología verificada.",
+    source: data.metadata.sources_index.adn_cronologia,
+  },
+  {
+    value: "340 L/s",
+    label: "Peor vertimiento · 19-dic",
+    detail: "Solución ácida sin neutralizar, pH 3,6, a las 00:35 hacia el río San Francisco.",
+    source: data.metadata.sources_index.adn_cronologia,
+  },
+  {
+    value: "0,921 mg/L",
+    label: "Mn en San Enrique",
+    detail: "23-dic 19:00. Umbral informado para volver a captar: 0,6 mg/L.",
+    source: data.metadata.sources_index.reporte_mapocho,
+  },
+  {
+    value: "6 / 8",
+    label: "Plantas oriente sin Mapocho",
+    detail: "Siguen sin captar del Mapocho. No se prevén cortes. Dato al 22-dic.",
+    source: data.metadata.sources_index.aa_22dic,
+  },
+  {
+    value: "19 / 19",
+    label: "Bocatomas de riego cerradas",
+    detail: "Cierre preventivo. Confirmado por DGA el 23-dic a las 10:00.",
+    source: data.metadata.sources_index.reporte_mapocho,
+  },
+  {
+    value: "52",
+    label: "Comunas RM en emergencia agrícola",
+    detail: "Minagri declaró emergencia agrícola en todas las comunas de la Región Metropolitana el 19-dic.",
+    source: data.metadata.sources_index.minagri_21,
+  },
+  {
+    value: "10 días",
+    label: "Paralización · Tribunal Ambiental",
+    detail: "El Segundo Tribunal Ambiental autorizó paralizar Los Bronces por 10 días corridos (MP-018-2026).",
+    source: data.metadata.sources_index.snifa_mp018,
+  },
+  {
+    value: "23-dic",
+    label: "Clausura Sernageomin",
+    detail: "Clausura temporal de la función productiva por incumplir 4 exigencias que vencían el 22-dic.",
+    source: data.metadata.sources_index.cooperativa_23,
+  },
+];
+
+const impactAreas: {
+  id: string;
+  title: string;
+  status?: string;
+  facts: Fact[];
+  gaps: string[];
+}[] = [
+  {
+    id: "agua",
+    title: "Agua potable",
+    status: data.measurements_and_impacts.drinking_water.status,
+    facts: data.measurements_and_impacts.drinking_water.facts,
+    gaps: data.measurements_and_impacts.drinking_water.gaps,
+  },
+  {
+    id: "agricultura",
+    title: "Agricultura",
+    facts: data.measurements_and_impacts.agriculture.facts,
+    gaps: data.measurements_and_impacts.agriculture.gaps,
+  },
+  {
+    id: "costa",
+    title: "Ecosistema costero",
+    facts: data.measurements_and_impacts.coastal_ecosystem.facts,
+    gaps: data.measurements_and_impacts.coastal_ecosystem.gaps,
+  },
+  {
+    id: "economia",
+    title: "Economía chilena",
+    facts: data.measurements_and_impacts.economy.facts,
+    gaps: data.measurements_and_impacts.economy.gaps,
+  },
+];
+
+const tableFields = LAB_FIELDS;
+---
+
+<Base
+  title="Emergencia Mapocho · Observatorio de datos abiertos"
+  description="Tablero cívico con datos verificados de la emergencia ambiental Los Bronces–río Mapocho: estado, laboratorio DGA, cronología y API abierta."
+>
+  <Header />
+
+  <main id="contenido">
+    <section id="estado" class="mx-auto max-w-6xl px-4 pb-8 pt-10">
+      <p class="section-kicker">Estado actual · America/Santiago</p>
+      <div class="mt-3 grid gap-8 lg:grid-cols-[1.4fr_0.8fr]">
+        <div>
+          <h1 class="font-serif text-4xl leading-tight md:text-5xl">
+            La emergencia del Mapocho sigue activa y no contenida
+          </h1>
+          <p class="mt-4 max-w-3xl text-lg text-ink-soft">{data.metadata.summary}</p>
+        </div>
+        <aside class="card border-l-4 border-l-alert p-5">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-alert">Contención</p>
+          <p class="mt-2 font-serif text-2xl leading-snug">Activa · no contenida</p>
+          <p class="mt-3 text-sm text-ink-soft">{data.metadata.status}</p>
+          <dl class="mt-4 space-y-2 text-sm">
+            <div class="flex justify-between gap-4 border-t border-rule pt-2">
+              <dt>Última actualización</dt>
+              <dd class="text-right font-semibold">{lastUpdatedLabel} CLT</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt>Zona horaria</dt>
+              <dd>{data.metadata.timezone}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt>Última muestra DGA publicada</dt>
+              <dd class="font-semibold">{formatDateCL(latestLabDate)}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {kpis.map((kpi) => (
+          <article class="card p-4">
+            <p class="kpi-value text-3xl text-river">{kpi.value}</p>
+            <h2 class="mt-2 text-sm font-bold uppercase tracking-wide">{kpi.label}</h2>
+            <p class="mt-2 text-sm text-ink-soft">{kpi.detail}</p>
+            <a class="mt-3 inline-block text-sm underline" href={kpi.source} rel="noreferrer">Fuente</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-6 grid gap-4 lg:grid-cols-2">
+        <article class="card p-5">
+          <h2 class="font-serif text-2xl">Origen y cauces</h2>
+          <p class="mt-2 text-sm text-ink-soft">
+            {data.affected_areas.origin.site} · {data.affected_areas.origin.commune}, {data.affected_areas.origin.region}.
+            Coordenadas SMA: {data.affected_areas.origin.coordinates.lat}, {data.affected_areas.origin.coordinates.lon}.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm">
+            {data.affected_areas.watercourses.map((course) => (
+              <li><strong>{course.name}.</strong> {course.role}</li>
+            ))}
+          </ul>
+        </article>
+        <article class="card p-5">
+          <h2 class="font-serif text-2xl">Declaraciones administrativas</h2>
+          <ul class="mt-4 space-y-3 text-sm">
+            {data.affected_areas.administrative_declarations.map((item) => (
+              <li>
+                <p class="font-semibold">{item.measure}</p>
+                <p class="text-ink-soft">{formatDateCL(item.date)}</p>
+                <p class="mt-1 flex flex-wrap gap-2">
+                  {item.sources.map((source) => (
+                    <a class="underline" href={source} rel="noreferrer">{hostFromUrl(source)}</a>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="impacto" class="mx-auto max-w-6xl px-4 py-10">
+      <p class="section-kicker">Impacto por área</p>
+      <h2 class="mt-2 font-serif text-3xl md:text-4xl">Qué se sabe, y qué sigue pendiente</h2>
+      <p class="mt-3 max-w-3xl text-ink-soft">
+        Cada hecho cita su fuente. Cuando el dataset declara un vacío —resultados costeros, informes DGA posteriores al 19-dic, compensaciones— se muestra como pendiente.
+      </p>
+
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        {impactAreas.map((area) => (
+          <article class="card p-5" id={area.id}>
+            <h3 class="font-serif text-2xl">{area.title}</h3>
+            {area.status && <p class="mt-2 text-sm">{area.status}</p>}
+            <ul class="mt-4 space-y-3">
+              {area.facts.map((item) => (
+                <li class="border-t border-rule pt-3 text-sm">
+                  <p>{item.fact}</p>
+                  <p class="mt-1 text-ink-soft">
+                    {item.as_of && <span>Al {formatAsOf(item.as_of)} · </span>}
+                    <a class="underline" href={item.source} rel="noreferrer">{hostFromUrl(item.source)}</a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-4 bg-alert-soft/60 p-3">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-pending">Vacíos declarados</p>
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+                {area.gaps.map((gap) => <li>{gap}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <article class="card mt-5 p-5">
+        <h3 class="font-serif text-2xl">Comunas con impacto descrito</h3>
+        <div class="mt-4 grid gap-3 md:grid-cols-2">
+          {data.affected_areas.communes.map((commune) => (
+            <p class="border-t border-rule pt-3 text-sm"><strong>{commune.name}.</strong> {commune.impact}</p>
+          ))}
+        </div>
+      </article>
+    </section>
+
+    <section id="laboratorio" class="mx-auto max-w-6xl px-4 py-10">
+      <p class="section-kicker">Muestras de laboratorio DGA</p>
+      <h2 class="mt-2 font-serif text-3xl md:text-4xl">Informes de ensayo publicados</h2>
+      <p class="mt-3 max-w-3xl text-ink-soft">{data.measurements_and_impacts.river_water_quality.note}</p>
+      <p class="mt-2 text-sm">
+        Fuente oficial:
+        <a class="underline" href={data.measurements_and_impacts.river_water_quality.official_source} rel="noreferrer">
+          JSON del Laboratorio Ambiental DGA
+        </a>
+        · {samples.length} muestras en este dataset · última fecha de muestreo publicada: <strong>{formatDateCL(latestLabDate)}</strong>
+      </p>
+
+      <div class="mt-4 card border-l-4 border-l-pending p-4 text-sm">
+        <strong>Vacío posterior al 19-dic.</strong> No hay aún informes DGA publicados de después del vertimiento del 19-dic.
+        Los resultados de laboratorio de la desembocadura del Maipo también siguen pendientes.
+      </div>
+
+      <div class="mt-6">
+        <LabChart samples={samples} />
+      </div>
+
+      <div class="mt-6 card p-4 md:p-5" data-lab-table>
+        <div class="grid gap-3 md:grid-cols-4">
+          <label class="text-sm font-semibold md:col-span-2">
+            Buscar estación, informe u origen
+            <input class="mt-1 w-full" type="search" data-lab-search placeholder="Ej. Almendros, 405/26, Mapocho" />
+          </label>
+          <label class="text-sm font-semibold">
+            Fecha de muestreo
+            <select class="mt-1 w-full" data-lab-date>
+              <option value="">Todas</option>
+              {sampleDates.map((date) => <option value={date}>{formatDateShortCL(date)}</option>)}
+            </select>
+          </label>
+          <label class="text-sm font-semibold">
+            Informe
+            <select class="mt-1 w-full" data-lab-report>
+              <option value="">Todos</option>
+              {sampleReports.map((report) => <option value={report}>{report}</option>)}
+            </select>
+          </label>
+        </div>
+        <p class="mt-3 text-sm text-ink-soft"><span data-lab-count>{samples.length}</span> <span data-lab-count-label>muestras visibles</span>. Valores tal como vienen del laboratorio (coma decimal; “&lt; x” = bajo límite de detección; “**” = marca del informe; “—” = campo no informado).</p>
+        <p class="scroll-hint mt-2 text-sm text-ink-soft">Desliza la tabla hacia el lado para ver todos los parámetros.</p>
+
+        <div class="table-wrap mt-4">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estación</th>
+                <th>Informe</th>
+                {tableFields.map((field) => (
+                  <th>{field.label}{field.unit ? ` (${field.unit})` : ""}</th>
+                ))}
+                <th>Emitido</th>
+                <th>PDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              {samples.map((sample) => (
+                <tr
+                  data-lab-row
+                  data-date={sample.sample_date}
+                  data-report={sample.report}
+                  data-search={`${sample.station} ${sample.report} ${sample.report_origin} ${sample.station_code ?? ""}`.toLowerCase()}
+                >
+                  <td>{formatDateShortCL(sample.sample_date)}</td>
+                  <td>{sample.sample_time}</td>
+                  <td class="wrap">
+                    {sample.station}
+                    {sample.station_code && <span class="block font-mono text-xs text-ink-soft">{sample.station_code}</span>}
+                  </td>
+                  <td>
+                    {sample.report}
+                    <span class="block text-xs text-ink-soft">{sample.report_type}</span>
+                  </td>
+                  {tableFields.map((field) => {
+                    const parsed = parseLabValue(sample[field.key]);
+                    return <td class="font-mono text-[13px]">{parsed.display}</td>;
+                  })}
+                  <td>{formatDateShortCL(sample.report_issued)}</td>
+                  <td><a class="underline" href={sample.pdf_url} rel="noreferrer">PDF</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="card mt-5 p-5">
+        <h3 class="font-serif text-2xl">Otras mediciones reportadas</h3>
+        <p class="mt-2 text-sm text-ink-soft">No forman parte de los informes DGA de la tabla. Se listan porque están en el dataset, con su fuente.</p>
+        <ul class="mt-4 space-y-3">
+          {data.measurements_and_impacts.river_water_quality.other_reported_measurements.map((item) => (
+            <li class="border-t border-rule pt-3 text-sm">
+              <p>{item.fact}</p>
+              <p class="mt-1 text-ink-soft">
+                {item.as_of && <span>Al {formatAsOf(item.as_of)} · </span>}
+                <a class="underline" href={item.source} rel="noreferrer">{hostFromUrl(item.source)}</a>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm"><strong>Discrepancia registrada.</strong> {data.measurements_and_impacts.river_water_quality.discrepancy}</p>
+      </article>
+    </section>
+
+    <section id="cronologia" class="mx-auto max-w-6xl px-4 py-10">
+      <p class="section-kicker">Cronología de la emergencia</p>
+      <h2 class="mt-2 font-serif text-3xl md:text-4xl">Hechos verificados, en orden</h2>
+      <ol class="timeline-rail mt-8 space-y-6">
+        {data.timeline.map((item) => (
+          <li class="relative grid gap-2 md:grid-cols-[6.5rem_1fr] md:gap-8">
+            <p class="pl-8 font-mono text-sm font-medium text-river md:pl-0 md:text-right">{formatDateShortCL(item.date)}</p>
+            <div class="card ml-8 p-4 md:ml-0">
+              <p>{item.event}</p>
+              <p class="mt-3 flex flex-wrap gap-3 text-sm">
+                {item.sources.map((source) => (
+                  <a class="underline" href={source} rel="noreferrer">{hostFromUrl(source)}</a>
+                ))}
+              </p>
+            </div>
+            <span class="absolute left-0 top-2 h-3 w-3 rounded-full bg-alert md:left-[6.8rem]"></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="fuentes" class="mx-auto max-w-6xl px-4 py-10">
+      <p class="section-kicker">Catálogo de fuentes abiertas y API</p>
+      <h2 class="mt-2 font-serif text-3xl md:text-4xl">Fuentes oficiales verificadas</h2>
+      <p class="mt-3 max-w-3xl text-ink-soft">
+        Institución, formato, frecuencia y enlace directo, tal como están en el dataset. El estado HTTP es el observado al recopilar los datos.
+      </p>
+
+      <div class="mt-6 card p-4 md:p-5" data-source-table>
+        <div class="grid gap-3 md:grid-cols-3">
+          <label class="text-sm font-semibold md:col-span-2">
+            Buscar fuente
+            <input class="mt-1 w-full" type="search" data-source-search placeholder="Ej. DGA, CKAN, SNIFA, JSON" />
+          </label>
+          <label class="text-sm font-semibold">
+            Institución
+            <select class="mt-1 w-full" data-source-institution>
+              <option value="">Todas</option>
+              {institutions.map((institution) => <option value={institution}>{institution}</option>)}
+            </select>
+          </label>
+        </div>
+        <p class="mt-3 text-sm text-ink-soft"><span data-source-count>{data.open_data_sources.length}</span> <span data-source-count-label>fuentes visibles</span>.</p>
+        <div class="mt-4 grid min-w-0 gap-3 md:grid-cols-2" data-source-cards>
+          {data.open_data_sources.map((source) => (
+            <article
+              class="min-w-0 border border-rule bg-paper p-3"
+              data-source-card
+              data-institution={source.institution}
+              data-search={`${source.name} ${source.institution} ${source.format} ${source.update_frequency} ${source.integration_notes}`.toLowerCase()}
+            >
+              <h3 class="font-semibold">{source.name}</h3>
+              <p class="mt-1 text-sm text-ink-soft">{source.institution}</p>
+              <p class="mt-2 text-sm"><strong>Formato:</strong> {source.format}</p>
+              <p class="text-sm"><strong>Actualización:</strong> {source.update_frequency}</p>
+              <p class="text-sm"><strong>HTTP:</strong> {source.http_status}</p>
+              <p class="mt-2 text-sm text-ink-soft">{source.integration_notes}</p>
+              <a class="mt-2 inline-block text-sm underline" href={source.url} rel="noreferrer">Abrir fuente</a>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <article class="card mt-6 p-5" id="api">
+        <h3 class="font-serif text-2xl">API abierta de este tablero</h3>
+        <p class="mt-2 text-sm text-ink-soft">
+          El mismo archivo que alimenta el sitio se publica como JSON estático. Cualquiera puede consumirlo sin clave.
+        </p>
+        <div class="mt-4 flex flex-col gap-3 md:flex-row md:items-center">
+          <code class="block flex-1 overflow-x-auto bg-paper-2 px-3 py-2 font-mono text-sm" data-api-url>/api/emergency_data.json</code>
+          <button class="border border-ink bg-ink px-4 py-2 text-sm font-semibold text-white" type="button" data-copy-api>
+            Copiar URL
+          </button>
+        </div>
+        <p class="mt-2 text-sm text-ok hidden" data-copy-status>URL copiada.</p>
+        <pre class="mt-4 overflow-x-auto bg-ink p-4 font-mono text-sm text-paper"><code data-curl-example>curl -sS "/api/emergency_data.json"</code></pre>
+        <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-ink-soft">
+          <li>Método: GET</li>
+          <li>Tipo: application/json</li>
+          <li>Archivo estático, sin clave</li>
+          <li>Contenido: metadata, cronología, áreas afectadas, mediciones e impactos, y catálogo de fuentes</li>
+        </ul>
+        <p class="mt-4 text-sm">
+          También puedes abrir el JSON directamente:
+          <a class="underline" href="/api/emergency_data.json">/api/emergency_data.json</a>
+        </p>
+      </article>
+
+      <article class="card mt-5 p-5">
+        <h3 class="font-serif text-2xl">Estaciones DGA en el registro hidrométrico</h3>
+        <p class="mt-2 text-sm text-ink-soft">{data.affected_areas.dga_station_registry_note}</p>
+        <p class="scroll-hint mt-3 text-sm text-ink-soft">Desliza la tabla hacia el lado para ver tipo, comuna y estado del registro.</p>
+        <div class="table-wrap mt-4">
+          <table class="data-table wrap-all">
+            <thead>
+              <tr>
+                <th>Código BNA</th>
+                <th>Estación</th>
+                <th>Tipo</th>
+                <th>Comuna</th>
+                <th>Estado en registro</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.affected_areas.dga_monitoring_stations.map((station) => (
+                <tr>
+                  <td class="font-mono">{station.cod_bna}</td>
+                  <td class="wrap">{station.name}</td>
+                  <td>{station.type}</td>
+                  <td>{station.commune}</td>
+                  <td>{station.status_in_registry}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <Footer disclaimer={data.metadata.disclaimer} lastUpdated={lastUpdatedLabel} />
+</Base>
+
+<script>
+  const labRoot = document.querySelector("[data-lab-table]");
+  const labSearch = labRoot?.querySelector<HTMLInputElement>("[data-lab-search]");
+  const labDate = labRoot?.querySelector<HTMLSelectElement>("[data-lab-date]");
+  const labReport = labRoot?.querySelector<HTMLSelectElement>("[data-lab-report]");
+  const labRows = [...(labRoot?.querySelectorAll<HTMLTableRowElement>("[data-lab-row]") ?? [])];
+  const labCount = labRoot?.querySelector("[data-lab-count]");
+  const labCountLabel = labRoot?.querySelector("[data-lab-count-label]");
+
+  function applyLabFilters() {
+    const query = (labSearch?.value ?? "").trim().toLowerCase();
+    const date = labDate?.value ?? "";
+    const report = labReport?.value ?? "";
+    let visible = 0;
+    for (const row of labRows) {
+      const matches =
+        (!query || (row.dataset.search ?? "").includes(query)) &&
+        (!date || row.dataset.date === date) &&
+        (!report || row.dataset.report === report);
+      row.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    if (labCount) labCount.textContent = String(visible);
+    if (labCountLabel) labCountLabel.textContent = visible === 1 ? "muestra visible" : "muestras visibles";
+  }
+
+  labSearch?.addEventListener("input", applyLabFilters);
+  labDate?.addEventListener("change", applyLabFilters);
+  labReport?.addEventListener("change", applyLabFilters);
+
+  const sourceRoot = document.querySelector("[data-source-table]");
+  const sourceSearch = sourceRoot?.querySelector<HTMLInputElement>("[data-source-search]");
+  const sourceInstitution = sourceRoot?.querySelector<HTMLSelectElement>("[data-source-institution]");
+  const sourceCards = [...(sourceRoot?.querySelectorAll<HTMLElement>("[data-source-card]") ?? [])];
+  const sourceCount = sourceRoot?.querySelector("[data-source-count]");
+  const sourceCountLabel = sourceRoot?.querySelector("[data-source-count-label]");
+
+  function applySourceFilters() {
+    const query = (sourceSearch?.value ?? "").trim().toLowerCase();
+    const institution = sourceInstitution?.value ?? "";
+    let visible = 0;
+    for (const card of sourceCards) {
+      const matches =
+        (!query || (card.dataset.search ?? "").includes(query)) &&
+        (!institution || card.dataset.institution === institution);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    if (sourceCount) sourceCount.textContent = String(visible);
+    if (sourceCountLabel) sourceCountLabel.textContent = visible === 1 ? "fuente visible" : "fuentes visibles";
+  }
+
+  sourceSearch?.addEventListener("input", applySourceFilters);
+  sourceInstitution?.addEventListener("change", applySourceFilters);
+
+  const apiUrlEl = document.querySelector("[data-api-url]");
+  const curlEl = document.querySelector("[data-curl-example]");
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-api]");
+  const copyStatus = document.querySelector("[data-copy-status]");
+  const absoluteApi = `${window.location.origin}/api/emergency_data.json`;
+  if (apiUrlEl) apiUrlEl.textContent = absoluteApi;
+  if (curlEl) curlEl.textContent = `curl -sS "${absoluteApi}"`;
+  copyBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(absoluteApi);
+      copyStatus?.classList.remove("hidden");
+    } catch {
+      copyStatus?.classList.remove("hidden");
+      if (copyStatus) copyStatus.textContent = absoluteApi;
+    }
+  });
+</script>
