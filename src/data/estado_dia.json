@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-24T16:12:56.779Z",
+  "consultado": "2026-12-24T17:19:13.183Z",
   "actualizado": "jueves 24 de diciembre de 2026",
   "estados": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,8222 mg/L en la bocatoma San Enrique.",
+      "valor": "0,795 mg/L en la bocatoma San Enrique.",
       "detalle": "Bajó levemente. Aún está sobre el límite (0,6 mg/L). Es agua del río, no de la llave.",
-      "fuente": "SISS · Dato del 24 de diciembre a las 09:00."
+      "fuente": "SISS · Dato del 24 de diciembre a las 12:00."
     },
     {
       "titulo": "Riego",
       "valor": "18 de 19 bocatomas cerradas. Se abre bocatoma del Canal de Mallarauco.",
       "detalle": "El resto permanece cerrado. Medida preventiva para proteger los cultivos. La DGA lleva 14 campañas de muestreo, con resultados públicos.",
-      "fuente": "DGA · Dato del 24 de diciembre, 08:00"
+      "fuente": "DGA · Dato del 24 de diciembre, 12:00"
     },
     {
       "titulo": "FAENA CLAUSURADA",
