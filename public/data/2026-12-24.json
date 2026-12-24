@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T00:11:00-03:00",
+    "last_updated": "2026-12-24T01:10:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -269,6 +269,15 @@
       "event": "BioBioChile informó que Presidencia suspendió la visita del Presidente Kast a Rapa Nui para seguir monitoreando la emergencia de Los Bronces, y que el Gobierno llamó a las fuerzas políticas a colaborar para superarla.",
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/gobierno-refuerza-ofensiva-de-kast-contra-los-agoreros-en-medio-de-tension-por-los-bronces.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "00:24",
+      "event": "BioBioChile informó que el Cogrid del Ministerio de Agricultura notificó, en su último informe de la tarde del miércoles 23-dic, que no existe riesgo agrícola en las aguas del río Mapocho y, por consiguiente, del río Maipo. Según Radio Bío Bío, la Armada compartió bajo reserva con el Gobierno los muestreos tomados en la provincia de San Antonio el fin de semana y a inicios de semana: habrían arrojado un aumento de metales, pero dentro de los parámetros del Ministerio del Medio Ambiente. La Armada dará a conocer esos muestreos este jueves 24-dic. Pescadores y agricultores de San Antonio manifestaron incertidumbre porque el estudio sigue reservado; el presidente del sindicato de pescadores de San Antonio, Cristian Miranda, reportó baja de ventas y desconfianza de los consumidores. Productores de Santo Domingo dijeron que usan agua de napas subterráneas con monitoreos normales. El subsecretario de Agricultura, Francesco Venezian, reiteró que el agua potable está asegurada.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml",
+        "https://x.com/biobio/status/2135942199733084289"
       ]
     }
   ],
@@ -1610,6 +1619,11 @@
           "fact": "Ministro Mas: de la reunión con el CEO de Anglo American salió un 'primer acuerdo' o compromiso de reparación pronta para los agricultores. La minera admite responsabilidad y está disponible para compensaciones más prontas. No se mencionaron montos ni plazos.",
           "as_of": "2026-12-23",
           "source": "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/"
+        },
+        {
+          "fact": "El Cogrid del Ministerio de Agricultura notificó en su informe de la tarde del 23-dic que no existe riesgo agrícola en las aguas del Mapocho y, por consiguiente, del Maipo. Muestreos de la Armada en la provincia de San Antonio, compartidos bajo reserva, habrían mostrado un aumento de metales dentro de los parámetros del Ministerio del Medio Ambiente; la Armada los dará a conocer el 24-dic.",
+          "as_of": "2026-12-24T00:24-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml"
         }
       ],
       "gaps": [
@@ -1643,6 +1657,11 @@
           "fact": "SAG fiscalizó la mañana del 23-dic el Club de Golf Los Leones y tomó muestras de agua de la laguna, que serán analizadas en el Laboratorio de Lo Aguirre. No encontró aves muertas ni ejemplares con signos de afectación; la mortalidad habría ocurrido días antes y no hubo acceso a los cuerpos para necropsia. Un cisne coscoroba trasladado a una clínica estaba en buenas condiciones; se le tomaron muestras para descartar influenza aviar. El SAG señala que hasta la fecha no ha detectado fauna silvestre directamente afectada por la contaminación del Mapocho.",
           "as_of": "2026-12-23T16:57-03:00",
           "source": "http://www.sag.gob.cl/noticias/sag-realiza-fiscalizacion-y-toma-de-muestras-para-investigar-mortalidad-de-aves-en-club-de-golf-los-leones"
+        },
+        {
+          "fact": "Radio Bío Bío: la Armada emitió un informe con muestreos del río Maipo en la provincia de San Antonio (fin de semana e inicio de semana), compartido bajo reserva al Gobierno; las muestras habrían arrojado un aumento de metales dentro de los parámetros del Ministerio del Medio Ambiente. La Armada dará a conocer los muestreos el jueves 24-dic. Pescadores de San Antonio reportaron baja de ventas.",
+          "as_of": "2026-12-24T00:24-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml"
         }
       ],
       "gaps": [
