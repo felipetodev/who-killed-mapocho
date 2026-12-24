@@ -1,4 +1,4 @@
-# Who killed Mapocho
+# Mapocho Status
 
 Tablero cívico de datos abiertos sobre la emergencia ambiental de la mina Los Bronces (Anglo American) y el río Mapocho, en la Región Metropolitana de Chile. Cada cifra, fecha y enlace sale de fuentes oficiales y de prensa; si un dato está pendiente, el tablero lo muestra como vacío.
 
