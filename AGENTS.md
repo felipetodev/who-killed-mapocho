@@ -1,6 +1,14 @@
-# Desarrollo
+# AGENTS.md
 
-Cómo correr el sitio, cómo está armado y cómo actualizar sus datos. La presentación del proyecto está en el [README](README.md).
+Guía para trabajar en este repositorio: cómo correrlo, cómo está armado y cómo actualizar sus datos.
+
+## Reglas
+
+- **No inventes datos.** Ninguna medición, fecha ni URL que no esté en las fuentes. Si falta un dato, se declara como vacío (ver "Cómo actualizar los datos").
+- **Los componentes interactivos se construyen con [UI SDK](https://ui-sdk.dev)**, la base del sistema de diseño: nada de controles nativos sueltos cuando la librería tiene el componente. Antes de usarla, sigue el skill `ui-sdk` (`.claude/skills/ui-sdk`) y lee `node_modules/@ui-sdk/react/docs/llms.txt`.
+- **El contenido se tiene que poder leer sin JavaScript.** Cada página es HTML estático; solo `/api/en-vivo.json` se ejecuta en el servidor.
+- **Los estilos usan los tokens** de `src/styles/global.css`, no colores sueltos.
+- El sitio está escrito en español (`es-CL`).
 
 ## Requisitos
 
