@@ -4,6 +4,7 @@
 import type { EmergencyData, Fact } from "../lib/types";
 import { formatAsOf, formatDateCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
 import pressFeed from "../data/press_feed.json";
+import { latestTimelineEvent } from "../lib/cronologia";
 import { recommendationsFromFeed } from "../lib/feed";
 import { construirLugares } from "../lib/mapa";
 import EstadoDia from "./EstadoDia.astro";
@@ -33,7 +34,7 @@ function latest(facts: Fact[]): Entry[] {
     .map((fact) => ({ text: fact.fact, date: fact.as_of && `Al ${formatAsOf(fact.as_of)}`, sources: [fact.source] }));
 }
 
-const lastEvent = timeline.reduce((a, b) => (b.date >= a.date ? b : a));
+const lastEvent = latestTimelineEvent(timeline);
 const recommendations: Entry[] = recommendationsFromFeed(pressFeed.items).map((item) => ({
   text: item.text,
   date: `${item.source ?? ""}${item.source ? ", " : ""}${item.published_at ? formatDateTimeCL(item.published_at) : item.date ? formatDateCL(item.date) : ""}`.replace(/, $/, ""),
@@ -47,7 +48,7 @@ const allTopics: { title: string; icon: NombreIcono; entries: Entry[]; more?: { 
   { title: "Riego y agricultura", icon: "brote", entries: latest(agriculture.facts), more: { href: "/impacto#agricultura", label: `Ver los ${agriculture.facts.length} datos de agricultura` } },
   { title: "Costa y mar", icon: "ola", entries: latest(coastal_ecosystem.facts), more: { href: "/impacto#costa", label: `Ver los ${coastal_ecosystem.facts.length} datos de la costa` } },
   { title: "Medidas declaradas", icon: "documento", entries: affected_areas.administrative_declarations.map((item) => ({ text: item.measure, date: formatAsOf(item.date), sources: item.sources })) },
-  { title: "Último hecho registrado", icon: "reloj", entries: [{ text: lastEvent.event, date: formatAsOf(lastEvent.date), sources: lastEvent.sources }], more: { href: "/cronologia", label: `Ver los ${timeline.length} hechos de la cronología` } },
+  { title: "Último hecho registrado", icon: "reloj", entries: lastEvent ? [{ text: lastEvent.event, date: formatAsOf(lastEvent.date), sources: lastEvent.sources }] : [], more: { href: "/cronologia", label: `Ver los ${timeline.length} hechos de la cronología` } },
 ];
 const topics = allTopics.filter((topic) => topic.entries.length > 0);
 ---

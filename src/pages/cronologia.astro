@@ -1,18 +1,19 @@
 ---
 import Page from "../layouts/Page.astro";
+import CronologiaExplorer from "../components/CronologiaExplorer";
 import raw from "../data/emergency_data.json";
-import type { EmergencyData, TimelineEvent } from "../lib/types";
+import type { EmergencyData } from "../lib/types";
+import { construirDias, groupTimelineByDay, type TimelineDay } from "../lib/cronologia";
 import { formatDateCL, hostFromUrl } from "../lib/format";
+import "../styles/cronologia.css";
 
-const data = raw as EmergencyData;
+const days = groupTimelineByDay((raw as EmergencyData).timeline);
 
-// Los hechos seguidos de un mismo día van juntos, sin cambiar el orden del JSON.
-const days: { date: string; items: TimelineEvent[] }[] = [];
-for (const item of data.timeline) {
-  const last = days.at(-1);
-  if (last?.date === item.date) last.items.push(item);
-  else days.push({ date: item.date, items: [item] });
-}
+// El rótulo solo hace falta cuando en el mismo día hay hechos con hora.
+const groups = (day: TimelineDay) => [
+  { label: undefined, items: day.timed },
+  { label: day.timed.length > 0 ? "Sin hora registrada" : undefined, items: day.untimed },
+].filter((group) => group.items.length > 0);
 ---
 
 <Page
@@ -22,34 +23,33 @@ for (const item of data.timeline) {
   <section class="marco pagina">
     <p class="antetitulo">Cronología de la emergencia</p>
     <h1 class="titular titular-1">Hechos verificados, en orden</h1>
-    <ol class="mt-12 md:mt-16">
-      {days.map((day) => (
-        <li class="fila dia">
-          <h2 class="fila-nombre titular text-[1.25rem] leading-[1.35]"><time datetime={day.date}>{formatDateCL(day.date)}</time></h2>
-          <ul class="hechos min-w-0">
-            {day.items.map((item) => (
-              <li>
-                <p>{item.event}</p>
-                <p class="meta flex flex-wrap gap-x-4">
-                  {item.time && <span>{item.time}</span>}
-                  {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
+    <CronologiaExplorer client:load dias={construirDias(days)} />
+    <noscript>
+      <ol class="mt-10">
+        {days.map((day) => (
+          <li class="fila" id={`dia-${day.date}`}>
+            <h2 class="fila-nombre titular titular-3"><time datetime={day.date}>{formatDateCL(day.date)}</time></h2>
+            <div class="min-w-0">
+              {groups(day).map((group) => (
+                <>
+                  {group.label && <h3 class="meta crono-sin">{group.label}</h3>}
+                  <ul class="hechos">
+                    {group.items.map((item) => (
+                      <li>
+                        <p>{item.event}</p>
+                        <p class="meta crono-fuentes">
+                          {item.time && <time datetime={`${day.date}T${item.time}`}>{item.time}</time>}
+                          {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </noscript>
   </section>
 </Page>
-
-<style>
-  /* El hilo de la cronología corre entre la fecha y el hecho. */
-  @media (min-width: 52rem) {
-    .dia { position: relative; border-top: 0; padding-block: 1.75rem; }
-    .dia::before { content: ""; position: absolute; left: 16.25rem; top: 0; bottom: 0; width: 1px; background: var(--color-rule); }
-    .dia:first-child::before { top: 2.5rem; }
-    .dia:last-child::before { bottom: auto; height: 2.5rem; }
-    .dia::after { content: ""; position: absolute; left: 16.25rem; top: 2.1rem; width: 0.6875rem; height: 0.6875rem; margin-left: -0.3125rem; border-radius: 999px; background: var(--color-spill); box-shadow: 0 0 0 5px var(--color-paper); }
-  }
-</style>
