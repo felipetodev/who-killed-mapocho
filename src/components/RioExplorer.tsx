@@ -163,8 +163,8 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
       </div>
       <ul className="rec-leyenda meta" aria-hidden="true">
         <li><i className="rec-punto rec-clave" />Comunas</li>
-        <li><i className="rec-estacion rec-clave" data-activa="" />Estaciones DGA del {cauceEnFrase(tramoActual.name)}</li>
-        <li><i className="rec-estacion rec-clave" />Otras estaciones DGA</li>
+        <li><i className="rec-estacion rec-clave" data-activa="" /><span>Estaciones DGA <span className="rec-larga">del {cauceEnFrase(tramoActual.name)}</span><span className="rec-corta">del cauce</span></span></li>
+        <li><i className="rec-estacion rec-clave" /><span>Otras<span className="rec-larga"> estaciones DGA</span></span></li>
       </ul>
       </div>
 

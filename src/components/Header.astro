@@ -89,6 +89,11 @@ const isCurrent = (href: string) => (href === current || current.startsWith(`${h
     .ancha a:hover, .redondo:hover { color: var(--color-ink); }
     #menu a:hover { background: var(--color-paper-2); }
   }
+  /* En teléfonos angostos la marca y los botones no caben a tamaño completo. */
+  @media (max-width: 23.4rem) {
+    .barra { gap: 0.75rem; }
+    .marca { gap: 0.5rem; font-size: 1.0625rem; }
+  }
   @media (min-width: 60rem) {
     .ancha { display: flex; }
     .abrir, #menu { display: none; }

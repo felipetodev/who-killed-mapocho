@@ -24,6 +24,11 @@
 .rec-leyenda li { display: flex; align-items: center; gap: 0.5rem; }
 .rec-clave { position: static; flex: none; transform: none; cursor: default; }
 .rec-clave::after { display: none; }
+.rec-larga { display: none; }
+@media (min-width: 640px) {
+  .rec-larga { display: inline; }
+  .rec-corta { display: none; }
+}
 .rec-punto::after, .rec-origen::after { content: ""; position: absolute; inset: -0.75rem; }
 .rec-punto[data-pasado] { background: var(--color-river); border-color: var(--color-paper); }
 .rec-origen { position: absolute; width: 0.875rem; height: 0.875rem; border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); background: var(--color-spill); cursor: pointer; }
@@ -86,6 +91,9 @@
 /* En pantallas angostas el mapa es chico: puntos y rótulos se achican para no taparse. */
 @media (max-width: 639px) {
   .rec-ref { font-size: 0.5625rem; letter-spacing: 0.06em; }
+  /* La leyenda en una sola línea: sin el nombre del río, que ya está en la ficha. */
+  .rec-leyenda { column-gap: 0.75rem; font-size: 0.8125rem; }
+  .rec-leyenda li { gap: 0.375rem; }
   .rec-mapa .rec-punto { width: 0.5625rem; height: 0.5625rem; border-width: 1.5px; }
   .rec-mapa .rec-estacion { width: 0.3125rem; height: 0.3125rem; border-width: 1px; }
   .rec-estacion[data-activa] { box-shadow: 0 0 0 1px var(--color-paper-2); }
