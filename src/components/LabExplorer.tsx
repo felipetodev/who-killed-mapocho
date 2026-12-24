@@ -87,8 +87,8 @@ export default function LabExplorer({ muestras, vertimiento }: { muestras: Muest
           <div
             className="lab-plano" style={{ height: ALTO }}
             onPointerMove={(e) => { if (e.pointerType === "mouse") mostrar(buscar(e)); }}
-            onPointerLeave={() => mostrar(null)}
-            onClick={(e) => { const id = buscar(e); if (id) setFijada(id); }}
+            onPointerLeave={(e) => { if (e.pointerType === "mouse") mostrar(null); }}
+            onClick={(e) => { const id = buscar(e); if (id) setFijada(id); mostrar(id); }}
           >
             {marcas.map((n) => (
               <div key={n} className="lab-marca" style={{ top: alto(n) }}><span>{numero(n)}</span></div>
@@ -171,7 +171,7 @@ export default function LabExplorer({ muestras, vertimiento }: { muestras: Muest
         </aside>
       </div>
 
-      <Tooltip controller={tip}>
+      <Tooltip controller={tip} onOpenChange={(abierto) => { if (!abierto) setCerca(null); }}>
         <TooltipContent<Muestra> className="lab-tip" sideOffset={6}>
           {({ payload: m }) => {
             const v = m?.valores[clave];
