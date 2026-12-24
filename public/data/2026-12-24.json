@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T10:13:22-03:00",
+    "last_updated": "2026-12-24T11:20:31-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -475,6 +475,70 @@
         "https://www.adnradio.cl/2026/12/24/las-perdidas-son-inmensas-el-monte-advierte-millonarios-danos-por-crisis-del-mapocho-y-alista-acciones-judiciales/",
         "https://x.com/adnradiochile/status/2136064343133634660"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "09:00",
+      "event": "El Reporte Mapocho oficial actualizó el manganeso en el agua del río en la bocatoma San Enrique: 0,8222 mg/L a las 09:00 del 24-dic (SISS), desde 0,828 mg/L a las 07:00. Bajó levemente, pero sigue sobre el límite de 0,6 mg/L. Sin cambios en el resto del panel: descarga al estero San Francisco detenida según reporte de la empresa, con verificación de la SMA pendiente (dato del 24-dic, 06:40); 19 de 19 bocatomas de riego cerradas (DGA, 24-dic 08:00); 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:08",
+      "event": "La Estación Costera de Investigaciones Marinas (ECIM) de la UC, en Las Cruces, informó en un comunicado que los datos aún preliminares muestran que todavía no hay señales de contaminación en el estuario del río Maipo: el pH y la coloración parecen normales. Los resultados de metales en agua y sedimentos, que se analizarán en la Universidad de Concepción, deberían estar disponibles el 24-dic. Indicó que el color verdoso o café del mar reportado en la costa de la provincia de San Antonio parece deberse a procesos naturales (microalgas y diatomeas favorecidas por El Niño), sin descartar completamente un efecto de las descargas de Los Bronces.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/estacion-de-investigaciones-marinas-uc-aun-no-hay-senales-de-contaminacion-en-el-estuario-del-rio-maipo/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:20",
+      "event": "Diario Financiero informó que cerca de 2.600 afectados del agro y el comercio son parte de la primera querella de particulares contra Anglo American Sur, presentada por el abogado Remberto Valdés, y que la cifra podría escalar hasta los 30 mil en los próximos 15 días. La acción apunta a eventuales delitos de vertimiento de sustancias tóxicas a las aguas y de falsificación u omisión de información ante la SMA, y los querellantes preparan una ampliación.",
+      "sources": [
+        "https://www.df.cl/regiones/cerca-de-2-600-afectados-del-agro-y-el-comercio-encabezan-primera-querella"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:20",
+      "event": "Buenos Días a Todos (TVN) difundió los resultados de un ensayo propio sobre el Mapocho: la cifra más alta de manganeso se registró en El Monte, con 3,18 mg/L, frente a un máximo para riego de 0,2 mg/L (unas 16 veces). Ricardo Salazar, del Centro de Derecho y Gestión de Aguas UC, advirtió contaminación de diferentes metales. TVN no precisó en la descripción la fecha de toma de las muestras.",
+      "sources": [
+        "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/mapocho-supera-16-veces-el-limite-de-manganeso-para-riego-los-resultados"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:21",
+      "event": "Diario Financiero reveló, a partir del acta de la inspección del Segundo Tribunal Ambiental en Los Bronces del 23-dic, que los ministros constataron que solo cinco de las ocho bombas contempladas en el diseño de la Romana San Francisco estaban operativas; esa instalación impulsa las soluciones de la planta de neutralización hacia el embalse Los Bronces. También constataron que el tranque Pérez Caldera contenía no solo agua de deshielos, sino también aguas de procesos mineros, con una laguna de color verde turquesa. En el muro Cut Off, la minera explicó que una estructura de contención tiene volumen limitado y no fue diseñada como embalse de contingencia. El tribunal aún no resolvía las 18 medidas cautelares pedidas por el CDE; DF señaló que se esperaba una decisión durante el jueves 24-dic.",
+      "sources": [
+        "https://www.df.cl/empresas/actualidad/los-hallazgos-del-tribunal-ambiental-tras-ocho-horas-y-media-de-inspeccion"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:32",
+      "event": "El gobernador de la Región Metropolitana, Claudio Orrego, dijo en La Tercera que plantearía al ministro de Minería, Daniel Mas, la opción de un estado de catástrofe: “creo que todo el mundo aceptaría un estado de catástrofe por la magnitud de la crisis”, aclarando que no es para tener militares en las calles sino para tener facultades legales de intervenir. Sostuvo que durante mucho tiempo el Gobierno “se compró el diagnóstico de la empresa” y que la reacción presidencial fue tardía.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/gobernador-orrego-por-contaminacion-del-mapocho-creo-que-todo-el-mundo-aceptaria-un-estado-de-catastrofe-por-la-magnitud-de-la-crisis/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:00",
+      "event": "El ministro de Seguridad, Martín Arrau, dijo que está bien manifestarse, pero que eso no da derecho a impedir el tránsito, destruir, quemar ni atacar a Carabineros. Detalló que el miércoles 23-dic cerca de 600 personas se manifestaron en las afueras de las oficinas de Anglo American y que hubo 11 detenidos por desórdenes públicos.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministro-arrau-por-protestas-en-las-afueras-de-anglo-american-no-tenemos-el-derecho-a-impedir-el-transito-a-otras-personas/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:12",
+      "event": "La Tercera informó que el miércoles 23-dic la ministra del Medio Ambiente, Francisca Toledo, encabezó la primera reunión del equipo asesor de contingencia ambiental, integrado por exautoridades, parlamentarios, académicos y organizaciones de la sociedad civil (entre ellos el exministro Marcelo Mena, los senadores Sergio Gahona, Diego Ibáñez, Alfonso de Urresti y Fabiola Campillai, académicos de la UC, U. de Concepción y CEDEUS, y Fundación Terram y Mapocho Vivo). El equipo elaborará una hoja de ruta para evaluar los impactos de mediano y largo plazo en el Mapocho y proponer medidas de recuperación, con un trabajo inicial de al menos dos meses, un informe intermedio y uno final.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministerio-del-medio-ambiente-reune-a-expertos-para-evaluar-impactos-de-las-descargas-de-los-bronces-en-el-rio-mapocho/"
+      ]
     }
   ],
   "affected_areas": {
@@ -899,6 +963,11 @@
         {
           "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,828 mg/L (24-dic 07:00), bajó levemente desde 0,921 mg/L (23-dic 19:00), pero sigue sobre el límite de 0,6 mg/L. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
           "as_of": "2026-12-24T07:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,8222 mg/L (24-dic 09:00), bajó levemente desde 0,828 mg/L (24-dic 07:00), pero sigue sobre el límite de 0,6 mg/L. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-24T09:00-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
@@ -1780,6 +1849,11 @@
           "fact": "Reporte Mapocho (SMA, dato del 24-dic 06:40): \"Descarga detenida, según reporte de la empresa. La SMA verificará hoy la contención del remanente.\"",
           "as_of": "2026-12-24T06:40-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Ensayo de Buenos Días a Todos (TVN): la cifra más alta de manganeso se registró en El Monte, con 3,18 mg/L, unas 16 veces el máximo para riego de 0,2 mg/L. La descripción no precisa la fecha de muestreo.",
+          "as_of": "2026-12-24",
+          "source": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/mapocho-supera-16-veces-el-limite-de-manganeso-para-riego-los-resultados"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
@@ -1888,6 +1962,11 @@
           "fact": "Radio Bío Bío: la Armada emitió un informe con muestreos del río Maipo en la provincia de San Antonio (fin de semana e inicio de semana), compartido bajo reserva al Gobierno; las muestras habrían arrojado un aumento de metales dentro de los parámetros del Ministerio del Medio Ambiente. La Armada dará a conocer los muestreos el jueves 24-dic. Pescadores de San Antonio reportaron baja de ventas.",
           "as_of": "2026-12-24T00:24-03:00",
           "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml"
+        },
+        {
+          "fact": "La ECIM-UC informó que datos preliminares muestran que todavía no hay señales de contaminación en el estuario del río Maipo (pH y coloración aparentemente normales); resultados de metales en agua y sedimentos esperados el 24-dic.",
+          "as_of": "2026-12-24",
+          "source": "https://www.latercera.com/nacional/noticia/estacion-de-investigaciones-marinas-uc-aun-no-hay-senales-de-contaminacion-en-el-estuario-del-rio-maipo/"
         }
       ],
       "gaps": [
