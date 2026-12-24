@@ -64,42 +64,66 @@ const CLAVES: Record<LabNumericField, string> = {
   aluminum_mg_l: "Al",
 };
 
+// La DGA puede cambiar el formato sin aviso: nada de esto se da por hecho.
 interface Informe {
-  numero: string;
-  tipoMuestra: string;
-  procedencia: string;
-  fechaEmision: string;
-  estaciones: { nombre: string; corto?: string; codigo?: string | null; fecha: string; hora: string }[];
-  parametros: { clave: string; valores: (string | null)[] }[];
+  numero?: unknown;
+  tipoMuestra?: unknown;
+  procedencia?: unknown;
+  fechaEmision?: unknown;
+  estaciones?: unknown;
+  parametros?: unknown;
 }
+interface Estacion { nombre?: unknown; corto?: unknown; codigo?: unknown; fecha?: unknown; hora?: unknown }
 
-const iso = (date: string) => date.split("-").reverse().join("-");
+const lista = <T>(value: unknown): T[] => (Array.isArray(value) ? value.filter((item) => item && typeof item === "object") : []);
+const cadena = (value: unknown): string => (typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "");
+/** De DD-MM-AAAA a AAAA-MM-DD; vacío si no es una fecha. */
+const iso = (value: unknown) => {
+  const fecha = cadena(value).match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  return fecha ? `${fecha[3]}-${fecha[2]}-${fecha[1]}` : "";
+};
 
-/** Pasa los informes de la DGA al mismo esquema de emergency_data.json. */
+/**
+ * Pasa los informes de la DGA al mismo esquema de emergency_data.json. Omite lo que venga
+ * sin número, lugar o fecha, y devuelve null si no queda ninguna muestra.
+ */
 export function parseLaboratorio(raw: unknown): EnVivo["laboratorio"] {
-  const { generado, informes } = raw as { generado?: string; informes?: Informe[] };
-  if (!Array.isArray(informes)) return null;
-  const muestras = informes.flatMap((informe) => {
-    const valores = new Map(informe.parametros.map((p) => [p.clave, p.valores]));
-    return informe.estaciones.map((estacion, i): LabSample => {
+  const { generado, informes } = (raw ?? {}) as { generado?: unknown; informes?: unknown };
+  let omitidas = 0;
+  const muestras = lista<Informe>(informes).flatMap((informe) => {
+    const numero = cadena(informe.numero);
+    const valores = new Map(lista<{ clave?: unknown; valores?: unknown }>(informe.parametros).map((p) => [p.clave, p.valores]));
+    const estaciones = Array.isArray(informe.estaciones) ? (informe.estaciones as (Estacion | null)[]) : [];
+    return estaciones.flatMap((estacion, i): LabSample[] => {
+      const station = cadena(estacion?.corto) || cadena(estacion?.nombre);
+      const sample_date = iso(estacion?.fecha);
+      if (!numero || !station || !sample_date) {
+        omitidas += 1;
+        return [];
+      }
       const campos = Object.fromEntries(
-        Object.entries(CLAVES).map(([campo, clave]) => [campo, valores.get(clave)?.[i] || null]),
+        Object.entries(CLAVES).map(([campo, clave]) => {
+          const columna = valores.get(clave);
+          return [campo, (Array.isArray(columna) && cadena(columna[i])) || null];
+        }),
       ) as Record<LabNumericField, string | null>;
-      return {
-        report: informe.numero,
-        report_type: informe.tipoMuestra,
-        report_origin: informe.procedencia,
-        sample_date: iso(estacion.fecha),
-        sample_time: estacion.hora,
-        station: estacion.corto || estacion.nombre,
-        station_code: estacion.codigo || null,
+      return [{
+        report: numero,
+        report_type: cadena(informe.tipoMuestra),
+        report_origin: cadena(informe.procedencia),
+        sample_date,
+        sample_time: cadena(estacion?.hora),
+        station,
+        station_code: cadena(estacion?.codigo) || null,
         ...campos,
         report_issued: iso(informe.fechaEmision),
-        pdf_url: `${LAB_PDF}${encodeURIComponent(`Informe de ensayo ${informe.numero.replace("/", "-")}.pdf`)}`,
-      };
+        pdf_url: `${LAB_PDF}${encodeURIComponent(`Informe de ensayo ${numero.replace("/", "-")}.pdf`)}`,
+      }];
     });
   });
-  return { generado: generado ?? "", muestras: muestras.filter((m) => m.sample_date >= DESDE) };
+  if (omitidas > 0) console.error(`Laboratorio DGA: ${omitidas} muestras omitidas por venir incompletas`);
+  const recientes = muestras.filter((m) => m.sample_date >= DESDE);
+  return recientes.length > 0 ? { generado: cadena(generado), muestras: recientes } : null;
 }
 
 async function leer<T>(url: string, parse: (response: Response) => Promise<T>): Promise<T | null> {

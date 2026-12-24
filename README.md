@@ -38,10 +38,9 @@ Para revisar tipos y generar el sitio estático:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-`npm run build` ejecuta `astro check` y luego `astro build`. El resultado queda en `dist/`.
+`npm run build` ejecuta `astro check` y luego `astro build`. El resultado queda en `.vercel/output/`. El adaptador de Vercel no admite `astro preview`: para ver la versión de producción se usa el preview que Vercel crea en cada PR.
 
 ## Cómo actualizar los datos
 

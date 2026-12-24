@@ -79,6 +79,8 @@ const EXTRA: Record<string, Punto> = {
 // Los nombres sin código se llevan a la estación que nombran.
 const POR_NOMBRE: [RegExp, string][] = [
   [/^rio san francisco antes (de )?(estero )?yerba loca$/, "05721002"],
+  // El informe 391/26 aclara "antes junta estero Yerba Loca"; el 397/26 da ese código al punto "FRA NSCA OBS".
+  [/^rio san francisco en fra nsca obs\.?$/, "05721002"],
   [/^estero yerba loca antes (de )?junta (rio )?san francisco$/, "05721001"],
   [/^rio molina antes (de )?junta (rio )?san francisco$/, "05720001"],
   [/^rio mapocho en los almendros$/, "05722002"],
@@ -88,6 +90,12 @@ const CANALES: [RegExp, Ubicacion][] = [
   [/^esperanza alto$/, { id: "canal-esperanza", nombre: "Canal Esperanza Alto", punto: [-70.9182, -33.5699], nota: CANAL }],
   [/^tuc castillo y santa cruz$/, { id: "canal-castillo", nombre: "Canales Castillo y Santa Cruz", punto: [-70.8737, -33.6131], nota: CANAL }],
 ];
+
+/** La DGA escribe un mismo lugar de varias formas: "Confluencia/ La Disputada", "Confluencia estero La Disputada…". */
+function claveLugar(station: string): string {
+  const nombre = plain(station).replace(/[^a-z0-9]+/g, " ").trim();
+  return /^confluencia (estero )?la disputada\b/.test(nombre) ? "confluencia la disputada" : nombre;
+}
 
 type Estaciones = EmergencyData["affected_areas"]["dga_monitoring_stations"];
 
@@ -120,7 +128,7 @@ export function muestrasAl(samples: LabSample[], estaciones: Estaciones, key: Pa
     if (!lectura) continue;
     const ubicacion = ubicar(sample, estaciones);
     if (!ubicacion) {
-      sinLugar.set(plain(sample.station), { sample, lectura });
+      sinLugar.set(claveLugar(sample.station), { sample, lectura });
       continue;
     }
     // Hay informes que repiten la misma muestra (412/26 y 412-A/26).

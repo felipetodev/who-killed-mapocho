@@ -19,6 +19,14 @@ interface Props {
   guardado: { fecha: string; texto: string; estados: Estado[] };
 }
 
+/** Última lectura buena de cada fuente: una falla posterior no la borra. */
+interface Vivo {
+  consultas: number;
+  gobiernoFallo: boolean;
+  gobierno: (NonNullable<EnVivo["gobierno"]> & { consultado: string }) | null;
+  laboratorio: EnVivo["laboratorio"];
+}
+
 const INICIO = "2026-11-10";
 const MINUTO = 60_000;
 const MODOS: { id: Imagen["modo"]; label: string }[] = [
@@ -46,7 +54,7 @@ function DetalleMuestra({ item }: { item: MuestraEnMapa }) {
       <h2 className="mapa-panel-titulo">{ubicacion.nombre}</h2>
       <p className="mapa-lectura"><i className="nivel" style={{ background: lectura.color }} /><strong>{lectura.valor}</strong></p>
       <p>{lectura.comparacion}.</p>
-      <p className="suave">Tomada el {formatDateCL(sample.sample_date)}, {sample.sample_time} h.</p>
+      <p className="suave">Tomada el {formatDateCL(sample.sample_date)}{sample.sample_time && `, ${sample.sample_time} h`}.</p>
       {item.historial.length > 1 && (
         <>
           <h3>En este punto</h3>
@@ -100,7 +108,7 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   const [pasadas, setPasadas] = useState<Pasada[] | "error" | null>(null);
   const [pasadaElegida, setPasada] = useState<string | null>(null);
   const [goes, setGoes] = useState<string | "error" | null>(null);
-  const [vivo, setVivo] = useState<EnVivo | "error" | null>(null);
+  const [vivo, setVivo] = useState<Vivo>({ consultas: 0, gobiernoFallo: false, gobierno: null, laboratorio: null });
   const [ahora, setAhora] = useState(0);
   const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
   const [mapa, setMapa] = useState<MapaGl | "error" | null>(null);
@@ -109,12 +117,13 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   const gl = mapa === "error" ? null : mapa;
 
   const fecha = fechaElegida ?? hoy;
-  const datos = vivo === "error" ? null : vivo;
-  const samples = datos?.laboratorio?.muestras ?? guardadas;
-  const estados = datos?.gobierno?.estados ?? guardado.estados;
+  const samples = vivo.laboratorio?.muestras ?? guardadas;
+  const estados = vivo.gobierno?.estados ?? guardado.estados;
   const { enMapa, sinLugar } = useMemo(() => muestrasAl(samples, estaciones, parametro, fecha), [samples, estaciones, parametro, fecha]);
-  const manganeso = datos?.gobierno?.estados.find((estado) => /^[\d,.]+ mg\/L.*San Enrique/.test(estado.valor));
-  const evento = eventos.findLast((item) => item.date <= fecha);
+  // El dato en vivo es de hoy: no se muestra al retroceder en la línea de tiempo.
+  const manganeso = fecha === hoy ? vivo.gobierno?.estados.find((estado) => /^[\d,.]+ mg\/L.*San Enrique/.test(estado.valor)) : undefined;
+  const fechaHechos = eventos.reduce((ultima, { date }) => (date <= fecha && date > ultima ? date : ultima), "");
+  const hechos = eventos.filter((item) => item.date === fechaHechos);
 
   const lista = Array.isArray(pasadas) ? pasadas : [];
   const pasada = lista.find((p) => p.fecha === pasadaElegida) ?? lista.findLast((p) => p.nubes <= NUBES_MAX) ?? lista.at(-1) ?? null;
@@ -155,10 +164,16 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
       try {
         const response = await fetch("/api/en-vivo.json");
         if (!response.ok) throw new Error(`en-vivo.json: HTTP ${response.status}`);
-        setVivo(await response.json());
+        const nuevo: EnVivo = await response.json();
+        setVivo((previo) => ({
+          consultas: previo.consultas + 1,
+          gobiernoFallo: !nuevo.gobierno,
+          gobierno: nuevo.gobierno ? { ...nuevo.gobierno, consultado: nuevo.consultado } : previo.gobierno,
+          laboratorio: nuevo.laboratorio ?? previo.laboratorio,
+        }));
       } catch (error) {
         console.error(error);
-        setVivo((previo) => previo ?? "error");
+        setVivo((previo) => ({ ...previo, consultas: previo.consultas + 1, gobiernoFallo: true }));
       }
       setAhora(Date.now());
     };
@@ -189,7 +204,8 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     const pedir = () => ultimaGoes(control.signal).then(setGoes, (error) => {
       if (control.signal.aborted) return;
       console.error(error);
-      setGoes("error");
+      // Si ya había una imagen, se mantiene: el pie dice qué tan antigua es.
+      setGoes((previa) => previa ?? "error");
     });
     pedir();
     const reloj = setInterval(() => !document.hidden && pedir(), 5 * MINUTO);
@@ -200,13 +216,14 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   }, [modo]);
 
   useEffect(() => gl?.muestras(enMapa), [gl, enMapa]);
-  useEffect(() => gl?.lugares(manganeso && fecha === hoy ? { "san-enrique": `${manganeso.valor.match(/^[\d,.]+ mg\/L/)![0]} de manganeso` } : {}), [gl, manganeso, fecha, hoy]);
+  useEffect(() => gl?.lugares(manganeso ? { "san-enrique": `${manganeso.valor.match(/^[\d,.]+ mg\/L/)![0]} de manganeso` } : {}), [gl, manganeso]);
   useEffect(() => {
     gl?.imagen(modo === "fecha" ? { modo, pasada } : modo === "nubes" ? { modo, hora: goes === "error" ? null : goes } : { modo });
   }, [gl, modo, pasada, goes]);
   useEffect(() => {
     for (const [capa, visible] of Object.entries(capas)) gl?.capa(capa as keyof typeof capas, visible);
   }, [gl, capas]);
+  useEffect(() => gl?.relieve(relieve), [gl, relieve]);
   useEffect(() => { gl?.elegir(seleccion); }, [gl, seleccion]);
   useEffect(() => { panel.current?.scrollTo({ top: 0 }); }, [seleccion]);
 
@@ -247,9 +264,9 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     : pasada ? `Sentinel-2, ${formatDateCL(pasada.fecha)}, ${pasada.nubes}% de nubes en la cordillera.${tapadas ? ` Las ${tapadas} pasadas siguientes salieron nubladas.` : ""}`
     : "Buscando pasadas del satélite…";
 
-  const frescura = datos?.gobierno
-    ? `Reporte Mapocho del Gobierno, consultado ${hace(datos.consultado, ahora)}.`
-    : vivo ? `El Reporte Mapocho no respondió. Se ven los datos guardados (${guardado.texto}).`
+  const frescura = vivo.gobierno
+    ? `${vivo.gobiernoFallo ? "El Reporte Mapocho no respondió recién. Última lectura:" : "Reporte Mapocho del Gobierno, consultado"} ${hace(vivo.gobierno.consultado, ahora)}.`
+    : vivo.consultas > 0 ? `El Reporte Mapocho no respondió. Se ven los datos guardados (${guardado.texto}).`
     : `Consultando la fuente. Se ven los datos guardados (${guardado.texto}).`;
 
   return (
@@ -293,7 +310,7 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
               {(["lugares", "comunas", "canales"] as const).map((capa) => (
                 <label key={capa}><input type="checkbox" checked={capas[capa]} onChange={() => setCapas({ ...capas, [capa]: !capas[capa] })} />{capa.charAt(0).toUpperCase() + capa.slice(1)}</label>
               ))}
-              <label><input type="checkbox" checked={relieve} onChange={() => { setRelieve(!relieve); gl?.relieve(!relieve); }} />Relieve 3D</label>
+              <label><input type="checkbox" checked={relieve} onChange={() => setRelieve(!relieve)} />Relieve 3D</label>
             </fieldset>
           </div>
         </div>
@@ -313,7 +330,7 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
             <>
               <section className="mapa-estado">
                 <h2 className="mapa-panel-titulo">Estado del día</h2>
-                <p className="mapa-frescura" data-vivo={datos?.gobierno ? "" : undefined}>{frescura}</p>
+                <p className="mapa-frescura" data-vivo={vivo.gobierno && !vivo.gobiernoFallo ? "" : undefined}>{frescura}</p>
                 <dl>
                   {estados.map((estado) => (
                     <div key={estado.titulo}>
@@ -356,10 +373,15 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
             onChange={(event) => { setCorriendo(false); const nueva = sumarDias(INICIO, Number(event.target.value)); setFecha(nueva >= hoy ? null : nueva); }}
           />
         </div>
-        {evento && <p><strong>{formatDateShortCL(evento.date)}.</strong> {evento.event}</p>}
+        {hechos.length > 0 && (
+          <div className="mapa-hechos-dia">
+            <h2>{formatDateCL(fechaHechos)}</h2>
+            <ul>{hechos.map((item) => <li key={item.event}>{item.event}</li>)}</ul>
+          </div>
+        )}
       </section>
       <p className="mapa-recuento suave" role="status">
-        {enMapa.length === 0 ? "Aún no hay muestras publicadas para esta fecha." : `${enMapa.length} puntos con muestra. La más reciente es ${haceDias(Math.min(...enMapa.map((m) => m.dias)))}; las de más de una semana tienen el borde tenue.`}
+        {enMapa.length === 0 ? (sinLugar.length > 0 ? "Las muestras publicadas hasta esta fecha no tienen punto en el mapa. Están en la lista." : "No hay muestras publicadas hasta esta fecha.") : `${enMapa.length === 1 ? "1 punto" : `${enMapa.length} puntos`} con muestra. La más reciente es ${haceDias(Math.min(...enMapa.map((m) => m.dias)))}; las de más de una semana tienen el borde tenue.`}
       </p>
     </div>
   );

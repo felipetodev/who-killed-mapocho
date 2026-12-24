@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
     "snapshot": "node scripts/snapshot-data.mjs"

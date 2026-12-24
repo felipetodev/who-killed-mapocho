@@ -256,6 +256,7 @@ export function crearMapa(container: HTMLElement, { geometria, comunas, lugares,
           for (const id of ids) map.setLayoutProperty(id, "visibility", visible ? "visible" : "none");
         },
         relieve(activo) {
+          if (activo === Boolean(map.getTerrain())) return;
           map.setTerrain(activo ? { source: "relieve", exaggeration: 1.3 } : null);
           vista = activo ? { pitch: 62, bearing: 20 } : { pitch: 0, bearing: 0 };
           map.easeTo({ ...vista, duration: quieto ? 0 : 900 });
