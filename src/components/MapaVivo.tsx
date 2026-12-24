@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { EmergencyData, LabSample, TimelineEvent } from "../lib/types";
+import type { EmergencyData, LabSample } from "../lib/types";
 import type { EnVivo, Estado, Laboratorio, Reporte } from "../lib/envivo";
 import type { Imagen, MapaGl, Seleccion } from "../lib/mapa-gl";
 import {
@@ -14,7 +14,6 @@ interface Props {
   estaciones: EmergencyData["affected_areas"]["dga_monitoring_stations"];
   lugares: Lugar[];
   comunas: ComunaMapa[];
-  eventos: TimelineEvent[];
   /** Última copia del Reporte Mapocho (npm run estado). */
   reporte: Reporte;
 }
@@ -89,7 +88,7 @@ function DetalleLugar({ lugar, manganeso }: { lugar: Lugar; manganeso?: Estado }
   );
 }
 
-export default function MapaVivo({ muestras: guardadas, estaciones, lugares, comunas, eventos, reporte }: Props) {
+export default function MapaVivo({ muestras: guardadas, estaciones, lugares, comunas, reporte }: Props) {
   const [hoy, setHoy] = useState(() => diaEnChile(reporte.consultado));
   const [fechaElegida, setFecha] = useState<string | null>(null);
   const [corriendo, setCorriendo] = useState(false);
@@ -113,8 +112,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   const { enMapa, sinLugar } = useMemo(() => muestrasAl(samples, estaciones, parametro, fecha), [samples, estaciones, parametro, fecha]);
   // El mapa destaca este dato solo si se leyó hoy, y no al retroceder en la línea de tiempo.
   const manganeso = fecha === hoy && diaEnChile(reporte.consultado) === hoy ? reporte.estados.find((estado) => /^[\d,.]+ mg\/L.*San Enrique/.test(estado.valor)) : undefined;
-  const fechaHechos = eventos.reduce((ultima, { date }) => (date <= fecha && date > ultima ? date : ultima), "");
-  const hechos = eventos.filter((item) => item.date === fechaHechos);
 
   const lista = Array.isArray(pasadas) ? pasadas : [];
   const pasada = lista.find((p) => p.fecha === pasadaElegida) ?? lista.findLast((p) => p.nubes <= NUBES_MAX) ?? lista.at(-1) ?? null;
@@ -356,12 +353,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
             onChange={(event) => { setCorriendo(false); const nueva = sumarDias(INICIO, Number(event.target.value)); setFecha(nueva >= hoy ? null : nueva); }}
           />
         </div>
-        {hechos.length > 0 && (
-          <div className="mapa-hechos-dia">
-            <h2>{formatDateCL(fechaHechos)}</h2>
-            <ul>{hechos.map((item) => <li key={item.event}>{item.event}</li>)}</ul>
-          </div>
-        )}
       </section>
       <p className="mapa-recuento suave" role="status">
         {enMapa.length === 0 ? (sinLugar.length > 0 ? "Las muestras publicadas hasta esta fecha no tienen punto en el mapa. Están en la lista." : "No hay muestras publicadas hasta esta fecha.") : `${enMapa.length === 1 ? "1 punto" : `${enMapa.length} puntos`} con muestra. La más reciente es ${haceDias(Math.min(...enMapa.map((m) => m.dias)))}; las de más de una semana tienen el borde tenue.`}
