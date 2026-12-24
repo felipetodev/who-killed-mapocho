@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T07:14:59-03:00",
+    "last_updated": "2026-12-24T08:19:33-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -60,7 +60,10 @@
       "cnn_comision_hidricos_23": "https://www.cnnchile.com/pais/crisis-rio-mapocho-comision-de-recursos-hidricos-invita-ceo-global-anglo-american-duncan-wanblad-sesion-de-2027/",
       "lt_muni_santiago_sma_23": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-le-sube-la-presion-al-gobierno-y-pide-a-la-sma-que-cite-a-declarar-al-ceo-de-anglo-american/",
       "df_seguros_24": "https://www.df.cl/mercados/seguros/la-estructura-global-de-seguros-de-anglo-cuenta-con-dos-companias-propias",
-      "df_interrogatorio_24": "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la"
+      "df_interrogatorio_24": "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la",
+      "mega_celular_ceo_24": "https://www.meganoticias.cl/nacional/539399-ceo-anglo-american-enojo-fiscalia-requerimiento-celular-mega-investiga-24-12-2026.html",
+      "biobio_querella_particulares_23": "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces.shtml",
+      "interferencia_los_machos_24": "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -378,6 +381,38 @@
       "event": "La Unidad de Investigación de El Mostrador informó que, en su reporte de 2025 para el Estándar Global de Gestión de Relaves para la Industria Minera (GISTM), Anglo American clasificó cuatro de sus seis tranques en Chile (Las Tórtolas, El Torito, Tranque 4 y Pérez Caldera) con \"consecuencia de falla extrema\", es decir, que en caso de colapso era previsible considerar pérdida de vidas y otros impactos, aunque declaró 100% de conformidad con el estándar. Según la nota, Pérez Caldera acumula alrededor de 48 millones de toneladas de residuos y la empresa se había comprometido a trasladarlos a Las Tórtolas. Organizaciones como la Fundación Relaves y la Corporación Defensa de la Cuenca del Mapocho cuestionan la fiscalización voluntaria de los relaves y la falta de mediciones independientes.",
       "sources": [
         "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/24/un-monstruo-sobre-nuestras-cabezas-los-tranques-de-anglo-american-con-fallas-extremas/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "07:00",
+      "event": "El Reporte Mapocho oficial (gob.cl) informó que el manganeso en el agua del río en la bocatoma San Enrique fue de 0,828 mg/L a las 07:00 del 24-dic (dato SISS). \"Bajó levemente\", pero sigue sobre el límite de 0,6 mg/L; el reporte precisa que es agua del río, no de la llave. El resto del panel se mantiene: 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos; sin descarga visible al estero San Francisco según la empresa, con verificación de la SMA pendiente (dato del 23-dic, 06:00); 19 de 19 bocatomas de riego cerradas (DGA, 23-dic 10:00); faena clausurada por Sernageomin.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "07:49",
+      "event": "Mega Investiga informó que, tras declarar como imputado el miércoles 23-dic, el CEO global de Anglo American, Duncan Wanblad, entregó voluntariamente su teléfono celular a requerimiento del Ministerio Público, que busca determinar el flujo de comunicaciones internas de la compañía durante la emergencia. Según fuentes citadas por el medio, la diligencia sorprendió al ejecutivo y la casa matriz en Londres habría considerado humillante el trato recibido; tras ello, Wanblad adelantó su regreso a Londres, pese a que contemplaba una agenda más extensa en Chile. El medio también señaló que la casa matriz pidió al entonces presidente de ENAP, Cristián Muga, sumarse a la defensa del CEO la noche del martes 22-dic.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539399-ceo-anglo-american-enojo-fiscalia-requerimiento-celular-mega-investiga-24-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "El abogado Remberto Valdés, de un estudio jurídico de Concepción, presentó ante el Cuarto Juzgado de Garantía de Santiago la primera querella de particulares contra Anglo American por la crisis de Los Bronces, imputando contaminación grave del río Mapocho y entrega deliberada de antecedentes falsos a la SMA. Según BioBioChile, la querella figuraba solo a su nombre, pero se esperaba la incorporación de al menos 2 mil personas, entre ellas comerciantes de la Vega Monumental; el tribunal debe decidir si la admite a trámite. Diario Concepción informó el 24-dic que la acción busca penas de hasta diez años de presidio para los responsables.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces.shtml",
+        "https://www.canal9.cl/episodios/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "06:00",
+      "event": "Interferencia informó que el 6-jul-2026 Anglo American comunicó al SEA que no había implementado el reemplazo, aprobado en 2007, de la tubería de la quebrada Los Machos, que desvía agua limpia antes de que toque el botadero San Francisco. El 26-nov, un día después del primer derrame, la empresa encontró la tubería obstruida y el agua escurriendo hacia el botadero; no hay medidor de caudal en ese punto, por lo que no se sabe cuánta agua entró ni si llegó al río. La SMA incluyó la obstrucción en el cargo grave de la formulación de cargos del 17-dic, y el CDE la incluyó entre las omisiones señaladas en su demanda por daño ambiental.",
+      "sources": [
+        "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua"
       ]
     }
   ],
@@ -799,6 +834,11 @@
           "fact": "Según Mega Investiga, antecedentes de la SISS proyectan un déficit de entre 250 y 550 L/s en el sistema de agua potable del sector oriente en una jornada de alta demanda si sigue suspendida la captación desde el Mapocho; en uno de los escenarios, eventuales interrupciones podrían afectar a 16.170 clientes (cerca de 40 mil personas). Se descartaron interrupciones para Navidad y Año Nuevo.",
           "as_of": "2026-12-23",
           "source": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,828 mg/L (24-dic 07:00), bajó levemente desde 0,921 mg/L (23-dic 19:00), pero sigue sobre el límite de 0,6 mg/L. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-24T07:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
       "gaps": [
