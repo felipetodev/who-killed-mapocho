@@ -1,25 +1,31 @@
-import { useState } from "react";
-import {
-  Combobox, ComboboxClear, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxList, ComboboxTrigger,
-} from "@ui-sdk/react/combobox";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import type { Commune, Course, Station } from "../lib/river";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import type { Course, Ruta, Station } from "../lib/river";
 
-interface Props {
-  courses: Course[];
-  communes: Commune[];
-  stations: Station[];
-  origin: { name: string; x: number; y: number };
-  ratio: number;
+/** "Río Mapocho" → "río Mapocho"; "Estero / río San Francisco" → "río San Francisco". */
+const cauceEnFrase = (name: string) => name.replace(/^Estero \/ /, "").replace(/^R/, "r");
+
+
+function Desplegable({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
+  const [abierto, setAbierto] = useState(false);
+  const id = useId();
+  return (
+    <div className="desp" data-abierto={abierto ? "" : undefined}>
+      <button type="button" className="desp-boton" aria-expanded={abierto} aria-controls={id} onClick={() => setAbierto(!abierto)}>
+        <span>{titulo}</span>
+        <svg className="desp-flecha" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      <div id={id} className="desp-cuerpo" inert={!abierto}>
+        <div>{children}</div>
+      </div>
+    </div>
+  );
 }
 
-// La búsqueda distingue ñ de n: así "penaflor" también encuentra Peñaflor.
-const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-function StationList({ stations }: { stations: Station[] }) {
-  if (stations.length === 0) return <p className="mt-1 leading-snug">Ninguna estación de los datos corresponde a esta selección.</p>;
+function Estaciones({ stations }: { stations: Station[] }) {
+  if (stations.length === 0) return <p className="leading-snug">Ninguna estación de los datos corresponde a esta selección.</p>;
   return (
-    <ul className="mt-1 divide-y divide-rule">
+    <ul className="divide-y divide-rule">
       {stations.map((station) => (
         <li key={station.id} className="py-3">
           <p className="leading-snug">{station.name}</p>
@@ -30,150 +36,180 @@ function StationList({ stations }: { stations: Station[] }) {
   );
 }
 
-export default function RioExplorer({ courses, communes, stations, origin, ratio }: Props) {
-  const [course, setCourse] = useState(courses[0].id);
-  const [name, setName] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<Station | null>(null);
 
-  const commune = communes.find((item) => item.name === name);
-  const communeNames = commune?.name.split(" / ") ?? [];
-  const inCommune = stations.filter((station) => communeNames.includes(station.commune));
-  const inCourse = (id: string) => stations.filter((station) => String(station.course) === id);
-  const active = new Set((commune ? inCommune : inCourse(course)).map((station) => station.id));
+function Muestra({ sample }: { sample: Course["sample"] }) {
+  if (!sample) return <p className="leading-snug">Ninguna muestra de los datos nombra este cauce.</p>;
+  return (
+    <>
+      <p className="leading-snug">{sample.station}</p>
+      <p className="meta">{sample.when}</p>
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+        {sample.values.map(({ label, value }) => (
+          <div key={label} className="border-t border-rule py-2"><dt className="meta">{label}</dt><dd className="font-semibold">{value}</dd></div>
+        ))}
+      </dl>
+      <p className="mt-2 flex flex-wrap gap-x-5">
+        <a className="inline-flex min-h-11 items-center enlace" href={sample.pdf} rel="noreferrer">Informe {sample.report} (PDF)</a>
+        <a className="inline-flex min-h-11 items-center enlace" href="/laboratorio">Ver todas las muestras</a>
+      </p>
+    </>
+  );
+}
 
-  // El elegido se dibuja al final para quedar encima.
-  const drawn = courses.filter((item) => item.lines.length > 0).sort((a, b) => Number(a.id === course) - Number(b.id === course));
 
-  function chooseCourse(id: string | null) {
-    if (!id) return;
-    setCourse(id);
-    setName(null);
+// Se sigue el agua sobre el mapa, de la mina al mar, parada por parada.
+const DURACION = 300;
+const salida = (k: number) => 1 - (1 - k) ** 3;
+
+export default function RioExplorer({ ruta }: { ruta: Ruta }) {
+  const { pasos, puntos } = ruta;
+  // Posición del agua en el camino: 0 en la mina, 1 en el mar.
+  const [t, setT] = useState(0);
+  const [indice, setIndice] = useState(0);
+  const cuadro = useRef(0);
+  const desde = useRef(0);
+  desde.current = t;
+
+  useEffect(() => () => cancelAnimationFrame(cuadro.current), []);
+
+  function ir(i: number) {
+    if (i < 0 || i >= pasos.length) return;
+    cancelAnimationFrame(cuadro.current);
+    setIndice(i);
+    const a = desde.current, b = pasos[i].t;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || a === b) return setT(b);
+    const inicio = performance.now();
+    const paso = (ahora: number) => {
+      const k = Math.min(1, (ahora - inicio) / DURACION);
+      setT(a + (b - a) * salida(k));
+      if (k < 1) cuadro.current = requestAnimationFrame(paso);
+    };
+    cuadro.current = requestAnimationFrame(paso);
   }
 
+  // Al arrastrar, el agua sigue al dedo sin animación.
+  function arrastrar(valor: number) {
+    cancelAnimationFrame(cuadro.current);
+    setT(valor);
+    setIndice(Math.max(0, pasos.findLastIndex((paso) => paso.t <= valor + 0.002)));
+  }
+
+  const todo = useMemo(() => puntos.map(([x, y]) => `${x},${y}`).join(" "), [puntos]);
+  const frente = useMemo(() => {
+    const i = Math.max(1, puntos.findIndex((p) => p[2] >= t));
+    const [a, b] = [puntos[i - 1], puntos[i]];
+    const k = (t - a[2]) / (b[2] - a[2] || 1);
+    return { i, x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k };
+  }, [puntos, t]);
+  const avance = `${puntos.slice(0, frente.i).map(([x, y]) => `${x},${y}`).join(" ")} ${frente.x.toFixed(2)},${frente.y.toFixed(2)}`;
+
+  const paso = pasos[indice];
+  const enViaje = Math.abs(t - paso.t) > 0.002;
+  // En la mina no hay marcador: late la faena, que no está sobre el río.
+  const enOrigen = indice === 0 && t === 0;
+  const marcador = frente;
+  const tramo = ruta.tramos.find((item) => item.id === paso.cauce);
+  const comuna = paso.tipo === "comuna" ? ruta.comunas.find((c) => c.name === paso.id) : undefined;
+  // La mina descarga al primer cauce: su muestra es la que corresponde mostrar ahí.
+  const tramoActual = tramo ?? ruta.tramos[0];
+  const estaciones = comuna ? comuna.estaciones : paso.tipo === "cauce" ? tramoActual.estaciones : [];
+  const dondeEstaciones = comuna ? "en la comuna" : "en este cauce";
+
   return (
-    <Tabs value={commune ? null : course} onValueChange={chooseCourse} orientation="vertical" className="rio">
-      <div className="rio-search">
-        <Combobox
-          value={name}
-          onValueChange={setName}
-          itemToLabel={(value: string) => value}
-          autoHighlight
-          announcement={(change) =>
-            change.type !== "results" ? null : change.count === 0 ? "Sin resultados" : change.count === 1 ? "1 comuna" : `${change.count} comunas`
-          }
-        >
-          <ComboboxLabel className="block font-semibold">Buscar comuna</ComboboxLabel>
-          <div className="relative mt-2">
-            <ComboboxInput placeholder="Escribe o elige una comuna" className="comuna-input" />
-            <div className="absolute inset-y-0 right-0 flex">
-              <ComboboxClear aria-label="Borrar comuna" className="comuna-btn">
-                <svg className="h-4 w-4" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
-              </ComboboxClear>
-              <ComboboxTrigger aria-label="Ver todas las comunas" className="comuna-btn">
-                <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </ComboboxTrigger>
-            </div>
-          </div>
-          <ComboboxContent className="comuna-popup">
-            <ComboboxEmpty className="leading-snug [&:not(:empty)]:px-4 [&:not(:empty)]:py-3">Los datos no describen un impacto para esa comuna.</ComboboxEmpty>
-            <ComboboxList className="comuna-list">
-              {communes.map((item) => (
-                <ComboboxItem key={item.name} value={item.name} label={item.name} keywords={[plain(item.name)]} className="comuna-item">{item.name}</ComboboxItem>
-              ))}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
-      </div>
-
-      <div className="rio-map min-w-0">
-        {/* El mapa es un atajo para mouse y tacto: lo mismo se elige con teclado en la lista de cauces. */}
-        <div className="map" style={{ aspectRatio: ratio }} aria-hidden="true" onPointerLeave={() => setHovered(null)}>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            {drawn.map((item) => (
-              <g key={item.id} className="river" data-active={!commune && item.id === course ? "" : undefined} onClick={() => chooseCourse(item.id)}>
-                {item.lines.map((points) => (
-                  <g key={points.slice(0, 24)}>
-                    <polyline className="river-hit" points={points} />
-                    <polyline className="river-line" points={points} />
-                    <polyline className="river-flow" points={points} />
-                  </g>
-                ))}
-              </g>
-            ))}
-          </svg>
-          {drawn.map((item) => item.label && (
-            <span key={item.id} className="river-name" data-align={item.label.align} data-active={!commune && item.id === course ? "" : undefined} style={{ left: `${item.label.x}%`, top: `${item.label.y}%` }} onClick={() => chooseCourse(item.id)}>{item.name}</span>
-          ))}
-          {stations.map((station) => (
-            <i
-              key={station.id}
-              className="dot"
-              data-active={active.has(station.id) ? "" : undefined}
-              style={{ left: `${station.x}%`, top: `${station.y}%` }}
-              onPointerEnter={() => setHovered(station)}
-              onClick={() => { setHovered(station); if (station.course !== null) chooseCourse(String(station.course)); }}
-            />
-          ))}
-          <i className="dot dot-origin" style={{ left: `${origin.x}%`, top: `${origin.y}%` }} />
-          {hovered && (
-            <span className="map-tip" data-side={hovered.x > 50 ? "left" : "right"} style={{ left: `${hovered.x}%`, top: `${hovered.y}%` }}>{hovered.name}</span>
-          )}
-        </div>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 meta">
-          <li className="flex items-center gap-2"><i className="dot dot-origin dot-key" />{origin.name}</li>
-          <li className="flex items-center gap-2"><i className="dot dot-key" data-active="" />Estaciones DGA de {commune ? commune.name : courses.find((item) => item.id === course)?.name}</li>
-          <li className="flex items-center gap-2"><i className="dot dot-key" />Otras estaciones DGA</li>
-        </ul>
-      </div>
-
-      <TabsList aria-label="Cauces" className="rio-tabs">
-        {courses.map((item) => <TabsTab key={item.id} value={item.id} className="course">{item.name}</TabsTab>)}
-      </TabsList>
-
-      <div className="rio-panel min-w-0">
-        <div role="status" data-comuna-result="">
-          {commune && (
-            <>
-              <h3 className="titular titular-3">{commune.name}</h3>
-              <p className="mt-3">{commune.impact}</p>
-            </>
-          )}
-        </div>
-        {commune && (
-          <>
-            <h4 className="mt-5 font-semibold">Estaciones DGA</h4>
-            <StationList stations={inCommune} />
-          </>
+    <div className="rec">
+      <div className="rec-vista">
+      <div className="rec-mapa" style={{ aspectRatio: ruta.ratio }} aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          {ruta.contexto.map((linea) => <polyline key={linea.slice(0, 24)} className="rec-contexto" points={linea} />)}
+          <polyline className="rec-cauce" points={todo} />
+          {!enOrigen && <polyline className="rec-avance" points={avance} />}
+          {!enOrigen && <polyline className="rec-flujo" points={avance} />}
+        </svg>
+        <span className="rec-ref" style={{ right: "2.5%", top: "58%" }}>Cordillera<br />de los Andes</span>
+        <span className="rec-ref" style={{ left: "2%", top: "12%" }}>Océano<br />Pacífico</span>
+        <span className="rec-ref rec-ref-ciudad" style={{ left: `${ruta.santiago.x}%`, top: `${ruta.santiago.y + 7}%` }}>Santiago</span>
+        {ruta.estaciones.map((station) => (
+          <i key={station.id} className="rec-estacion" data-activa={String(station.course) === tramoActual.id ? "" : undefined} style={{ left: `${station.x}%`, top: `${station.y}%` }} />
+        ))}
+        {ruta.comunas.map((c) => (
+          <button
+            key={c.name} type="button" tabIndex={-1} className="rec-punto" data-pasado={c.t <= t + 0.002 ? "" : undefined}
+            style={{ left: `${c.x}%`, top: `${c.y}%` }} onClick={() => ir(pasos.findIndex((item) => item.id === c.name))}
+          />
+        ))}
+        <button type="button" tabIndex={-1} className="rec-origen" data-actual={enOrigen ? "" : undefined} style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }} onClick={() => ir(0)} />
+        <span className="rec-origen-nombre" style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }}>{ruta.origen.corto}</span>
+        {!enOrigen && <i className="rec-marcador" style={{ left: `${marcador.x}%`, top: `${marcador.y}%` }} />}
+        {indice > 0 && !enViaje && (
+          <span className="rec-etiqueta" data-lado={marcador.x > 55 ? "izquierda" : "derecha"} style={{ left: `${marcador.x}%`, top: `${marcador.y}%` }}>{paso.nombre}</span>
         )}
-        <div hidden={Boolean(commune)}>
-          {courses.map((item) => (
-            <TabsPanel key={item.id} value={item.id} keepMounted className="course-panel">
-              <h3 className="titular titular-3">{item.name}</h3>
-              <p className="mt-3">{item.role}</p>
-              <h4 className="mt-5 font-semibold">Última muestra DGA en los datos</h4>
-              {item.sample ? (
-                <>
-                  <p className="mt-1 leading-snug">{item.sample.station}</p>
-                  <p className="meta">{item.sample.when}</p>
-                  <dl className="mt-3 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
-                    {item.sample.values.map(({ label, value }) => (
-                      <div key={label} className="border-t border-rule py-2"><dt className="meta">{label}</dt><dd className="font-semibold">{value}</dd></div>
-                    ))}
-                  </dl>
-                  <p className="mt-2 flex flex-wrap gap-x-5">
-                    <a className="inline-flex min-h-11 items-center enlace" href={item.sample.pdf} rel="noreferrer">Informe {item.sample.report} (PDF)</a>
-                    <a className="inline-flex min-h-11 items-center enlace" href="/laboratorio">Ver todas las muestras</a>
-                  </p>
-                </>
-              ) : (
-                <p className="mt-1 leading-snug">Ninguna muestra de los datos nombra este cauce.</p>
-              )}
-              <h4 className="mt-4 font-semibold">Estaciones DGA</h4>
-              <StationList stations={inCourse(item.id)} />
-            </TabsPanel>
-          ))}
+      </div>
+
+      <div className="rec-pista">
+        <span className="meta">Mar</span>
+        <div className="rec-carril">
+          <div className="rec-marcas" aria-hidden="true">
+            {pasos.map((item) => <i key={item.id} data-tipo={item.tipo} data-pasado={item.t <= t + 0.002 ? "" : undefined} style={{ right: `${item.t * 100}%` }} />)}
+          </div>
+          {/* De derecha a izquierda, como el río en el mapa: la mina al este, el mar al oeste. */}
+          <input
+            type="range" dir="rtl" min={0} max={1000} step={1} value={Math.round(t * 1000)} className="rec-rango"
+            style={{ "--avance": `${t * 100}%` } as React.CSSProperties}
+            aria-label="Posición del agua entre la mina y el mar" aria-valuetext={paso.nombre}
+            onChange={(event) => arrastrar(Number(event.target.value) / 1000)}
+          />
+        </div>
+        <span className="meta">Mina</span>
+      </div>
+      <ul className="rec-leyenda meta" aria-hidden="true">
+        <li><i className="rec-punto rec-clave" />Comunas</li>
+        <li><i className="rec-estacion rec-clave" data-activa="" />Estaciones DGA del {cauceEnFrase(tramoActual.name)}</li>
+        <li><i className="rec-estacion rec-clave" />Otras estaciones DGA</li>
+      </ul>
+      </div>
+
+      <div className="rec-pie">
+        <div className="rec-ficha" role="status">
+          <p className="meta">
+            Parada {indice + 1} de {pasos.length}
+            {paso.tipo === "origen" && " · Donde empieza"}
+            {paso.tipo === "cauce" && " · Cauce"}
+            {paso.tipo === "comuna" && tramo && ` · Comuna, ${tramo.name}`}
+          </p>
+          <h3 className="titular titular-3 mt-1">{paso.nombre}</h3>
+          <p className="mt-2 max-w-xl">{paso.texto}</p>
+          {paso.tipo === "cauce" && tramo && ruta.canales && tramo.name.includes("Mapocho") && (
+            <p className="meta mt-2 max-w-xl">{ruta.canales.name}: {ruta.canales.role.toLowerCase()}.</p>
+          )}
+          <h4 className="mt-5 font-semibold">Última muestra DGA en el {cauceEnFrase(tramoActual.name)}</h4>
+          <div className="mt-1"><Muestra sample={tramoActual.sample} /></div>
+          {estaciones.length > 0 && (
+            <Desplegable key={paso.id} titulo={estaciones.length === 1 ? `1 estación DGA ${dondeEstaciones}` : `${estaciones.length} estaciones DGA ${dondeEstaciones}`}>
+              <Estaciones stations={estaciones} />
+            </Desplegable>
+          )}
+        </div>
+
+        <div className="rec-mandos">
+          <div className="flex gap-2">
+            <button type="button" className="boton rec-seguir" disabled={indice === pasos.length - 1} onClick={() => ir(indice + 1)}>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              {indice === 0 ? "Seguir el agua" : "Río abajo"}
+            </button>
+            <button type="button" className="boton rec-volver" disabled={indice === 0} onClick={() => ir(indice - 1)}>
+              Río arriba
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+          <label className="campo mt-5">
+            Ir directo a una comuna
+            <select value={comuna?.name ?? ""} onChange={(event) => ir(pasos.findIndex((item) => item.id === event.target.value))}>
+              <option value="" disabled>Elige una comuna</option>
+              {ruta.comunas.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
+            </select>
+          </label>
         </div>
       </div>
-    </Tabs>
+    </div>
   );
 }

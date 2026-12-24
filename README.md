@@ -8,7 +8,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
 ## Páginas
 
-- `/`: estado y trazado del río, "Estado del día" (copia de `src/data/estado_dia.json`, con su hora), agua de la llave, recomendaciones, descargas y otros temas, con texto literal de los datos; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
+- `/`: estado y trazado del río, "Estado del día" (copia de `src/data/estado_dia.json`, con su hora), agua de la llave, recomendaciones, descargas y otros temas, con texto literal de los datos; más abajo, el río y las comunas: un recorrido del agua de la mina al mar, parada por parada, con cauces, comunas, estaciones y última muestra. Es un componente de React y se carga al llegar a él; el orden de las comunas río abajo usa puntos aproximados definidos en `src/lib/river.ts`, no en los datos.
 - `/mapa`: mapa satelital de la contaminación, con muestras, lugares y comunas afectadas, línea de tiempo y estado del día en vivo.
 - `/impacto`: agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados; comunas, cauces y declaraciones administrativas.
 - `/prensa`, `/prensa/oficial`, `/prensa/extranjera` y `/prensa/calle`: notas y publicaciones de X e Instagram, de la más reciente a la más antigua. Todo sale de `src/data/press_feed.json`.
