@@ -994,6 +994,66 @@
       "text": "Anglo American announced it will keep its Los Bronces copper mine in Chile shut for 15 business days from Dec. 24 while crews repair the cathode plant’s water management system and await sign-off from Chilean authorities.",
       "summary": "MINING.COM reporta la extensión de la paralización de Los Bronces por 15 días hábiles desde el 24-dic.",
       "published_at": "2026-12-24T05:37:00-03:00"
+    },
+    {
+      "id": "diariouno-clausura-los-bronces-2026-12-24",
+      "url": "https://www.diariouno.com.ar/mineria/chile-ordeno-la-clausura-la-mina-los-bronces-la-contaminacion-del-rio-mapocho-n1629293",
+      "section": "extranjera",
+      "source": "Diario Uno (Argentina)",
+      "country": "Argentina",
+      "category": "Prensa extranjera",
+      "title": "Chile ordenó la clausura de la mina Los Bronces tras la contaminación del río Mapocho",
+      "text": "Cobertura del medio argentino Diario Uno sobre la clausura temporal de la función productiva de Los Bronces dispuesta por autoridades chilenas por incumplimientos de seguridad de Anglo American, destacando las multas, la querella criminal y la imputación al CEO global.",
+      "summary": "Diario Uno (Argentina) cubre la clausura de Los Bronces, las sanciones y la causa penal contra ejecutivos de Anglo American.",
+      "published_at": "2026-12-24T15:04:00-03:00"
+    },
+    {
+      "id": "adn-el-monte-agricultores-2026-12-24",
+      "url": "https://x.com/adnradiochile/status/2136159973147287919",
+      "section": "oficial",
+      "source": "ADN Radio",
+      "country": "Chile",
+      "category": "Impacto agrícola y municipal",
+      "title": "Más de 200 agricultores y 600 hectáreas afectadas en El Monte: alcaldesa advierte pérdidas sobre $4.000 millones",
+      "text": "En conversación con ADN Hoy, la alcaldesa de El Monte, Zandra Maulén, detalló que el cierre de bocatomas del río Mapocho impacta a más de 200 agricultores y 600 hectáreas en la comuna, con pérdidas económicas estimadas en más de $4.000 millones.",
+      "summary": "Alcaldesa de El Monte reporta >200 agricultores, 600 hectáreas afectadas y pérdidas superiores a $4.000 millones por el cierre de bocatomas.",
+      "published_at": "2026-12-24T15:00:00-03:00"
+    },
+    {
+      "id": "cooperativa-lo-barnechea-emergencia-hidrica-2026-12-24",
+      "url": "https://cooperativa.cl/noticias/pais/servicios-basicos/agua/alcalde-de-lo-barnechea-pidio-declarar-emergencia-hidrica-por-crisis-del/2026-12-24/132107.html",
+      "section": "oficial",
+      "source": "Cooperativa",
+      "country": "Chile",
+      "category": "Gobiernos locales y acciones legales",
+      "title": "Alcalde de Lo Barnechea pidió declarar emergencia hídrica por crisis del río Mapocho",
+      "text": "El alcalde de Lo Barnechea, Felipe Alessandri, solicitó declarar emergencia hídrica para permitir el uso de pozos no inscritos ante las dificultades de riego en cerca de 32 mil hectáreas, y confirmó que el municipio se sumó como tercero interesado a la acción legal del CDE contra Anglo American.",
+      "summary": "Felipe Alessandri pide declarar emergencia hídrica y confirma que Lo Barnechea se sumó como tercero interesado en la acción del CDE.",
+      "published_at": "2026-12-24T13:54:00-03:00"
+    },
+    {
+      "id": "latercera-cierre-parque-los-reyes-2026-12-24",
+      "url": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Medidas preventivas y sanitarias",
+      "title": "Municipalidad de Santiago anuncia cierre preventivo del Parque Los Reyes por contaminación del río Mapocho",
+      "text": "La Municipalidad de Santiago dispuso el cierre preventivo sin fecha de reapertura del Parque Los Reyes, colindante con el río Mapocho por avenida Presidente Balmaceda, llamando a evitar permanecer en el lugar, hacer deporte y pasear mascotas por la alta concentración de metales y contaminantes en el río.",
+      "summary": "Santiago cierra preventivamente el Parque Los Reyes de forma indefinida por los niveles de metales y contaminantes en el río Mapocho.",
+      "published_at": "2026-12-24T13:52:58-03:00"
+    },
+    {
+      "id": "riotimes-chile-lettuce-mapocho-2026-12-24",
+      "url": "https://www.riotimesonline.com/chile-mapocho-lettuce-copper-health-ministry-request/",
+      "section": "extranjera",
+      "source": "The Rio Times",
+      "country": "Brasil / Internacional",
+      "category": "Prensa extranjera",
+      "title": "Chile Asks Farmers Not to Sell Some Lettuce",
+      "text": "Cobertura internacional de The Rio Times sobre el llamado de la ministra de Salud de Chile, May Chomali, a no comercializar lechugas regadas por surcos con agua del río Mapocho tras detectarse una muestra con cobre elevado vinculada al derrame de Los Bronces.",
+      "summary": "The Rio Times reporta la alerta sanitaria en Chile sobre lechugas regadas por surcos con aguas del Mapocho tras hallazgo de cobre.",
+      "published_at": "2026-12-24T06:55:00-03:00"
     }
   ]
 }
