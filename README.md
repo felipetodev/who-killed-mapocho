@@ -9,6 +9,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 ## Páginas
 
 - `/`: estado, agua de la llave, recomendaciones, descargas y otros temas, con texto literal del JSON; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
+- `/mapa`: mapa satelital de la contaminación, con muestras, lugares y comunas afectadas, línea de tiempo y estado del día en vivo.
 - `/impacto`: agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados; comunas, cauces y declaraciones administrativas.
 - `/prensa`, `/prensa/oficial`, `/prensa/extranjera` y `/prensa/calle`: notas y publicaciones de X e Instagram, de la más reciente a la más antigua. Todo sale de `src/data/press_feed.json`.
 - `/laboratorio`: muestras del Laboratorio Ambiental de la DGA, con filtros y resumen de pH y metales.
@@ -17,7 +18,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 - [`/api/emergency_data.json`](/api/emergency_data.json): API estática.
 - [`/data/index.json`](/data/index.json) y [`/data/YYYY-MM-DD.json`](/data/2026-12-23.json): histórico diario de `emergency_data.json`.
 
-Cada página es HTML estático e independiente. El contenido se puede leer sin JavaScript.
+Cada página es HTML estático e independiente; solo `/api/en-vivo.json` se ejecuta en el servidor (Vercel). El contenido se puede leer sin JavaScript.
 
 ## Requisitos
 
@@ -37,10 +38,9 @@ Para revisar tipos y generar el sitio estático:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-`npm run build` ejecuta `astro check` y luego `astro build`. El resultado queda en `dist/`.
+`npm run build` ejecuta `astro check` y luego `astro build`. El resultado queda en `.vercel/output/`. El adaptador de Vercel no admite `astro preview`: para ver la versión de producción se usa el preview que Vercel crea en cada PR.
 
 ## Cómo actualizar los datos
 
@@ -67,6 +67,22 @@ npm run preview
 - `published_at` solo hace falta en las notas: en X e Instagram la hora se obtiene del id.
 
 Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora: al 23 de diciembre de 2026 X respondía 403 a la API que usa. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
+
+### Mapa de la contaminación (`/mapa`)
+
+| Capa | Fuente | Frecuencia |
+| --- | --- | --- |
+| Estado del día | `gob.cl/reportemapocho` (se lee el HTML) | Copia manual, con su hora (`npm run estado`) |
+| Muestras de agua | JSON del laboratorio de la DGA | Se consulta cada 5 minutos; los informes salen días después |
+| Satélite por fecha | Sentinel-2, vía Planetary Computer | Una pasada cada 2 a 5 días |
+| Nubes ahora | GOES-19, vía NASA GIBS | Cada 10 minutos |
+| Detalle | Esri World Imagery | Imagen de referencia, sin fecha |
+
+- `npm run estado` copia el "Estado del día" del Reporte Mapocho en `src/data/estado_dia.json`. Hay que correrlo desde un computador y subir el cambio: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación). Si la lectura falla, no toca el archivo.
+- `/api/en-vivo.json` lee el laboratorio de la DGA. Si falla o cambia de formato, devuelve `null`, deja el motivo en `error` y el mapa usa las muestras de `emergency_data.json`. La función corre en São Paulo (`vercel.json`).
+- `src/lib/mapa.ts` tiene los límites de riego (NCh1333), los lugares y la ubicación de cada muestra. Una muestra solo va al mapa si su código o su nombre calzan con un lugar conocido; el resto se lista sin punto.
+- Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts`.
+- `src/data/map_geometry.json` se regenera con `node scripts/geometria-mapa.mjs`.
 
 ### Mapa del río
 
@@ -99,6 +115,8 @@ curl -sS "http://localhost:4321/api/emergency_data.json"
 ```
 
 En producción, reemplaza el origen por la URL pública del sitio. La respuesta es `application/json` e incluye cabecera `Access-Control-Allow-Origin: *` para consumo desde otros orígenes.
+
+`GET /api/en-vivo.json` entrega las muestras de la DGA desde el 25 de noviembre de 2026, leídas del laboratorio.
 
 La fuente estructurada original de laboratorio DGA es:
 
