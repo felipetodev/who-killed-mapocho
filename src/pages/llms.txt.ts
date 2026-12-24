@@ -34,6 +34,7 @@ ${[
     enlace("Fuentes y API", "/fuentes", "catálogo de fuentes y estaciones DGA."),
     enlace("Prensa oficial", "/prensa", "organismos públicos y prensa chilena."),
     enlace("Prensa extranjera", "/prensa/extranjera", "lo que publican medios de otros países."),
+    enlace("La Calle", "/prensa/calle", "lo que graban y publican las personas. Este sitio no verifica su contenido."),
   ].join("\n")}
 
 ## Datos
@@ -43,10 +44,6 @@ ${[
     enlace("Muestras de la DGA en vivo", "/api/en-vivo.json", "muestras leídas del laboratorio de la DGA. Si la lectura falla, `laboratorio` es `null` y `error` trae el motivo."),
     enlace("Histórico diario", "/data/index.json", "índice de las copias diarias del dataset."),
   ].join("\n")}
-
-## Optional
-
-${enlace("La Calle", "/prensa/calle", "lo que graban y publican las personas. Este sitio no verifica su contenido.")}
 `;
 
   return new Response(texto, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
