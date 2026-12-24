@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T06:13:38-03:00",
+    "last_updated": "2026-12-24T07:14:59-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -54,7 +54,13 @@
       "x_biobio_sma_23": "https://x.com/biobio/status/2135933156012474754",
       "biobio_investiga_24": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml",
       "mega_racionamiento_23": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html",
-      "24horas_colegio_medico_24": "https://www.24horas.cl/actualidad/nacional/colegio-medico-recomienda-consumir-verduras-congeladas-contaminacion-mapocho"
+      "24horas_colegio_medico_24": "https://www.24horas.cl/actualidad/nacional/colegio-medico-recomienda-consumir-verduras-congeladas-contaminacion-mapocho",
+      "elmostrador_tranques_24": "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/24/un-monstruo-sobre-nuestras-cabezas-los-tranques-de-anglo-american-con-fallas-extremas/",
+      "biobio_toledo_23": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/con-apoyo-oficialista-camara-pide-a-kast-la-renuncia-de-la-ministra-toledo-por-crisis-ambiental.shtml",
+      "cnn_comision_hidricos_23": "https://www.cnnchile.com/pais/crisis-rio-mapocho-comision-de-recursos-hidricos-invita-ceo-global-anglo-american-duncan-wanblad-sesion-de-2027/",
+      "lt_muni_santiago_sma_23": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-le-sube-la-presion-al-gobierno-y-pide-a-la-sma-que-cite-a-declarar-al-ceo-de-anglo-american/",
+      "df_seguros_24": "https://www.df.cl/mercados/seguros/la-estructura-global-de-seguros-de-anglo-cuenta-con-dos-companias-propias",
+      "df_interrogatorio_24": "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -330,6 +336,48 @@
       "event": "Bío Bío Investiga informó, con antecedentes que Anglo American entregó a la SMA el 22-dic, que la empresa reconoció que las cifras de descarga al estero San Francisco \"no corresponden a mediciones directas\": estima el caudal por balance (lo que entra a la planta de tratamiento menos lo enviado a un embalse y a un tranque). El medidor de ingreso a la planta no entregó datos entre el 28-nov y el 4-dic y la empresa interpoló esos días; sus registros posteriores se consideran \"referenciales\" por inconsistencias instrumentales. La empresa admite diferencias de hasta 25% y que algunos días no permiten establecer con certeza la existencia ni la magnitud de eventuales descargas. Para la descarga de solución ácida del 19-dic se mantuvo constante el caudal del día anterior. Según sus reportes, entre el 27-nov y el 21-dic llegaron al estero unos 340 mil m3 de solución con metales, de ellos unos 71 mil m3 de solución ácida sin tratar, y desde el 30-nov se registran al menos once episodios de llegada de aguas contaminadas al estero o sus afluentes. La empresa rectificó lo informado el 20-dic: de los 475 L/s informados como solución ácida sin tratar, 416 L/s eran de ese tipo y 58 L/s solución tratada; ese día se habrían descargado 35.968 m3 de solución ácida sin tratar, que comenzó a las 00:15 del 19-dic y se detuvo a las 23:51 del 20-dic. Una muestra de solución ácida tomada el 22-dic a la entrada de la planta registró pH 3,3 y 1.337 mg/L de cobre. El 22-dic, siete de las 18 bombas del sistema de solución ácida estaban fuera de servicio, y una de ellas no volvería del taller antes del 15-ene-2027. Una piscina de solución ácida seguía al 97% de su capacidad. Según fuentes citadas, la Fiscalía pidió al CEO Duncan Wanblad entregar su celular, a lo que accedió voluntariamente.",
       "sources": [
         "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "La Cámara de Diputadas y Diputados aprobó, con 67 votos a favor y con el respaldo de cuatro parlamentarios oficialistas (Jorge Guzmán de Evópoli, Sara Concha y Francesca Muñoz del Partido Cristiano, y Natalia Romero independiente-UDI), un proyecto de resolución presentado por la bancada del PS que solicita al Presidente Kast la renuncia de la ministra de Medio Ambiente, Francisca Toledo, por su responsabilidad política y administrativa en la gestión de la crisis de Los Bronces. La solicitud es política y no implica la destitución de la ministra. El texto también exige el cese de los vertimientos, la reparación integral del daño en las cuencas del Mapocho y el Maipo y en la zona costera cercana a la desembocadura en Llolleo, indemnizaciones para agricultores, APR y consumidores afectados, reforzar la fiscalización de aguas y suelos y un seguro obligatorio por riesgos ambientales para mineras sujetas al royalty.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/con-apoyo-oficialista-camara-pide-a-kast-la-renuncia-de-la-ministra-toledo-por-crisis-ambiental.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "La Municipalidad de Santiago (alcalde Mario Desbordes), parte interesada en el procedimiento sancionatorio D-310-2026 tras su denuncia del 16-dic, ingresó en la mañana del miércoles 23-dic un escrito ante la SMA pidiendo a la fiscal instructora Macarena Meléndez que cite a declarar al CEO de Anglo American, Duncan Wanblad. El municipio calificó la citación como urgente porque el ejecutivo está excepcionalmente en el país.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-le-sube-la-presion-al-gobierno-y-pide-a-la-sma-que-cite-a-declarar-al-ceo-de-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Según CNN Chile, la Comisión de Recursos Hídricos y Desertificación de la Cámara, presidida por el diputado Daniel Bustos (REP), invitó al CEO global de Anglo American, Duncan Wanblad, o a un representante con facultades para comprometer medidas y plazos, a su primera sesión de 2027, el 6 de enero. La comisión buscará que la empresa explique cómo reparará el daño (cuenca, canales de riego y suelos agrícolas), con plazos, financiamiento y protocolos para evitar que se repita. También convocará a la Junta de Vigilancia de la Primera Sección del Río Mapocho y citará al ministro de Obras Públicas, Louis de Grange, o a quien designe.",
+      "sources": [
+        "https://www.cnnchile.com/pais/crisis-rio-mapocho-comision-de-recursos-hidricos-invita-ceo-global-anglo-american-duncan-wanblad-sesion-de-2027/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Diario Financiero informó que el interrogatorio de Duncan Wanblad ante la Fiscalía Metropolitana Oriente se extendió por más de cuatro horas, con traductora. Según fuentes cercanas a la fiscalía citadas por DF, por ahora no se contemplaría formalizar al ejecutivo, porque la hipótesis es que él no habría tomado directamente las decisiones que generaron la emergencia; la investigación, liderada por la fiscal Lorena Parra, busca identificar a los ejecutivos que tomaron las decisiones durante la emergencia desde las primeras descargas del 25-nov.",
+      "sources": [
+        "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "Diario Financiero informó que Anglo American contaría con un programa mundial de seguros contratado en el extranjero con coberturas de responsabilidad civil ambiental, en el que Marsh sería el corredor y McLarens el liquidador global, y que el grupo tiene dos aseguradoras cautivas: Coromin Insurance DAC (Irlanda) y Coromin Insurance Limited (Bermudas). Anglo American dijo a DF que por ahora sus esfuerzos están en la contingencia y que aún no tiene nada que comunicar respecto de los seguros comprometidos.",
+      "sources": [
+        "https://www.df.cl/mercados/seguros/la-estructura-global-de-seguros-de-anglo-cuenta-con-dos-companias-propias"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "La Unidad de Investigación de El Mostrador informó que, en su reporte de 2025 para el Estándar Global de Gestión de Relaves para la Industria Minera (GISTM), Anglo American clasificó cuatro de sus seis tranques en Chile (Las Tórtolas, El Torito, Tranque 4 y Pérez Caldera) con \"consecuencia de falla extrema\", es decir, que en caso de colapso era previsible considerar pérdida de vidas y otros impactos, aunque declaró 100% de conformidad con el estándar. Según la nota, Pérez Caldera acumula alrededor de 48 millones de toneladas de residuos y la empresa se había comprometido a trasladarlos a Las Tórtolas. Organizaciones como la Fundación Relaves y la Corporación Defensa de la Cuenca del Mapocho cuestionan la fiscalización voluntaria de los relaves y la falta de mediciones independientes.",
+      "sources": [
+        "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/24/un-monstruo-sobre-nuestras-cabezas-los-tranques-de-anglo-american-con-fallas-extremas/"
       ]
     }
   ],

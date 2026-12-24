@@ -412,6 +412,75 @@
       "title": "Health Alert in Santiago: From Water Privatisation to Disaster",
       "text": "Columna de Taroa Zúñiga Silva sobre la contaminación del Mapocho por los derrames de Los Bronces, la alerta sanitaria y el modelo de privatización del agua en Chile.",
       "published_at": "2026-12-24T00:00:00-03:00"
+    },
+    {
+      "id": "elmostrador-tranques-fallas-extremas-2026-12-24",
+      "url": "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/24/un-monstruo-sobre-nuestras-cabezas-los-tranques-de-anglo-american-con-fallas-extremas/",
+      "section": "oficial",
+      "source": "El Mostrador (Unidad de Investigación)",
+      "country": "Chile",
+      "category": "Relaves y fiscalización",
+      "title": "Un monstruo sobre nuestras cabezas: los tranques de Anglo American con “fallas extremas”",
+      "text": "Anglo American, en su reporte de gestión de relaves de 2025, reconoció cuatro depósitos como de consecuencia extrema, es decir, que en caso de colapso era previsible considerar “pérdida de vidas”. Organizaciones cuestionan la fiscalización voluntaria y la falta de mediciones independientes.",
+      "summary": "Según El Mostrador, el reporte GISTM 2025 de Anglo American clasificó Las Tórtolas, El Torito, Tranque 4 y Pérez Caldera con consecuencia de falla extrema, aunque declaró 100% de conformidad. La nota recoge críticas de Fundación Relaves y de la Corporación Defensa de la Cuenca del Mapocho a la autofiscalización de relaves.",
+      "published_at": "2026-12-24T00:00:00-03:00",
+      "x_post_url": "https://x.com/elmostrador/status/2136034949211869621"
+    },
+    {
+      "id": "biobio-camara-renuncia-toledo-2026-12-23",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/con-apoyo-oficialista-camara-pide-a-kast-la-renuncia-de-la-ministra-toledo-por-crisis-ambiental.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Política",
+      "title": "Con apoyo oficialista: Cámara pide a Kast la renuncia de la ministra Toledo por crisis ambiental",
+      "text": "La Cámara de Diputadas y Diputados aprobó, con 67 votos a favor, un proyecto de resolución que pide la renuncia de la ministra de Medio Ambiente, Francisca Toledo, por la respuesta del Gobierno a los derrames de la mina Los Bronces. La solicitud es política y no implica la destitución de la ministra.",
+      "published_at": "2026-12-23T00:00:00-03:00"
+    },
+    {
+      "id": "cnn-comision-hidricos-invita-wanblad-2026-12-23",
+      "url": "https://www.cnnchile.com/pais/crisis-rio-mapocho-comision-de-recursos-hidricos-invita-ceo-global-anglo-american-duncan-wanblad-sesion-de-2027/",
+      "section": "oficial",
+      "source": "CNN Chile",
+      "country": "Chile",
+      "category": "Congreso",
+      "title": "Por crisis en el Mapocho: Comisión de la Cámara cita al CEO global de Anglo American, Duncan Wanblad, para su primera sesión de 2027",
+      "text": "La Comisión de Recursos Hídricos y Desertificación de la Cámara abordará la emergencia del Mapocho en su primera sesión de 2027, el 6 de enero, y espera contar con la presencia del CEO global de Anglo American, Duncan Wanblad, o un delegado con facultades para comprometer medidas y plazos.",
+      "published_at": "2026-12-23T00:00:00-03:00"
+    },
+    {
+      "id": "latercera-muni-santiago-sma-cite-ceo-2026-12-23",
+      "url": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-le-sube-la-presion-al-gobierno-y-pide-a-la-sma-que-cite-a-declarar-al-ceo-de-anglo-american/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Fiscalización y tribunales",
+      "title": "Municipalidad de Santiago le sube la presión al gobierno y pide a la SMA que cite a declarar al CEO de Anglo American",
+      "text": "La Municipalidad de Santiago ingresó un escrito ante la SMA pidiendo que se cite a declarar a Duncan Wanblad, CEO de Anglo American, y planteó que la citación es urgente porque el ejecutivo se encuentra excepcionalmente en el país.",
+      "published_at": "2026-12-23T00:00:00-03:00"
+    },
+    {
+      "id": "df-seguros-anglo-2026-12-24",
+      "url": "https://www.df.cl/mercados/seguros/la-estructura-global-de-seguros-de-anglo-cuenta-con-dos-companias-propias",
+      "section": "oficial",
+      "source": "Diario Financiero",
+      "country": "Chile",
+      "category": "Economía y seguros",
+      "title": "La estructura global de seguros de Anglo: cuenta con dos compañías propias y McLarens sería su liquidador global",
+      "text": "La minera posee dos compañías de seguros: Coromin Insurance DAC, de Irlanda, y Coromin Insurance Limited, de Bermudas. Ambas ya han cubierto riesgos en Chile.",
+      "summary": "DF describe el programa mundial de seguros de Anglo American, que contemplaría responsabilidad civil ambiental (Marsh como corredor y McLarens como liquidador global), y sus cautivas Coromin. Anglo dijo que aún no tiene nada que comunicar sobre los seguros comprometidos.",
+      "published_at": "2026-12-24T04:00:00-03:00"
+    },
+    {
+      "id": "df-interrogatorio-wanblad-2026-12-24",
+      "url": "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la",
+      "section": "oficial",
+      "source": "Diario Financiero",
+      "country": "Chile",
+      "category": "Investigación penal",
+      "title": "Las claves del interrogatorio a Duncan Wanblad de Anglo American y los próximos pasos de la Fiscalía por crisis ambiental en Los Bronces",
+      "text": "El Ministerio Público no contemplaría formalizar al ejecutivo y busca reconstruir la cadena de mando de la minera durante la emergencia.",
+      "published_at": "2026-12-24T04:00:00-03:00"
     }
   ]
 }
