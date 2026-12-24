@@ -50,7 +50,7 @@ function read(item: RawFeedItem): FeedItem {
       ...item,
       section,
       kind: "x",
-      id: item.id ?? x[2],
+      id: x[2],
       handle: x[1],
       published_at: item.published_at ?? xDate(x[2]),
     };
@@ -61,7 +61,7 @@ function read(item: RawFeedItem): FeedItem {
       ...item,
       section,
       kind: "instagram",
-      id: item.id ?? instagram[1],
+      id: instagram[1],
       published_at: item.published_at ?? instagramDate(instagram[1]),
     };
   }
