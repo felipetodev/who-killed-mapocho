@@ -5,7 +5,7 @@ import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://who-killed-mapocho.vercel.app",
+  site: "https://mapocho-status.vercel.app",
   trailingSlash: "never",
   // Todo el sitio es estático, salvo /api/en-vivo.json.
   adapter: vercel(),
