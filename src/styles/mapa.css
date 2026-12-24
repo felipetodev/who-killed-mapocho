@@ -1,0 +1,81 @@
+/* Estilos de MapaVivo.tsx. */
+.mapa-vivo { display: flex; flex-direction: column; gap: 1rem; }
+.mapa-vivo .suave { color: var(--color-ink-soft); font-size: 0.9375rem; }
+.mapa-vivo a { text-decoration: underline; text-underline-offset: 3px; }
+.mapa-vivo h3 { margin-top: 1.25rem; font-weight: 700; }
+.nivel { display: inline-block; flex: none; width: 0.875rem; height: 0.875rem; border-radius: 999px; box-shadow: 0 0 0 1px rgba(27, 26, 22, 0.45); }
+
+.mapa-frescura { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.9375rem; color: var(--color-ink-soft); }
+.mapa-frescura[data-vivo]::before { content: ""; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 999px; background: var(--color-ok); }
+.mapa-estado { margin-bottom: 1.5rem; }
+.mapa-estado dl { margin-top: 0.625rem; }
+.mapa-estado dl > div { padding: 0.5rem 0; border-top: 1px solid var(--color-rule); }
+.mapa-estado dt { font-weight: 700; }
+
+.mapa-controles { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1.5rem; }
+.mapa-vivo legend, .mapa-campo { font-size: 0.9375rem; font-weight: 700; }
+.mapa-campo select { display: block; min-height: 2.75rem; margin-top: 0.25rem; font-weight: 400; }
+.mapa-modos label { display: inline-flex; margin-top: 0.25rem; cursor: pointer; }
+.mapa-modos input { position: absolute; opacity: 0; }
+.mapa-modos span { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; background: #fff; border: 1px solid var(--color-rule); margin-left: -1px; }
+.mapa-modos input:checked + span { background: var(--color-river); border-color: var(--color-river); color: #fff; }
+.mapa-modos input:focus-visible + span { outline: 2px solid var(--color-river); outline-offset: 2px; }
+.mapa-capas label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-right: 1.125rem; cursor: pointer; }
+.mapa-capas input { width: 1.125rem; height: 1.125rem; accent-color: var(--color-river); }
+
+.mapa-cuerpo { display: grid; border: 1px solid var(--color-ink); background: var(--color-card); }
+.mapa-marco { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.mapa-lienzo { flex: none; height: 62svh; background: #20251f; font: inherit; }
+.mapa-aviso { position: absolute; inset: 0 0 auto; height: 62svh; display: grid; place-items: center; padding: 2rem; text-align: center; color: #fff; }
+.mapa-pie {
+  position: absolute; top: 0.625rem; left: 0.625rem; max-width: min(26rem, calc(100% - 4.5rem)); padding: 0.375rem 0.625rem;
+  font-size: 0.9375rem; line-height: 1.35; background: var(--color-ink); color: #fff; pointer-events: none;
+}
+.mapa-leyenda { padding: 0.625rem 1rem; font-size: 0.9375rem; }
+.mapa-leyenda .mapa-capas { margin-top: 0.375rem; }
+.mapa-leyenda legend { float: left; margin-right: 1rem; line-height: 2.75rem; }
+.mapa-leyenda p { font-weight: 700; }
+.mapa-leyenda ul { display: flex; flex-wrap: wrap; gap: 0.125rem 1rem; margin-top: 0.25rem; }
+.mapa-leyenda li { display: flex; align-items: center; gap: 0.5rem; }
+.linea { flex: none; width: 1.25rem; height: 4px; background: #9fd3e0; box-shadow: 0 0 0 1px rgba(27, 26, 22, 0.45); }
+.linea[data-recibe] { background: #ffd23f; }
+.linea[data-canal] { background: repeating-linear-gradient(90deg, #ffd23f 0 5px, var(--color-ink) 5px 8px); }
+
+.mapa-panel { padding: 1rem; line-height: 1.45; border-top: 1px solid var(--color-ink); }
+.mapa-panel-tipo { font-size: 0.9375rem; color: var(--color-ink-soft); }
+.mapa-panel-titulo { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.625rem; text-wrap: balance; }
+.mapa-volver { min-height: 2.75rem; margin-bottom: 0.25rem; font-weight: 700; color: var(--color-river); cursor: pointer; }
+.mapa-lectura { display: flex; align-items: center; gap: 0.625rem; font-size: 1.5rem; }
+.mapa-lectura .nivel { width: 1.25rem; height: 1.25rem; }
+.mapa-historial li { display: grid; grid-template-columns: 7rem 1.5rem 1fr; align-items: center; padding: 0.25rem 0; border-bottom: 1px solid var(--color-rule); }
+.mapa-valores { margin: 0.25rem 0 0.75rem; }
+.mapa-valores div { display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px solid var(--color-rule); }
+.mapa-valores dd { display: flex; align-items: center; gap: 0.5rem; }
+.mapa-destacado { padding: 0.75rem; margin-bottom: 0.75rem; background: var(--color-paper-2); }
+.mapa-hechos li { padding: 0.625rem 0; border-top: 1px solid var(--color-rule); }
+.mapa-lugares { border-top: 1px solid var(--color-rule); }
+.mapa-lugares button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 2.75rem; text-align: left; border-bottom: 1px solid var(--color-rule); cursor: pointer; }
+.mapa-lugares button > span:first-child { font-weight: 600; }
+.mapa-lugares .suave { flex: none; }
+.mapa-sin-lugar li { display: grid; grid-template-columns: 1.5rem 1fr auto; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid var(--color-rule); }
+.mapa-sin-lugar .suave { display: block; }
+.mapa-sin-lugar a { white-space: nowrap; }
+
+.mapa-tiempo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1rem; align-items: center; }
+.mapa-tiempo button { min-width: 7.5rem; min-height: 2.75rem; padding: 0 1rem; font-weight: 700; background: var(--color-ink); color: #fff; cursor: pointer; }
+.mapa-tiempo input { display: block; width: 100%; height: 1.75rem; accent-color: var(--color-alert); cursor: pointer; }
+.mapa-tiempo > p { grid-column: 1 / -1; max-width: 95ch; line-height: 1.45; }
+
+.maplibregl-popup.mapa-popup { pointer-events: none; }
+.mapa-popup .maplibregl-popup-content { padding: 0.5rem 0.75rem; font: 0.9375rem/1.35 var(--font-sans); color: var(--color-ink); border-radius: 0; }
+.mapa-popup .maplibregl-popup-content > div > * { display: block; }
+
+@media (hover: hover) and (pointer: fine) {
+  .mapa-lugares button:hover, .mapa-modos input:not(:checked) + span:hover { background: var(--color-paper-2); }
+}
+@media (min-width: 64rem) {
+  .mapa-cuerpo { grid-template-columns: minmax(0, 1fr) 24rem; }
+  .mapa-marco, .mapa-panel { height: min(82svh, 58rem); min-height: 34rem; }
+  .mapa-lienzo { flex: 1; min-height: 0; height: auto; }
+  .mapa-panel { overflow-y: auto; border-top: 0; border-left: 1px solid var(--color-ink); }
+}
