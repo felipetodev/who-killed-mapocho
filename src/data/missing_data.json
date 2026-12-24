@@ -59,7 +59,7 @@
       "id": "limites-normativos",
       "path": "measurements_and_impacts",
       "missing": "Los límites de manganeso (agua potable, volver a captar y riego) solo aparecen dentro de textos. No hay una tabla con parámetro, uso, límite, norma y fuente.",
-      "on_site": "El estado del día compara el manganeso solo con el límite que cita el propio reporte. El mapa compara las muestras con la norma de riego (NCh1333)."
+      "on_site": "El estado del día compara el manganeso solo con el límite que cita el propio reporte. El mapa y el laboratorio comparan las muestras con la norma de riego (NCh1333)."
     },
     {
       "id": "trazado-del-rio",
