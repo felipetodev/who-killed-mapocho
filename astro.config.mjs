@@ -5,11 +5,21 @@ import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://who-killed-mapocho.local",
+  site: "https://who-killed-mapocho.vercel.app",
   trailingSlash: "never",
   // Todo el sitio es estático, salvo /api/en-vivo.json.
   adapter: vercel(),
-  integrations: [react()],
+  integrations: [
+    react(),
+    {
+      name: "plantilla-og",
+      hooks: {
+        "astro:config:setup": ({ command, injectRoute }) => {
+          if (command === "dev") injectRoute({ pattern: "/og", entrypoint: "./src/og/og.astro" });
+        },
+      },
+    },
+  ],
   // Las fuentes se descargan en el build y se sirven desde el propio sitio.
   fonts: [
     {
