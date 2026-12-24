@@ -13,13 +13,13 @@ Guía para trabajar en este repositorio: cómo correrlo, cómo está armado y c�
 ## Requisitos
 
 - Node.js 22.12 o superior (el entorno de Astro 7 pide Node 22).
-- npm.
+- [Bun](https://bun.sh) para instalar dependencias y correr los scripts. No se usa npm: el lockfile es `bun.lock`.
 
 ## Cómo correrlo en local
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Astro queda disponible en `http://localhost:4321`.
@@ -27,10 +27,10 @@ Astro queda disponible en `http://localhost:4321`.
 Para revisar tipos y generar el sitio estático:
 
 ```bash
-npm run build
+bun run build
 ```
 
-`npm run build` ejecuta `astro check` y luego `astro build`. El resultado queda en `.vercel/output/`. El adaptador de Vercel no admite `astro preview`: para ver la versión de producción se usa el preview que Vercel crea en cada PR.
+`bun run build` ejecuta `astro check` y luego `astro build`. El resultado queda en `.vercel/output/`. El adaptador de Vercel no admite `astro preview`: para ver la versión de producción se usa el preview que Vercel crea en cada PR.
 
 ## Diseño
 
@@ -44,12 +44,12 @@ npm run build
 1. Reemplaza `src/data/emergency_data.json` con una nueva versión verificada del mismo esquema.
 2. No inventes mediciones, fechas ni URLs. Si un informe aún no está publicado, déjalo fuera o documenta el vacío en los campos `gaps` / `note` del JSON.
 3. Si falta un dato, anótalo en `src/data/missing_data.json`. El sitio no responde "sí" o "no" ni deduce nada que no esté escrito en `emergency_data.json`.
-4. Ejecuta `npm run snapshot` para guardar el día en `public/data/`.
-5. Vuelve a ejecutar `npm run build`.
+4. Ejecuta `bun run snapshot` para guardar el día en `public/data/`.
+5. Vuelve a ejecutar `bun run build`.
 
 ### Histórico diario
 
-`npm run snapshot` copia `src/data/emergency_data.json` a `public/data/YYYY-MM-DD.json` y regenera `public/data/index.json`. La fecha sale de `metadata.last_updated` en America/Santiago; se puede forzar con `--date=YYYY-MM-DD`. El índice lista las fechas y los meses disponibles para un selector posterior. `npm run build` no escribe estos archivos: el snapshot es un paso explícito.
+`bun run snapshot` copia `src/data/emergency_data.json` a `public/data/YYYY-MM-DD.json` y regenera `public/data/index.json`. La fecha sale de `metadata.last_updated` en America/Santiago; se puede forzar con `--date=YYYY-MM-DD`. El índice lista las fechas y los meses disponibles para un selector posterior. `bun run build` no escribe estos archivos: el snapshot es un paso explícito.
 
 ### Prensa y publicaciones
 
@@ -69,14 +69,14 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 
 | Capa | Fuente | Frecuencia |
 | --- | --- | --- |
-| Estado del día | `gob.cl/reportemapocho` (se lee el HTML) | Copia manual, con su hora (`npm run estado`) |
+| Estado del día | `gob.cl/reportemapocho` (se lee el HTML) | Copia manual, con su hora (`bun run estado`) |
 | Muestras de agua | JSON del laboratorio de la DGA | Se consulta cada 5 minutos; los informes salen días después |
 | Satélite por fecha | Sentinel-2, vía Planetary Computer | Una pasada cada 2 a 5 días |
 | Nubes ahora | GOES-19, vía NASA GIBS | Cada 10 minutos |
 | Detalle | Esri World Imagery | Imagen de referencia, sin fecha |
 
-- `npm run estado` copia el "Estado del día" del Reporte Mapocho en `src/data/estado_dia.json`. Hay que correrlo desde un computador y subir el cambio: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación). Si la lectura falla, no toca el archivo.
-- `/api/en-vivo.json` lee el laboratorio de la DGA. Si falla o cambia de formato, devuelve `null`, deja el motivo en `error` y el mapa usa las muestras de `emergency_data.json`. La función corre en São Paulo (`vercel.json`).
+- `bun run estado` copia el "Estado del día" del Reporte Mapocho en `src/data/estado_dia.json`. Hay que correrlo desde un computador y subir el cambio: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación). Si la lectura falla, no toca el archivo.
+- `/api/en-vivo.json` lee el laboratorio de la DGA. Si falla o cambia de formato, devuelve `null`, deja el motivo en `error` y el mapa usa las muestras de `emergency_data.json`.
 - `src/lib/mapa.ts` tiene los límites de riego (NCh1333), los lugares y la ubicación de cada muestra. Una muestra solo va al mapa si su código o su nombre calzan con un lugar conocido; el resto se lista sin punto.
 - Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts`.
 - `src/data/map_geometry.json` se regenera con `node scripts/geometria-mapa.mjs`.

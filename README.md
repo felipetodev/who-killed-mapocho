@@ -23,11 +23,11 @@ curl -sS "http://localhost:4321/api/emergency_data.json"
 
 ## Colaborar
 
-Para correrlo en local necesitas Node.js 22.12 o superior:
+Para correrlo en local necesitas [Bun](https://bun.sh) y Node.js 22.12 o superior:
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 ## Créditos
