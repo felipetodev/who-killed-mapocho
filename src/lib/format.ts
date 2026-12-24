@@ -46,6 +46,21 @@ export function hostFromUrl(url: string): string {
   }
 }
 
+export function pressArticleLinkLabel(source: string): string {
+  const shortSource = source.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  return `Leer nota en ${shortSource || source}`;
+}
+
+export function sortPressNewsNewestFirst<T extends { published_at: string; date: string }>(
+  items: T[],
+): T[] {
+  return [...items].sort((a, b) => {
+    const byPublished = b.published_at.localeCompare(a.published_at);
+    if (byPublished !== 0) return byPublished;
+    return b.date.localeCompare(a.date);
+  });
+}
+
 export function slugify(value: string): string {
   return value
     .normalize("NFD")

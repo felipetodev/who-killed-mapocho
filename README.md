@@ -10,6 +10,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
 - Estado actual y KPIs (contención, derrames, manganeso en San Enrique, plantas de agua potable, bocatomas, emergencia agrícola, Tribunal Ambiental y Sernageomin).
 - Impacto en agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados.
+- Sección **Prensa**: notas de `press_news`, de la más reciente a la más antigua, con fuente, categoría, hora de Chile, resumen, puntos clave y enlaces al artículo y a X.
 - Tabla filtrable de muestras del Laboratorio Ambiental de la DGA, más un resumen visual de pH y metales.
 - Cronología de hechos verificados.
 - Catálogo de fuentes abiertas oficiales.
@@ -53,6 +54,7 @@ Campos principales del JSON:
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.
 - `open_data_sources`: catálogo de fuentes oficiales.
+- `press_news`: notas de prensa (`id`, `published_at`, `source`, `category`, `title`, `summary`, `highlights`, `article_url`, `x_post_url`). El tablero las muestra en la sección Prensa; basta con agregar un ítem al JSON para que aparezca.
 
 ## API abierta
 
