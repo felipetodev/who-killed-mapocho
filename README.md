@@ -72,15 +72,16 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 
 | Capa | Fuente | Frecuencia |
 | --- | --- | --- |
-| Estado del día | `gob.cl/reportemapocho` (se lee el HTML) | Se consulta cada 5 minutos |
+| Estado del día | `gob.cl/reportemapocho` (se lee el HTML) | Copia manual, con su hora (`npm run estado`) |
 | Muestras de agua | JSON del laboratorio de la DGA | Se consulta cada 5 minutos; los informes salen días después |
 | Satélite por fecha | Sentinel-2, vía Planetary Computer | Una pasada cada 2 a 5 días |
 | Nubes ahora | GOES-19, vía NASA GIBS | Cada 10 minutos |
 | Detalle | Esri World Imagery | Imagen de referencia, sin fecha |
 
-- `src/lib/envivo.ts` lee las dos fuentes oficiales para `/api/en-vivo.json`. Si una falla o cambia de formato, devuelve `null`, deja el motivo en `errores` y el mapa muestra los datos guardados, y lo dice. La función corre en São Paulo (`vercel.json`), la región de Vercel más cercana a las fuentes.
+- `npm run estado` copia el "Estado del día" del Reporte Mapocho en `src/data/estado_dia.json`. Hay que correrlo desde un computador y subir el cambio: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación). Si la lectura falla, no toca el archivo.
+- `/api/en-vivo.json` lee el laboratorio de la DGA. Si falla o cambia de formato, devuelve `null`, deja el motivo en `error` y el mapa usa las muestras de `emergency_data.json`. La función corre en São Paulo (`vercel.json`).
 - `src/lib/mapa.ts` tiene los límites de riego (NCh1333), los lugares y la ubicación de cada muestra. Una muestra solo va al mapa si su código o su nombre calzan con un lugar conocido; el resto se lista sin punto.
-- Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts` o `mapa.astro`.
+- Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts`.
 - `src/data/map_geometry.json` se regenera con `node scripts/geometria-mapa.mjs`.
 
 ### Mapa del río
@@ -115,7 +116,7 @@ curl -sS "http://localhost:4321/api/emergency_data.json"
 
 En producción, reemplaza el origen por la URL pública del sitio. La respuesta es `application/json` e incluye cabecera `Access-Control-Allow-Origin: *` para consumo desde otros orígenes.
 
-`GET /api/en-vivo.json` entrega el estado del día y las muestras de la DGA desde el 25 de noviembre de 2026, leídos de las fuentes oficiales.
+`GET /api/en-vivo.json` entrega las muestras de la DGA desde el 25 de noviembre de 2026, leídas del laboratorio.
 
 La fuente estructurada original de laboratorio DGA es:
 

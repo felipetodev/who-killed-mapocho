@@ -4,9 +4,8 @@ import MapaVivo from "../components/MapaVivo";
 import raw from "../data/emergency_data.json";
 import geometry from "../data/map_geometry.json";
 import type { EmergencyData } from "../lib/types";
-import type { Estado } from "../lib/envivo";
+import reporte from "../data/estado_dia.json";
 import { NORMA_URL, TEMAS, construirComunas, construirLugares } from "../lib/mapa";
-import { formatAsOf, formatDateTimeCL, hostFromUrl } from "../lib/format";
 import "../styles/mapa.css";
 
 const data = raw as EmergencyData;
@@ -14,26 +13,11 @@ const m = data.measurements_and_impacts;
 const lugares = construirLugares(data);
 const comunas = construirComunas(data);
 
-// Estado guardado: textos del JSON que se ven mientras responde (o si no responde) la fuente en vivo.
-const guardar = (titulo: string, fragmento: string): Estado => {
-  const hecho = [...m.drinking_water.facts, ...m.agriculture.facts].find((item) => item.fact.includes(fragmento));
-  if (!hecho) throw new Error(`mapa.astro: falta en emergency_data.json "${fragmento}"`);
-  return { titulo, valor: hecho.fact, detalle: "", fuente: `${hostFromUrl(hecho.source)}${hecho.as_of ? `, ${formatAsOf(hecho.as_of)}` : ""}` };
-};
-const guardado = {
-  fecha: data.metadata.last_updated.slice(0, 10),
-  texto: formatDateTimeCL(data.metadata.last_updated),
-  estados: [
-    guardar("Agua potable", "6 de 8 plantas del sector oriente"),
-    guardar("Manganeso en el río", "Manganeso en la bocatoma San Enrique: 0,95"),
-    guardar("Riego", "19 de 19 bocatomas cerradas"),
-  ],
-};
 ---
 
 <Page
   title="Mapa de la contaminación · Emergencia Mapocho"
-  description="Mapa satelital de la contaminación del río Mapocho: muestras de laboratorio, lugares y comunas afectadas, con datos oficiales que se actualizan solos."
+  description="Mapa satelital de la contaminación del río Mapocho: muestras de laboratorio, lugares y comunas afectadas, con datos oficiales y su fecha."
 >
   <div class="mx-auto max-w-[100rem] px-4 py-6">
     <h1 class="font-serif text-3xl md:text-4xl">Mapa de la contaminación</h1>
@@ -45,7 +29,7 @@ const guardado = {
       lugares={lugares}
       comunas={comunas}
       eventos={data.timeline}
-      guardado={guardado}
+      reporte={reporte}
     />
     <noscript><p class="mt-4 text-lg">El mapa necesita JavaScript. La información de los lugares está escrita a continuación.</p></noscript>
   </div>
@@ -53,7 +37,7 @@ const guardado = {
   <section class="mx-auto max-w-6xl px-4 py-10">
     <h2 class="font-serif text-3xl">Qué tan en vivo es este mapa</h2>
     <dl class="mt-5 grid gap-x-10 md:grid-cols-2">
-      <div class="border-t border-rule py-4"><dt class="text-lg font-bold">Estado del día</dt><dd class="mt-1">Se lee del <a class="underline underline-offset-4" href="https://www.gob.cl/reportemapocho/" rel="noreferrer">Reporte Mapocho</a> cada 5 minutos. El Gobierno lo cambia varias veces al día, y cada dato lleva su propia hora.</dd></div>
+      <div class="border-t border-rule py-4"><dt class="text-lg font-bold">Estado del día</dt><dd class="mt-1">Es una copia del <a class="underline underline-offset-4" href="https://www.gob.cl/reportemapocho/" rel="noreferrer">Reporte Mapocho</a> del Gobierno, con la hora en que se leyó. No se actualiza sola: el Gobierno lo cambia varias veces al día, así que conviene revisar el original.</dd></div>
       <div class="border-t border-rule py-4"><dt class="text-lg font-bold">Muestras de agua</dt><dd class="mt-1">Se leen del <a class="underline underline-offset-4" href="https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/" rel="noreferrer">laboratorio de la DGA</a> cada 5 minutos. Un informe nuevo aparece solo en el mapa, pero la DGA los publica días después de tomar la muestra.</dd></div>
       <div class="border-t border-rule py-4"><dt class="text-lg font-bold">Satélite por fecha</dt><dd class="mt-1">Sentinel-2 pasa sobre la mina cada 2 a 5 días y las nubes pueden tapar el río. Muestra el cauce y el tranque con 10 metros de detalle.</dd></div>
       <div class="border-t border-rule py-4"><dt class="text-lg font-bold">Nubes ahora</dt><dd class="mt-1">GOES-19 toma una imagen cada 10 minutos. Sirve para ver nubes, no el río.</dd></div>

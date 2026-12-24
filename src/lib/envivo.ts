@@ -1,5 +1,7 @@
-// Lectura en vivo de las dos fuentes oficiales que cambian durante el día.
-// Ninguna permite leerla desde el navegador (sin CORS), así que las lee el servidor.
+// Lectura de las dos fuentes oficiales que cambian durante el día. Ninguna permite leerla desde el navegador (sin CORS).
+// - Laboratorio DGA: la lee el servidor, en /api/en-vivo.json.
+// - Reporte Mapocho: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación),
+//   así que se lee con `npm run estado` y queda guardado en src/data/estado_dia.json.
 import type { LabNumericField, LabSample } from "./types";
 
 export const REPORTE_URL = "https://www.gob.cl/reportemapocho/";
@@ -15,13 +17,22 @@ export interface Estado {
   fuente: string;
 }
 
+export interface Reporte {
+  /** Cuándo se leyó la página. */
+  consultado: string;
+  /** Fecha que declara la propia página. */
+  actualizado: string;
+  estados: Estado[];
+}
+
+export interface Laboratorio { generado: string; muestras: LabSample[] }
+
 export interface EnVivo {
   consultado: string;
-  /** Por qué falló cada fuente; null si respondió bien. */
-  errores: { gobierno: string | null; laboratorio: string | null };
+  /** Por qué falló la lectura; null si respondió bien. */
+  error: string | null;
   /** null cuando la fuente no respondió o cambió de formato. */
-  gobierno: { actualizado: string; estados: Estado[] } | null;
-  laboratorio: { generado: string; muestras: LabSample[] } | null;
+  laboratorio: Laboratorio | null;
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
@@ -39,7 +50,7 @@ function text(html: string): string {
 }
 
 /** Lee la lista "Estado del día" del Reporte Mapocho. */
-export function parseReporte(html: string): EnVivo["gobierno"] {
+export function parseReporte(html: string): Omit<Reporte, "consultado"> | null {
   const pick = (block: string, pattern: RegExp) => text(block.match(pattern)?.[1] ?? "");
   const estados = [...html.matchAll(/<li class=['"]est['"]>([\s\S]*?)<\/li>/g)]
     .map(([, block]) => ({
@@ -89,7 +100,7 @@ const iso = (value: unknown) => {
  * Pasa los informes de la DGA al mismo esquema de emergency_data.json. Omite lo que venga
  * sin número, lugar o fecha, y devuelve null si no queda ninguna muestra.
  */
-export function parseLaboratorio(raw: unknown): EnVivo["laboratorio"] {
+export function parseLaboratorio(raw: unknown): Laboratorio | null {
   const { generado, informes } = (raw ?? {}) as { generado?: unknown; informes?: unknown };
   let omitidas = 0;
   const muestras = lista<Informe>(informes).flatMap((informe) => {
@@ -154,15 +165,9 @@ async function leer<T>(url: string, parse: (response: Response) => Promise<T | n
   return { datos: null, error };
 }
 
+export const leerReporte = () => leer(REPORTE_URL, async (response) => parseReporte(await response.text()));
+
 export async function leerEnVivo(): Promise<EnVivo> {
-  const [gobierno, laboratorio] = await Promise.all([
-    leer(REPORTE_URL, async (response) => parseReporte(await response.text())),
-    leer(LAB_URL, async (response) => parseLaboratorio(await response.json())),
-  ]);
-  return {
-    consultado: new Date().toISOString(),
-    errores: { gobierno: gobierno.error, laboratorio: laboratorio.error },
-    gobierno: gobierno.datos,
-    laboratorio: laboratorio.datos,
-  };
+  const { datos, error } = await leer(LAB_URL, async (response) => parseLaboratorio(await response.json()));
+  return { consultado: new Date().toISOString(), error, laboratorio: datos };
 }

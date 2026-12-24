@@ -9,6 +9,7 @@
     "build": "astro check && astro build",
     "astro": "astro",
     "check": "astro check",
+    "estado": "node --experimental-strip-types --no-warnings scripts/estado-dia.mjs",
     "snapshot": "node scripts/snapshot-data.mjs"
   },
   "dependencies": {

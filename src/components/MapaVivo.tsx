@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EmergencyData, LabSample, TimelineEvent } from "../lib/types";
-import type { EnVivo, Estado } from "../lib/envivo";
+import type { EnVivo, Estado, Laboratorio, Reporte } from "../lib/envivo";
 import type { Imagen, MapaGl, Seleccion } from "../lib/mapa-gl";
 import {
   NIVELES, NIVELES_PH, PARAMETROS, TEMAS, diasEntre, leerParametro, muestrasAl, sumarDias,
@@ -15,16 +15,8 @@ interface Props {
   lugares: Lugar[];
   comunas: ComunaMapa[];
   eventos: TimelineEvent[];
-  /** Lo último guardado en el JSON; se ve hasta que responde la fuente en vivo. */
-  guardado: { fecha: string; texto: string; estados: Estado[] };
-}
-
-/** Última lectura buena de cada fuente: una falla posterior no la borra. */
-interface Vivo {
-  consultas: number;
-  gobiernoFallo: boolean;
-  gobierno: (NonNullable<EnVivo["gobierno"]> & { consultado: string }) | null;
-  laboratorio: EnVivo["laboratorio"];
+  /** Última copia del Reporte Mapocho (npm run estado). */
+  reporte: Reporte;
 }
 
 const INICIO = "2026-11-10";
@@ -35,7 +27,7 @@ const MODOS: { id: Imagen["modo"]; label: string }[] = [
   { id: "nubes", label: "Nubes ahora" },
 ];
 
-const hoyEnChile = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+const diaEnChile = (momento: string | number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date(momento));
 const horaCL = (iso: string) => new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
 function hace(iso: string, ahora: number): string {
   const minutos = Math.max(0, Math.round((ahora - Date.parse(iso)) / MINUTO));
@@ -97,8 +89,8 @@ function DetalleLugar({ lugar, manganeso }: { lugar: Lugar; manganeso?: Estado }
   );
 }
 
-export default function MapaVivo({ muestras: guardadas, estaciones, lugares, comunas, eventos, guardado }: Props) {
-  const [hoy, setHoy] = useState(guardado.fecha);
+export default function MapaVivo({ muestras: guardadas, estaciones, lugares, comunas, eventos, reporte }: Props) {
+  const [hoy, setHoy] = useState(() => diaEnChile(reporte.consultado));
   const [fechaElegida, setFecha] = useState<string | null>(null);
   const [corriendo, setCorriendo] = useState(false);
   const [parametro, setParametro] = useState<Parametro>("manganese_mg_l");
@@ -108,7 +100,7 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   const [pasadas, setPasadas] = useState<Pasada[] | "error" | null>(null);
   const [pasadaElegida, setPasada] = useState<string | null>(null);
   const [goes, setGoes] = useState<string | "error" | null>(null);
-  const [vivo, setVivo] = useState<Vivo>({ consultas: 0, gobiernoFallo: false, gobierno: null, laboratorio: null });
+  const [laboratorio, setLaboratorio] = useState<Laboratorio | null>(null);
   const [ahora, setAhora] = useState(0);
   const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
   const [mapa, setMapa] = useState<MapaGl | "error" | null>(null);
@@ -117,11 +109,10 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   const gl = mapa === "error" ? null : mapa;
 
   const fecha = fechaElegida ?? hoy;
-  const samples = vivo.laboratorio?.muestras ?? guardadas;
-  const estados = vivo.gobierno?.estados ?? guardado.estados;
+  const samples = laboratorio?.muestras ?? guardadas;
   const { enMapa, sinLugar } = useMemo(() => muestrasAl(samples, estaciones, parametro, fecha), [samples, estaciones, parametro, fecha]);
-  // El dato en vivo es de hoy: no se muestra al retroceder en la línea de tiempo.
-  const manganeso = fecha === hoy ? vivo.gobierno?.estados.find((estado) => /^[\d,.]+ mg\/L.*San Enrique/.test(estado.valor)) : undefined;
+  // El mapa destaca este dato solo si se leyó hoy, y no al retroceder en la línea de tiempo.
+  const manganeso = fecha === hoy && diaEnChile(reporte.consultado) === hoy ? reporte.estados.find((estado) => /^[\d,.]+ mg\/L.*San Enrique/.test(estado.valor)) : undefined;
   const fechaHechos = eventos.reduce((ultima, { date }) => (date <= fecha && date > ultima ? date : ultima), "");
   const hechos = eventos.filter((item) => item.date === fechaHechos);
 
@@ -153,27 +144,22 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     };
   }, [comunas, lugares]);
 
-  // Fuentes oficiales cada 5 minutos, solo con la pestaña a la vista.
+  // Laboratorio de la DGA cada 5 minutos, solo con la pestaña a la vista.
   useEffect(() => {
     let ultima = 0;
     const consultar = async () => {
       setAhora(Date.now());
-      setHoy(hoyEnChile());
+      setHoy(diaEnChile(Date.now()));
       if (document.hidden || Date.now() - ultima < 5 * MINUTO) return;
       ultima = Date.now();
       try {
         const response = await fetch("/api/en-vivo.json");
         if (!response.ok) throw new Error(`en-vivo.json: HTTP ${response.status}`);
         const nuevo: EnVivo = await response.json();
-        setVivo((previo) => ({
-          consultas: previo.consultas + 1,
-          gobiernoFallo: !nuevo.gobierno,
-          gobierno: nuevo.gobierno ? { ...nuevo.gobierno, consultado: nuevo.consultado } : previo.gobierno,
-          laboratorio: nuevo.laboratorio ?? previo.laboratorio,
-        }));
+        // Si falla, sigue a la vista la última lectura buena.
+        if (nuevo.laboratorio) setLaboratorio(nuevo.laboratorio);
       } catch (error) {
         console.error(error);
-        setVivo((previo) => ({ ...previo, consultas: previo.consultas + 1, gobiernoFallo: true }));
       }
       setAhora(Date.now());
     };
@@ -264,11 +250,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     : pasada ? `Sentinel-2, ${formatDateCL(pasada.fecha)}, ${pasada.nubes}% de nubes en la cordillera.${tapadas ? ` Las ${tapadas} pasadas siguientes salieron nubladas.` : ""}`
     : "Buscando pasadas del satélite…";
 
-  const frescura = vivo.gobierno
-    ? `${vivo.gobiernoFallo ? "El Reporte Mapocho no respondió recién. Última lectura:" : "Reporte Mapocho del Gobierno, consultado"} ${hace(vivo.gobierno.consultado, ahora)}.`
-    : vivo.consultas > 0 ? `El Reporte Mapocho no respondió. Se ven los datos guardados (${guardado.texto}).`
-    : `Consultando la fuente. Se ven los datos guardados (${guardado.texto}).`;
-
   return (
     <div className="mapa-vivo">
       <div className="mapa-controles">
@@ -330,9 +311,9 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
             <>
               <section className="mapa-estado">
                 <h2 className="mapa-panel-titulo">Estado del día</h2>
-                <p className="mapa-frescura" data-vivo={vivo.gobierno && !vivo.gobiernoFallo ? "" : undefined}>{frescura}</p>
+                <p className="suave">Copia del {formatDateCL(diaEnChile(reporte.consultado))}, {horaCL(reporte.consultado)} h{ahora > 0 && ` (${hace(reporte.consultado, ahora)})`}. <a href="https://www.gob.cl/reportemapocho/" rel="noreferrer">Ver el reporte actual</a></p>
                 <dl>
-                  {estados.map((estado) => (
+                  {reporte.estados.map((estado) => (
                     <div key={estado.titulo}>
                       <dt>{estado.titulo.charAt(0) + estado.titulo.slice(1).toLowerCase()}</dt>
                       <dd>{estado.valor} <span className="suave">{estado.fuente}</span></dd>

@@ -5,8 +5,6 @@
 .mapa-vivo h3 { margin-top: 1.25rem; font-weight: 700; }
 .nivel { display: inline-block; flex: none; width: 0.875rem; height: 0.875rem; border-radius: 999px; box-shadow: 0 0 0 1px rgba(27, 26, 22, 0.45); }
 
-.mapa-frescura { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.9375rem; color: var(--color-ink-soft); }
-.mapa-frescura[data-vivo]::before { content: ""; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 999px; background: var(--color-ok); }
 .mapa-estado { margin-bottom: 1.5rem; }
 .mapa-estado dl { margin-top: 0.625rem; }
 .mapa-estado dl > div { padding: 0.5rem 0; border-top: 1px solid var(--color-rule); }

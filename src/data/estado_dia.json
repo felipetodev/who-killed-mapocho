@@ -1,0 +1,36 @@
+{
+  "consultado": "2026-12-24T02:31:31.404Z",
+  "actualizado": "miércoles 23 de diciembre de 2026",
+  "estados": [
+    {
+      "titulo": "Agua potable",
+      "valor": "3 de 3 comunas con suministro normal.",
+      "detalle": "2.402 análisis sin incumplimientos. El agua de la llave no tiene manganeso ni otros metales del derrame.",
+      "fuente": "SISS"
+    },
+    {
+      "titulo": "Descarga al estero",
+      "valor": "Sin descarga visible al estero San Francisco.",
+      "detalle": "Según la empresa. La verificación de la SMA está pendiente.",
+      "fuente": "SMA · Dato del 23 de diciembre, 06:00"
+    },
+    {
+      "titulo": "Manganeso en el río",
+      "valor": "0,921 mg/L en la bocatoma San Enrique.",
+      "detalle": "Subió levemente. Aún está sobre el límite (0,6 mg/L). Es agua del río, no de la llave.",
+      "fuente": "SISS · Dato del 23 de diciembre a las 19:00."
+    },
+    {
+      "titulo": "Riego",
+      "valor": "19 de 19 bocatomas cerradas.",
+      "detalle": "Medida preventiva para proteger los cultivos. La DGA lleva 14 campañas de muestreo, con resultados públicos.",
+      "fuente": "DGA · Dato del 23 de diciembre, 10:00"
+    },
+    {
+      "titulo": "FAENA CLAUSURADA",
+      "valor": "Sernageomin dispone clausura temporal de la función productiva de Los Bronces tras incumplimientos de Anglo American",
+      "detalle": "La compañía cesó el vertimiento de soluciones al tranque Pérez Caldera. No obstante, no cumplió en forma íntegra las restantes obligaciones. La determinación exceptúa los procesos destinados a la correcta gestión del agua, la mitigación de la emergencia y el aseguramiento de la estabilidad física y química del tranque Pérez Caldera. A la fecha, no se evidencia un riesgo de vertimiento de soluciones al río. El Servicio mantendrá sus equipos permanentemente en terreno para supervisar la evolución de la contingencia y verificar el cumplimiento de las disposiciones impartidas.",
+      "fuente": "Ministerio de Minería"
+    }
+  ]
+}
