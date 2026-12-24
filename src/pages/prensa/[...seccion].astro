@@ -2,29 +2,49 @@
 import Page from "../../layouts/Page.astro";
 import PressCard from "../../components/PressCard.astro";
 import Posts from "../../components/Posts.astro";
-import raw from "../../data/emergency_data.json";
 import pressFeed from "../../data/press_feed.json";
-import type { EmergencyData } from "../../lib/types";
-import { formatDateTimeCL, hostFromUrl, sortPressNewsNewestFirst } from "../../lib/format";
-import { buildFeed, noteSection, SECTIONS, type Section } from "../../lib/feed";
+import { formatDateTimeCL, hostFromUrl } from "../../lib/format";
+import { buildFeed, notesForSection, postsForSection, SECTIONS, type FeedItem, type Section } from "../../lib/feed";
+import type { PressNewsItem } from "../../lib/types";
 
-// /prensa es Oficial; las otras dos secciones tienen su propia página.
+// /prensa y /prensa/oficial son Oficial; las otras dos secciones tienen su propia página.
 export function getStaticPaths() {
-  return (Object.keys(SECTIONS) as Section[]).map((section) => ({
-    params: { seccion: section === "oficial" ? undefined : section },
-    props: { section },
-  }));
+  return [
+    { params: { seccion: undefined }, props: { section: "oficial" as Section } },
+    { params: { seccion: "oficial" }, props: { section: "oficial" as Section } },
+    { params: { seccion: "extranjera" }, props: { section: "extranjera" as Section } },
+    { params: { seccion: "calle" }, props: { section: "calle" as Section } },
+  ];
+}
+
+function toPressCard(item: FeedItem): PressNewsItem {
+  const publishedAt = item.published_at;
+  return {
+    id: item.id,
+    date: item.date ?? publishedAt?.slice(0, 10) ?? "",
+    published_at: publishedAt,
+    source: item.source ?? hostFromUrl(item.url),
+    category: item.category,
+    country: item.country,
+    title: item.title ?? "",
+    summary: item.summary ?? item.text ?? "",
+    highlights: item.highlights,
+    article_url: item.article_url ?? (item.kind === "article" ? item.url : undefined),
+    x_post_url: item.x_post_url ?? (item.kind === "x" ? item.url : undefined),
+    instagram_post_url: item.instagram_post_url ?? (item.kind === "instagram" ? item.url : undefined),
+  };
+}
+
+function isRichNote(item: FeedItem): boolean {
+  return Boolean(item.category || item.country || item.summary || (item.highlights && item.highlights.length > 0));
 }
 
 const { section } = Astro.props as { section: Section };
 const { label, about } = SECTIONS[section];
-const data = raw as EmergencyData;
-const feed = buildFeed(data, pressFeed.items);
-const items = feed.filter((item) => item.section === section);
-const notes = sortPressNewsNewestFirst(data.press_news ?? []).filter((note) => noteSection(feed, note) === section);
-const noteUrls = new Set(notes.flatMap((note) => [note.article_url, note.x_post_url, note.instagram_post_url].filter(Boolean)));
-const articles = items.filter((item) => item.kind === "article" && !noteUrls.has(item.url));
-const posts = items.filter((item) => item.kind !== "article");
+const feed = buildFeed(pressFeed.items);
+const notes = notesForSection(feed, section).filter(isRichNote);
+const articles = feed.filter((item) => item.section === section && item.kind === "article" && !isRichNote(item));
+const posts = postsForSection(feed, section);
 ---
 
 <Page title={`Prensa: ${label} · Emergencia Mapocho`} description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`}>
@@ -45,7 +65,7 @@ const posts = items.filter((item) => item.kind !== "article");
       <>
         <h2 class="mt-8 font-serif text-2xl md:text-3xl">Notas</h2>
         <div class="mt-5 grid gap-5">
-          {notes.map((item) => <PressCard item={item} />)}
+          {notes.map((item) => <PressCard item={toPressCard(item)} />)}
           {articles.map((item) => (
             <article class="card p-5">
               <p class="text-base text-ink-soft">
@@ -68,6 +88,6 @@ const posts = items.filter((item) => item.kind !== "article");
       </>
     )}
 
-    {notes.length + items.length === 0 && <p class="card mt-8 p-5 text-lg">Aún no hay publicaciones en esta sección.</p>}
+    {notes.length + articles.length + posts.length === 0 && <p class="card mt-8 p-5 text-lg">Aún no hay publicaciones en esta sección.</p>}
   </section>
 </Page>

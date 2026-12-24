@@ -1,5 +1,3 @@
-import type { EmergencyData, PressNewsItem } from "./types";
-
 export const SECTIONS = {
   oficial: { label: "Oficial", href: "/prensa", about: "Organismos públicos y prensa chilena." },
   extranjera: { label: "Extranjera", href: "/prensa/extranjera", about: "Lo que publican medios de otros países." },
@@ -7,8 +5,25 @@ export const SECTIONS = {
 } as const;
 export type Section = keyof typeof SECTIONS;
 
-interface RawItem { url: string; section: string; source?: string; title?: string; text?: string; published_at?: string }
-export interface FeedItem extends Omit<RawItem, "section"> {
+export interface RawFeedItem {
+  id?: string;
+  url: string;
+  section: string;
+  source?: string;
+  title?: string;
+  text?: string;
+  summary?: string;
+  category?: string;
+  country?: string;
+  highlights?: string[];
+  date?: string;
+  published_at?: string;
+  article_url?: string;
+  x_post_url?: string;
+  instagram_post_url?: string;
+}
+
+export interface FeedItem extends Omit<RawFeedItem, "section"> {
   kind: "x" | "instagram" | "article";
   id: string;
   section: Section;
@@ -26,64 +41,78 @@ function instagramDate(code: string) {
   return new Date(Number((id >> 23n) + 1314220021721n)).toISOString();
 }
 
-function read(item: RawItem): FeedItem {
+function read(item: RawFeedItem): FeedItem {
   if (!(item.section in SECTIONS)) throw new Error(`press_feed.json: section "${item.section}" no existe (${item.url})`);
   const section = item.section as Section;
   const x = item.url.match(X_POST);
-  if (x) return { ...item, section, kind: "x", id: x[2], handle: x[1], published_at: xDate(x[2]) };
+  if (x) {
+    return {
+      ...item,
+      section,
+      kind: "x",
+      id: item.id ?? x[2],
+      handle: x[1],
+      published_at: item.published_at ?? xDate(x[2]),
+    };
+  }
   const instagram = item.url.match(INSTAGRAM_POST);
-  if (instagram) return { ...item, section, kind: "instagram", id: instagram[1], published_at: instagramDate(instagram[1]) };
-  return { ...item, section, kind: "article", id: item.url };
+  if (instagram) {
+    return {
+      ...item,
+      section,
+      kind: "instagram",
+      id: item.id ?? instagram[1],
+      published_at: item.published_at ?? instagramDate(instagram[1]),
+    };
+  }
+  return { ...item, section, kind: "article", id: item.id ?? item.url };
 }
 
-function urlsOf(note: PressNewsItem): string[] {
-  return [note.article_url, note.x_post_url, note.instagram_post_url].filter((url): url is string => Boolean(url));
-}
-
-/** Sección a partir de category/country de press_news. */
-export function sectionFromPressMeta(note: Pick<PressNewsItem, "category" | "country">): Section | null {
-  const category = (note.category ?? "").toLowerCase();
-  if (category.includes("extranjera")) return "extranjera";
-  if (category.includes("redes") || category.includes("calle")) return "calle";
-  const country = (note.country ?? "").trim().toLowerCase();
-  if (country && country !== "chile") return "extranjera";
-  return null;
-}
-
-function pressNotes(dataset: unknown): PressNewsItem[] {
-  if (!dataset || typeof dataset !== "object" || !("press_news" in dataset)) return [];
-  const notes = (dataset as EmergencyData).press_news;
-  return Array.isArray(notes) ? notes : [];
-}
-
-function sectionForLinkedUrl(url: string, notes: PressNewsItem[]): Section {
-  const note = notes.find((item) => urlsOf(item).includes(url));
-  return (note && sectionFromPressMeta(note)) ?? "oficial";
-}
-
-/** press_feed.json más los tweets e Instagram enlazados en el dataset, sin repetir y del más nuevo al más antiguo. Sin fecha, al final. */
-export function buildFeed(dataset: unknown, items: RawItem[]): FeedItem[] {
-  const notes = pressNotes(dataset);
-  const serialized = JSON.stringify(dataset);
-  const linkedX = [...serialized.matchAll(new RegExp(X_POST, "g"))].map(([url]) => ({
-    url,
-    section: sectionForLinkedUrl(url, notes),
-  }));
-  const linkedInstagram = [...serialized.matchAll(new RegExp(INSTAGRAM_POST, "g"))].map(([url]) => ({
-    url,
-    section: sectionForLinkedUrl(url, notes),
-  }));
+/** Lee solo press_feed.json, sin repetir y del más nuevo al más antiguo. Sin fecha, al final. */
+export function buildFeed(items: RawFeedItem[]): FeedItem[] {
   const feed = new Map<string, FeedItem>();
-  for (const item of [...items, ...linkedX, ...linkedInstagram].map(read)) if (!feed.has(item.id)) feed.set(item.id, item);
-  const time = (item: FeedItem) => (item.published_at ? Date.parse(item.published_at) : 0);
+  for (const item of items.map(read)) if (!feed.has(item.id)) feed.set(item.id, item);
+  const time = (item: FeedItem) => (item.published_at ? Date.parse(item.published_at) : item.date ? Date.parse(item.date) : 0);
   return [...feed.values()].sort((a, b) => time(b) - time(a));
 }
 
-/** Sección de una nota de press_news: primero press_feed.json, después category/country. */
-export function noteSection(feed: FeedItem[], note: PressNewsItem): Section {
-  for (const url of urlsOf(note)) {
-    const match = feed.find((item) => item.url === url);
-    if (match) return match.section;
-  }
-  return sectionFromPressMeta(note) ?? "oficial";
+export function linkedUrls(item: FeedItem): string[] {
+  return [item.url, item.article_url, item.x_post_url, item.instagram_post_url].filter((url): url is string => Boolean(url));
+}
+
+/** Notas: artículos con título, más publicaciones tituladas que no estén ya enlazadas desde otra nota. */
+export function notesForSection(feed: FeedItem[], section: Section): FeedItem[] {
+  const items = feed.filter((item) => item.section === section);
+  const articleLinks = new Set(
+    items.filter((item) => item.kind === "article").flatMap((item) => linkedUrls(item)),
+  );
+  return items.filter((item) => {
+    if (!item.title) return false;
+    if (item.kind === "article") return true;
+    return !articleLinks.has(item.url);
+  });
+}
+
+export function postsForSection(feed: FeedItem[], section: Section): FeedItem[] {
+  return feed.filter((item) => item.section === section && item.kind !== "article");
+}
+
+export function recommendationsFromFeed(items: RawFeedItem[]): {
+  text: string;
+  source?: string;
+  published_at?: string;
+  date?: string;
+  url: string;
+}[] {
+  return items.flatMap((item) =>
+    (item.highlights ?? [])
+      .filter((highlight) => highlight.startsWith("Recomendación"))
+      .map((text) => ({
+        text,
+        source: item.source,
+        published_at: item.published_at,
+        date: item.date,
+        url: item.url,
+      })),
+  );
 }

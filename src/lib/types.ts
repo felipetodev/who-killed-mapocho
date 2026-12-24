@@ -110,7 +110,6 @@ export interface EmergencyData {
     economy: { facts: Fact[]; gaps: string[] };
   };
   open_data_sources: OpenDataSource[];
-  press_news: PressNewsItem[];
 }
 
 export type LabNumericField =

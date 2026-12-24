@@ -1,14 +1,16 @@
 ---
-// Primera pantalla. Todo el contenido es texto literal de emergency_data.json:
-// aquí no se resumen, interpretan ni responden las preguntas. Lo que falta está en missing_data.json.
+// Primera pantalla. El estado y los hechos salen de emergency_data.json.
+// Las recomendaciones salen de press_feed.json. Lo que falta está en missing_data.json.
 import type { EmergencyData, Fact } from "../lib/types";
 import { formatAsOf, formatDateCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
+import pressFeed from "../data/press_feed.json";
+import { recommendationsFromFeed } from "../lib/feed";
 
 interface Props { data: EmergencyData }
 interface Entry { text: string; date?: string; sources?: string[] }
 
 const { data } = Astro.props;
-const { metadata, timeline, affected_areas, press_news } = data;
+const { metadata, timeline, affected_areas } = data;
 const { drinking_water, agriculture, coastal_ecosystem, river_water_quality } = data.measurements_and_impacts;
 
 const cut = metadata.status.indexOf(". ");
@@ -25,15 +27,11 @@ function latest(facts: Fact[]): Entry[] {
 }
 
 const lastEvent = timeline.reduce((a, b) => (b.date >= a.date ? b : a));
-const recommendations: Entry[] = press_news.flatMap((note) =>
-  (note.highlights ?? [])
-    .filter((highlight) => highlight.startsWith("Recomendación"))
-    .map((text) => ({
-      text,
-      date: `${note.source}, ${note.published_at ? formatDateTimeCL(note.published_at) : formatDateCL(note.date)}`,
-      sources: [note.article_url ?? note.x_post_url ?? note.instagram_post_url].filter((url): url is string => Boolean(url)),
-    })),
-);
+const recommendations: Entry[] = recommendationsFromFeed(pressFeed.items).map((item) => ({
+  text: item.text,
+  date: `${item.source ?? ""}${item.source ? ", " : ""}${item.published_at ? formatDateTimeCL(item.published_at) : item.date ? formatDateCL(item.date) : ""}`.replace(/, $/, ""),
+  sources: [item.url],
+}));
 
 const topics: { title: string; entries: Entry[]; more?: { href: string; label: string } }[] = [
   { title: "Agua de la llave", entries: [{ text: drinking_water.status }], more: { href: "/impacto#agua", label: `Ver los ${drinking_water.facts.length} datos de agua potable y sus fuentes` } },

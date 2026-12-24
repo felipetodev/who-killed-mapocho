@@ -2,7 +2,7 @@
 
 Tablero cívico de datos abiertos sobre la emergencia ambiental de la mina Los Bronces (Anglo American) y el río Mapocho, en la Región Metropolitana de Chile.
 
-El sitio está escrito en español (`es-CL`) y se construye con [Astro](https://astro.build). Todas las cifras, fechas y enlaces salen de `src/data/emergency_data.json`. Si un dato está pendiente —por ejemplo, resultados de laboratorio en la desembocadura del Maipo o informes DGA posteriores al 19 de diciembre de 2026— el tablero lo muestra como vacío, sin completar cifras.
+El sitio está escrito en español (`es-CL`) y se construye con [Astro](https://astro.build). Las cifras, fechas y enlaces de la emergencia salen de `src/data/emergency_data.json`. Las notas y publicaciones de `/prensa` salen de `src/data/press_feed.json`. Si un dato está pendiente —por ejemplo, resultados de laboratorio en la desembocadura del Maipo o informes DGA posteriores al 19 de diciembre de 2026— el tablero lo muestra como vacío, sin completar cifras.
 
 Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
@@ -10,7 +10,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
 - `/`: estado, agua de la llave, recomendaciones, descargas y otros temas, con texto literal del JSON; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
 - `/impacto`: agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados; comunas, cauces y declaraciones administrativas.
-- `/prensa`, `/prensa/extranjera` y `/prensa/calle`: notas y publicaciones de X e Instagram, de la más reciente a la más antigua.
+- `/prensa`, `/prensa/oficial`, `/prensa/extranjera` y `/prensa/calle`: notas y publicaciones de X e Instagram, de la más reciente a la más antigua. Todo sale de `src/data/press_feed.json`.
 - `/laboratorio`: muestras del Laboratorio Ambiental de la DGA, con filtros y resumen de pH y metales.
 - `/cronologia`: hechos verificados.
 - `/fuentes`: catálogo de fuentes, enlaces usados, estaciones DGA y API.
@@ -50,7 +50,7 @@ npm run preview
 
 ### Prensa y publicaciones
 
-`/prensa` tiene tres páginas: Oficial (`/prensa`), Extranjera (`/prensa/extranjera`) y La Calle (`/prensa/calle`). Se alimentan de `press_news` y de `src/data/press_feed.json`. Para agregar un tweet, una publicación de Instagram o una nota bastan su `url` y su `section`:
+`/prensa` tiene tres secciones: Oficial (`/prensa` y `/prensa/oficial`), Extranjera (`/prensa/extranjera`) y La Calle (`/prensa/calle`). Se alimentan solo de `src/data/press_feed.json`. Para agregar un tweet, una publicación de Instagram o una nota bastan su `url` y su `section`:
 
 ```json
 { "url": "https://www.instagram.com/p/DhTqvgeMWjO/", "section": "calle" }
@@ -75,7 +75,8 @@ Campos principales del JSON:
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.
 - `open_data_sources`: catálogo de fuentes oficiales.
-- `press_news`: notas de prensa (`id`, `date`, `source`, `title`, `summary`; opcionales: `published_at`, `category`, `country`, `highlights`, `article_url`, `x_post_url`, `instagram_post_url`). El sitio las muestra en `/prensa`; basta con agregar un ítem al JSON para que aparezca. Si `article_url` coincide con el enlace de X o Instagram, se muestra un solo botón.
+
+Las notas y publicaciones de prensa no van en este archivo: se agregan a `src/data/press_feed.json`.
 
 ## API abierta
 
