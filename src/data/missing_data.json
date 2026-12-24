@@ -27,9 +27,9 @@
     },
     {
       "id": "recomendaciones-sanitarias",
-      "path": "press_news[].highlights",
+      "path": "press_feed.json · items[].highlights",
       "missing": "No hay un campo con recomendaciones oficiales a la población. Solo existe una recomendación, dentro de una nota de prensa sobre Parquemet.",
-      "on_site": "Se muestran los puntos clave de prensa que empiezan con \"Recomendación\"."
+      "on_site": "Se muestran los puntos clave de press_feed.json que empiezan con \"Recomendación\"."
     },
     {
       "id": "investigaciones-y-sanciones",
@@ -90,12 +90,6 @@
       "path": "metadata.summary",
       "missing": "El resumen usa términos técnicos (PLS, afluente, bocatomas). No hay una versión en lenguaje simple.",
       "on_site": "Se muestra el resumen original, plegado."
-    },
-    {
-      "id": "tipo-de-fuente-en-prensa",
-      "path": "press_news",
-      "missing": "No hay un campo que indique si cada nota o cuenta es oficial, extranjera o de calle.",
-      "on_site": "Se usa el campo 'section' de press_feed.json. Las notas y tweets sin ese campo se muestran en Oficial."
     },
     {
       "id": "publicaciones-nuevas",

@@ -2,6 +2,7 @@ export type SourceUrl = string;
 
 export interface TimelineEvent {
   date: string;
+  time?: string;
   event: string;
   sources: SourceUrl[];
 }
@@ -47,14 +48,16 @@ export interface OpenDataSource {
 export interface PressNewsItem {
   id: string;
   date: string;
-  published_at: string;
+  published_at?: string;
   source: string;
-  category: string;
+  category?: string;
+  country?: string;
   title: string;
   summary: string;
-  highlights: string[];
-  article_url: string;
-  x_post_url: string;
+  highlights?: string[];
+  article_url?: string;
+  x_post_url?: string;
+  instagram_post_url?: string;
 }
 
 export interface EmergencyData {
@@ -107,7 +110,6 @@ export interface EmergencyData {
     economy: { facts: Fact[]; gaps: string[] };
   };
   open_data_sources: OpenDataSource[];
-  press_news: PressNewsItem[];
 }
 
 export type LabNumericField =
