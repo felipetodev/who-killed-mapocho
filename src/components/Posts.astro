@@ -1,6 +1,7 @@
 ---
 // Publicaciones de X e Instagram en vivo, con el widget oficial de cada red. Hasta que carga
 // (o si la red no responde, o sin JavaScript) queda visible la copia literal con su enlace.
+// Se ordenan como un mural: cada una va a la columna más corta. Sin JavaScript, en una grilla común.
 import type { FeedItem } from "../lib/feed";
 import { formatDateTimeCL } from "../lib/format";
 
@@ -8,9 +9,9 @@ interface Props { posts: FeedItem[] }
 const { posts } = Astro.props;
 ---
 
-<ul class="grid items-start gap-6 lg:grid-cols-2">
+<ul class="mural" data-mural>
   {posts.map((post) => (
-    <li class="min-w-0" data-post={post.kind} data-post-id={post.id} data-post-url={post.url}>
+    <li class="publicacion" data-post={post.kind} data-post-id={post.id} data-post-url={post.url}>
       <article class="card p-5 sm:p-6" data-post-copy>
         <h3 class="break-words text-lg font-semibold leading-snug">{post.source ?? (post.handle ? `@${post.handle}` : "Instagram")}</h3>
         <p class="meta">
@@ -25,8 +26,16 @@ const { posts } = Astro.props;
 </ul>
 
 <style is:global>
-  [data-post] .twitter-tweet { margin: 0 auto !important; }
-  [data-post] .instagram-media { min-width: 0 !important; }
+  .mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1.5rem; }
+  .publicacion { position: relative; min-width: 0; }
+  /* El widget se arma sobre la copia, sin verse, y la reemplaza cuando está listo. */
+  .publicacion-widget[inert] { position: absolute; inset: 0 0 auto; opacity: 0; }
+  .publicacion-widget:not([inert]) { animation: publicacion-entra 200ms ease-out; }
+  /* Sin esto, en tema oscuro el navegador pinta de blanco el fondo del iframe. */
+  .publicacion-widget iframe { color-scheme: light; }
+  .publicacion-widget .twitter-tweet { margin: 0 auto !important; }
+  .publicacion-widget .instagram-media { min-width: 0 !important; margin: 0 auto !important; }
+  @keyframes publicacion-entra { from { opacity: 0; } }
 </style>
 
 <script>
@@ -51,11 +60,13 @@ const { posts } = Astro.props;
     return scripts.get(src)!;
   }
 
+  const temaActual = () => (document.documentElement.dataset.tema === "oscuro" ? "dark" : "light");
+
   async function embedX(item: HTMLElement, slot: HTMLElement) {
     const id = item.dataset.postId ?? "";
     if (!/^\d+$/.test(id)) throw new Error("id de X inválido");
     await load("https://platform.x.com/widgets.js");
-    const tweet = await socials.twttr?.widgets?.createTweet(id, slot, { lang: "es", dnt: true, theme: document.documentElement.dataset.tema === "oscuro" ? "dark" : "light", align: "center" });
+    const tweet = await socials.twttr?.widgets?.createTweet(id, slot, { lang: "es", dnt: true, theme: temaActual(), align: "center", conversation: "none" });
     if (!tweet) throw new Error("publicación no disponible");
   }
 
@@ -67,26 +78,78 @@ const { posts } = Astro.props;
     quote.dataset.instgrmVersion = "14";
     quote.style.cssText = "width:100%;margin:0";
     slot.append(quote);
+    // Instagram avisa que cargó fijando el alto del iframe. Fuera de la vista puede tardar: no hay límite,
+    // la copia sigue visible mientras tanto.
+    const cargo = new Promise<void>((resolve) => {
+      const observer = new MutationObserver(() => {
+        if (!(Number(slot.querySelector("iframe")?.getAttribute("height")) > 0)) return;
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe(slot, { subtree: true, childList: true, attributeFilter: ["height"] });
+    });
     await load("https://www.instagram.com/embed.js");
     socials.instgrm?.Embeds.process();
-    // Instagram avisa que cargó fijando el alto del iframe.
-    for (let i = 0; i < 60; i++) {
-      if (Number(slot.querySelector("iframe")?.getAttribute("height")) > 0) return;
-      await new Promise((resolve) => setTimeout(resolve, 200));
-    }
-    throw new Error("publicación no disponible");
+    await cargo;
   }
 
+  const ultimo = new WeakMap<HTMLElement, HTMLElement>();
   async function show(item: HTMLElement) {
     const slot = document.createElement("div");
+    slot.className = "publicacion-widget";
+    slot.inert = true;
+    ultimo.set(item, slot);
+    item.dataset.temaWidget = temaActual();
     item.append(slot);
     try {
       await (item.dataset.post === "x" ? embedX : embedInstagram)(item, slot);
+      // Si el tema cambió mientras cargaba, ya viene otro widget en camino.
+      if (ultimo.get(item) !== slot) return slot.remove();
+      item.querySelectorAll(".publicacion-widget").forEach((otro) => { if (otro !== slot) otro.remove(); });
       item.querySelector<HTMLElement>("[data-post-copy]")!.hidden = true;
+      slot.inert = false;
     } catch {
       slot.remove();
     }
+    item.dataset.asentada = "";
   }
+
+  function mural(ul: HTMLElement) {
+    const items = [...ul.children] as HTMLElement[];
+    // Lo que ya cargó y está a la vista no cambia de columna aunque crezca lo demás.
+    const fijas = new Map<HTMLElement, number>();
+    let columnas = 0;
+
+    function ordenar() {
+      const estilo = getComputedStyle(ul);
+      const gap = Number.parseFloat(estilo.columnGap);
+      const minimo = 20 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const n = Math.max(1, Math.min(3, Math.floor((ul.clientWidth + gap) / (minimo + gap))));
+      if (n !== columnas) {
+        columnas = n;
+        fijas.clear();
+        ul.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+      }
+      const inicio = ul.getBoundingClientRect().top;
+      const medidas = items.map((item) => item.offsetHeight);
+      const altos = Array<number>(n).fill(0);
+      let previasListas = true;
+      items.forEach((item, i) => {
+        const columna = fijas.get(item) ?? altos.indexOf(Math.min(...altos));
+        item.style.gridArea = `1 / ${columna + 1}`;
+        item.style.marginTop = `${altos[columna]}px`;
+        previasListas &&= "asentada" in item.dataset;
+        if (previasListas && inicio + altos[columna] < innerHeight) fijas.set(item, columna);
+        altos[columna] += medidas[i] + gap;
+      });
+    }
+
+    ordenar();
+    const observer = new ResizeObserver(ordenar);
+    observer.observe(ul);
+    items.forEach((item) => observer.observe(item));
+  }
+  document.querySelectorAll<HTMLElement>("[data-mural]").forEach(mural);
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -96,7 +159,14 @@ const { posts } = Astro.props;
         show(entry.target as HTMLElement);
       }
     },
-    { rootMargin: "400px" },
+    { rootMargin: "600px" },
   );
   document.querySelectorAll("[data-post]").forEach((item) => observer.observe(item));
+
+  // X fija el tema al crear el widget; Instagram no tiene tema oscuro.
+  new MutationObserver(() => {
+    document.querySelectorAll<HTMLElement>('[data-post="x"][data-tema-widget]').forEach((item) => {
+      if (item.dataset.temaWidget !== temaActual()) show(item);
+    });
+  }).observe(document.documentElement, { attributeFilter: ["data-tema"] });
 </script>
