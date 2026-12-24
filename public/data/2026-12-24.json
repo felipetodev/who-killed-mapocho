@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T13:16:37-03:00",
+    "last_updated": "2026-12-24T14:15:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura.",
+    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -67,7 +67,12 @@
       "h24_ceo_salida_24": "https://www.24horas.cl/actualidad/nacional/ceo-anglo-american-mapocho-contaminacion",
       "biobio_ceo_salida_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/desastre-de-los-bronces-ceo-de-anglo-american-se-va-del-pais-tras-entregar-su-celular-a-fiscalia.shtml",
       "cooperativa_querella_santiago_24": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/santiago-se-querello-contra-anglo-american-por-contaminar-el-rio-mapocho/2026-12-24/081549.html",
-      "cnn_comite_emergencia_24": "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/"
+      "cnn_comite_emergencia_24": "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/",
+      "latercera_tribunal_24": "https://www.latercera.com/nacional/noticia/por-vinculos-con-cde-y-defensa-de-anglo-american-dos-ministros-del-tribunal-ambiental-se-inhabilitan-en-causa-por-los-bronces/",
+      "biobio_calle_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/gobierno-anuncia-plan-especial-para-personas-en-situacion-de-calle-que-viven-en-la-ribera-del-mapocho.shtml",
+      "adn_perez_caldera_24": "https://www.adnradio.cl/2026/12/24/ministro-mas-descarta-derrame-en-tranque-perez-caldera-y-califica-de-ilegal-su-uso-por-parte-de-anglo-american/",
+      "latercera_ceo_quiroz_24": "https://www.latercera.com/politica/noticia/mas-confirma-salida-de-chile-del-ceo-de-anglo-american-y-condena-manifestaciones-fuera-de-la-casa-de-quiroz/",
+      "mining_com_24": "https://www.mining.com/anglo-american-extends-los-bronces-halt-for-15-business-days/"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -742,6 +747,49 @@
       "event": "BioBioChile informó que el Frente Amplio, encabezado por su presidenta Gael Yeomans junto a los parlamentarios Ignacio Achurra, Gonzalo Winter, Tatiana Urrutia y Emilia Schneider, presentó un recurso de protección ante la Corte de Apelaciones de San Miguel contra Anglo American Sur y los ministerios de Salud, Agricultura, Medio Ambiente y Obras Públicas. El recurso acusa omisiones y demora del Ejecutivo, que decretó alerta sanitaria 24 días después del primer vertimiento, y cuestiona la falta de información pública sobre cultivos y animales expuestos. Winter planteó que el Presidente Kast decrete estado de catástrofe.",
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/fa-presenta-recurso-de-proteccion-contra-anglo-american-y-el-gobierno-tras-desastre-de-los-bronces.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:00",
+      "event": "El Reporte Mapocho oficial actualizó la medición de manganeso en la bocatoma San Enrique: bajó a 0,795 mg/L (fuente SISS, dato de las 12:00; aún sobre el límite de 0,6 mg/L, frente a los 0,8222 mg/L de las 09:00). En riego se mantuvo el registro de 18 de 19 bocatomas cerradas con el Canal de Mallarauco abierto (DGA, dato de las 12:00) y en agua potable 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:35",
+      "event": "En el expediente SNIFA de medidas provisionales MP-016-2026 (Ficha 536) se registraron dos nuevos documentos con fecha 24-dic: una constancia de notificación (doc. 54) y una carta de Anglo American Sur S.A. que complementa su presentación del 21-dic (doc. 55). En paralelo, la SMA informó que el superintendente Emanuel Ibarra se reunió con el SAG y la DGA para coordinar acciones y determinar la extensión, duración y magnitud de la afectación ambiental.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://x.com/SMA_CL/status/2136138816553467989"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:39",
+      "event": "El ministro Daniel Mas descartó un derrame en el tranque Pérez Caldera (estabilizado al 97% de su capacidad tras detenerse el ingreso de líquidos dos días antes), pero calificó de “ilegal” su uso sin autorización por parte de Anglo American y señaló como agravante que el depósito no está diseñado para recibir solución PLS. En la misma vocería confirmó que el CEO global de Anglo American, Duncan Wanblad, salió de Chile la noche del 23-dic tras declarar como imputado ante la Fiscalía Oriente, y condenó las manifestaciones registradas fuera del domicilio del ministro de Hacienda, Jorge Quiroz (que dejaron un detenido por rayados).",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/ministro-mas-descarta-derrame-en-tranque-perez-caldera-y-califica-de-ilegal-su-uso-por-parte-de-anglo-american/",
+        "https://www.latercera.com/politica/noticia/mas-confirma-salida-de-chile-del-ceo-de-anglo-american-y-condena-manifestaciones-fuera-de-la-casa-de-quiroz/",
+        "https://www.emol.com/noticias/Nacional/2026/12/24/1220924/daniel-mas-ceo-anglo-quiroz.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:55",
+      "event": "La Tercera informó que dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa por la demanda del CDE contra Anglo American: el ministro titular Ricardo Pérez Guzmán (por vínculo afectivo con la jefa de la Unidad de Medio Ambiente del CDE, Natalia Alfieri) y el ministro (s) Sebastián Riestra (por haber trabajado anteriormente en el estudio VGC Abogados, que representa a Anglo American).",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/por-vinculos-con-cde-y-defensa-de-anglo-american-dos-ministros-del-tribunal-ambiental-se-inhabilitan-en-causa-por-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "14:02",
+      "event": "El Ministerio de Desarrollo Social y Familia (ministra María Jesús Wulf) anunció un plan especial para personas en situación de calle que viven en la ribera del río Mapocho tras identificar preliminarmente a 33 personas desde el 22-dic: opera una Ruta Social las 24 horas y se sumarán una Ruta Médica por 90 días (20 cupos diarios) y un albergue de emergencia en Renca, en coordinación con 16 municipios, el Gobierno Regional y organizaciones de la sociedad civil.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/gobierno-anuncia-plan-especial-para-personas-en-situacion-de-calle-que-viven-en-la-ribera-del-mapocho.shtml"
       ]
     }
   ],
@@ -2086,6 +2134,11 @@
           "fact": "Ministro Mas: el manganeso en el Mapocho bajó el 24-dic a 0,83 mg/L, la concentración más baja desde el inicio de las descargas el 25-nov.",
           "as_of": "2026-12-24T12:51-03:00",
           "source": "https://www.chilevision.cl/noticias/nacional/gobierno-informa-que-nivel-de-manganeso-en-el-mapocho-alcanzo-su-punto-mas-bajo-desde-inicio-de-la-crisis/"
+        },
+        {
+          "fact": "Reporte Mapocho (SISS, 24-dic 12:00): manganeso en la bocatoma San Enrique bajó levemente a 0,795 mg/L; aún sobre el límite de referencia de 0,6 mg/L (agua del río sin tratar, no de la llave).",
+          "as_of": "2026-12-24T12:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
