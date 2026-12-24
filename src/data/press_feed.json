@@ -610,6 +610,90 @@
       "source": "Gobierno de Chile",
       "text": "🔴 El Presidente José Antonio Kast encabeza en La Moneda una nueva reunión del Comité de Emergencia Ambiental por la contingencia en Los Bronces, previo a la vocería que actualizará el estado de la situación.",
       "published_at": "2026-12-24T10:00:33-03:00"
+    },
+    {
+      "id": "df-tribunal-ambiental-hallazgos-2026-12-24",
+      "url": "https://www.df.cl/empresas/actualidad/los-hallazgos-del-tribunal-ambiental-tras-ocho-horas-y-media-de-inspeccion",
+      "section": "oficial",
+      "source": "Diario Financiero",
+      "country": "Chile",
+      "category": "Decisiones judiciales",
+      "title": "Los hallazgos del Tribunal Ambiental tras más de ocho horas de inspección en Los Bronces",
+      "text": "Según el acta de la inspección del 23-dic, los ministros constataron que solo cinco de las ocho bombas de la Romana San Francisco estaban operativas y que el tranque Pérez Caldera contenía aguas de procesos mineros, además de agua de deshielos.",
+      "summary": "El acta de la inspección revela que solo 5 de 8 bombas de la Romana San Francisco operaban y que Pérez Caldera contenía aguas de proceso.",
+      "published_at": "2026-12-24T10:21:00-03:00"
+    },
+    {
+      "id": "df-querella-particulares-2600-2026-12-24",
+      "url": "https://www.df.cl/regiones/cerca-de-2-600-afectados-del-agro-y-el-comercio-encabezan-primera-querella",
+      "section": "oficial",
+      "source": "Diario Financiero",
+      "country": "Chile",
+      "category": "Judicial",
+      "title": "Primera querella de particulares contra Anglo American por emergencia en Los Bronces representa a 2.600 afectados del agro y el comercio",
+      "text": "Cerca de 2.600 afectados del agro y el comercio, cifra que podría escalar hasta los 30 mil en los próximos 15 días, son parte de la primera querella presentada por particulares contra Anglo American Sur S.A., representada por el abogado Remberto Valdés.",
+      "summary": "La querella de particulares suma cerca de 2.600 afectados y podría llegar a 30 mil.",
+      "published_at": "2026-12-24T10:20:00-03:00"
+    },
+    {
+      "id": "tvn-manganeso-el-monte-16-veces-2026-12-24",
+      "url": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/mapocho-supera-16-veces-el-limite-de-manganeso-para-riego-los-resultados",
+      "section": "oficial",
+      "source": "TVN (Buenos Días a Todos)",
+      "country": "Chile",
+      "category": "Calidad del agua",
+      "title": "Mapocho supera 16 veces el límite de manganeso para riego: los resultados del ensayo de Buenos Días a Todos",
+      "text": "\"Tenemos contaminación de diferentes metales\", advirtió Ricardo Salazar, del Centro de Derecho y Gestión de Aguas UC. La cifra más alta de manganeso se registró en El Monte, con 3,18 mg/L, cuando el máximo para riego es de 0,2.",
+      "summary": "Ensayo de TVN: 3,18 mg/L de manganeso en El Monte, unas 16 veces el límite de riego.",
+      "published_at": "2026-12-24T10:20:00-03:00"
+    },
+    {
+      "id": "latercera-ecim-estuario-maipo-2026-12-24",
+      "url": "https://www.latercera.com/nacional/noticia/estacion-de-investigaciones-marinas-uc-aun-no-hay-senales-de-contaminacion-en-el-estuario-del-rio-maipo/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Ecosistema costero",
+      "title": "Estación de Investigaciones Marinas UC: “Aún no hay señales de contaminación en el estuario del río Maipo”",
+      "text": "La ECIM de la UC sostuvo que, con datos preliminares, todavía no hay señales de contaminación del estuario del río Maipo; el pH y la coloración parecen normales, y los resultados de metales deberían estar disponibles el 24 de diciembre.",
+      "summary": "Datos preliminares de la ECIM-UC no muestran señales de contaminación en el estuario del Maipo; faltan resultados de metales.",
+      "published_at": "2026-12-24T10:08:52-03:00"
+    },
+    {
+      "id": "latercera-orrego-estado-catastrofe-2026-12-24",
+      "url": "https://www.latercera.com/nacional/noticia/gobernador-orrego-por-contaminacion-del-mapocho-creo-que-todo-el-mundo-aceptaria-un-estado-de-catastrofe-por-la-magnitud-de-la-crisis/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Política",
+      "title": "Gobernador Orrego por contaminación del Mapocho: “Creo que todo el mundo aceptaría un Estado de Catástrofe por la magnitud de la crisis”",
+      "text": "El gobernador Claudio Orrego cuestionó el actuar del Gobierno y dijo que un estado de catástrofe no es para tener militares en las calles, sino para tener las facultades legales de intervenir.",
+      "summary": "Orrego plantea evaluar un estado de catástrofe para tener facultades de intervención.",
+      "published_at": "2026-12-24T10:32:34-03:00"
+    },
+    {
+      "id": "latercera-arrau-protestas-2026-12-24",
+      "url": "https://www.latercera.com/nacional/noticia/ministro-arrau-por-protestas-en-las-afueras-de-anglo-american-no-tenemos-el-derecho-a-impedir-el-transito-a-otras-personas/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Manifestaciones",
+      "title": "Ministro Arrau por protestas en las afueras de Anglo American: “No tenemos el derecho a impedir el tránsito a otras personas”",
+      "text": "El ministro de Seguridad, Martín Arrau, dijo que ayer cerca de 600 personas se manifestaron en la zona, lo que dejó un total de 11 detenidos por desórdenes públicos.",
+      "summary": "Arrau: cerca de 600 manifestantes y 11 detenidos el 23-dic frente a Anglo American.",
+      "published_at": "2026-12-24T11:00:49-03:00"
+    },
+    {
+      "id": "latercera-mma-equipo-expertos-2026-12-24",
+      "url": "https://www.latercera.com/nacional/noticia/ministerio-del-medio-ambiente-reune-a-expertos-para-evaluar-impactos-de-las-descargas-de-los-bronces-en-el-rio-mapocho/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Gestión ambiental",
+      "title": "Ministerio del Medio Ambiente reúne a expertos para evaluar impactos de las descargas de Los Bronces en el río Mapocho",
+      "text": "El equipo contribuirá a elaborar recomendaciones para el seguimiento ambiental, la mitigación de los impactos y la recuperación ecológica del río Mapocho.",
+      "summary": "La ministra Toledo encabezó la primera reunión del equipo asesor que diseñará la hoja de ruta de recuperación del Mapocho.",
+      "published_at": "2026-12-24T11:12:45-03:00"
     }
   ]
 }
