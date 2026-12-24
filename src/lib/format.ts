@@ -22,6 +22,16 @@ export function formatDateShortCL(isoDate: string): string {
   }).format(date);
 }
 
+export function formatMonthCL(yearMonth: string): string {
+  const [year, month] = yearMonth.split("-").map(Number);
+  const label = new Intl.DateTimeFormat("es-CL", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, 1, 12)));
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 export function formatDateTimeCL(iso: string): string {
   const date = new Date(iso);
   return new Intl.DateTimeFormat("es-CL", {

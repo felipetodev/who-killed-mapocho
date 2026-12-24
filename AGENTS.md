@@ -96,7 +96,7 @@ El endpoint público se genera en el build a partir de ese mismo archivo (`src/p
 Campos principales del JSON:
 
 - `metadata`: título, `last_updated` (America/Santiago), estado de contención y resumen.
-- `timeline`: hechos con fecha y fuentes.
+- `timeline`: hechos con fecha y fuentes. `time` (`HH:MM`, hora de Chile) es opcional. Se pueden agregar al final: `src/lib/cronologia.ts` los ordena por fecha y hora, y los que no tienen hora van al final de su día.
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.
 - `open_data_sources`: catálogo de fuentes oficiales.

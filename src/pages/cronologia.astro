@@ -1,18 +1,31 @@
 ---
 import Page from "../layouts/Page.astro";
 import raw from "../data/emergency_data.json";
-import type { EmergencyData, TimelineEvent } from "../lib/types";
-import { formatDateCL, hostFromUrl } from "../lib/format";
+import type { EmergencyData } from "../lib/types";
+import { groupTimelineByDay, type TimelineDay } from "../lib/cronologia";
+import { formatDateCL, formatMonthCL, hostFromUrl } from "../lib/format";
 
 const data = raw as EmergencyData;
+const days = groupTimelineByDay(data.timeline);
 
-// Los hechos seguidos de un mismo día van juntos, sin cambiar el orden del JSON.
-const days: { date: string; items: TimelineEvent[] }[] = [];
-for (const item of data.timeline) {
-  const last = days.at(-1);
-  if (last?.date === item.date) last.items.push(item);
-  else days.push({ date: item.date, items: [item] });
+const months: { month: string; days: TimelineDay[] }[] = [];
+for (const day of days) {
+  const month = day.date.slice(0, 7);
+  const last = months.at(-1);
+  if (last?.month === month) last.days.push(day);
+  else months.push({ month, days: [day] });
 }
+
+const dayId = (day: TimelineDay) => `dia-${day.date}`;
+const countLabel = (day: TimelineDay) => {
+  const total = day.timed.length + day.untimed.length;
+  return `${total} ${total === 1 ? "hecho" : "hechos"}`;
+};
+// El rótulo solo hace falta cuando en el mismo día hay hechos con hora.
+const groups = (day: TimelineDay) => [
+  { label: undefined, items: day.timed },
+  { label: day.timed.length > 0 ? "Sin hora registrada" : undefined, items: day.untimed },
+].filter((group) => group.items.length > 0);
 ---
 
 <Page
@@ -22,21 +35,40 @@ for (const item of data.timeline) {
   <section class="marco pagina">
     <p class="antetitulo">Cronología de la emergencia</p>
     <h1 class="titular titular-1">Hechos verificados, en orden</h1>
-    <ol class="mt-12 md:mt-16">
-      {days.map((day) => (
-        <li class="fila dia">
-          <h2 class="fila-nombre titular text-[1.25rem] leading-[1.35]"><time datetime={day.date}>{formatDateCL(day.date)}</time></h2>
-          <ul class="hechos min-w-0">
-            {day.items.map((item) => (
-              <li>
-                <p>{item.event}</p>
-                <p class="meta flex flex-wrap gap-x-4">
-                  {item.time && <span>{item.time}</span>}
-                  {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
-                </p>
-              </li>
+    <nav class="indice" aria-label="Fechas de la cronología">
+      {months.map(({ month, days }) => (
+        <div class="indice-mes">
+          <p class="meta" id={`mes-${month}`}>{formatMonthCL(month)}</p>
+          <ul aria-labelledby={`mes-${month}`}>
+            {days.map((day) => (
+              <li><a href={`#${dayId(day)}`} aria-label={`${formatDateCL(day.date)}, ${countLabel(day)}`}>{Number(day.date.slice(8))}</a></li>
             ))}
           </ul>
+        </div>
+      ))}
+    </nav>
+    <ol class="mt-10 md:mt-12">
+      {days.map((day) => (
+        <li class="fila dia" id={dayId(day)}>
+          <h2 class="fila-nombre titular text-[1.25rem] leading-[1.35]"><time datetime={day.date}>{formatDateCL(day.date)}</time></h2>
+          <div class="min-w-0">
+            {groups(day).map((group) => (
+              <>
+                {group.label && <h3 class="sin-hora meta">{group.label}</h3>}
+                <ul class="hechos">
+                  {group.items.map((item) => (
+                    <li>
+                      <p>{item.event}</p>
+                      <p class="meta flex flex-wrap gap-x-4">
+                        {item.time && <time datetime={`${day.date}T${item.time}`}>{item.time}</time>}
+                        {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </div>
         </li>
       ))}
     </ol>
@@ -44,8 +76,18 @@ for (const item of data.timeline) {
 </Page>
 
 <style>
+  .indice { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  .indice ul { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
+  .indice a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--color-paper-2); border-radius: 0.625rem; transition: color 150ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .indice a:hover { color: var(--color-alert); }
+  }
+  .sin-hora { margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; font-weight: 600; border-bottom: 1px solid var(--color-rule-strong); }
+
   /* El hilo de la cronología corre entre la fecha y el hecho. */
   @media (min-width: 52rem) {
+    .indice-mes { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; align-items: baseline; }
+    .indice ul { margin-top: 0; }
     .dia { position: relative; border-top: 0; padding-block: 1.75rem; }
     .dia::before { content: ""; position: absolute; left: 16.25rem; top: 0; bottom: 0; width: 1px; background: var(--color-rule); }
     .dia:first-child::before { top: 2.5rem; }
