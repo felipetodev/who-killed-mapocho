@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-23T22:28:00-03:00",
+    "last_updated": "2026-12-23T23:19:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -41,7 +41,12 @@
       "quimicos_22": "https://www.centralnoticia.cl/nacional/2026/12/22/mediciones-del-rio-mapocho/442056/",
       "sma_ide_uf": "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/UF_total/MapServer/0/query?where=UPPER(Nombre)+LIKE+%27%25BRONCES%25%27&outFields=*&f=json",
       "x_sma_22": "https://x.com/SMA_CL/status/2135388372185039086",
-      "x_siss_23": "https://x.com/SISS_CHILE/status/2135724104774799822"
+      "x_siss_23": "https://x.com/SISS_CHILE/status/2135724104774799822",
+      "24h_muga_23": "https://www.24horas.cl/actualidad/nacional/muga-confirma-su-renuncia-a-enap-peticion-kast",
+      "elpais_protesta_23": "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
+      "lt_cacerolazos_23": "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
+      "lt_cei_23": "https://www.latercera.com/politica/noticia/camara-aprueba-otras-dos-comisiones-investigadoras-referidas-a-crisis-por-derrames-de-los-bronces-incluyen-periodo-del-expresidente-boric/",
+      "lt_muga_23": "https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -209,6 +214,31 @@
       "sources": [
         "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/",
         "https://www.elmostrador.cl/noticias/pais/2026/12/23/crisis-de-los-bronces-ministro-mas-afirma-que-el-gobierno-perdio-la-confianza-en-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "La Sala de la Cámara de Diputados aprobó otras dos comisiones especiales investigadoras (CEI) por la crisis de Los Bronces: una, impulsada principalmente por Republicanos, UDI y PDG (94 votos a favor, 2 en contra), sobre la prevención y mitigación durante los gobiernos de Boric y Kast, incluida la fiscalización de la RCA 3159/2007 y el tranque Pérez Caldera; otra, transversal (97 a favor, 6 en contra), que revisa desde el 1-ene-2025 la actuación de Minería, Obras Públicas, Salud, Medio Ambiente e Interior. Se suman a la CEI aprobada el lunes 21-dic. Los comités parlamentarios podrán decidir fusionar las tres.",
+      "sources": [
+        "https://www.latercera.com/politica/noticia/camara-aprueba-otras-dos-comisiones-investigadoras-referidas-a-crisis-por-derrames-de-los-bronces-incluyen-periodo-del-expresidente-boric/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "El abogado Cristián Muga dejó la presidencia del directorio de ENAP después de que el Presidente Kast le pidiera la renuncia por sumarse a la defensa del CEO de Anglo American, Duncan Wanblad. Muga confirmó su salida inmediata y dijo que se estimó incompatible ese trabajo profesional con su rol en ENAP. Según La Tercera, el Gobierno se enteró por la prensa y la Contraloría inició un proceso disciplinario contra Muga.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/muga-confirma-su-renuncia-a-enap-peticion-kast",
+        "https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:00",
+      "event": "Cientos de personas protestaron desde las 18:00 frente a la Torre Titanium (Las Condes), donde están las oficinas de Anglo American, exigiendo el cierre de Los Bronces y la reparación del Mapocho. Carabineros disolvió la concentración con carros lanzaaguas y lanzagases; luego hubo destrozos y barricadas en Providencia y desórdenes en Plaza Italia, con detenidos sin cifra oficial. Desde las 21:00 se registraron cacerolazos y bocinazos en Providencia, Ñuñoa, San Miguel, Las Condes, Quilicura, La Florida y Santiago Centro.",
+      "sources": [
+        "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
+        "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
+        "https://x.com/biobio/status/2135875119939829802"
       ]
     }
   ],
@@ -620,6 +650,11 @@
           "fact": "Informe Minsal de calidad del agua potable (01-nov a 21-dic-2026, 556 muestras, datos SISS): cumple NCh409/1. Manganeso total en agua potable: máximo 0,078 mg/L (04-nov, antes del evento); 0,023 mg/L el 10-dic; límite 0,1 mg/L.",
           "as_of": "2026-12-21",
           "source": "https://www.minsal.cl/informedecalidaddelaguapotable/"
+        },
+        {
+          "fact": "José Sáez, gerente general de Aguas Andinas: la cuenta del agua no subirá por Los Bronces; la sanitaria buscará cobrar los sobrecostos a Anglo American. Advirtió que la contingencia podría extenderse varias semanas más, hasta mediados de enero por los deshielos. Descartó cortes inminentes para Navidad y Año Nuevo.",
+          "as_of": "2026-12-23T21:15-03:00",
+          "source": "https://www.centralnoticia.cl/servicios/2026/12/23/cuenta-del-agua-los-bronces/442265/"
         }
       ],
       "gaps": [
@@ -1535,6 +1570,16 @@
           "fact": "Aún no hay mecanismos concretos de compensación; el ministro Mas dice que Anglo American está disponible para reparar a los agricultores.",
           "as_of": "2026-12-23",
           "source": "https://www.elmostrador.cl/noticias/pais/2026/12/23/crisis-del-mapocho-mas-advierte-que-la-situacion-no-esta-contenida-pese-a-mayor-estabilidad/"
+        },
+        {
+          "fact": "Ministro Mas: las 19 bocatomas siguen cerradas; hay 30.000 hectáreas con el riego en riesgo. Se abrirán solo cuando exista certeza de que el agua no contaminará hortalizas ni suelo. Monitoreos dos veces al día.",
+          "as_of": "2026-12-23",
+          "source": "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/"
+        },
+        {
+          "fact": "Ministro Mas: de la reunión con el CEO de Anglo American salió un 'primer acuerdo' o compromiso de reparación pronta para los agricultores. La minera admite responsabilidad y está disponible para compensaciones más prontas. No se mencionaron montos ni plazos.",
+          "as_of": "2026-12-23",
+          "source": "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/"
         }
       ],
       "gaps": [
@@ -1563,6 +1608,11 @@
           "fact": "El Gobierno dijo que el SAG 'no reporta daño en la fauna'; el Club de Golf Los Leones reportó muerte de cisnes, patos y peces en su laguna alimentada por un canal del Mapocho; el SAG está verificando.",
           "as_of": "2026-12-23",
           "source": "https://www.t13.cl/noticia/nacional/gobierno-no-reporta-dano-fauna-por-contaminacion-del-mapocho-sag-club-golf-23-12-2026"
+        },
+        {
+          "fact": "SAG fiscalizó la mañana del 23-dic el Club de Golf Los Leones y tomó muestras de agua de la laguna, que serán analizadas en el Laboratorio de Lo Aguirre. No encontró aves muertas ni ejemplares con signos de afectación; la mortalidad habría ocurrido días antes y no hubo acceso a los cuerpos para necropsia. Un cisne coscoroba trasladado a una clínica estaba en buenas condiciones; se le tomaron muestras para descartar influenza aviar. El SAG señala que hasta la fecha no ha detectado fauna silvestre directamente afectada por la contaminación del Mapocho.",
+          "as_of": "2026-12-23T16:57-03:00",
+          "source": "http://www.sag.gob.cl/noticias/sag-realiza-fiscalizacion-y-toma-de-muestras-para-investigar-mortalidad-de-aves-en-club-de-golf-los-leones"
         }
       ],
       "gaps": [
@@ -1594,6 +1644,11 @@
         {
           "fact": "Pérdidas agrícolas estimadas por Colliers: USD 80-350 millones (estimación privada).",
           "source": "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/"
+        },
+        {
+          "fact": "El tesorero general Hernán Nobizelli advirtió que la clausura de Los Bronces podría impactar la recaudación fiscal de 2027; el perjuicio lo evaluarían Hacienda y el SII. No dio una cifra.",
+          "as_of": "2026-12-23T20:09-03:00",
+          "source": "https://www.cooperativa.cl/noticias/pais/organismos-del-estado/tesoreria-advirtio-que-clausura-de-los-bronces-podria-impactar-en-la/2026-12-23/200154.html"
         }
       ],
       "gaps": [
