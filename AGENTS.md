@@ -81,6 +81,12 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 - Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts`.
 - `src/data/map_geometry.json` se regenera con `node scripts/geometria-mapa.mjs`.
 
+### Cronología (`/cronologia`)
+
+- `src/components/CronologiaExplorer.tsx` muestra un punto por hecho y, abajo, un hecho o un día completo. `/cronologia#dia-YYYY-MM-DD` abre ese día.
+- La entrada de cada hecho es su primera frase, sin cambiar una palabra (`construirDias`, en `src/lib/cronologia.ts`). Conviene que la primera frase de `event` diga lo principal y sea corta.
+- Sin JavaScript se ve la lista completa, que está en el `<noscript>` de la página.
+
 ### Gráfico del laboratorio (`/laboratorio`)
 
 - `src/lib/lab-chart.ts` compara cada muestra de `emergency_data.json` con el límite para riego. Los límites son los de `mapa.ts`, más el del zinc (NCh1333, Tabla 1).

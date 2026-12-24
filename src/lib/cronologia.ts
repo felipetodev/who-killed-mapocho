@@ -24,3 +24,30 @@ export function latestTimelineEvent(timeline: TimelineEvent[]): TimelineEvent | 
   const day = groupTimelineByDay(timeline).at(-1);
   return day?.timed.at(-1) ?? day?.untimed.at(-1);
 }
+
+export interface Hecho {
+  id: string;
+  date: string;
+  time?: string;
+  entrada: string;
+  resto: string;
+  frases: number;
+  sources: string[];
+}
+export interface Dia {
+  date: string;
+  hechos: Hecho[];
+}
+
+// La primera frase es la entrada y el resto queda literal. Abreviaturas como "S.A." o "U. de Concepción" no cortan.
+const CORTE = /(?<=[a-záéíóúñ0-9%)”"']{2}\.)\s+(?=[A-ZÁÉÍÓÚÑ“¿])/;
+
+export function construirDias(days: TimelineDay[]): Dia[] {
+  return days.map(({ date, timed, untimed }) => ({
+    date,
+    hechos: [...timed, ...untimed].map((item, i) => {
+      const [entrada, ...otras] = item.event.split(CORTE);
+      return { id: `${date}-${i}`, date, time: item.time || undefined, entrada, resto: otras.join(" "), frases: otras.length, sources: item.sources };
+    }),
+  }));
+}
