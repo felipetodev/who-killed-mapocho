@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T14:15:00-03:00",
+    "last_updated": "2026-12-24T15:18:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -72,7 +72,13 @@
       "biobio_calle_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/gobierno-anuncia-plan-especial-para-personas-en-situacion-de-calle-que-viven-en-la-ribera-del-mapocho.shtml",
       "adn_perez_caldera_24": "https://www.adnradio.cl/2026/12/24/ministro-mas-descarta-derrame-en-tranque-perez-caldera-y-califica-de-ilegal-su-uso-por-parte-de-anglo-american/",
       "latercera_ceo_quiroz_24": "https://www.latercera.com/politica/noticia/mas-confirma-salida-de-chile-del-ceo-de-anglo-american-y-condena-manifestaciones-fuera-de-la-casa-de-quiroz/",
-      "mining_com_24": "https://www.mining.com/anglo-american-extends-los-bronces-halt-for-15-business-days/"
+      "mining_com_24": "https://www.mining.com/anglo-american-extends-los-bronces-halt-for-15-business-days/",
+      "latercera_parque_los_reyes_24": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/",
+      "cooperativa_lo_barnechea_24": "https://cooperativa.cl/noticias/pais/servicios-basicos/agua/alcalde-de-lo-barnechea-pidio-declarar-emergencia-hidrica-por-crisis-del/2026-12-24/132107.html",
+      "adn_el_monte_24": "https://x.com/adnradiochile/status/2136159973147287919",
+      "snifa_mp016_doc56_24": "https://snifa.sma.gob.cl/General/Descargar/2071300009427",
+      "riotimes_lettuce_24": "https://www.riotimesonline.com/chile-mapocho-lettuce-copper-health-ministry-request/",
+      "diariouno_clausura_24": "https://www.diariouno.com.ar/mineria/chile-ordeno-la-clausura-la-mina-los-bronces-la-contaminacion-del-rio-mapocho-n1629293"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -790,6 +796,39 @@
       "event": "El Ministerio de Desarrollo Social y Familia (ministra María Jesús Wulf) anunció un plan especial para personas en situación de calle que viven en la ribera del río Mapocho tras identificar preliminarmente a 33 personas desde el 22-dic: opera una Ruta Social las 24 horas y se sumarán una Ruta Médica por 90 días (20 cupos diarios) y un albergue de emergencia en Renca, en coordinación con 16 municipios, el Gobierno Regional y organizaciones de la sociedad civil.",
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/gobierno-anuncia-plan-especial-para-personas-en-situacion-de-calle-que-viven-en-la-ribera-del-mapocho.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:52",
+      "event": "La Municipalidad de Santiago anunció el cierre preventivo indefinido del Parque Los Reyes (colindante con el río Mapocho por avenida Presidente Balmaceda) debido a los niveles de metales y contaminantes detectados en el cauce, llamando a evitar permanecer en el sector, realizar actividades deportivas y pasear mascotas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:54",
+      "event": "El alcalde de Lo Barnechea, Felipe Alessandri, solicitó declarar emergencia hídrica para permitir el uso de pozos no inscritos ante el impacto agrícola en cerca de 32 mil hectáreas dependientes del Mapocho, y confirmó que el municipio se incorporó como tercero interesado en la acción legal presentada por el CDE contra Anglo American.",
+      "sources": [
+        "https://cooperativa.cl/noticias/pais/servicios-basicos/agua/alcalde-de-lo-barnechea-pidio-declarar-emergencia-hidrica-por-crisis-del/2026-12-24/132107.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:00",
+      "event": "La alcaldesa de El Monte, Zandra Maulén, advirtió en ADN Radio que el cierre de bocatomas del río Mapocho deja más de 200 agricultores y 600 hectáreas afectadas en la comuna, con pérdidas económicas estimadas en más de $4.000 millones.",
+      "sources": [
+        "https://x.com/adnradiochile/status/2136159973147287919"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:15",
+      "event": "En el expediente SNIFA de medidas provisionales MP-016-2026 (Ficha 536) se registró un tercer documento con fecha 24-dic: una nueva presentación/reporte titular de Anglo American Sur S.A. (doc. 56, 'CARTA ANGLO AMERICAN SUR S.A 24 DE DICIEMBRE').",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2071300009427"
       ]
     }
   ],
@@ -2239,6 +2278,11 @@
           "fact": "Orrego: muestras de agua río abajo del 23-dic con cobre y manganeso sobre el límite de riego de 0,2 mg/L en la bocatoma del canal Las Mercedes y en el canal Lo Aguirre; sulfato de 330,1 mg/L en el canal Mallarauco (máximo 250 mg/L, NCh 1333).",
           "as_of": "2026-12-24T12:42-03:00",
           "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/las-hortalizas-estan-en-las-ultimas-orrego-por-agua-en-canales-de-riego-tras-crisis-del-rio-mapocho.shtml"
+        },
+        {
+          "fact": "El Monte: más de 200 agricultores y 600 hectáreas afectadas, con pérdidas estimadas en más de $4.000 millones por el cierre de bocatomas del Mapocho (alcaldesa Zandra Maulén en ADN Radio).",
+          "as_of": "2026-12-24T15:00-03:00",
+          "source": "https://x.com/adnradiochile/status/2136159973147287919"
         }
       ],
       "gaps": [
