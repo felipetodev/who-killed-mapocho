@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T12:21:24-03:00",
+    "last_updated": "2026-12-24T13:16:37-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
+    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -650,6 +650,99 @@
       "sources": [
         "https://www.cnnchile.com/pais/emergencia-en-el-mapocho-ministra-toledo-se-reunio-con-representantes-de-la-onu-para-coordinar-asistencia-tecnica/"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:31",
+      "event": "En la segunda vocería de emergencia del día, el ministro de Minería, Daniel Mas, anunció una apertura gradual de las 19 bocatomas de riego cerradas preventivamente y dijo que ese mismo jueves se instruiría la apertura de la bocatoma del canal Mallarauco. Según BioBioChile, la medida se tomó luego de cuatro días consecutivos con niveles de metales pesados por debajo de los límites de la normativa chilena de riego.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml",
+        "https://www.cnnchile.com/pais/gobierno-anuncia-apertura-parcial-de-bocatomas-de-riego-mallarauco-en-medio-de-emergencia-en-el-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:35",
+      "event": "En la misma vocería, la ministra de Salud, May Chomali, pidió a los agricultores que riegan sus lechugas por surcos con aguas de la cuenca del Mapocho que no las comercialicen, como medida preventiva. Según Salud, de las muestras de suelo y hortalizas analizadas (12 según BioBioChile; 11 según Diario Financiero), una lechuga mostró cobre por sobre lo esperado y el resto estuvo dentro de los márgenes del Reglamento Sanitario de los Alimentos; el hallazgo se limitó al cobre. La medida no alcanza a otras hortalizas ni a lechugas de otros sectores o regadas con agua de pozo o hidropónicas. Chomali dijo que el riesgo por consumo de lechugas por cobre es insignificante y que no ha habido pacientes con síntomas atribuibles. El Ministerio de Agricultura informó que hará controles en terreno para eliminar mediante rastraje esas lechugas; hay 432 usuarios de Indap que dependen de las aguas del Mapocho, con 410 hectáreas, de ellas 142 de cultivos hortícolas. Según el subsecretario Francesco Venezian, los afectados deberán llenar una ficha de afectación fitosanitaria para luego ser indemnizados por la pérdida de sus plantaciones de lechugas.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-pide-no-comercializar-lechugas-regadas-por-el-mapocho-tras-detectar-muestra-elevada-de-cobre.shtml",
+        "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:36",
+      "event": "El ministro de Minería, Daniel Mas, anunció que el Gobierno presentará una querella por la Ley de Seguridad del Estado contra Anglo American por la contaminación del agua. Señaló que el delegado presidencial metropolitano, Germán Codina, le confirmó la presentación, basada en información del Consejo de Defensa del Estado (CDE), y que se suma a las querellas del CDE, la SMA, Sernageomin y Sernapesca. En la misma vocería, Mas dijo que en las últimas 24 horas no hubo vertimientos y que la faena está en posición de estabilidad; que se instruyó acelerar 15 proyectos para aumentar la resiliencia ante el peak de deshielos, y que, tras dejar de cargar el tranque Pérez Caldera, la segunda etapa es sacar su contenido, para lo cual se está instalando la tubería para comenzar a bombear.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/gobierno-se-querella-contra-anglo-american-por-ley-de-seguridad-del-estado/2026-12-24/124453.html",
+        "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american",
+        "https://www.cnnchile.com/pais/gobierno-anuncia-apertura-parcial-de-bocatomas-de-riego-mallarauco-en-medio-de-emergencia-en-el-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:42",
+      "event": "El gobernador de Santiago, Claudio Orrego, advirtió que “las hortalizas están en las últimas” y que, si no se abren las compuertas en uno o dos días, se van a perder. Planteó que probablemente el Gobierno tendrá que compensar ahora a los agricultores, sin esperar el fin de un juicio, y pidió transparentar la contaminación del agua, la tierra y los cultivos. Informó que en las muestras de agua río abajo del 23-dic el cobre y el manganeso superaron el límite para riego de 0,2 mg/L cada uno en la bocatoma del canal Las Mercedes y en el canal Lo Aguirre, y que en el canal Mallarauco el sulfato alcanzó 330,1 mg/L, sobre el máximo de 250 mg/L de la NCh 1333.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/las-hortalizas-estan-en-las-ultimas-orrego-por-agua-en-canales-de-riego-tras-crisis-del-rio-mapocho.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:51",
+      "event": "Según Chilevisión, el ministro de Minería, Daniel Mas, informó en la vocería que el nivel de manganeso en el río Mapocho bajó este jueves a 0,83 mg/L, la concentración más baja desde el inicio de las descargas el 25-nov, y dijo que con ello “podemos disminuir aún más las probabilidades de tener alguna restricción de agua”. El Reporte Mapocho registra 0,8222 mg/L en la bocatoma San Enrique a las 09:00 del 24-dic (SISS), aún sobre el límite de 0,6 mg/L.",
+      "sources": [
+        "https://www.chilevision.cl/noticias/nacional/gobierno-informa-que-nivel-de-manganeso-en-el-mapocho-alcanzo-su-punto-mas-bajo-desde-inicio-de-la-crisis/",
+        "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:51",
+      "event": "Cooperativa difundió un comunicado de Anglo American en que la empresa reitera que las actividades de extracción y producción en Los Bronces siguen suspendidas, que el deshielo continúa y que el sistema de manejo de aguas aún presenta condiciones de vulnerabilidad. El CEO global, Duncan Wanblad, dijo que se comprometió con el ministro Mas a que la empresa “haremos lo correcto” y apoyará a quienes se han visto directamente afectados, y que hará una investigación exhaustiva de las causas. Según el medio, la compañía se comprometió a compensar los efectos que resulten atribuibles a Anglo American.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/anglo-american-asegura-que-hara-lo-correcto-y-compensara-efectos-en/2026-12-24/124120.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:58",
+      "event": "El subsecretario de Agricultura, Francesco Venezian, dijo en la vocería que, tras análisis realizados a 145 especies de animales hasta el martes 22-dic, “no reflejamos ninguna afectación” a la flora y fauna. Sobre la muerte de cisnes, patos y peces reportada por el Club de Golf Los Leones, explicó que los animales ya habían sido enterrados y no se les pudieron hacer los análisis, y que se toman análisis adicionales al resto de los animales y a las aguas del tranque.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/gobierno-descarta-muerte-flora-fauna-contaminacion-rio-mapocho"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:59",
+      "event": "BioBioChile informó que las primeras muestras tomadas por la Armada en el río Maipo descartaron, de momento, alteraciones en la calidad del agua de la región de Valparaíso. Según la Delegación Presidencial Regional de Valparaíso, el manganeso fue de 0,02 mg/L en agua potable (máximo normativo 0,1 mg/L) y de 0,049 mg/L en agua de mar (límite de 0,2 mg/L de la norma de riego usada como referencia). El seremi de Minería, Cristian Vasseur, dijo que son muestras del domingo 20-dic y que los resultados de riego y agricultura, con muestras de la PUCV y las seremis de Salud y Agricultura, estarán la próxima semana. La seremi de Salud regional indicó que los muestreos del 20 y 21-dic en la planta de Coopagua en Santo Domingo, sistemas de Esval y el APR de Cuncumén no evidencian deterioro del agua potable.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/muestras-de-la-armada-descartan-de-momento-alteracion-en-calidad-de-agua-de-la-region-de-valparaiso.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:06",
+      "event": "La cuenta oficial del Gobierno de Chile publicó en X una actualización de la emergencia: la faena permanece clausurada hasta nuevo aviso, el agua de la llave continúa siendo apta para el consumo y las lechugas disponibles en el mercado no representan un peligro para las personas, según ACHIPIA.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136131526647550090"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:12",
+      "event": "El Reporte Mapocho oficial actualizó el estado del riego: “18 de 19 bocatomas cerradas. Se abre bocatoma del Canal de Mallarauco. El resto permanece cerrado” (fuente DGA; la página mantiene como fecha del dato el 24-dic, 08:00). Antes figuraba “19 de 19 bocatomas cerradas”. Sin cambios en el resto del panel: manganeso de 0,8222 mg/L en la bocatoma San Enrique (SISS, 24-dic 09:00); descarga al estero San Francisco detenida según reporte de la empresa, con verificación de la SMA pendiente (SMA, 24-dic 06:40); 3 de 3 comunas con suministro normal.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:13",
+      "event": "BioBioChile informó que el Frente Amplio, encabezado por su presidenta Gael Yeomans junto a los parlamentarios Ignacio Achurra, Gonzalo Winter, Tatiana Urrutia y Emilia Schneider, presentó un recurso de protección ante la Corte de Apelaciones de San Miguel contra Anglo American Sur y los ministerios de Salud, Agricultura, Medio Ambiente y Obras Públicas. El recurso acusa omisiones y demora del Ejecutivo, que decretó alerta sanitaria 24 días después del primer vertimiento, y cuestiona la falta de información pública sobre cultivos y animales expuestos. Winter planteó que el Presidente Kast decrete estado de catástrofe.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/fa-presenta-recurso-de-proteccion-contra-anglo-american-y-el-gobierno-tras-desastre-de-los-bronces.shtml"
+      ]
     }
   ],
   "affected_areas": {
@@ -737,6 +830,14 @@
         "date": "2026-12-19",
         "sources": [
           "https://mundoagro.io/cl/minagri-decreta-emergencia-agricola-en-las-52-comunas-de-la-region-metropolitana-tras-cierre-preventivo-de-bocatomas-del-mapocho/"
+        ]
+      },
+      {
+        "measure": "Apertura de la bocatoma del Canal de Mallarauco; 18 de 19 bocatomas siguen cerradas (Reporte Mapocho, DGA)",
+        "date": "2026-12-24",
+        "sources": [
+          "https://www.gob.cl/reportemapocho/",
+          "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml"
         ]
       }
     ],
@@ -1980,6 +2081,11 @@
           "fact": "Informe interno de la Unidad de Gestión de Riesgos de Desastres Agrícolas, difundido por Canal 13 y reseñado por ADN: mediciones del 11-dic en agua de riego de Mallarauco (cuarta sección del Mapocho) con cobre en 235%, manganeso en 530% y hierro en 561% respecto de la normativa; manganeso de 1,06 mg/L frente a un límite de riego de 0,2 mg/L.",
           "as_of": "2026-12-11",
           "source": "https://www.adnradio.cl/2026/12/24/revelan-informe-del-gobierno-que-detecto-elevados-niveles-de-metales-antes-del-cierre-de-bocatomas/"
+        },
+        {
+          "fact": "Ministro Mas: el manganeso en el Mapocho bajó el 24-dic a 0,83 mg/L, la concentración más baja desde el inicio de las descargas el 25-nov.",
+          "as_of": "2026-12-24T12:51-03:00",
+          "source": "https://www.chilevision.cl/noticias/nacional/gobierno-informa-que-nivel-de-manganeso-en-el-mapocho-alcanzo-su-punto-mas-bajo-desde-inicio-de-la-crisis/"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
@@ -2055,6 +2161,31 @@
           "fact": "Reporte Mapocho: nueva pregunta frecuente “¿Es seguro comer lechugas?”. Según ACHIPIA, el riesgo para las personas por consumir lechuga es insignificante y las lechugas que hoy están en el mercado no representan un peligro para las personas.",
           "as_of": "2026-12-24",
           "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte Mapocho: 18 de 19 bocatomas cerradas; se abre la bocatoma del Canal de Mallarauco y el resto permanece cerrado (DGA; la página indica dato del 24-dic, 08:00).",
+          "as_of": "2026-12-24T13:12-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Ministro Mas anunció apertura gradual de las 19 bocatomas de riego, comenzando el 24-dic con la del canal Mallarauco; según BioBioChile, tras cuatro días consecutivos con metales pesados bajo los límites de la norma de riego.",
+          "as_of": "2026-12-24T12:31-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml"
+        },
+        {
+          "fact": "Salud pidió, como medida preventiva, no comercializar las lechugas regadas por surcos con aguas de la cuenca del Mapocho: una muestra de lechuga presentó cobre por sobre lo esperado; el resto de las muestras estuvo dentro del Reglamento Sanitario de los Alimentos. Agricultura eliminará mediante rastraje esas lechugas; 432 usuarios Indap dependen del Mapocho (410 ha, 142 ha hortícolas).",
+          "as_of": "2026-12-24T12:35-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-pide-no-comercializar-lechugas-regadas-por-el-mapocho-tras-detectar-muestra-elevada-de-cobre.shtml"
+        },
+        {
+          "fact": "Subsecretario Venezian: los agricultores afectados por la eliminación de lechugas deberán llenar una ficha de afectación fitosanitaria para luego ser indemnizados.",
+          "as_of": "2026-12-24",
+          "source": "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american"
+        },
+        {
+          "fact": "Orrego: muestras de agua río abajo del 23-dic con cobre y manganeso sobre el límite de riego de 0,2 mg/L en la bocatoma del canal Las Mercedes y en el canal Lo Aguirre; sulfato de 330,1 mg/L en el canal Mallarauco (máximo 250 mg/L, NCh 1333).",
+          "as_of": "2026-12-24T12:42-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/las-hortalizas-estan-en-las-ultimas-orrego-por-agua-en-canales-de-riego-tras-crisis-del-rio-mapocho.shtml"
         }
       ],
       "gaps": [
@@ -2098,6 +2229,16 @@
           "fact": "La ECIM-UC informó que datos preliminares muestran que todavía no hay señales de contaminación en el estuario del río Maipo (pH y coloración aparentemente normales); resultados de metales en agua y sedimentos esperados el 24-dic.",
           "as_of": "2026-12-24",
           "source": "https://www.latercera.com/nacional/noticia/estacion-de-investigaciones-marinas-uc-aun-no-hay-senales-de-contaminacion-en-el-estuario-del-rio-maipo/"
+        },
+        {
+          "fact": "Armada, muestras del río Maipo del 20-dic: manganeso 0,02 mg/L en agua potable (máximo 0,1 mg/L) y 0,049 mg/L en agua de mar (referencia 0,2 mg/L); la Delegación de Valparaíso descarta, de momento, alteración de la calidad del agua. Resultados de riego y agricultura esperados la próxima semana.",
+          "as_of": "2026-12-24T12:59-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/muestras-de-la-armada-descartan-de-momento-alteracion-en-calidad-de-agua-de-la-region-de-valparaiso.shtml"
+        },
+        {
+          "fact": "Subsecretario de Agricultura Francesco Venezian: análisis a 145 especies de animales hasta el 22-dic no reflejan afectación a la flora y fauna; los animales muertos del Club de Golf Los Leones ya estaban enterrados y no pudieron analizarse.",
+          "as_of": "2026-12-24T12:58-03:00",
+          "source": "https://www.24horas.cl/actualidad/nacional/gobierno-descarta-muerte-flora-fauna-contaminacion-rio-mapocho"
         }
       ],
       "gaps": [

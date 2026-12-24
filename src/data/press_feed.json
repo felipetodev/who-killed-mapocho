@@ -606,7 +606,7 @@
     {
       "id": "x-gobiernodechile-comite-voceria-2026-12-24",
       "url": "https://x.com/GobiernodeChile/status/2136084613365690540",
-      "section": "calle",
+      "section": "oficial",
       "source": "Gobierno de Chile",
       "text": "🔴 El Presidente José Antonio Kast encabeza en La Moneda una nueva reunión del Comité de Emergencia Ambiental por la contingencia en Los Bronces, previo a la vocería que actualizará el estado de la situación.",
       "published_at": "2026-12-24T10:00:33-03:00"
@@ -782,7 +782,7 @@
     {
       "id": "x-cnnchile-inundacion-los-bronces-2026-12-24",
       "url": "https://x.com/CNNChile/status/2136116250958839882",
-      "section": "calle",
+      "section": "oficial",
       "source": "CNN Chile",
       "text": "🔴 EXCLUSIVO CNN Chile | Imágenes obtenidas por CNN Chile muestran cómo se inundó un área de trabajo de la mina Los Bronces el pasado domingo 20 de diciembre. Según los antecedentes recabados por CNN Chile, la inundación se habría producido por la rotura de una cañería al interior de las instalaciones mineras.",
       "published_at": "2026-12-24T12:06:16-03:00"
@@ -790,10 +790,138 @@
     {
       "id": "x-gobiernodechile-voceria-2026-12-24",
       "url": "https://x.com/GobiernodeChile/status/2136117788238340214",
-      "section": "calle",
+      "section": "oficial",
       "source": "Gobierno de Chile",
       "text": "Autoridades realizan Vocería de Emergencia por situación en Los Bronces",
       "published_at": "2026-12-24T12:12:22-03:00"
+    },
+    {
+      "id": "biobio-mas-apertura-bocatomas-2026-12-24",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Riego",
+      "title": "Ministro Mas anuncia reapertura gradual de bocatomas de riego del Mapocho tras crisis en Los Bronces",
+      "text": "El ministro de Minería anunció una apertura gradual de las 19 bocatomas cerradas preventivamente; ese jueves se instruiría la apertura de la bocatoma del canal Mallarauco.",
+      "published_at": "2026-12-24T12:31:05-03:00"
+    },
+    {
+      "id": "biobio-lechugas-cobre-2026-12-24",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-pide-no-comercializar-lechugas-regadas-por-el-mapocho-tras-detectar-muestra-elevada-de-cobre.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Alimentos",
+      "title": "Gobierno pide no comercializar lechugas regadas por el Mapocho tras detectar muestra elevada de cobre",
+      "text": "Salud pidió suspender la venta de lechugas regadas por surcos con aguas del río Mapocho, luego de que una de las muestras analizadas superara la norma por cobre. Agricultura eliminará esas lechugas mediante rastraje.",
+      "published_at": "2026-12-24T12:35:58-03:00"
+    },
+    {
+      "id": "cooperativa-querella-seguridad-estado-2026-12-24",
+      "url": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/gobierno-se-querella-contra-anglo-american-por-ley-de-seguridad-del-estado/2026-12-24/124453.html",
+      "section": "oficial",
+      "source": "Cooperativa",
+      "country": "Chile",
+      "category": "Acciones legales",
+      "title": "Gobierno se querella contra Anglo American por Ley de Seguridad del Estado",
+      "text": "El ministro de Minería, Daniel Mas, anunció que el Gobierno presentará una querella contra Anglo American por la Ley de Seguridad del Estado, basada en información del Consejo de Defensa del Estado por contaminación de agua.",
+      "published_at": "2026-12-24T12:47:00-03:00"
+    },
+    {
+      "id": "biobio-orrego-hortalizas-2026-12-24",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/las-hortalizas-estan-en-las-ultimas-orrego-por-agua-en-canales-de-riego-tras-crisis-del-rio-mapocho.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Agricultura",
+      "title": "“Las hortalizas están en las últimas”: Orrego por agua en canales de riego tras crisis del río Mapocho",
+      "text": "El gobernador Orrego advirtió que las hortalizas están al borde de perderse si no se reabren pronto las compuertas. Informó que en muestras del 23-dic el cobre y el manganeso superaron el límite de riego en Las Mercedes y Lo Aguirre, y el sulfato en Mallarauco.",
+      "published_at": "2026-12-24T12:42:11-03:00"
+    },
+    {
+      "id": "df-querella-lechugas-voceria-2026-12-24",
+      "url": "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american",
+      "section": "oficial",
+      "source": "Diario Financiero",
+      "country": "Chile",
+      "category": "Vocería de emergencia",
+      "title": "Gobierno se querella por Ley de Seguridad del Estado contra Anglo American por contaminación de agua y aconseja no consumir y vender lechugas regadas por el río Mapocho",
+      "text": "El ministro Mas informó que “en las últimas 24 horas no hemos tenido vertimientos. La faena hoy está en posición de estabilidad” y anunció la apertura parcial de la bocatoma Mallarauco.",
+      "published_at": "2026-12-24T12:44:13-03:00"
+    },
+    {
+      "id": "cnn-apertura-parcial-mallarauco-2026-12-24",
+      "url": "https://www.cnnchile.com/pais/gobierno-anuncia-apertura-parcial-de-bocatomas-de-riego-mallarauco-en-medio-de-emergencia-en-el-rio-mapocho/",
+      "section": "oficial",
+      "source": "CNN Chile",
+      "country": "Chile",
+      "category": "Riego",
+      "title": "Gobierno anuncia apertura parcial de bocatomas de riego Mallarauco en medio de emergencia en el río Mapocho",
+      "text": "“Respecto a las bocatomas, hemos tomado la decisión de ir avanzando en una apertura parcial; hoy día vamos a instruir la apertura de la bocatoma de Mallarauco”, afirmó el ministro Mas.",
+      "published_at": "2026-12-24T12:47:36-03:00"
+    },
+    {
+      "id": "cooperativa-anglo-hara-lo-correcto-2026-12-24",
+      "url": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/anglo-american-asegura-que-hara-lo-correcto-y-compensara-efectos-en/2026-12-24/124120.html",
+      "section": "oficial",
+      "source": "Cooperativa",
+      "country": "Chile",
+      "category": "Empresa",
+      "title": "Anglo American asegura que “hará lo correcto” y compensará efectos en Los Bronces",
+      "text": "La empresa informó que la extracción y producción en Los Bronces siguen suspendidas y que el sistema de manejo de aguas continúa vulnerable ante el deshielo. El CEO Duncan Wanblad dijo que se comprometió con el ministro Mas a hacer lo correcto y apoyar a los afectados.",
+      "published_at": "2026-12-24T12:51:00-03:00"
+    },
+    {
+      "id": "chv-manganeso-punto-mas-bajo-2026-12-24",
+      "url": "https://www.chilevision.cl/noticias/nacional/gobierno-informa-que-nivel-de-manganeso-en-el-mapocho-alcanzo-su-punto-mas-bajo-desde-inicio-de-la-crisis/",
+      "section": "oficial",
+      "source": "Chilevisión Noticias",
+      "country": "Chile",
+      "category": "Calidad del agua",
+      "title": "Gobierno informa que nivel de manganeso en el Mapocho alcanzó su punto más bajo desde inicio de la crisis",
+      "text": "El ministro de Minería, Daniel Mas, señaló que debido a este avance “podemos disminuir aún más las probabilidades de tener alguna restricción de agua”.",
+      "published_at": "2026-12-24T12:51:43-03:00"
+    },
+    {
+      "id": "24horas-flora-fauna-2026-12-24",
+      "url": "https://www.24horas.cl/actualidad/nacional/gobierno-descarta-muerte-flora-fauna-contaminacion-rio-mapocho",
+      "section": "oficial",
+      "source": "24 Horas (TVN)",
+      "country": "Chile",
+      "category": "Flora y fauna",
+      "title": "Gobierno descarta muerte de flora y fauna por contaminación del río Mapocho",
+      "text": "El subsecretario de Agricultura, Francesco Venezian, aseguró que, hasta el momento, no se han detectado afectaciones a la flora y fauna, tras análisis a 145 especies de animales hasta el 22-dic.",
+      "published_at": "2026-12-24T12:58:00-03:00"
+    },
+    {
+      "id": "biobio-armada-valparaiso-2026-12-24",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/muestras-de-la-armada-descartan-de-momento-alteracion-en-calidad-de-agua-de-la-region-de-valparaiso.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Región de Valparaíso",
+      "title": "Muestras de la Armada descartan, de momento, alteración en calidad de agua de la región de Valparaíso",
+      "text": "Las primeras muestras de la Armada en el río Maipo: manganeso de 0,02 mg/L en agua potable y 0,049 mg/L en agua de mar, bajo los límites normativos.",
+      "published_at": "2026-12-24T12:59:57-03:00"
+    },
+    {
+      "id": "biobio-fa-recurso-proteccion-2026-12-24",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/fa-presenta-recurso-de-proteccion-contra-anglo-american-y-el-gobierno-tras-desastre-de-los-bronces.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Acciones legales",
+      "title": "FA presenta recurso de protección contra Anglo American y el Gobierno tras desastre de Los Bronces",
+      "text": "El Frente Amplio presentó un recurso de protección ante la Corte de Apelaciones de San Miguel contra Anglo American y cuatro ministerios, acusando omisiones y demora en la respuesta estatal.",
+      "published_at": "2026-12-24T13:13:18-03:00"
+    },
+    {
+      "id": "x-gobiernodechile-actualizacion-2026-12-24",
+      "url": "https://x.com/GobiernodeChile/status/2136131526647550090",
+      "section": "oficial",
+      "source": "Gobierno de Chile",
+      "text": "🚨 Actualización emergencia Los Bronces, 24 de diciembre. La faena permanece clausurada hasta nuevo aviso, el agua de la llave continúa siendo apta para el consumo y las lechugas disponibles en el mercado no representan un peligro para las personas, según ACHIPIA."
     }
   ]
 }
