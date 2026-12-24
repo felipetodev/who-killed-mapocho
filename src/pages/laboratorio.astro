@@ -31,10 +31,10 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
     </p>
 
     <div class="mt-14">
-      <LabChart samples={samples} />
+      <LabChart data={data} />
     </div>
 
-    <div class="mt-20" data-lab-table>
+    <div id="muestras" class="mt-20" data-lab-table>
       <h2 class="titular titular-2 mb-6">Todas las muestras</h2>
       <div class="grid gap-4 md:grid-cols-4">
         <label class="campo md:col-span-2">

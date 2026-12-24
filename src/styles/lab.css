@@ -1,0 +1,116 @@
+/* Estilos de LabExplorer.tsx. */
+.lab {
+  --fuera: var(--color-spill);
+  --dentro: var(--color-river-2);
+}
+
+.lab-opciones { max-width: 100%; overflow-x: auto; scrollbar-width: none; border-radius: 0.75rem; }
+.lab-opciones::-webkit-scrollbar { display: none; }
+.lab-opciones [data-slot="segmented-control"] { position: relative; isolation: isolate; display: flex; min-width: max-content; gap: 2px; padding: 3px; background: var(--color-paper-2); border-radius: 0.75rem; }
+.lab-opciones [data-slot="segmented-control-indicator"] {
+  position: absolute; z-index: -1; left: var(--segmented-control-indicator-left); top: var(--segmented-control-indicator-top);
+  width: var(--segmented-control-indicator-width); height: var(--segmented-control-indicator-height);
+  background: var(--color-raise); border-radius: 0.5625rem; box-shadow: 0 0 0 1px var(--color-rule), 0 1px 2px rgb(12 15 16 / 0.08);
+  transition: left 200ms var(--ease-salida), top 200ms var(--ease-salida), width 200ms var(--ease-salida);
+}
+.lab-opciones [data-slot="segmented-control-indicator"]:is(:not([data-visible]), [data-activation-direction="none"]) { transition: none; }
+.lab-opciones [data-slot="segmented-control-item"] {
+  flex: 1 0 6.25rem; display: grid; gap: 0.1rem; padding: 0.7rem 0.875rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; text-align: left; white-space: nowrap; color: var(--color-ink-soft);
+  border-radius: 0.5625rem; cursor: pointer; transition: color 150ms ease-out;
+}
+.lab-opciones [data-slot="segmented-control-item"][data-checked] { color: var(--color-ink); }
+/* Antes de cargar el script no hay indicador: la opción marcada lleva el fondo. */
+.lab-opciones [data-slot="segmented-control"]:not(:has([data-visible])) [data-checked] { background: var(--color-raise); box-shadow: 0 0 0 1px var(--color-rule); }
+.lab-opciones [data-slot="segmented-control-item"]:focus-visible { outline-offset: -2px; border-radius: 0.5625rem; }
+@media (hover: hover) and (pointer: fine) { .lab-opciones [data-slot="segmented-control-item"]:hover { color: var(--color-ink); } }
+.lab-opciones strong { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--color-ink); }
+
+.lab-plano { position: relative; }
+.lab-area { position: absolute; inset: 0 0 0 3rem; }
+.lab-marca { position: absolute; inset-inline: 0; height: 1px; margin-left: 3rem; background: var(--color-rule); }
+.lab-marca span { position: absolute; right: 100%; top: 0; padding-right: 0.6rem; transform: translateY(-50%); font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--color-ink-soft); }
+.lab-zona { position: absolute; inset-inline: 0; background: color-mix(in srgb, var(--color-spill) 6%, transparent); pointer-events: none; }
+.lab-limite { position: absolute; top: 0; inset-inline: 0; height: 0; pointer-events: none; }
+.lab-limite::before {
+  content: ""; position: absolute; inset-inline: 0; top: -0.75px; height: 1.5px;
+  background: repeating-linear-gradient(90deg, var(--color-ink-soft) 0 6px, transparent 6px 10px);
+}
+.lab-limite span {
+  position: absolute; left: 0.25rem; bottom: 0.3rem; padding: 0 0.25rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent); border-radius: 0.25rem;
+}
+.lab-limite span[data-debajo] { bottom: auto; top: 0.3rem; }
+.lab-dias { position: relative; height: 2.5rem; margin-left: 3rem; font-size: 0.8125rem; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--color-ink-soft); }
+.lab-dias span { position: absolute; top: 0.5rem; transform: translateX(-50%); text-align: center; }
+.lab-dias b { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-weight: 400; }
+
+.lab-leyenda { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem; font-size: 0.875rem; }
+.lab-leyenda li { display: flex; align-items: center; gap: 0.45rem; }
+.lab-leyenda i { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 999px; background: var(--dentro); }
+.lab-leyenda i[data-fuera] { background: var(--fuera); }
+.lab-leyenda i[data-hueco] { background: transparent; box-shadow: inset 0 0 0 2px var(--dentro); }
+
+.lab-cifra { margin-top: 0.75rem; font-size: 2.5rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.lab-cifra small { font-size: 1rem; font-weight: 500; letter-spacing: -0.011em; }
+
+.lab-tip {
+  display: grid; width: max-content; max-width: 17rem; margin: 0; padding: 0.5rem 0.75rem; font-size: 0.875rem; line-height: 1.4; pointer-events: none;
+  background: var(--color-ink); color: var(--color-paper); border: 0; border-radius: 0.5rem;
+  transform-origin: var(--transform-origin); transition: opacity 125ms ease-out, scale 125ms var(--ease-salida);
+}
+.lab-tip strong { font-weight: 600; }
+.lab-tip span { opacity: 0.8; }
+.lab-tip:is([data-starting-style], [data-ending-style]) { opacity: 0; scale: 0.96; }
+.lab-tip[data-instant] { transition: none; }
+
+.lab-umbral { display: grid; gap: 2rem 3rem; margin-top: 1.5rem; }
+.lab-umbral > * { min-width: 0; }
+@media (min-width: 60rem) { .lab-umbral { grid-template-columns: minmax(0, 1fr) 17.5rem; } }
+.lab-umbral .lab-plano { cursor: pointer; }
+.lab-punto {
+  --desvio: 11px; position: absolute; top: -12px; left: 0; width: 24px; height: 24px; margin-left: -12px; display: grid; place-items: center; pointer-events: none;
+  transform: translate(calc(var(--paso) * var(--desvio)), var(--y)); transition: transform 280ms var(--ease-salida), opacity 150ms ease-out;
+}
+.lab-punto::before {
+  content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--dentro); box-shadow: 0 0 0 2px var(--color-paper);
+  transition: background-color 200ms ease-out, scale 150ms var(--ease-salida);
+}
+.lab-punto[data-fuera]::before { background: var(--fuera); }
+.lab-punto[data-hueco]::before { background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--dentro), 0 0 0 2px var(--color-paper); }
+.lab-punto[data-lugar] { z-index: 1; }
+.lab-punto[data-lugar]::before { scale: 1.2; }
+.lab-punto[data-cerca] { z-index: 2; }
+.lab-punto[data-cerca]::before { scale: 1.4; }
+.lab-punto[data-actual] { z-index: 3; }
+.lab-punto[data-actual]::before { scale: 1.4; box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-ink); }
+.lab-punto[data-sin] { opacity: 0; }
+.lab-punto:focus-visible { outline-offset: 0; border-radius: 999px; }
+.lab-hilo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; animation: lab-aparece 200ms ease-out; }
+.lab-hilo polyline { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+@keyframes lab-aparece { from { opacity: 0; } }
+.lab-derrame { position: absolute; inset-block: 0; width: 1px; background: var(--color-rule-strong); pointer-events: none; }
+.lab-derrame span { position: absolute; right: 0.5rem; top: 0.5rem; width: 9rem; font-size: 0.8125rem; line-height: 1.3; text-align: right; color: var(--color-ink-soft); }
+.lab-derrame[data-ph] span { top: 2.4rem; }
+.lab-ficha { align-self: start; padding: 1.25rem; background: var(--color-paper-2); border-radius: 0.875rem; }
+.lab-historial { display: grid; margin: 0.35rem -0.5rem 0; }
+.lab-historial button {
+  display: flex; justify-content: space-between; gap: 1rem; min-height: 2.25rem; align-items: center; padding: 0 0.5rem; border-radius: 0.5rem; cursor: pointer;
+  font-size: 0.9375rem; font-variant-numeric: tabular-nums; transition: background-color 150ms ease-out;
+}
+.lab-historial button[aria-pressed="true"] { font-weight: 600; background: light-dark(#e6eaeb, #252d31); }
+@media (pointer: coarse) { .lab-historial button { min-height: 2.75rem; } }
+@media (hover: hover) and (pointer: fine) { .lab-historial button:hover { background: light-dark(#ebeeef, #20272b); } }
+
+@media (max-width: 47.99rem) {
+  .lab-area { left: 2.25rem; }
+  .lab-marca, .lab-dias { margin-left: 2.25rem; }
+  .lab-marca span { padding-right: 0.4rem; }
+  .lab-punto { --desvio: 6px; }
+  .lab-punto::before { width: 9px; height: 9px; }
+  .lab-derrame span { width: 6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-punto, .lab-punto::before, .lab-hilo, .lab-opciones [data-slot="segmented-control-indicator"] { transition: none; animation: none; }
+  .lab-tip { transition: opacity 125ms ease-out; }
+  .lab-tip:is([data-starting-style], [data-ending-style]) { scale: 1; }
+}

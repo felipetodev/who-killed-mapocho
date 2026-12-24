@@ -9,7 +9,7 @@ Es un proyecto independiente: **no** es un sitio oficial del Gobierno de Chile n
 - **Estado de la emergencia** (`/`): el estado del día, agua de la llave, recomendaciones y el recorrido del agua de la mina al mar, comuna por comuna.
 - **Mapa** (`/mapa`): la contaminación sobre imágenes de satélite, con muestras de agua, comunas afectadas y línea de tiempo.
 - **Impacto** (`/impacto`): agua potable, agricultura, ecosistema costero y economía, con sus fuentes y los vacíos declarados.
-- **Laboratorio** (`/laboratorio`): las muestras del Laboratorio Ambiental de la DGA, con filtros y resumen de pH y metales.
+- **Laboratorio** (`/laboratorio`): las muestras del Laboratorio Ambiental de la DGA, con filtros y un gráfico de pH y metales frente al límite para riego.
 - **Prensa** (`/prensa`): notas y publicaciones oficiales, extranjeras y de la calle.
 - **Cronología y fuentes** (`/cronologia`, `/fuentes`): los hechos verificados y el catálogo de fuentes usadas.
 
