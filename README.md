@@ -6,15 +6,17 @@ El sitio está escrito en español (`es-CL`) y se construye con [Astro](https://
 
 Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
-## Qué incluye
+## Páginas
 
-- Estado actual y KPIs (contención, derrames, manganeso en San Enrique, plantas de agua potable, bocatomas, emergencia agrícola, Tribunal Ambiental y Sernageomin).
-- Impacto en agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados.
-- Sección **Prensa**: notas de `press_news`, de la más reciente a la más antigua, con fuente, categoría, hora de Chile, resumen, puntos clave y enlaces al artículo y a X.
-- Tabla filtrable de muestras del Laboratorio Ambiental de la DGA, más un resumen visual de pH y metales.
-- Cronología de hechos verificados.
-- Catálogo de fuentes abiertas oficiales.
-- API estática: [`/api/emergency_data.json`](/api/emergency_data.json).
+- `/`: estado, agua de la llave, recomendaciones, descargas y otros temas, con texto literal del JSON; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
+- `/impacto`: agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados; comunas, cauces y declaraciones administrativas.
+- `/prensa`: notas de `press_news` y publicaciones de X, de la más reciente a la más antigua.
+- `/laboratorio`: muestras del Laboratorio Ambiental de la DGA, con filtros y resumen de pH y metales.
+- `/cronologia`: hechos verificados.
+- `/fuentes`: catálogo de fuentes, enlaces usados, estaciones DGA y API.
+- [`/api/emergency_data.json`](/api/emergency_data.json): API estática.
+
+Cada página es HTML estático e independiente. El contenido se puede leer sin JavaScript.
 
 ## Requisitos
 
@@ -43,7 +45,20 @@ npm run preview
 
 1. Reemplaza `src/data/emergency_data.json` con una nueva versión verificada del mismo esquema.
 2. No inventes mediciones, fechas ni URLs. Si un informe aún no está publicado, déjalo fuera o documenta el vacío en los campos `gaps` / `note` del JSON.
-3. Vuelve a ejecutar `npm run build`.
+3. Si falta un dato, anótalo en `src/data/missing_data.json`. El sitio no responde "sí" o "no" ni deduce nada que no esté escrito en `emergency_data.json`.
+4. Vuelve a ejecutar `npm run build`.
+
+### Publicaciones de X
+
+`/prensa` muestra las publicaciones de X enlazadas en `emergency_data.json` más las de `src/data/x_posts.json`. Para agregar una basta con su `url`:
+
+```json
+{ "url": "https://x.com/SMA_CL/status/2135388372185039086" }
+```
+
+La hora se obtiene del id de la publicación. `author` y `text` son opcionales: es la copia que se ve si X no responde, y se puede tomar literal de `https://publish.x.com/oembed?url=<url>`.
+
+Se usa el widget oficial de X y no `react-tweet`: al 23 de diciembre de 2026 X respondía 403 a la API que usa esa librería. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
 
 El endpoint público se genera en el build a partir de ese mismo archivo (`src/pages/api/emergency_data.json.ts`). No hay una segunda copia que mantener.
 
@@ -54,7 +69,7 @@ Campos principales del JSON:
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.
 - `open_data_sources`: catálogo de fuentes oficiales.
-- `press_news`: notas de prensa (`id`, `published_at`, `source`, `category`, `title`, `summary`, `highlights`, `article_url`, `x_post_url`). El tablero las muestra en la sección Prensa; basta con agregar un ítem al JSON para que aparezca.
+- `press_news`: notas de prensa (`id`, `published_at`, `source`, `category`, `title`, `summary`, `highlights`, `article_url`, `x_post_url`). El sitio las muestra en `/prensa`; basta con agregar un ítem al JSON para que aparezca.
 
 ## API abierta
 

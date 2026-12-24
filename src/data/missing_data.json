@@ -1,0 +1,107 @@
+{
+  "description": "Datos que faltan en emergency_data.json. El sitio no los completa ni los deduce. Al agregarlos allí con su fuente, se borra la entrada de esta lista.",
+  "missing": [
+    {
+      "id": "respuestas-oficiales",
+      "path": "measurements_and_impacts",
+      "missing": "No hay un campo con una respuesta oficial directa (sí / no / en evaluación) a preguntas como si se puede beber agua de la llave, si habrá cortes o si se pueden consumir alimentos regados con el Mapocho.",
+      "on_site": "No se muestra ningún veredicto. Se muestra el texto literal de los datos."
+    },
+    {
+      "id": "fuente-estado-agua-potable",
+      "path": "measurements_and_impacts.drinking_water.status",
+      "missing": "El texto no tiene fecha (as_of) ni enlace propio a su fuente.",
+      "on_site": "Se muestra sin fecha, con un enlace a los datos de agua potable, que sí tienen fuente."
+    },
+    {
+      "id": "fuente-discrepancia-descargas",
+      "path": "measurements_and_impacts.river_water_quality.discrepancy",
+      "missing": "El texto no tiene fecha (as_of) ni enlaces a sus fuentes.",
+      "on_site": "Se muestra sin fecha, con un enlace a la cronología."
+    },
+    {
+      "id": "estado-por-area",
+      "path": "measurements_and_impacts.agriculture, coastal_ecosystem, economy",
+      "missing": "Estas áreas no tienen un campo status, como sí tiene drinking_water.",
+      "on_site": "En agricultura y costa se muestran todos los datos del día más reciente (as_of), en el orden de la lista."
+    },
+    {
+      "id": "recomendaciones-sanitarias",
+      "path": "press_news[].highlights",
+      "missing": "No hay un campo con recomendaciones oficiales a la población. Solo existe una recomendación, dentro de una nota de prensa sobre Parquemet.",
+      "on_site": "Se muestran los puntos clave de prensa que empiezan con \"Recomendación\"."
+    },
+    {
+      "id": "investigaciones-y-sanciones",
+      "path": "timeline",
+      "missing": "Los procesos sancionatorios, penales y las clausuras solo aparecen dentro de los textos de la cronología. No hay un listado con institución, estado y fechas.",
+      "on_site": "Se muestran en la cronología."
+    },
+    {
+      "id": "derrames",
+      "path": "timeline",
+      "missing": "No hay un listado de los cinco derrames con fecha, caudal y pH de cada uno.",
+      "on_site": "Se mencionan solo donde lo hace el texto de los datos."
+    },
+    {
+      "id": "comunas-suministro-normal",
+      "path": "measurements_and_impacts.drinking_water.facts",
+      "missing": "El reporte dice \"3 de 3 comunas con suministro normal\", sin nombrarlas.",
+      "on_site": "Se muestra el texto literal."
+    },
+    {
+      "id": "impacto-por-comuna",
+      "path": "affected_areas.communes",
+      "missing": "Hay impacto descrito para 10 entradas. Falta información para el resto de las 52 comunas de la Región Metropolitana. Las descripciones tampoco tienen fecha ni fuente enlazada.",
+      "on_site": "El buscador solo incluye las 10 entradas y avisa cuando los datos no describen una comuna."
+    },
+    {
+      "id": "limites-normativos",
+      "path": "measurements_and_impacts",
+      "missing": "Los límites de manganeso (agua potable, volver a captar y riego) solo aparecen dentro de textos. No hay una tabla con parámetro, uso, límite, norma y fuente.",
+      "on_site": "No se indica si una muestra está sobre o bajo un límite."
+    },
+    {
+      "id": "trazado-del-rio",
+      "path": "affected_areas.watercourses",
+      "missing": "No hay geometría de los cauces ni orden de las estaciones aguas abajo.",
+      "on_site": "El mapa muestra solo puntos: la faena y las estaciones DGA, sin dibujar el río."
+    },
+    {
+      "id": "estaciones-y-comunas-por-cauce",
+      "path": "affected_areas.watercourses",
+      "missing": "Las estaciones, las muestras y las comunas no indican a qué cauce pertenecen.",
+      "on_site": "Estaciones y muestras se asignan al primer cauce que aparece en su nombre. Si no coincide con uno de la lista, no se asignan. Las comunas no se asignan a ningún cauce."
+    },
+    {
+      "id": "codigo-de-estacion-en-muestras",
+      "path": "measurements_and_impacts.river_water_quality.samples[].station_code",
+      "missing": "32 de las 40 muestras no tienen código de estación, así que no se pueden ubicar en el mapa.",
+      "on_site": "Se muestran por nombre, sin ubicación."
+    },
+    {
+      "id": "hechos-sin-fecha",
+      "path": "measurements_and_impacts.economy.facts, river_water_quality.other_reported_measurements",
+      "missing": "Dos hechos de economía y dos mediciones reportadas por terceros no tienen as_of.",
+      "on_site": "Se muestran sin fecha."
+    },
+    {
+      "id": "resumen-lenguaje-simple",
+      "path": "metadata.summary",
+      "missing": "El resumen usa términos técnicos (PLS, afluente, bocatomas). No hay una versión en lenguaje simple.",
+      "on_site": "Se muestra el resumen original, plegado."
+    },
+    {
+      "id": "tipo-de-cuenta-en-x",
+      "path": "x_posts.json · posts",
+      "missing": "No hay un campo que indique si cada cuenta de X es de un organismo oficial, de un medio de prensa o de una persona.",
+      "on_site": "No se clasifica ninguna cuenta. Se muestra el nombre y el usuario tal como aparecen en X."
+    },
+    {
+      "id": "publicaciones-nuevas-en-x",
+      "path": "x_posts.json · posts",
+      "missing": "No hay una fuente que entregue automáticamente las publicaciones nuevas de las cuentas de X.",
+      "on_site": "Se muestran las publicaciones listadas. Para agregar otra se añade su url."
+    }
+  ]
+}

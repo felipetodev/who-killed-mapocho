@@ -1,0 +1,21 @@
+---
+// Estructura común de todas las páginas: encabezado, contenido y pie con los datos del JSON.
+import Base from "./Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import data from "../data/emergency_data.json";
+import { formatDateTimeCL } from "../lib/format";
+
+interface Props {
+  title: string;
+  description: string;
+}
+---
+
+<Base {...Astro.props}>
+  <Header />
+  <main id="contenido">
+    <slot />
+  </main>
+  <Footer disclaimer={data.metadata.disclaimer} lastUpdated={formatDateTimeCL(data.metadata.last_updated)} />
+</Base>
