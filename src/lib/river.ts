@@ -1,13 +1,16 @@
 import type { EmergencyData, LabSample } from "./types";
 import { formatDateCL } from "./format";
 import { parseLabValue, sampleSortKey } from "./lab";
+import geometry from "../data/river_geometry.json";
 
 export interface Station { id: string; name: string; commune: string; types: string; status: string; course: number | null; x: number; y: number }
 export interface Course {
   id: string;
   name: string;
   role: string;
-  sampleCount: number;
+  /** Trazado en porcentaje del mapa ("x,y x,y …"), de aguas arriba a aguas abajo. */
+  lines: string[];
+  label: { x: number; y: number; align: string } | null;
   sample: { station: string; when: string; report: string; pdf: string; values: { label: string; value: string }[] } | null;
 }
 export interface Commune { name: string; impact: string }
@@ -49,22 +52,31 @@ export function buildRiver(data: EmergencyData) {
   const keys = watercourses.map((course) => (/^canal/.test(plain(course.name)) ? null : riverIn(course.name)));
   const samples = [...data.measurements_and_impacts.river_water_quality.samples].sort((a, b) => sampleSortKey(b).localeCompare(sampleSortKey(a)));
 
-  const courses: Course[] = watercourses.map((course, i) => {
-    const own = keys[i] ? samples.filter((sample) => riverIn(sample.station) === keys[i]) : [];
-    return { id: String(i), name: course.name, role: course.role, sampleCount: own.length, sample: own[0] ? describe(own[0]) : null };
-  });
-
   const byCode = Map.groupBy(dga_monitoring_stations, (station) => station.cod_bna);
   const places = [...byCode.values()].map((rows) => ({ ...rows[0], types: [...new Set(rows.map((row) => row.type))].join(", ") }));
   const all = [...places, origin.coordinates];
   const box = {
-    west: Math.min(...all.map((p) => p.lon)), east: Math.max(...all.map((p) => p.lon)),
-    south: Math.min(...all.map((p) => p.lat)), north: Math.max(...all.map((p) => p.lat)),
+    west: Math.min(...all.map((p) => p.lon)) - 0.03, east: Math.max(...all.map((p) => p.lon)) + 0.06,
+    south: Math.min(...all.map((p) => p.lat)) - 0.05, north: Math.max(...all.map((p) => p.lat)) + 0.03,
   };
   const squeeze = Math.cos((((box.north + box.south) / 2) * Math.PI) / 180);
   const at = (p: { lat: number; lon: number }) => ({
     x: ((p.lon - box.west) / (box.east - box.west)) * 100,
     y: ((box.north - p.lat) / (box.north - box.south)) * 100,
+  });
+
+  const trace = (key: string | null) => {
+    const river = geometry.rivers.find((item) => riverIn(item.name) === key);
+    const point = ([lon, lat]: number[]) => at({ lon, lat });
+    return {
+      lines: (river?.lines ?? []).map((line) => line.map(point).map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ")),
+      label: river ? { ...point(river.label.at), align: river.label.align } : null,
+    };
+  };
+
+  const courses: Course[] = watercourses.map((course, i) => {
+    const own = keys[i] ? samples.filter((sample) => riverIn(sample.station) === keys[i]) : [];
+    return { id: String(i), name: course.name, role: course.role, ...trace(keys[i]), sample: own[0] ? describe(own[0]) : null };
   });
 
   const stations: Station[] = places.map((place) => {

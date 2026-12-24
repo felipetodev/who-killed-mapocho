@@ -65,7 +65,7 @@
       "id": "trazado-del-rio",
       "path": "affected_areas.watercourses",
       "missing": "No hay geometría de los cauces ni orden de las estaciones aguas abajo.",
-      "on_site": "El mapa muestra solo puntos: la faena y las estaciones DGA, sin dibujar el río."
+      "on_site": "El mapa dibuja el trazado de OpenStreetMap, guardado en river_geometry.json. No se dibujan los canales de regadío, porque los datos no dicen cuáles son."
     },
     {
       "id": "estaciones-y-comunas-por-cauce",
@@ -92,16 +92,22 @@
       "on_site": "Se muestra el resumen original, plegado."
     },
     {
-      "id": "tipo-de-cuenta-en-x",
-      "path": "x_posts.json · posts",
-      "missing": "No hay un campo que indique si cada cuenta de X es de un organismo oficial, de un medio de prensa o de una persona.",
-      "on_site": "No se clasifica ninguna cuenta. Se muestra el nombre y el usuario tal como aparecen en X."
+      "id": "tipo-de-fuente-en-prensa",
+      "path": "press_news",
+      "missing": "No hay un campo que indique si cada nota o cuenta es oficial, extranjera o de calle.",
+      "on_site": "Se usa el campo 'section' de press_feed.json. Las notas y tweets sin ese campo se muestran en Oficial."
     },
     {
-      "id": "publicaciones-nuevas-en-x",
-      "path": "x_posts.json · posts",
-      "missing": "No hay una fuente que entregue automáticamente las publicaciones nuevas de las cuentas de X.",
+      "id": "publicaciones-nuevas",
+      "path": "press_feed.json · items",
+      "missing": "No hay una fuente que entregue automáticamente las publicaciones nuevas de X, Instagram o los medios.",
       "on_site": "Se muestran las publicaciones listadas. Para agregar otra se añade su url."
+    },
+    {
+      "id": "titulares-extranjeros",
+      "path": "press_feed.json · items",
+      "missing": "Falta el titular de las notas de reuters.com y mdzol.com: esos sitios no permitieron leerlo automáticamente.",
+      "on_site": "Se muestra el medio y el enlace, sin titular."
     }
   ]
 }

@@ -33,12 +33,16 @@ function StationList({ stations }: { stations: Station[] }) {
 export default function RioExplorer({ courses, communes, stations, origin, ratio }: Props) {
   const [course, setCourse] = useState(courses[0].id);
   const [name, setName] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<Station | null>(null);
 
   const commune = communes.find((item) => item.name === name);
   const communeNames = commune?.name.split(" / ") ?? [];
   const inCommune = stations.filter((station) => communeNames.includes(station.commune));
   const inCourse = (id: string) => stations.filter((station) => String(station.course) === id);
   const active = new Set((commune ? inCommune : inCourse(course)).map((station) => station.id));
+
+  // El elegido se dibuja al final para quedar encima.
+  const drawn = courses.filter((item) => item.lines.length > 0).sort((a, b) => Number(a.id === course) - Number(b.id === course));
 
   function chooseCourse(id: string | null) {
     if (!id) return;
@@ -82,11 +86,38 @@ export default function RioExplorer({ courses, communes, stations, origin, ratio
       </div>
 
       <div className="rio-map min-w-0">
-        <div className="map" style={{ aspectRatio: ratio }} role="img" aria-label="Mapa de puntos: ubicación de la faena y de las estaciones de la DGA.">
+        {/* El mapa es un atajo para mouse y tacto: lo mismo se elige con teclado en la lista de cauces. */}
+        <div className="map" style={{ aspectRatio: ratio }} aria-hidden="true" onPointerLeave={() => setHovered(null)}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            {drawn.map((item) => (
+              <g key={item.id} className="river" data-active={!commune && item.id === course ? "" : undefined} onClick={() => chooseCourse(item.id)}>
+                {item.lines.map((points) => (
+                  <g key={points.slice(0, 24)}>
+                    <polyline className="river-hit" points={points} />
+                    <polyline className="river-line" points={points} />
+                    <polyline className="river-flow" points={points} />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+          {drawn.map((item) => item.label && (
+            <span key={item.id} className="river-name" data-align={item.label.align} data-active={!commune && item.id === course ? "" : undefined} style={{ left: `${item.label.x}%`, top: `${item.label.y}%` }} onClick={() => chooseCourse(item.id)}>{item.name}</span>
+          ))}
           {stations.map((station) => (
-            <i key={station.id} className="dot" data-active={active.has(station.id) ? "" : undefined} style={{ left: `${station.x}%`, top: `${station.y}%` }} />
+            <i
+              key={station.id}
+              className="dot"
+              data-active={active.has(station.id) ? "" : undefined}
+              style={{ left: `${station.x}%`, top: `${station.y}%` }}
+              onPointerEnter={() => setHovered(station)}
+              onClick={() => { setHovered(station); if (station.course !== null) chooseCourse(String(station.course)); }}
+            />
           ))}
           <i className="dot dot-origin" style={{ left: `${origin.x}%`, top: `${origin.y}%` }} />
+          {hovered && (
+            <span className="map-tip" data-side={hovered.x > 50 ? "left" : "right"} style={{ left: `${hovered.x}%`, top: `${hovered.y}%` }}>{hovered.name}</span>
+          )}
         </div>
         <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-base text-ink-soft">
           <li className="flex items-center gap-2"><i className="dot dot-origin dot-key" />{origin.name}</li>

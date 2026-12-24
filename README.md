@@ -10,7 +10,7 @@ Este proyecto **no** es un sitio oficial del Gobierno de Chile ni de la empresa.
 
 - `/`: estado, agua de la llave, recomendaciones, descargas y otros temas, con texto literal del JSON; más abajo, el río y las comunas (buscador, cauces, estaciones y última muestra). El buscador es el único componente con React ([UI SDK](https://ui-sdk.dev)) y se carga al llegar a él.
 - `/impacto`: agua potable, agricultura, ecosistema costero y economía, con fuentes y vacíos declarados; comunas, cauces y declaraciones administrativas.
-- `/prensa`: notas de `press_news` y publicaciones de X, de la más reciente a la más antigua.
+- `/prensa`, `/prensa/extranjera` y `/prensa/calle`: notas y publicaciones de X e Instagram, de la más reciente a la más antigua.
 - `/laboratorio`: muestras del Laboratorio Ambiental de la DGA, con filtros y resumen de pH y metales.
 - `/cronologia`: hechos verificados.
 - `/fuentes`: catálogo de fuentes, enlaces usados, estaciones DGA y API.
@@ -48,17 +48,23 @@ npm run preview
 3. Si falta un dato, anótalo en `src/data/missing_data.json`. El sitio no responde "sí" o "no" ni deduce nada que no esté escrito en `emergency_data.json`.
 4. Vuelve a ejecutar `npm run build`.
 
-### Publicaciones de X
+### Prensa y publicaciones
 
-`/prensa` muestra las publicaciones de X enlazadas en `emergency_data.json` más las de `src/data/x_posts.json`. Para agregar una basta con su `url`:
+`/prensa` tiene tres páginas: Oficial (`/prensa`), Extranjera (`/prensa/extranjera`) y La Calle (`/prensa/calle`). Se alimentan de `press_news` y de `src/data/press_feed.json`. Para agregar un tweet, una publicación de Instagram o una nota bastan su `url` y su `section`:
 
 ```json
-{ "url": "https://x.com/SMA_CL/status/2135388372185039086" }
+{ "url": "https://www.instagram.com/p/DhTqvgeMWjO/", "section": "calle" }
 ```
 
-La hora se obtiene del id de la publicación. `author` y `text` son opcionales: es la copia que se ve si X no responde, y se puede tomar literal de `https://publish.x.com/oembed?url=<url>`.
+- `section`: `oficial`, `extranjera` o `calle`.
+- `source`, `title` y `text` son opcionales y van copiados literalmente. En X e Instagram son lo que se ve si el widget no carga.
+- `published_at` solo hace falta en las notas: en X e Instagram la hora se obtiene del id.
 
-Se usa el widget oficial de X y no `react-tweet`: al 23 de diciembre de 2026 X respondía 403 a la API que usa esa librería. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
+Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora: al 23 de diciembre de 2026 X respondía 403 a la API que usa. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
+
+### Mapa del río
+
+El trazado de los ríos está en `src/data/river_geometry.json` y viene de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Las estaciones y la faena vienen de `emergency_data.json`.
 
 El endpoint público se genera en el build a partir de ese mismo archivo (`src/pages/api/emergency_data.json.ts`). No hay una segunda copia que mantener.
 
