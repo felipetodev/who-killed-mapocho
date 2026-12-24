@@ -1236,6 +1236,83 @@
       "title": "El reflejo en bolsa de la oscura semana de Anglo American: Acciones retroceden 5,8%",
       "text": "Las acciones de Anglo American cerraron el jueves 24 de diciembre en 3.194 peniques en la Bolsa de Londres, acumulando una caída semanal de 5,8% respecto del viernes previo al freno de Los Bronces (pese a un alza de 1,2% en la sesión acortada por Nochebuena).",
       "published_at": "2026-12-24T11:20:00-03:00"
+    },
+    {
+      "id": "x-france24-es-clausura-los-bronces-2026-12-23",
+      "url": "https://x.com/France24_es/status/2135900290071109942",
+      "section": "extranjera",
+      "source": "FRANCE 24 Español",
+      "country": "Francia",
+      "category": "Prensa internacional",
+      "title": "El Gobierno de Chile clausuró la mina de cobre Los Bronces tras incumplimiento de tareas de mitigación",
+      "text": "El Gobierno de Chile clausuró la mina de cobre Los Bronces, propiedad de Anglo American, después de conocer que no se habían realizado las tareas de mitigación impuestas por el Estado. Informe en video de su corresponsal en Chile.",
+      "published_at": "2026-12-23T21:48:06-03:00"
+    },
+    {
+      "id": "tele13radio-subsecretario-agricultura-lechugas-2026-12-24",
+      "url": "https://tele13radio.cl/article/crisis-del-mapocho-subsecretario-de-agricultura-modera-advertencia-del-gobierno-sobre-lechugas",
+      "section": "oficial",
+      "source": "Tele13 Radio",
+      "country": "Chile",
+      "category": "Agricultura y salud",
+      "title": "Crisis del Mapocho: subsecretario de Agricultura modera advertencia del Gobierno sobre lechugas",
+      "text": "El subsecretario Francesco Venezian aclaró que el llamado sobre lechugas regadas con aguas del Mapocho es 'una sugerencia solamente' y no una prohibición, citó un informe de Achipia que califica el daño de 'insignificante' y señaló que los análisis posteriores al derrame del 19-dic tardan cinco días.",
+      "published_at": "2026-12-24T19:01:00-03:00"
+    },
+    {
+      "id": "t13-criteria-responsabilidad-mapocho-2026-12-24",
+      "url": "https://www.t13.cl/798109-tw",
+      "section": "oficial",
+      "source": "T13",
+      "country": "Chile",
+      "category": "Opinión pública",
+      "title": "Criteria: 70% responsabiliza a gobierno de Kast por contaminación del Mapocho y un 57% apunta contra la administración de Boric",
+      "text": "Según Agenda Criteria (n=802, 23-dic), el 96% conoce la emergencia del Mapocho: el 87% señala a Anglo American como muy responsable, el 70% atribuye responsabilidad al gobierno de Kast y el 57% al de Boric.",
+      "published_at": "2026-12-24T19:01:00-03:00"
+    },
+    {
+      "id": "ig-diariofinanciero-contraloria-relaves-2026-12-24",
+      "url": "https://www.instagram.com/diariofinanciero/p/DhVYF95pWIF/",
+      "section": "oficial",
+      "source": "Diario Financiero (Instagram)",
+      "country": "Chile",
+      "category": "Fiscalización",
+      "title": "Contraloría fiscalizará todas las operaciones mineras y depósitos de relaves del país tras emergencia en Los Bronces",
+      "text": "La Contraloría encabezada por Dorothy Pérez instruyó oficiar a los servicios supervisores de depósitos de relaves, faenas mineras y cauces de agua, dando un plazo de cinco días hábiles para informar medidas de prevención y monitoreo.",
+      "published_at": "2026-12-24T13:00:00-03:00"
+    },
+    {
+      "id": "x-ajplus-mapocho-green-toxic-spills-2026-12-24",
+      "url": "https://x.com/ajplus/status/2136188948326301792",
+      "section": "extranjera",
+      "source": "AJ+ (Al Jazeera)",
+      "country": "Internacional",
+      "category": "Prensa extranjera",
+      "title": "Chile's Mapocho River turned green after toxic spills from a copper mine owned by Anglo American",
+      "text": "AJ+ destacó que el río Mapocho se tiñó de verde tras los derrames tóxicos desde la mina de cobre Los Bronces de Anglo American, mientras ejecutivos enfrentan una investigación penal y residentes exigen rendición de cuentas.",
+      "published_at": "2026-12-24T16:55:08-03:00"
+    },
+    {
+      "id": "x-mongabaylatam-martinic-dano-gigantesco-2026-12-24",
+      "url": "https://x.com/MongabayLatam/status/2136222672656761152",
+      "section": "extranjera",
+      "source": "Mongabay Latam",
+      "country": "Internacional",
+      "category": "Prensa extranjera",
+      "title": "'El daño que estamos viendo es gigantesco y todavía no lo vemos en su dimensión completa'",
+      "text": "Hilo periodístico de Mongabay Latam con la abogada Macarena Martinic sobre el alcance ambiental aún incompleto de los derrames de Los Bronces (Anglo American) en la cuenca del río Mapocho.",
+      "published_at": "2026-12-24T19:09:08-03:00"
+    },
+    {
+      "id": "reuters-latam-anglo-no-reanudara-los-bronces-2026-12-24",
+      "url": "https://www.reuters.com/latam/america-latina/QKQDNHFN6NKV7AGYQNUZ3B3FUY-2026-12-24/",
+      "section": "extranjera",
+      "source": "Reuters",
+      "country": "Internacional",
+      "category": "Prensa extranjera",
+      "title": "Anglo American dice no reanudará mina chilena de cobre Los Bronces hasta garantizar seguridad",
+      "text": "Reuters informó que Anglo American aseguró que no reanudará la producción en la mina de cobre Los Bronces hasta garantizar condiciones de seguridad tras los derrames y la clausura temporal ordenada por Sernageomin.",
+      "published_at": "2026-12-24T15:00:00-03:00"
     }
   ]
 }
