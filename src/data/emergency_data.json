@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-23T21:07:59-03:00",
+    "last_updated": "2026-12-23T21:47:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1803,6 +1803,26 @@
       "format": "HTML",
       "update_frequency": "n/a",
       "integration_notes": "Expediente RCA 3159/2007 enlazado desde SNIFA: http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1737662"
+    }
+  ],
+  "press_news": [
+    {
+      "id": "24horas-parquemet-2026-12-23",
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T18:45:24-03:00",
+      "source": "24 Horas (TVN)",
+      "category": "Espacios públicos y prevención",
+      "title": "Cierre preventivo de piscina Tupahue: las medidas de Parquemet por contaminación de río Mapocho",
+      "summary": "Parquemet dispuso el cierre preventivo de la Piscina Tupahue (para resguardar el agua como reserva ante eventual corte), el cierre del Parque de la Familia y el cierre de bajadas al río en el Parque Mapocho Río. El Zoo Nacional sigue operativo usando solo agua potable, y se recomienda a visitantes y mascotas no beber agua de canales de riego ni aspersores.",
+      "highlights": [
+        "Piscina Tupahue: cierre preventivo para resguardar el agua como reserva ante un posible corte de suministro.",
+        "Parque de la Familia: cierre preventivo del recinto; se reitera no ingresar a la laguna.",
+        "Parque Mapocho Río: cierre de accesos hacia el río Mapocho y refuerzo de controles preventivos.",
+        "Zoo Nacional: continuidad operativa con uso exclusivo de agua potable y monitoreo del agua.",
+        "Recomendación: no beber agua de canales de riego ni aspersores (incluidas mascotas); usar solo fuentes potables habilitadas."
+      ],
+      "article_url": "https://www.24horas.cl/actualidad/nacional/cierre-preventivo-de-piscina-tupahue-las-medidas-vigentes-de-parquemet-contaminacion-mapocho",
+      "x_post_url": "https://x.com/24HorasTVN/status/2135854308931621334"
     }
   ]
 }
