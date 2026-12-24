@@ -63,7 +63,8 @@ const PASOS_RANGO = 1000;
 const salida = (k: number) => 1 - (1 - k) ** 3;
 
 export default function RioExplorer({ ruta }: { ruta: Ruta }) {
-  const { pasos, puntos } = ruta;
+  const { pasos } = ruta;
+  const puntos = useMemo(() => ruta.puntos.split(" ").map((punto) => punto.split(",").map(Number)), [ruta.puntos]);
   const [t, setT] = useState(0);
   const [indice, setIndice] = useState(0);
   const [nombreEstacion] = useState(() => createTooltipController<string>());
@@ -115,7 +116,8 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
   const tramo = ruta.tramos.find((item) => item.id === paso.cauce);
   const comuna = paso.tipo === "comuna" ? ruta.comunas.find((c) => c.name === paso.id) : undefined;
   const tramoActual = tramo ?? ruta.tramos[0];
-  const estaciones = comuna ? comuna.estaciones : paso.tipo === "cauce" ? tramoActual.estaciones : [];
+  const idsEstaciones = comuna ? comuna.estaciones : paso.tipo === "cauce" ? tramoActual.estaciones : [];
+  const estaciones = ruta.estaciones.filter((station) => idsEstaciones.includes(station.id));
   const dondeEstaciones = comuna ? "en la comuna" : "en este cauce";
 
   return (

@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -11,6 +12,7 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     react(),
+    sitemap({ filter: (pagina) => !pagina.endsWith("/prensa/oficial") }),
     {
       name: "plantilla-og",
       hooks: {
