@@ -327,6 +327,91 @@
       "summary": "Hecho esencial de Anglo American del 24-dic (07:00 GMT, 04:00 hora de Chile): la suspensión de Los Bronces seguirá 15 días hábiles desde el 24-dic. La empresa evaluará después el impacto en producción y costos.",
       "published_at": "2026-12-24T04:00:04-03:00",
       "x_post_url": "https://x.com/TickerOfficial/status/2135996147227308077"
+    },
+    {
+      "id": "mega-racionamiento-sector-oriente-2026-12-23",
+      "url": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html",
+      "section": "oficial",
+      "source": "Meganoticias (Mega Investiga)",
+      "country": "Chile",
+      "category": "Agua potable",
+      "title": "Sin el aporte del Mapocho: los escenarios de posible racionamiento de agua que podría afectar a 40 mil personas del sector oriente",
+      "text": "Un déficit de entre 250 y 550 litros por segundo podría enfrentar el sistema de abastecimiento de agua potable del sector oriente de Santiago durante una jornada de alta demanda, si se mantiene suspendida la captación de agua del río Mapocho.",
+      "summary": "Antecedentes de la SISS, parte de la documentación del CDE, proyectan un déficit de 250 a 550 L/s en días de alta demanda; en uno de los escenarios, eventuales interrupciones podrían afectar a unos 40 mil personas. Se descartaron cortes para Navidad y Año Nuevo, pero enero podría ser complejo por olas de calor.",
+      "published_at": "2026-12-23T16:22:00-03:00",
+      "x_post_url": "https://x.com/meganoticiascl/status/2136006636523102393"
+    },
+    {
+      "id": "biobio-investiga-calcula-al-ojo-2026-12-24",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml",
+      "section": "oficial",
+      "source": "BioBioChile (Bío Bío Investiga)",
+      "country": "Chile",
+      "category": "Descargas y fiscalización",
+      "title": "Anglo American admite que calcula al ojo lo que bota al Mapocho: medidor clave falló en la peor semana",
+      "text": "Anglo American reconoció ante la SMA que no mide directamente cuánto líquido con metales descarga al estero San Francisco: estima el caudal restando volúmenes y usa datos interpolados o considerados “referenciales”. La minera admite diferencias de hasta 25% e incertidumbre sobre algunas descargas. Sus reportes estiman unos 340 mil m³ vertidos entre fines de noviembre y el 21 de diciembre, incluidos 71 mil m³ de solución ácida sin tratar. Además, siete de 18 bombas estaban fuera de servicio.",
+      "summary": "Con documentos entregados por Anglo American a la SMA el 22-dic, Bío Bío Investiga muestra que las descargas al estero San Francisco se estiman por balance y no por medición directa; el medidor clave estuvo sin datos entre el 28-nov y el 4-dic. La empresa estima unos 340 mil m3 vertidos hasta el 21-dic, al menos once episodios desde el 30-nov, y siete de 18 bombas fuera de servicio al 22-dic.",
+      "published_at": "2026-12-24T06:00:00-03:00",
+      "x_post_url": "https://x.com/biobio/status/2136026385114157496"
+    },
+    {
+      "id": "24horas-colegio-medico-verduras-congeladas-2026-12-24",
+      "url": "https://www.24horas.cl/actualidad/nacional/colegio-medico-recomienda-consumir-verduras-congeladas-contaminacion-mapocho",
+      "section": "oficial",
+      "source": "24 Horas (TVN)",
+      "country": "Chile",
+      "category": "Salud y alimentos",
+      "title": "Colegio médico recomienda consumir verduras congeladas tras contaminación del río Mapocho",
+      "text": "La doctora y presidenta del Colegio Médico, Anamaría Arriagada, planteó consumir verduras congeladas como medida de precaución ante la falta de certezas sobre el riego en las zonas afectadas.",
+      "summary": "El Colegio Médico sugirió el miércoles 23-dic consumir verduras congeladas, por principio de precaución, ante la falta de información sobre si los cultivos fueron regados con agua contaminada. El Ejecutivo dice monitorear más de 6.800 hectáreas de unos 2.000 agricultores.",
+      "published_at": "2026-12-24T00:00:00-03:00",
+      "x_post_url": "https://x.com/24HorasTVN/status/2136019662643315003"
+    },
+    {
+      "id": "bloomberg-suspension-15-dias-2026-12-24",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/anglo-says-chile-copper-mine-will-be-halted-for-15-more-days",
+      "section": "extranjera",
+      "source": "Bloomberg",
+      "country": "Estados Unidos",
+      "category": "Prensa extranjera",
+      "title": "Anglo Says Chile Copper Mine Will Be Halted for 15 More Days",
+      "text": "Anglo American said production at its Los Bronces copper mine in Chile will remain suspended for another 15 business days as it continues to try and prevent water spills that have contaminated waterways.",
+      "published_at": "2026-12-24T00:00:00-03:00",
+      "x_post_url": "https://x.com/business/status/2136004461940162696"
+    },
+    {
+      "id": "wsj-suspension-15-dias-2026-12-24",
+      "url": "https://www.wsj.com/business/anglo-american-extends-chile-copper-mine-suspension-as-work-on-spills-continues-456e419d",
+      "section": "extranjera",
+      "source": "The Wall Street Journal",
+      "country": "Estados Unidos",
+      "category": "Prensa extranjera",
+      "title": "Anglo American Extends Chile Copper Mine Suspension as Work on Spills Continues",
+      "text": "Anglo American Extends Chile Copper Mine Halt as Work on Spills Continues. Public outcry in Chile prompted the government to launch legal action against the U.K. miner.",
+      "published_at": "2026-12-24T00:00:00-03:00",
+      "x_post_url": "https://x.com/WSJbusiness/status/2136005782462222724"
+    },
+    {
+      "id": "reuters-suspension-15-dias-2026-12-24",
+      "url": "https://www.reuters.com/markets/commodities/anglo-american-extends-los-bronces-copper-mine-suspension-15-days-2026-12-24/",
+      "section": "extranjera",
+      "source": "Reuters",
+      "country": "Internacional",
+      "category": "Prensa extranjera",
+      "title": "Anglo American extends Los Bronces copper mine suspension for 15 days",
+      "text": "Anglo American (AAL.L) said on Thursday its suspension of operations at the Los Bronces copper mine in Chile would continue for another 15 business days. The extension follows a decision by Chile's mining regulator, Sernageomin, to allow more time for remedial work on the cathode plant's water management system, the company said.",
+      "published_at": "2026-12-24T00:00:00-03:00"
+    },
+    {
+      "id": "countercurrents-health-alert-santiago-2026-12-24",
+      "url": "https://countercurrents.org/2026/12/health-alert-in-santiago-from-water-privatisation-to-disaster/",
+      "section": "extranjera",
+      "source": "Countercurrents",
+      "country": "India",
+      "category": "Prensa extranjera",
+      "title": "Health Alert in Santiago: From Water Privatisation to Disaster",
+      "text": "Columna de Taroa Zúñiga Silva sobre la contaminación del Mapocho por los derrames de Los Bronces, la alerta sanitaria y el modelo de privatización del agua en Chile.",
+      "published_at": "2026-12-24T00:00:00-03:00"
     }
   ]
 }

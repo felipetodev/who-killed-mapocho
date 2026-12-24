@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T04:20:00-03:00",
+    "last_updated": "2026-12-24T06:13:38-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 19/19 bocatomas de riego cerradas. Agua potable declarada segura.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -50,7 +50,10 @@
       "biobio_sma_aclaracion_23": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/sma-mantiene-paralizacion-en-los-bronces-y-advierte-a-anglo-american-delito-por-incumplir-medidas.shtml",
       "lt_contraloria_23": "https://www.latercera.com/nacional/noticia/contraloria-instruye-ofensiva-preventiva-a-nivel-nacional-ante-riesgo-de-nuevos-derrames-contaminantes-por-eventuales-lluvias-intensas/",
       "biobio_rapanui_23": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/gobierno-refuerza-ofensiva-de-kast-contra-los-agoreros-en-medio-de-tension-por-los-bronces.shtml",
-      "x_biobio_sma_23": "https://x.com/biobio/status/2135933156012474754"
+      "x_biobio_sma_23": "https://x.com/biobio/status/2135933156012474754",
+      "biobio_investiga_24": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml",
+      "mega_racionamiento_23": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html",
+      "24horas_colegio_medico_24": "https://www.24horas.cl/actualidad/nacional/colegio-medico-recomienda-consumir-verduras-congeladas-contaminacion-mapocho"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -244,6 +247,14 @@
     },
     {
       "date": "2026-12-23",
+      "time": "16:22",
+      "event": "Mega Investiga informó, con antecedentes de la SISS incluidos en la documentación que maneja el Consejo de Defensa del Estado, que el sistema de agua potable del sector oriente podría enfrentar un déficit de entre 250 y 550 litros por segundo en una jornada de alta demanda mientras siga suspendida la captación desde el Mapocho. En uno de los escenarios analizados por la sanitaria, eventuales interrupciones podrían afectar a 16.170 clientes (cerca de 40 mil personas), en particular en San Enrique y Quinchamalí. Las proyecciones consideran una demanda de 4,25 m3/s frente a una oferta de entre 3,70 y 4,00 m3/s sin el Mapocho. Se han descartado interrupciones para Navidad y Año Nuevo, pero olas de calor en enero podrían cambiar el escenario. La SISS pidió a la concesionaria informar la vigencia de su plan de emergencia ante escenarios de racionamiento de 300, 600 y 900 L/s, y la empresa pidió plazo adicional para actualizarlo.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "time": "18:00",
       "event": "Cientos de personas protestaron desde las 18:00 frente a la Torre Titanium (Las Condes), donde están las oficinas de Anglo American, exigiendo el cierre de Los Bronces y la reparación del Mapocho. Carabineros disolvió la concentración con carros lanzaaguas y lanzagases; luego hubo destrozos y barricadas en Providencia y desórdenes en Plaza Italia, con detenidos sin cifra oficial. Desde las 21:00 se registraron cacerolazos y bocinazos en Providencia, Ñuñoa, San Miguel, Las Condes, Quilicura, La Florida y Santiago Centro.",
       "sources": [
@@ -310,6 +321,14 @@
         "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I",
         "https://x.com/TickerOfficial/status/2135996147227308077",
         "https://x.com/JSE_SENS/status/2135997674004349240"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "06:00",
+      "event": "Bío Bío Investiga informó, con antecedentes que Anglo American entregó a la SMA el 22-dic, que la empresa reconoció que las cifras de descarga al estero San Francisco \"no corresponden a mediciones directas\": estima el caudal por balance (lo que entra a la planta de tratamiento menos lo enviado a un embalse y a un tranque). El medidor de ingreso a la planta no entregó datos entre el 28-nov y el 4-dic y la empresa interpoló esos días; sus registros posteriores se consideran \"referenciales\" por inconsistencias instrumentales. La empresa admite diferencias de hasta 25% y que algunos días no permiten establecer con certeza la existencia ni la magnitud de eventuales descargas. Para la descarga de solución ácida del 19-dic se mantuvo constante el caudal del día anterior. Según sus reportes, entre el 27-nov y el 21-dic llegaron al estero unos 340 mil m3 de solución con metales, de ellos unos 71 mil m3 de solución ácida sin tratar, y desde el 30-nov se registran al menos once episodios de llegada de aguas contaminadas al estero o sus afluentes. La empresa rectificó lo informado el 20-dic: de los 475 L/s informados como solución ácida sin tratar, 416 L/s eran de ese tipo y 58 L/s solución tratada; ese día se habrían descargado 35.968 m3 de solución ácida sin tratar, que comenzó a las 00:15 del 19-dic y se detuvo a las 23:51 del 20-dic. Una muestra de solución ácida tomada el 22-dic a la entrada de la planta registró pH 3,3 y 1.337 mg/L de cobre. El 22-dic, siete de las 18 bombas del sistema de solución ácida estaban fuera de servicio, y una de ellas no volvería del taller antes del 15-ene-2027. Una piscina de solución ácida seguía al 97% de su capacidad. Según fuentes citadas, la Fiscalía pidió al CEO Duncan Wanblad entregar su celular, a lo que accedió voluntariamente.",
+      "sources": [
+        "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml"
       ]
     }
   ],
@@ -726,6 +745,11 @@
           "fact": "José Sáez, gerente general de Aguas Andinas: la cuenta del agua no subirá por Los Bronces; la sanitaria buscará cobrar los sobrecostos a Anglo American. Advirtió que la contingencia podría extenderse varias semanas más, hasta mediados de enero por los deshielos. Descartó cortes inminentes para Navidad y Año Nuevo.",
           "as_of": "2026-12-23T21:15-03:00",
           "source": "https://www.centralnoticia.cl/servicios/2026/12/23/cuenta-del-agua-los-bronces/442265/"
+        },
+        {
+          "fact": "Según Mega Investiga, antecedentes de la SISS proyectan un déficit de entre 250 y 550 L/s en el sistema de agua potable del sector oriente en una jornada de alta demanda si sigue suspendida la captación desde el Mapocho; en uno de los escenarios, eventuales interrupciones podrían afectar a 16.170 clientes (cerca de 40 mil personas). Se descartaron interrupciones para Navidad y Año Nuevo.",
+          "as_of": "2026-12-23",
+          "source": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html"
         }
       ],
       "gaps": [
@@ -1596,6 +1620,11 @@
         {
           "fact": "Anglo American (dato de la empresa): promedio de Mn 1,9 mg/L en Puente Ñilhue entre el 8 y el 16-dic; 0,8 mg/L el 16-dic.",
           "source": "https://www.mediabanco.com/calidad-del-agua-del-rio-mapocho-muestra-una-mejora-sostenida-desde-el-8-de-diciembre/"
+        },
+        {
+          "fact": "Según Bío Bío Investiga, los reportes de Anglo American a la SMA estiman unos 340 mil m3 de solución con metales descargados al estero San Francisco entre el 27-nov y el 21-dic, de ellos unos 71 mil m3 de solución ácida sin tratar; la empresa reconoce que son estimaciones indirectas por balance, con diferencias de hasta 25%. Una muestra de solución ácida tomada el 22-dic a la entrada de la planta de tratamiento registró pH 3,3 y 1.337 mg/L de cobre (no es agua de río ni potable).",
+          "as_of": "2026-12-24",
+          "source": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
