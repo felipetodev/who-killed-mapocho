@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-24",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T15:18:00-03:00",
+    "last_updated": "2026-12-24T16:18:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -78,7 +78,15 @@
       "adn_el_monte_24": "https://x.com/adnradiochile/status/2136159973147287919",
       "snifa_mp016_doc56_24": "https://snifa.sma.gob.cl/General/Descargar/2071300009427",
       "riotimes_lettuce_24": "https://www.riotimesonline.com/chile-mapocho-lettuce-copper-health-ministry-request/",
-      "diariouno_clausura_24": "https://www.diariouno.com.ar/mineria/chile-ordeno-la-clausura-la-mina-los-bronces-la-contaminacion-del-rio-mapocho-n1629293"
+      "diariouno_clausura_24": "https://www.diariouno.com.ar/mineria/chile-ordeno-la-clausura-la-mina-los-bronces-la-contaminacion-del-rio-mapocho-n1629293",
+      "latercera_tribunal_cautelares_24": "https://www.latercera.com/nacional/noticia/tribunal-ambiental-decreta-nuevas-cautelares-en-los-bronces-y-reconoce-inminencia-de-un-perjuicio-irreparable-en-el-rio-mapocho/",
+      "latercera_x_tribunal_cautelares_24": "https://x.com/latercera/status/2136178817979052153",
+      "elmostrador_denuncia_muga_24": "https://www.elmostrador.cl/noticias/pais/2026/12/24/2-600-querellantes-contra-anglo-american-denuncian-a-cristian-muga-ante-el-colegio-de-abogados/",
+      "elmostrador_x_denuncia_muga_24": "https://x.com/elmostrador/status/2136158696833253591",
+      "gobiernodechile_mas_compensaciones_24": "https://x.com/GobiernodeChile/status/2136172671767310418",
+      "enca_cierre_los_bronces_24": "https://x.com/eNCA/status/2136170948868870496",
+      "miningcomau_suspension_24": "https://x.com/miningcomau/status/2136164985957212553",
+      "telesurenglish_aereo_mapocho_24": "https://x.com/telesurenglish/status/2136144003716223100"
     },
     "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
   },
@@ -829,6 +837,24 @@
       "sources": [
         "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
         "https://snifa.sma.gob.cl/General/Descargar/2071300009427"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "14:54",
+      "event": "El abogado Remberto Valdés Hueche, representante de 2.600 personas querellantes contra Anglo American vinculadas a una organización de feriantes del Biobío, presentó una denuncia ante el Colegio de Abogados de Chile contra Cristián Muga (expresidente del directorio de ENAP) por eventuales infracciones éticas y conflicto de interés al defender jurídicamente a la minera y sus ejecutivos mientras encabezaba la empresa estatal.",
+      "sources": [
+        "https://www.elmostrador.cl/noticias/pais/2026/12/24/2-600-querellantes-contra-anglo-american-denuncian-a-cristian-muga-ante-el-colegio-de-abogados/",
+        "https://x.com/elmostrador/status/2136158696833253591"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:14",
+      "event": "Tras su visita inspectiva del 23-dic, el Segundo Tribunal Ambiental declaró admisible la demanda por daño ambiental del CDE, acogió parcialmente sus medidas precautorias y decretó nuevas medidas cautelares de oficio contra Anglo American en Los Bronces, reconociendo expresamente la 'inminencia de un perjuicio irreparable' en el río Mapocho. De oficio ordenó presentar en 3 días hábiles un catastro georreferenciado de áreas potencialmente afectadas fuera del lecho activo (riberas, pozones y zonas de riego), monitoreo de agua/sedimentos/organismos acuáticos, muestreo de agua/suelo/cultivos, restricción de intervenciones en cauces y resguardo de fauna. Sobre las solicitudes del CDE, prohibió toda descarga desde las piscinas PLS N° 2 y N° 3, ordenó captar totalmente los afloramientos del muro Cut Off 2800 (sin descargarlos al tranque Pérez Caldera), exigió energía de emergencia automática para los 4 grupos de bombas esenciales, reserva de cal para al menos 72 horas en la Planta de Neutralización, restablecer transmisión de datos en línea en 48 horas, habilitar en 5 días hábiles un punto de alerta continua en el estero San Francisco, avisar por teléfono en 30 minutos ante contingencias (Aguas Andinas, SISS, SMA y DGA) y presentar un plan de acción integral en 10 días hábiles.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/tribunal-ambiental-decreta-nuevas-cautelares-en-los-bronces-y-reconoce-inminencia-de-un-perjuicio-irreparable-en-el-rio-mapocho/",
+        "https://x.com/latercera/status/2136178817979052153"
       ]
     }
   ],
