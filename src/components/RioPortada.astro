@@ -12,12 +12,16 @@ const estirar = 1 / Math.cos((33.45 * Math.PI) / 180);
 const alto = Math.round((NORTE - SUR) * escala * estirar);
 const punto = ([lon, lat]: number[]) => [(lon - OESTE) * escala, (NORTE - lat) * escala * estirar];
 
-// Un punto cada 2 unidades basta a este tamaño.
+// Un punto cada 2 unidades basta a este tamaño. Van en décimas y relativos al anterior, que ocupa la mitad.
 function trazo(lineas: number[][][]) {
   return lineas.map((linea) => {
     const puntos = linea.map(punto);
     const pocos = puntos.filter((_, i) => i === 0 || i === puntos.length - 1 || i % 3 === 0);
-    return `M${pocos.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}`;
+    const decimas = pocos.map((p) => p.map((n) => Math.round(n * 10)));
+    return decimas.map(([x, y], i) => {
+      const [ax, ay] = decimas[i - 1] ?? [0, 0];
+      return `${i === 0 ? "M" : "l"}${(x - ax) / 10} ${(y - ay) / 10}`;
+    }).join("").replace(/(?<!\d)0\./g, ".").replaceAll(" -", "-");
   }).join("");
 }
 // El Maipo sigue hacia el sur: se corta en el borde del dibujo.

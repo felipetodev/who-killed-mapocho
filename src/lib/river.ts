@@ -111,18 +111,21 @@ const ANCLAS: Record<string, [number, number]> = {
 };
 const SANTIAGO: [number, number] = [-70.65, -33.44];
 
-export interface Parada { name: string; impact: string; t: number; x: number; y: number; cauce: string; estaciones: Station[] }
-export interface Tramo { id: string; name: string; role: string; sample: Course["sample"]; desde: number; hasta: number; estaciones: Station[] }
+export interface Parada { name: string; impact: string; t: number; x: number; y: number; cauce: string; estaciones: string[] }
+export interface Tramo { id: string; name: string; role: string; sample: Course["sample"]; desde: number; hasta: number; estaciones: string[] }
 export interface Paso { id: string; tipo: "origen" | "cauce" | "comuna"; nombre: string; texto: string; t: number; x: number; y: number; cauce: string | null }
+// La ruta viaja como JSON dentro del HTML: solo lleva lo que usa RioExplorer, con el trazado en un texto
+// y las estaciones de cada tramo o comuna por su id.
 export interface Ruta {
-  puntos: [number, number, number][];
+  /** "x,y,t x,y,t …", de la mina al mar. */
+  puntos: string;
   contexto: string[];
-  tramos: Tramo[];
-  comunas: Parada[];
-  pasos: Paso[];
+  tramos: Omit<Tramo, "role" | "desde" | "hasta">[];
+  comunas: Omit<Parada, "impact" | "cauce">[];
+  pasos: Omit<Paso, "x" | "y">[];
   canales: { name: string; role: string } | null;
   estaciones: Station[];
-  origen: { corto: string; name: string; commune: string; x: number; y: number };
+  origen: { corto: string; x: number; y: number };
   santiago: { x: number; y: number };
   ratio: number;
 }
@@ -183,7 +186,7 @@ export function buildRuta(data: EmergencyData): Ruta {
     .map((commune) => {
       const { t, x, y, cauce } = proyectar(at(ANCLAS[commune.name]));
       const names = commune.name.split(" / ");
-      return { ...commune, t, x, y, cauce, estaciones: base.stations.filter((station) => names.includes(station.commune)) };
+      return { ...commune, t, x, y, cauce, estaciones: base.stations.filter((station) => names.includes(station.commune)).map((station) => station.id) };
     })
     .sort((a, b) => a.t - b.t);
 
@@ -191,7 +194,7 @@ export function buildRuta(data: EmergencyData): Ruta {
     id: course.id, name: course.name, role: course.role, sample: course.sample,
     desde: ts[camino.findIndex((p) => p.cauce === course.id)],
     hasta: ts[camino.findLastIndex((p) => p.cauce === course.id)],
-    estaciones: base.stations.filter((station) => String(station.course) === course.id),
+    estaciones: base.stations.filter((station) => String(station.course) === course.id).map((station) => station.id),
   }));
 
   const o = { x: base.origin.x, y: base.origin.y };
@@ -210,15 +213,20 @@ export function buildRuta(data: EmergencyData): Ruta {
     ...comunas.map((c) => ({ id: c.name, tipo: "comuna" as const, nombre: c.name, texto: c.impact, t: c.t, x: c.x, y: c.y, cauce: c.cauce })),
   ].sort((a, b) => a.t - b.t);
 
+  const corta = (n: number, decimales: number) => Number(n.toFixed(decimales));
+  const posicion = (p: P) => ({ x: corta(p.x, 2), y: corta(p.y, 2) });
   const canales = base.courses.find((course) => course.lines.length === 0) ?? null;
 
   return {
-    puntos: camino.map((p, i) => [Number(p.x.toFixed(2)), Number(p.y.toFixed(2)), ts[i]]),
-    contexto, tramos, comunas, pasos,
+    puntos: camino.map((p, i) => [corta(p.x, 2), corta(p.y, 2), corta(ts[i], 4)].join(",")).join(" "),
+    contexto,
+    tramos: tramos.map(({ role, desde, hasta, ...tramo }) => tramo),
+    comunas: comunas.map(({ impact, cauce, ...comuna }) => ({ ...comuna, t: corta(comuna.t, 4), ...posicion(comuna) })),
+    pasos: pasos.map(({ x, y, ...paso }) => ({ ...paso, t: corta(paso.t, 4) })),
     canales: canales && { name: canales.name, role: canales.role },
-    estaciones: base.stations,
-    origen: { corto, name: origin.site, commune: origin.commune, ...o },
-    santiago: at(SANTIAGO),
+    estaciones: base.stations.map((station) => ({ ...station, ...posicion(station) })),
+    origen: { corto, ...posicion(o) },
+    santiago: posicion(at(SANTIAGO)),
     ratio,
   };
 }

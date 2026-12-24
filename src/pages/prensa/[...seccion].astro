@@ -47,7 +47,7 @@ const articles = feed.filter((item) => item.section === section && item.kind ===
 const posts = postsForSection(feed, section);
 ---
 
-<Page title={`Prensa: ${label} · Emergencia Mapocho`} description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`}>
+<Page title={`Prensa: ${label} · Emergencia Mapocho`} description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`} canonica={SECTIONS[section].href}>
   <section class="marco pagina">
     <h1 class="titular titular-1">Prensa</h1>
     <p class="bajada">{about}</p>
