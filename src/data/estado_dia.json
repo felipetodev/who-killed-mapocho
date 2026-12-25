@@ -1,6 +1,6 @@
 {
-  "consultado": "2026-12-25T03:09:20.316Z",
-  "actualizado": "jueves 24 de diciembre de 2026",
+  "consultado": "2026-12-25T12:15:47.212Z",
+  "actualizado": "viernes 25 de diciembre de 2026",
   "estados": [
     {
       "titulo": "Agua potable",
@@ -16,9 +16,9 @@
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,795 mg/L en la bocatoma San Enrique.",
+      "valor": "0,693 mg/L en la bocatoma San Enrique.",
       "detalle": "Bajó levemente. Aún está sobre el límite (0,6 mg/L). Es agua del río, no de la llave.",
-      "fuente": "SISS · Dato del 24 de diciembre a las 12:00."
+      "fuente": "SISS · Dato del 25 de diciembre a las 07:00."
     },
     {
       "titulo": "Riego",
