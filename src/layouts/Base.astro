@@ -30,7 +30,6 @@ const imagen = new URL("/og.png", Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <script is:inline>
-      // Antes de pintar: el tema guardado o, si no hay, el del sistema.
       (() => {
         const oscuro = matchMedia("(prefers-color-scheme: dark)");
         const guardado = () => { try { return localStorage.getItem("tema"); } catch { return null; } };

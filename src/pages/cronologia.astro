@@ -9,7 +9,6 @@ import "../styles/cronologia.css";
 
 const days = groupTimelineByDay((raw as EmergencyData).timeline);
 
-// El rótulo solo hace falta cuando en el mismo día hay hechos con hora.
 const groups = (day: TimelineDay) => [
   { label: undefined, items: day.timed },
   { label: day.timed.length > 0 ? "Sin hora registrada" : undefined, items: day.untimed },

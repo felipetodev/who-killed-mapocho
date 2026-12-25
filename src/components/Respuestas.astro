@@ -1,6 +1,4 @@
 ---
-// Primera pantalla. El estado y los hechos salen de emergency_data.json, y las cifras del día, de EstadoDia.astro.
-// Las recomendaciones salen de press_feed.json. Lo que falta está en missing_data.json.
 import type { EmergencyData, Fact } from "../lib/types";
 import { formatAsOf, formatDateCL, formatDateTimeCL, hostFromUrl } from "../lib/format";
 import pressFeed from "../data/press_feed.json";
@@ -19,13 +17,10 @@ const { metadata, timeline, affected_areas } = data;
 const { drinking_water, agriculture, coastal_ecosystem, river_water_quality } = data.measurements_and_impacts;
 
 const sentence = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
-// La primera frase es la etiqueta de la portada y el resto va en la franja, sin cambiar una palabra.
 const [first, ...stateFacts] = metadata.status.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/);
 const state = sentence(first.replace(/\.$/, ""));
-// La señal de alarma se apaga sola cuando el estado deja de ser "ACTIVA".
 const activa = /^activa\b/i.test(metadata.status);
 
-// Todos los datos del día más reciente, en el orden del JSON: no se elige uno sobre otro.
 function latest(facts: Fact[]): Entry[] {
   const day = (fact: Fact) => fact.as_of?.slice(0, 10) ?? "";
   const newest = facts.map(day).sort().at(-1);

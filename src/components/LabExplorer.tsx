@@ -20,7 +20,6 @@ export default function LabExplorer({ muestras, vertimiento }: { muestras: Muest
   const { y, marcas } = useMemo(() => escala(muestras, clave), [muestras, clave]);
   const alto = useCallback((n: number) => (1 - y(n)) * ALTO, [y]);
 
-  // Las muestras del mismo día con valores parecidos se abren hacia los lados.
   const desvio = useMemo(() => {
     const salida = new Map<string, number>();
     for (const fecha of eje.dias) {

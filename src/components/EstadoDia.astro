@@ -1,6 +1,4 @@
 ---
-// "Estado del día" del Reporte Mapocho. Los textos salen literales de estado_dia.json; la forma del dato
-// decide el dibujo: partes de un total, medición contra el límite que cita el reporte, o solo texto.
 import type { Reporte } from "../lib/envivo";
 import { formatDateTimeCL } from "../lib/format";
 import estadoDia from "../data/estado_dia.json";
@@ -35,7 +33,6 @@ const estados = reporte.estados.map((estado) => {
   };
 });
 
-// La medición con límite ocupa dos filas, con dos tarjetas al lado. El resto va de a pares; si sobra una, usa todo el ancho.
 const principal = estados.find((estado) => estado.medida);
 const demas = estados.filter((estado) => estado !== principal);
 const alLado = principal && demas.length >= 2 ? 2 : 0;
@@ -80,7 +77,6 @@ function columnas(estado: (typeof estados)[number]): number {
 </section>
 
 <script>
-  // Cada dibujo se anima una vez, al entrar en pantalla. Sin JavaScript se ve terminado.
   const dibujos = document.querySelectorAll<HTMLElement>("[data-dibujo]");
   const observador = new IntersectionObserver((entradas) => {
     for (const { isIntersecting, target } of entradas) {

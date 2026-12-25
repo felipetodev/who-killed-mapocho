@@ -1,16 +1,4 @@
 #!/usr/bin/env node
-/**
- * Archive the current emergency dataset as a dated snapshot under public/data/.
- *
- * Usage:
- *   node scripts/snapshot-data.mjs
- *   node scripts/snapshot-data.mjs --date=YYYY-MM-DD
- *
- * The snapshot date is resolved in this order:
- *   1. --date=YYYY-MM-DD
- *   2. calendar date of metadata.last_updated in America/Santiago
- *   3. today's date in America/Santiago
- */
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";

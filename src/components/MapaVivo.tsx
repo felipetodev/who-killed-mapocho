@@ -14,7 +14,6 @@ interface Props {
   estaciones: EmergencyData["affected_areas"]["dga_monitoring_stations"];
   lugares: Lugar[];
   comunas: ComunaMapa[];
-  /** Última copia del Reporte Mapocho (npm run estado). */
   reporte: Reporte;
 }
 
@@ -110,14 +109,12 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   const fecha = fechaElegida ?? hoy;
   const samples = laboratorio?.muestras ?? guardadas;
   const { enMapa, sinLugar } = useMemo(() => muestrasAl(samples, estaciones, parametro, fecha), [samples, estaciones, parametro, fecha]);
-  // El mapa destaca este dato solo si se leyó hoy, y no al retroceder en la línea de tiempo.
   const manganeso = fecha === hoy && diaEnChile(reporte.consultado) === hoy ? reporte.estados.find((estado) => /^[\d,.]+ mg\/L.*San Enrique/.test(estado.valor)) : undefined;
 
   const lista = Array.isArray(pasadas) ? pasadas : [];
   const pasada = lista.find((p) => p.fecha === pasadaElegida) ?? lista.findLast((p) => p.nubes <= NUBES_MAX) ?? lista.at(-1) ?? null;
   const tapadas = pasada ? lista.filter((p) => p.fecha > pasada.fecha && p.nubes > NUBES_MAX).length : 0;
 
-  // El mapa se crea una vez; la librería y la geometría se piden recién aquí.
   useEffect(() => {
     let vigente = true;
     let creado: MapaGl | undefined;
@@ -141,7 +138,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     };
   }, [comunas, lugares]);
 
-  // Laboratorio de la DGA cada 5 minutos, solo con la pestaña a la vista.
   useEffect(() => {
     let ultima = 0;
     const consultar = async () => {
@@ -153,7 +149,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
         const response = await fetch("/api/en-vivo.json");
         if (!response.ok) throw new Error(`en-vivo.json: HTTP ${response.status}`);
         const nuevo: EnVivo = await response.json();
-        // Si falla, sigue a la vista la última lectura buena.
         if (nuevo.laboratorio) setLaboratorio(nuevo.laboratorio);
       } catch (error) {
         console.error(error);
@@ -178,7 +173,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
       setPasadas("error");
     });
     return () => control.abort();
-    // Se reintenta al volver a elegir este modo.
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- con `pasadas`, un error se reintentaría sin parar
   }, [modo]);
 
@@ -188,7 +182,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     const pedir = () => ultimaGoes(control.signal).then(setGoes, (error) => {
       if (control.signal.aborted) return;
       console.error(error);
-      // Si ya había una imagen, se mantiene: el pie dice qué tan antigua es.
       setGoes((previa) => previa ?? "error");
     });
     pedir();
@@ -230,7 +223,6 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
   function irA(lugar: Lugar) {
     setSeleccion({ tipo: "lugar", id: lugar.id });
     gl?.volar(lugar.punto, lugar.zoom);
-    // En pantallas angostas la lista queda bajo el mapa.
     if (matchMedia("(max-width: 63.99rem)").matches) lienzo.current?.scrollIntoView({ block: "start" });
   }
 

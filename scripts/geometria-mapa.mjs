@@ -1,17 +1,13 @@
-// Genera src/data/map_geometry.json: trazados y límites del mapa /mapa.
-// Uso: node scripts/geometria-mapa.mjs
-// Fuentes: OpenStreetMap (ODbL) y División Política Administrativa 2023 (IDE de la SMA).
 import { writeFile } from "node:fs/promises";
 
 const OVERPASS = "https://overpass-api.de/api/interpreter";
 const COMUNAS = "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Limites/MapServer/2/query";
 const BOX = "(-33.95,-71.72,-33.05,-70.20)";
 
-// Desde aquí hacia aguas abajo cada cauce recibe agua del estero San Francisco.
 const RECIBE = {
-  "Río San Francisco": ([lon, lat]) => lat <= -33.2295 || (lat <= -33.2225 && lon <= -70.3445), // pie del tranque Pérez Caldera
+  "Río San Francisco": ([lon, lat]) => lat <= -33.2295 || (lat <= -33.2225 && lon <= -70.3445),
   "Río Mapocho": () => true,
-  "Río Maipo": ([lon]) => lon <= -71.0225, // junta con el Mapocho
+  "Río Maipo": ([lon]) => lon <= -71.0225,
 };
 const AFLUENTES = ["Estero Yerba Loca", "Río Molina", "Estero El Arrayán"];
 const CANALES = ["Canal Las Mercedes", "Canal Esperanza Alto", "Canal Castillo", "Canal Santa Cruz"];
@@ -29,7 +25,6 @@ async function post(url, params) {
   return response.json();
 }
 
-/** Douglas-Peucker; la tolerancia va en grados. */
 function simplify(points, tolerance) {
   if (points.length < 3) return points;
   const [ax, ay] = points[0];
@@ -49,7 +44,6 @@ function simplify(points, tolerance) {
 const round = (points) => points.map((p) => p.map((n) => Number(n.toFixed(5))));
 const feature = (properties, type, coordinates) => ({ type: "Feature", properties, geometry: { type, coordinates } });
 
-/** Corta una línea en tramos seguidos según si cada vértice cumple la condición. */
 function split(points, test) {
   const runs = [];
   for (const point of points) {

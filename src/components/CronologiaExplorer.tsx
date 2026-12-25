@@ -38,10 +38,8 @@ export default function CronologiaExplorer({ dias }: { dias: Dia[] }) {
   const contenido = useRef<HTMLDivElement>(null);
 
   const ir = (n: number) => setPaso((antes) => (n === antes.i ? antes : { i: n, sentido: Math.sign(n - antes.i) }));
-  // Al cambiar de día se parte por su primer hecho; en el mismo día se conserva el que se estaba leyendo.
   const irADia = (date: string) => { if (date !== actual.date) ir(hechos.findIndex((h) => h.date === date)); };
 
-  // "#dia-2026-12-24" abre ese día completo, y al recorrer los días el enlace se mantiene al día.
   useEffect(() => {
     const leer = () => {
       const n = hechos.findIndex((h) => `${ANCLA}${h.date}` === location.hash);
@@ -67,7 +65,6 @@ export default function CronologiaExplorer({ dias }: { dias: Dia[] }) {
     if (x < 24 || x > m.clientWidth - 24) m.scrollLeft += x - m.clientWidth / 2;
   }, [i]);
 
-  // Con el mando pegado arriba, el contenido nuevo parte justo debajo de él.
   useLayoutEffect(() => {
     const sobra = contenido.current!.getBoundingClientRect().top - (64 + mando.current!.offsetHeight);
     if (sobra < 0) scrollBy({ top: sobra, behavior: "instant" });

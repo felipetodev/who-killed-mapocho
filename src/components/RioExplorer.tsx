@@ -8,7 +8,6 @@ import { createTooltipController, Tooltip, TooltipContent, TooltipTrigger } from
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import type { Course, Ruta, Station } from "../lib/river";
 
-// La búsqueda distingue ñ de n: así "penaflor" también encuentra Peñaflor.
 const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 const cauceEnFrase = (name: string) => name.replace(/^Estero \/ /, "").replace(/^R/, "r");

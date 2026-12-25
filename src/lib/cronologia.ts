@@ -6,8 +6,6 @@ export interface TimelineDay {
   untimed: TimelineEvent[];
 }
 
-// El monitoreo agrega hechos al final del JSON aunque sean de días anteriores: el orden se resuelve acá.
-// Los hechos sin hora van aparte y no se les supone un orden dentro del día.
 export function groupTimelineByDay(timeline: TimelineEvent[]): TimelineDay[] {
   const days = new Map<string, TimelineDay>();
   for (const item of timeline) {
@@ -39,7 +37,6 @@ export interface Dia {
   hechos: Hecho[];
 }
 
-// La primera frase es la entrada y el resto queda literal. Abreviaturas como "S.A." o "U. de Concepción" no cortan.
 const CORTE = /(?<=[a-záéíóúñ0-9%)”"']{2}\.)\s+(?=[A-ZÁÉÍÓÚÑ“¿])/;
 
 export function construirDias(days: TimelineDay[]): Dia[] {

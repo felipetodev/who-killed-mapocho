@@ -1,13 +1,8 @@
-// Lectura de las dos fuentes oficiales que cambian durante el día. Ninguna permite leerla desde el navegador (sin CORS).
-// - Laboratorio DGA: la lee el servidor, en /api/en-vivo.json.
-// - Reporte Mapocho: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación),
-//   así que se lee con `npm run estado` y queda guardado en src/data/estado_dia.json.
 import type { LabNumericField, LabSample } from "./types";
 
 export const REPORTE_URL = "https://www.gob.cl/reportemapocho/";
 export const LAB_URL = "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json";
 const LAB_PDF = "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/";
-/** Primer derrame: las muestras anteriores no son de esta emergencia. */
 const DESDE = "2026-11-25";
 
 export interface Estado {
@@ -18,9 +13,7 @@ export interface Estado {
 }
 
 export interface Reporte {
-  /** Cuándo se leyó la página. */
   consultado: string;
-  /** Fecha que declara la propia página. */
   actualizado: string;
   estados: Estado[];
 }
@@ -29,9 +22,7 @@ export interface Laboratorio { generado: string; muestras: LabSample[] }
 
 export interface EnVivo {
   consultado: string;
-  /** Por qué falló la lectura; null si respondió bien. */
   error: string | null;
-  /** null cuando la fuente no respondió o cambió de formato. */
   laboratorio: Laboratorio | null;
 }
 
@@ -49,7 +40,6 @@ function text(html: string): string {
     .trim();
 }
 
-/** Lee la lista "Estado del día" del Reporte Mapocho. */
 export function parseReporte(html: string): Omit<Reporte, "consultado"> | null {
   const pick = (block: string, pattern: RegExp) => text(block.match(pattern)?.[1] ?? "");
   const estados = [...html.matchAll(/<li class=['"]est['"]>([\s\S]*?)<\/li>/g)]
@@ -77,7 +67,6 @@ const CLAVES: Record<LabNumericField, string> = {
   aluminum_mg_l: "Al",
 };
 
-// La DGA puede cambiar el formato sin aviso: nada de esto se da por hecho.
 interface Informe {
   numero?: unknown;
   tipoMuestra?: unknown;
@@ -90,16 +79,11 @@ interface Estacion { nombre?: unknown; corto?: unknown; codigo?: unknown; fecha?
 
 const lista = <T>(value: unknown): T[] => (Array.isArray(value) ? value.filter((item) => item && typeof item === "object") : []);
 const cadena = (value: unknown): string => (typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "");
-/** De DD-MM-AAAA a AAAA-MM-DD; vacío si no es una fecha. */
 const iso = (value: unknown) => {
   const fecha = cadena(value).match(/^(\d{2})-(\d{2})-(\d{4})$/);
   return fecha ? `${fecha[3]}-${fecha[2]}-${fecha[1]}` : "";
 };
 
-/**
- * Pasa los informes de la DGA al mismo esquema de emergency_data.json. Omite lo que venga
- * sin número, lugar o fecha, y devuelve null si no queda ninguna muestra.
- */
 export function parseLaboratorio(raw: unknown): Laboratorio | null {
   const { generado, informes } = (raw ?? {}) as { generado?: unknown; informes?: unknown };
   let omitidas = 0;
@@ -153,7 +137,6 @@ async function leer<T>(url: string, parse: (response: Response) => Promise<T | n
       if (datos !== null) return { datos, error: null };
       error = "respondió con un formato distinto";
     } else {
-      // Cloudflare marca así las respuestas en que pide verificar que no es un robot.
       const filtro = response.headers.get("cf-mitigated");
       error = `HTTP ${response.status}${filtro ? ` (Cloudflare: ${filtro})` : ""}`;
     }
