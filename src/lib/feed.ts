@@ -128,6 +128,25 @@ export function notesForSection(
   });
 }
 
+export function isRichNote(item: FeedItem): boolean {
+  return Boolean(
+    item.category ||
+    item.country ||
+    item.summary ||
+    (item.highlights && item.highlights.length > 0),
+  );
+}
+
+export function latestNotes(
+  items: RawFeedItem[],
+  section: Section,
+  count: number,
+): FeedItem[] {
+  return notesForSection(buildFeed(items), section)
+    .filter((item) => item.published_at && isRichNote(item))
+    .slice(0, count);
+}
+
 export function postsForSection(
   feed: FeedItem[],
   section: Section,

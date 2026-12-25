@@ -65,6 +65,8 @@ bun run build
 
 Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora: al 23 de diciembre de 2026 X respondía 403 a la API que usa. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
 
+"Últimas noticias", en la portada (`src/components/UltimasNoticias.astro`), muestra las cuatro notas más recientes de la sección Oficial y enlaza a cada una en `/prensa`. Una nota entra si tiene `title`, `published_at` y al menos uno de `category`, `country`, `summary` o `highlights`.
+
 ### Mapa de la contaminación (`/mapa`)
 
 | Capa | Fuente | Frecuencia |
@@ -102,6 +104,7 @@ El endpoint público se genera en el build a partir de ese mismo archivo (`src/p
 Campos principales del JSON:
 
 - `metadata`: título, `last_updated` (America/Santiago), estado de contención y resumen.
+- `metadata.status`: el estado de este momento, en una a tres frases. La portada muestra solo la primera, que es el estado de contención. **Se reemplaza en cada actualización; no se le agregan frases.** Lo nuevo va en `timeline` y en `src/data/press_feed.json`.
 - `timeline`: hechos con fecha y fuentes. `time` (`HH:MM`, hora de Chile) es opcional. Se pueden agregar al final: `src/lib/cronologia.ts` los ordena por fecha y hora, y los que no tienen hora van al final de su día.
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.

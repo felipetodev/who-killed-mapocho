@@ -1,0 +1,120 @@
+---
+import pressFeed from "../data/press_feed.json";
+import { latestNotes, SECTIONS } from "../lib/feed";
+import { formatDayTimeCL, hostFromUrl, shortSource } from "../lib/format";
+
+const prensa = SECTIONS.oficial.href;
+const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
+  (nota) => ({
+    href: `${prensa}#${nota.id}`,
+    titulo: nota.title,
+    resumen: nota.summary ?? nota.text,
+    medio: shortSource(nota.source ?? hostFromUrl(nota.url)),
+    iso: nota.published_at!,
+    fecha: formatDayTimeCL(nota.published_at!),
+  }),
+);
+---
+
+{principal && (
+  <section class="marco mt-16 md:mt-24" aria-labelledby="noticias-titulo">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8">
+      <h2 id="noticias-titulo" class="titular titular-2">
+        Últimas noticias
+      </h2>
+      <a class="ir" href={prensa}>
+        Ver todas las noticias
+      </a>
+    </div>
+    <div class="cuerpo">
+      <article>
+        <p class="meta">
+          {principal.medio} ·{" "}
+          <time datetime={principal.iso}>{principal.fecha}</time>
+        </p>
+        <h3 class="titular grande">
+          <a href={principal.href}>{principal.titulo}</a>
+        </h3>
+        <p class="resumen">{principal.resumen}</p>
+        <a
+          class="ir"
+          href={principal.href}
+          aria-label={`Seguir en Prensa: ${principal.titulo}`}
+        >
+          Seguir en Prensa
+        </a>
+      </article>
+      <ul>
+        {demas.map((noticia) => (
+          <li>
+            <h3>
+              <a href={noticia.href}>{noticia.titulo}</a>
+            </h3>
+            <p class="meta">
+              {noticia.medio} ·{" "}
+              <time datetime={noticia.iso}>{noticia.fecha}</time>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .cuerpo {
+    display: grid;
+    gap: 1.5rem 4rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .grande {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
+    line-height: 1.15;
+  }
+  .resumen {
+    display: -webkit-box;
+    max-width: 38rem;
+    margin-block: 0.85rem 0.35rem;
+    overflow: hidden;
+    font-size: 1.125rem;
+    text-wrap: pretty;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+  li {
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li h3 {
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  li .meta {
+    margin-top: 0.3rem;
+  }
+  h3 a {
+    transition: color 150ms ease-out;
+  }
+  @media (min-width: 60rem) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    h3 a:hover {
+      color: var(--color-alert);
+    }
+  }
+</style>
