@@ -8,7 +8,6 @@ export interface Course {
   id: string;
   name: string;
   role: string;
-  /** Trazado en porcentaje del mapa ("x,y x,y …"), de aguas arriba a aguas abajo. */
   lines: string[];
   label: { x: number; y: number; align: string } | null;
   sample: { station: string; when: string; report: string; pdf: string; values: { label: string; value: string }[] } | null;
@@ -17,8 +16,6 @@ export interface Commune { name: string; impact: string }
 
 const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-// Primer cauce que nombra el texto: "Estero Yerba Loca antes de Río San Francisco" es Yerba Loca.
-// "rtio" es una errata del registro DGA (estación 05748002).
 function riverIn(text: string): string | null {
   const match = plain(text).match(/\b(?:rt?io|estero|canal)\s+(?:del?\s+)?(san francisco|mapocho|maipo|[a-z]\S*)/);
   return match ? match[1] : null;
@@ -48,7 +45,6 @@ function describe(sample: LabSample) {
 
 function buildRiver(data: EmergencyData) {
   const { watercourses, communes, dga_monitoring_stations, origin } = data.affected_areas;
-  // Los canales se nombran por el río del que derivan, así que no se les asignan sus estaciones.
   const keys = watercourses.map((course) => (plain(course.name).startsWith("canal") ? null : riverIn(course.name)));
   const samples = [...data.measurements_and_impacts.river_water_quality.samples].sort((a, b) => sampleSortKey(b).localeCompare(sampleSortKey(a)));
 
@@ -96,7 +92,6 @@ function buildRiver(data: EmergencyData) {
   };
 }
 
-// Coordenadas aproximadas (lon, lat): no salen de emergency_data.json ni tienen fuente citada.
 const ANCLAS: Record<string, [number, number]> = {
   "Lo Barnechea": [-70.37, -33.35],
   Vitacura: [-70.57, -33.385],

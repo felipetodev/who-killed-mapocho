@@ -34,7 +34,6 @@ const X_POST = /https:\/\/(?:x|twitter)\.com\/(\w+)\/status\/(\d+)/;
 const INSTAGRAM_POST = /https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([\w-]+)/;
 const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
-// Los id de X y de Instagram contienen la hora de publicación.
 const xDate = (id: string) => new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
 function instagramDate(code: string) {
   const id = [...code].reduce((sum, char) => sum * 64n + BigInt(BASE64.indexOf(char)), 0n);
@@ -68,7 +67,6 @@ function read(item: RawFeedItem): FeedItem {
   return { ...item, section, kind: "article", id: item.id ?? item.url };
 }
 
-/** Lee solo press_feed.json, sin repetir y del más nuevo al más antiguo. Sin fecha, al final. */
 export function buildFeed(items: RawFeedItem[]): FeedItem[] {
   const feed = new Map<string, FeedItem>();
   for (const item of items.map(read)) if (!feed.has(item.id)) feed.set(item.id, item);
@@ -80,7 +78,6 @@ export function linkedUrls(item: FeedItem): string[] {
   return [item.url, item.article_url, item.x_post_url, item.instagram_post_url].filter((url): url is string => Boolean(url));
 }
 
-/** Notas: artículos con título, más publicaciones tituladas que no estén ya enlazadas desde otra nota. */
 export function notesForSection(feed: FeedItem[], section: Section): FeedItem[] {
   const items = feed.filter((item) => item.section === section);
   const articleLinks = new Set(

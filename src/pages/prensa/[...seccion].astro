@@ -7,7 +7,6 @@ import { formatDateTimeCL, hostFromUrl } from "../../lib/format";
 import { buildFeed, notesForSection, postsForSection, SECTIONS, type FeedItem, type Section } from "../../lib/feed";
 import type { PressNewsItem } from "../../lib/types";
 
-// /prensa y /prensa/oficial son Oficial; las otras dos secciones tienen su propia página.
 export function getStaticPaths() {
   return [
     { params: { seccion: undefined }, props: { section: "oficial" as Section } },

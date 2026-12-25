@@ -105,7 +105,7 @@ const isCurrent = (href: string) => (href === current || current.startsWith(`${h
 <script>
   document.querySelector("[data-tema-boton]")?.addEventListener("click", () => {
     const tema = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
-    try { localStorage.setItem("tema", tema); } catch { /* Sin almacenamiento no se puede guardar la preferencia. */ }
+    try { localStorage.setItem("tema", tema); } catch { }
     window.dispatchEvent(new Event("tema"));
   });
 </script>

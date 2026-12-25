@@ -1,4 +1,3 @@
-// Controlador del mapa: capas, imágenes y selección. No sabe nada de React.
 import {
   AttributionControl, Map as MapaBase, NavigationControl, Popup, ScaleControl, setWorkerUrl,
   type GeoJSONSource, type MapMouseEvent, type StyleSpecification,
@@ -18,7 +17,6 @@ export type Imagen =
   | { modo: "nubes"; hora: string | null };
 
 const INK = "#1b1a16";
-// Fuera de la escala de colores de las muestras: el recorrido del agua no es una medición.
 const RECIBE = "#ffd23f";
 const vacia = (): Coleccion => ({ type: "FeatureCollection", features: [] });
 const punto = (coordinates: Punto, properties: Record<string, unknown>): GeoJSON.Feature => ({
@@ -27,7 +25,6 @@ const punto = (coordinates: Punto, properties: Record<string, unknown>): GeoJSON
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
 const CUENCA: [Punto, Punto] = [[-71.68, -33.8], [-70.24, -33.13]];
 
-// Secuencia de guiones que avanza: se lee como agua corriendo hacia aguas abajo.
 const FLUJO = [
   [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
   [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
@@ -54,7 +51,6 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
     layers: [
       { id: "fondo", type: "background", paint: { "background-color": "#20251f" } },
       { id: "detalle", type: "raster", source: "detalle", paint: { "raster-saturation": -0.15, "raster-brightness-max": 0.88 } },
-      // Las imágenes por fecha y las nubes se insertan antes de esta capa.
       { id: "comunas-rm", type: "line", source: "comunas", paint: { "line-color": "#ffffff", "line-opacity": 0.22, "line-width": 0.75 } },
       {
         id: "comunas", type: "fill", source: "comunas", filter: conImpacto,
@@ -65,7 +61,6 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
         paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": ["case", ["boolean", ["feature-state", "elegida"], false], 3, 1.25] },
       },
       { id: "canales", type: "line", source: "canales", paint: { "line-color": RECIBE, "line-width": 2, "line-dasharray": [2, 1.5] } },
-      // Solo borde: un relleno cambiaría el color del agua del tranque.
       { id: "zonas", type: "line", source: "zonas", paint: { "line-color": RECIBE, "line-width": 2 } },
       { id: "afluentes", type: "line", source: "cauces", filter: ["!", ["get", "recibe"]], paint: { "line-color": "#9fd3e0", "line-width": 1.75, "line-opacity": 0.85 } },
       {
@@ -98,7 +93,6 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
           "circle-radius": ["+", ["*", 2, ["get", "nivel"]], ["case", ["boolean", ["feature-state", "elegida"], false], 12, 8]],
           "circle-color": ["get", "color"],
           "circle-stroke-color": "#ffffff",
-          // Borde tenue: la muestra tiene más de una semana y ya no describe el agua de ese día.
           "circle-stroke-opacity": ["case", [">", ["get", "dias"], 7], 0.4, 1],
           "circle-stroke-width": ["case", ["boolean", ["feature-state", "elegida"], false], 4, 2],
         },
@@ -122,7 +116,6 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
 
 export interface MapaGl {
   muestras(items: MuestraEnMapa[]): void;
-  /** Dibuja los lugares; `datos` agrega una línea con el dato en vivo bajo el nombre. */
   lugares(datos: Record<string, string>): void;
   imagen(imagen: Imagen): void;
   capa(capa: "comunas" | "canales" | "lugares", visible: boolean): void;
@@ -143,7 +136,6 @@ interface Opciones {
 export function crearMapa(container: HTMLElement, { geometria, comunas, lugares, alElegir }: Opciones): Promise<MapaGl> {
   setWorkerUrl(workerUrl);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // A la derecha van los nombres de la mina y el tranque.
   const ancho = container.clientWidth > 700;
   const encuadre = { padding: { top: 56, bottom: 48, left: ancho ? 40 : 24, right: ancho ? 130 : 40 } };
 
@@ -151,7 +143,6 @@ export function crearMapa(container: HTMLElement, { geometria, comunas, lugares,
     const map = new MapaBase({
       container, style: estilo(geometria, comunas), bounds: CUENCA, fitBoundsOptions: encuadre,
       maxBounds: [[-73, -35], [-69, -32]], minZoom: 6.5, maxZoom: 17, maxPitch: 75, attributionControl: false,
-      // La rueda del mouse sigue moviendo la página; para acercar: Ctrl + rueda o dos dedos.
       cooperativeGestures: true,
       locale: {
         "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl + rueda para acercar el mapa",
@@ -165,7 +156,6 @@ export function crearMapa(container: HTMLElement, { geometria, comunas, lugares,
     map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
     map.addControl(new AttributionControl({ compact: true }), "bottom-right");
 
-    // Solo un fallo antes de cargar el estilo es fatal; una tesela perdida no lo es.
     let cargado = false;
     map.on("error", ({ error }) => {
       if (cargado) return;
@@ -185,7 +175,6 @@ export function crearMapa(container: HTMLElement, { geometria, comunas, lugares,
         }, 90);
       }
 
-      // El área que responde es mayor que el punto dibujado.
       const TIPOS = { muestras: "muestra", lugares: "lugar", comunas: "comuna" } as const;
       const bajo = ({ point }: MapMouseEvent) => {
         const cerca = map.queryRenderedFeatures([[point.x - 10, point.y - 10], [point.x + 10, point.y + 10]], { layers: ["muestras", "lugares"] });

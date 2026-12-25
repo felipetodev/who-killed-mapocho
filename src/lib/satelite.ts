@@ -1,14 +1,11 @@
-// Imágenes satelitales públicas, sin clave.
 import type { Punto } from "./mapa";
 
 const PC = "https://planetarycomputer.microsoft.com/api";
-/** Pie del tranque: una pasada solo sirve si su franja cubre este punto. */
 const DERRAME: Punto = [-70.343, -33.21];
 const CUENCA = [-71.66, -33.8, -70.2, -33.1];
 
 export interface Pasada {
   fecha: string;
-  /** Porcentaje de nubes de la escena que cubre el derrame. */
   nubes: number;
   escenas: { id: string; bbox: [number, number, number, number] }[];
 }
@@ -29,10 +26,8 @@ async function buscar(filtro: object, signal: AbortSignal): Promise<Item[]> {
   return (await response.json()).features;
 }
 
-// El id trae satélite, hora y órbita: S2C_MSIL2A_20261128T143741_R096_T19HCD_…
 const pasadaDe = (id: string) => id.split("_").slice(0, 4).join("_");
 
-/** Pasadas de Sentinel-2 desde antes del derrame, de la más antigua a la más nueva. */
 export async function buscarPasadas(signal: AbortSignal): Promise<Pasada[]> {
   const [sobreDerrame, cuenca] = await Promise.all([
     buscar({ intersects: { type: "Point", coordinates: DERRAME } }, signal),
@@ -49,7 +44,6 @@ export async function buscarPasadas(signal: AbortSignal): Promise<Pasada[]> {
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
 
-/** Sobre este porcentaje las nubes tapan el cauce. */
 export const NUBES_MAX = 40;
 
 export const teselasSentinel = (id: string) =>
@@ -58,7 +52,6 @@ export const teselasSentinel = (id: string) =>
 const GOES = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_GeoColor/default";
 export const teselasGoes = (hora: string) => `${GOES}/${hora}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png`;
 
-/** Hora de la última imagen GOES-19 publicada por la NASA (una cada 10 minutos). */
 export async function ultimaGoes(signal: AbortSignal): Promise<string> {
   const response = await fetch(`${GOES}/default/GoogleMapsCompatible_Level7/6/38/19.png`, { signal, cache: "no-store" });
   const hora = response.headers.get("layer-time-actual");

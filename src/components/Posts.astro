@@ -1,7 +1,4 @@
 ---
-// Publicaciones de X e Instagram en vivo, con el widget oficial de cada red. Hasta que carga
-// (o si la red no responde, o sin JavaScript) queda visible la copia literal con su enlace.
-// Se ordenan como un mural: cada una va a la columna más corta. Sin JavaScript, en una grilla común.
 import type { FeedItem } from "../lib/feed";
 import { formatDateTimeCL } from "../lib/format";
 
@@ -78,8 +75,6 @@ const { posts } = Astro.props;
     quote.dataset.instgrmVersion = "14";
     quote.style.cssText = "width:100%;margin:0";
     slot.append(quote);
-    // Instagram avisa que cargó fijando el alto del iframe. Fuera de la vista puede tardar: no hay límite,
-    // la copia sigue visible mientras tanto.
     const cargo = new Promise<void>((resolve) => {
       const observer = new MutationObserver(() => {
         if (!(Number(slot.querySelector("iframe")?.getAttribute("height")) > 0)) return;
@@ -103,7 +98,6 @@ const { posts } = Astro.props;
     item.append(slot);
     try {
       await (item.dataset.post === "x" ? embedX : embedInstagram)(item, slot);
-      // Si el tema cambió mientras cargaba, ya viene otro widget en camino.
       if (ultimo.get(item) !== slot) return slot.remove();
       item.querySelectorAll(".publicacion-widget").forEach((otro) => { if (otro !== slot) otro.remove(); });
       item.querySelector<HTMLElement>("[data-post-copy]")!.hidden = true;
@@ -116,7 +110,6 @@ const { posts } = Astro.props;
 
   function mural(ul: HTMLElement) {
     const items = [...ul.children] as HTMLElement[];
-    // Lo que ya cargó y está a la vista no cambia de columna aunque crezca lo demás.
     const fijas = new Map<HTMLElement, number>();
     let columnas = 0;
 
@@ -163,7 +156,6 @@ const { posts } = Astro.props;
   );
   document.querySelectorAll("[data-post]").forEach((item) => observer.observe(item));
 
-  // X fija el tema al crear el widget; Instagram no tiene tema oscuro.
   new MutationObserver(() => {
     document.querySelectorAll<HTMLElement>('[data-post="x"][data-tema-widget]').forEach((item) => {
       if (item.dataset.temaWidget !== temaActual()) show(item);

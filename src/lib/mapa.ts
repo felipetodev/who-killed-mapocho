@@ -1,11 +1,9 @@
-// Datos del mapa: niveles según la norma de riego, ubicación de las muestras y lugares afectados.
 import type { EmergencyData, LabNumericField, LabSample } from "./types";
 import { formatAsOf, formatDateCL, hostFromUrl } from "./format";
 import { parseLabValue, sampleSortKey } from "./lab";
 
 export type Punto = [lon: number, lat: number];
 
-/** Límites para riego de la NCh1333 (Tabla 1 y punto 6.1.1). */
 export const NORMA_URL = "https://ciperchile.cl/pdfs/11-2013/norovirus/NCh1333-1978_Mod-1987.pdf";
 export const PARAMETROS = [
   { key: "manganese_mg_l", label: "Manganeso", limite: 0.2 },
@@ -35,11 +33,8 @@ const decimal = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 1 });
 const entero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
 
 export interface Lectura {
-  /** Valor literal del laboratorio, con unidad. */
   valor: string;
-  /** Texto corto para la etiqueta del mapa. */
   corto: string;
-  /** Comparación con la norma, en palabras. */
   comparacion: string;
   nivel: number;
   color: string;
@@ -71,15 +66,12 @@ const plain = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]
 
 const REGISTRO = "Coordenadas de la estación DGA.";
 const CANAL = "Canal en OpenStreetMap; el informe no dice en qué punto del canal se tomó la muestra.";
-// Dos estaciones que no están en la lista de emergency_data.json. Coordenadas: IDE SMA, "Estaciones de calidad de aguas química - DGA".
 const EXTRA: Record<string, Punto> = {
   "05721018": [-70.32896, -33.3444],
   "05735002": [-70.66878, -33.17052],
 };
-// Los nombres sin código se llevan a la estación que nombran.
 const POR_NOMBRE: [RegExp, string][] = [
   [/^rio san francisco antes (de )?(estero )?yerba loca$/, "05721002"],
-  // El informe 391/26 aclara "antes junta estero Yerba Loca"; el 397/26 da ese código al punto "FRA NSCA OBS".
   [/^rio san francisco en fra nsca obs\.?$/, "05721002"],
   [/^estero yerba loca antes (de )?junta (rio )?san francisco$/, "05721001"],
   [/^rio molina antes (de )?junta (rio )?san francisco$/, "05720001"],
@@ -91,7 +83,6 @@ const CANALES: [RegExp, Ubicacion][] = [
   [/^tuc castillo y santa cruz$/, { id: "canal-castillo", nombre: "Canales Castillo y Santa Cruz", punto: [-70.8737, -33.6131], nota: CANAL }],
 ];
 
-/** La DGA escribe un mismo lugar de varias formas: "Confluencia/ La Disputada", "Confluencia estero La Disputada…". */
 function claveLugar(station: string): string {
   const nombre = plain(station).replace(/[^a-z0-9]+/g, " ").trim();
   return /^confluencia (estero )?la disputada\b/.test(nombre) ? "confluencia la disputada" : nombre;
@@ -99,7 +90,6 @@ function claveLugar(station: string): string {
 
 type Estaciones = EmergencyData["affected_areas"]["dga_monitoring_stations"];
 
-/** Ubica una muestra solo si su código o su nombre calzan con un lugar conocido; si no, null. */
 export function ubicar(sample: LabSample, estaciones: Estaciones): Ubicacion | null {
   const nombre = plain(sample.station);
   const canal = CANALES.find(([pattern]) => pattern.test(nombre));
@@ -118,7 +108,6 @@ const DIA = 86_400_000;
 export const diasEntre = (desde: string, hasta: string) => Math.round((Date.parse(hasta) - Date.parse(desde)) / DIA);
 export const sumarDias = (fecha: string, dias: number) => new Date(Date.parse(fecha) + dias * DIA).toISOString().slice(0, 10);
 
-/** Última muestra de cada lugar hasta `fecha`, con el parámetro elegido. */
 export function muestrasAl(samples: LabSample[], estaciones: Estaciones, key: Parametro, fecha: string) {
   const lugares = new Map<string, MuestraEnMapa>();
   const sinLugar = new Map<string, MuestraSinLugar>();
@@ -131,7 +120,6 @@ export function muestrasAl(samples: LabSample[], estaciones: Estaciones, key: Pa
       sinLugar.set(claveLugar(sample.station), { sample, lectura });
       continue;
     }
-    // Hay informes que repiten la misma muestra (412/26 y 412-A/26).
     const previo = (lugares.get(ubicacion.id)?.historial ?? []).filter((item) => item.fecha !== sample.sample_date);
     lugares.set(ubicacion.id, {
       ubicacion, sample, lectura, dias: diasEntre(sample.sample_date, fecha),
@@ -155,12 +143,10 @@ export interface Lugar {
   tema: Tema;
   punto: Punto;
   zoom: number;
-  /** Aviso cuando el punto no es exacto. */
   aproximado?: string;
   hechos: { texto: string; fecha: string | null; fuente: string; host: string }[];
 }
 
-/** Lugares de aguas arriba a aguas abajo. Los textos se copian de emergency_data.json. */
 export function construirLugares(data: EmergencyData): Lugar[] {
   const m = data.measurements_and_impacts;
   const hechos = [
@@ -168,7 +154,6 @@ export function construirLugares(data: EmergencyData): Lugar[] {
   ].map((item) => ({ texto: item.fact, fecha: item.as_of ? formatAsOf(item.as_of) : null, fuente: item.source }));
   const eventos = data.timeline.map((item) => ({ texto: item.event, fecha: formatDateCL(item.date), fuente: item.sources[0] }));
 
-  // Si el JSON cambia y un texto ya no está, el build falla en vez de mostrar un lugar vacío.
   const buscar = (...fragmentos: string[]) =>
     fragmentos.map((fragmento) => {
       const hecho = [...hechos, ...eventos].find((item) => item.texto.includes(fragmento));
@@ -189,7 +174,6 @@ export function construirLugares(data: EmergencyData): Lugar[] {
   ];
 }
 
-/** Comunas del JSON con el tema que describe su impacto. Los nombres dobles se separan. */
 export function construirComunas(data: EmergencyData) {
   return data.affected_areas.communes.flatMap(({ name, impact }) => {
     const tema: Tema = /desembocadura/i.test(impact) ? "costa" : /agua potable/i.test(impact) ? "agua" : "riego";

@@ -1,6 +1,3 @@
-// Guarda el "Estado del día" del Reporte Mapocho en src/data/estado_dia.json.
-// Uso: bun run estado
-// Se corre desde un computador: gob.cl no admite consultas desde los servidores de Vercel.
 import { writeFile } from "node:fs/promises";
 import { leerReporte } from "../src/lib/envivo.ts";
 

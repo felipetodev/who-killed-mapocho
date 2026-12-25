@@ -1,5 +1,4 @@
 ---
-// El río de la portada: el trazado real, de la mina al mar, con curvas de nivel alrededor.
 import geometry from "../data/map_geometry.json";
 import type { Lugar } from "../lib/mapa";
 
@@ -12,7 +11,6 @@ const estirar = 1 / Math.cos((33.45 * Math.PI) / 180);
 const alto = Math.round((NORTE - SUR) * escala * estirar);
 const punto = ([lon, lat]: number[]) => [(lon - OESTE) * escala, (NORTE - lat) * escala * estirar];
 
-// Un punto cada 2 unidades basta a este tamaño.
 function trazo(lineas: number[][][]) {
   return lineas.map((linea) => {
     const puntos = linea.map(punto);
@@ -24,7 +22,6 @@ function trazo(lineas: number[][][]) {
     }).join("").replace(/(?<!\d)0\./g, ".").replaceAll(" -", "-");
   }).join("");
 }
-// El Maipo sigue hacia el sur: se corta en el borde del dibujo.
 const lineas = (recibe: boolean) => geometry.cauces.features
   .filter((f) => f.properties.recibe === recibe)
   .map((f) => (f.geometry.coordinates as number[][]).filter(([, lat]) => lat > SUR + 0.03))
@@ -32,7 +29,6 @@ const lineas = (recibe: boolean) => geometry.cauces.features
 const principal = trazo(lineas(true));
 const otros = trazo(lineas(false));
 
-// Cada curva es un trazo ancho con otro del color del fondo encima.
 const curvas = [104, 84, 65, 47, 30];
 const NOMBRES: Record<string, string> = { mina: "izquierda", "san-enrique": "arriba", confluencia: "abajo", humedal: "derecha" };
 const marcas = Astro.props.lugares.filter((lugar) => NOMBRES[lugar.id]).map((lugar) => {

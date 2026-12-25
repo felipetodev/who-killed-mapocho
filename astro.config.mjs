@@ -8,7 +8,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://mapocho-status.vercel.app",
   trailingSlash: "never",
-  // Todo el sitio es estático, salvo /api/en-vivo.json.
   adapter: vercel(),
   integrations: [
     react(),
@@ -22,12 +21,10 @@ export default defineConfig({
       },
     },
   ],
-  // Las fuentes se descargan en el build y se sirven desde el propio sitio.
   fonts: [
     {
       provider: fontProviders.google(),
       name: "Newsreader",
-      // Eje óptico: trazos finos en los titulares, más firmes en el texto.
       options: { experimental: { variableAxis: { opsz: [["6", "72"]] } } },
       cssVariable: "--fuente-serif",
       weights: ["400 600"],
