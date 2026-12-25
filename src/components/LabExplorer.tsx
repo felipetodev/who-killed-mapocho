@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Button } from "@ui-sdk/react/button";
 import { Toolbar, ToolbarButton } from "@ui-sdk/react/toolbar";
 import { createTooltipController, Tooltip, TooltipContent } from "@ui-sdk/react/tooltip";
@@ -18,7 +18,7 @@ export default function LabExplorer({ muestras, vertimiento }: { muestras: Muest
 
   const eje = useMemo(() => ejeFechas(muestras, vertimiento), [muestras, vertimiento]);
   const { y, marcas } = useMemo(() => escala(muestras, clave), [muestras, clave]);
-  const alto = (n: number) => (1 - y(n)) * ALTO;
+  const alto = useCallback((n: number) => (1 - y(n)) * ALTO, [y]);
 
   // Las muestras del mismo día con valores parecidos se abren hacia los lados.
   const desvio = useMemo(() => {
@@ -34,7 +34,7 @@ export default function LabExplorer({ muestras, vertimiento }: { muestras: Muest
       }
     }
     return salida;
-  }, [muestras, clave, eje]);
+  }, [muestras, clave, eje, alto]);
 
   const conValor = muestras.filter((m) => m.valores[clave]);
   const fuera = conValor.filter((m) => m.valores[clave]!.fuera).length;
@@ -84,6 +84,7 @@ export default function LabExplorer({ muestras, vertimiento }: { muestras: Muest
 
       <div className="lab-umbral">
         <div>
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atajo para el mouse; con teclado se usa la barra de puntos */}
           <div
             className="lab-plano" style={{ height: ALTO }}
             onPointerMove={(e) => { if (e.pointerType === "mouse") mostrar(buscar(e)); }}

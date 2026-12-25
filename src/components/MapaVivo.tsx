@@ -179,6 +179,7 @@ export default function MapaVivo({ muestras: guardadas, estaciones, lugares, com
     });
     return () => control.abort();
     // Se reintenta al volver a elegir este modo.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- con `pasadas`, un error se reintentaría sin parar
   }, [modo]);
 
   useEffect(() => {

@@ -97,7 +97,6 @@ export default function CronologiaExplorer({ dias }: { dias: Dia[] }) {
       };
 
   const alto = Math.ceil(Math.max(...dias.map((d) => d.hechos.length)) / POR_FILA);
-  let n = -1;
   return (
     <div className="crono">
       <div className="crono-marco" ref={marco}>
@@ -109,7 +108,7 @@ export default function CronologiaExplorer({ dias }: { dias: Dia[] }) {
               <div key={f} className="crono-dia">
                 <div className="crono-puntos">
                   {delDia.map((h) => {
-                    const k = ++n;
+                    const k = hechos.indexOf(h);
                     return (
                       <ToolbarButton
                         key={h.id} className="crono-punto" ref={(el: HTMLElement | null) => { puntos.current[k] = el; }}
