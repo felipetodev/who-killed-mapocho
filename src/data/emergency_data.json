@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-24T19:18:00-03:00",
+    "last_updated": "2026-12-25T00:22:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -953,6 +953,43 @@
       "sources": [
         "https://www.t13.cl/798109-tw",
         "https://x.com/T13/status/2136221089303040446"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "19:33",
+      "event": "El gobernador de la Región Metropolitana, Claudio Orrego, pidió evaluar decretar Estado de Catástrofe para intervenir directamente la mina Los Bronces si Anglo American sigue incumpliendo exigencias, y planteó evaluar la caducidad de la RCA.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/gobernador-orrego-pide-evaluar-estado-de-catastrofe-para-intervenir-mina-los-bronces-al-gobierno-no-le-puede-temblar-la-mano/",
+        "https://x.com/adnradiochile/status/2136258123291668781"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "21:10",
+      "event": "La ministra del Medio Ambiente, Francisca Toledo, se reunió con el coordinador residente interino del Sistema de la ONU en Chile, Christian Salazar, para solicitar asistencia técnica internacional en monitoreo de agua, análisis de contaminantes y recuperación de ecosistemas afectados por los derrames de Los Bronces.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-de-kast-pide-asistencia-a-la-onu-para-afrontar-crisis-del-mapocho-desatada-por-anglo-american.shtml",
+        "https://x.com/biobio/status/2136254302486180320"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "22:28",
+      "event": "El gobernador regional de Valparaíso, Rodrigo Mundaca, publicó los resultados sintetizados de laboratorios de la PUCV (LSA-PUCV) y la UPLA (CEAM-UPLA) sobre 8 muestras tomadas en 4 puntos de la cuenca baja del río Maipo entre Cuncumén y Santo Domingo (informe firmado por el Dr. Ariel Muñoz, PUCV): en los 4 puntos el manganeso supera el límite de 0,20 mg/L de la NCh 1333 para riego —desde 0,403 mg/L en agua subterránea de un pozo APR de Cuncumén (P2/M2) hasta 1,080 mg/L en M3—, acompañado de altas concentraciones de cobre (hasta 0,541 mg/L en P1/M1, 0,378 mg/L en P4/M4 y 0,764 mg/L PUCV vs 0,098 mg/L UPLA en P3/M3), aluminio y hierro.",
+      "sources": [
+        "https://x.com/rmunda/status/2136272875367604578",
+        "https://x.com/rmunda/status/2136274205440192928",
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/aguas-del-rio-maipo-tendrian-manganeso-sobre-limite-permitido-segun-analisis-preliminar-de-pucv-y-upla.shtml",
+        "https://soychile.cl/valparaiso/sociedad/2026/12/25/977423/los-bronces-rio-mapocho-maipo.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "22:33",
+      "event": "Tras una nueva jornada de fiscalización en Los Bronces, el ministro de Minería Daniel Mas informó a través del Ministerio de Minería que las piscinas que controlan los fluidos provenientes del relave disminuyeron su nivel de ocupación de un 83% a un 78%, otorgando mayor resiliencia al sistema mientras continúa el seguimiento de las medidas instruidas a Anglo American.",
+      "sources": [
+        "https://x.com/MinMineria_cl/status/2136274034564161959"
       ]
     }
   ],

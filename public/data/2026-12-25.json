@@ -1,0 +1,2782 @@
+{
+  "snapshot_date": "2026-12-25",
+  "metadata": {
+    "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
+    "last_updated": "2026-12-25T00:22:00-03:00",
+    "timezone": "America/Santiago (UTC-3)",
+    "status": "ACTIVA - NO CONTENIDA. Descargas al estero San Francisco reportadas en cero (según empresa; verificación SMA pendiente). Los Bronces con paralización productiva de 10 días (hasta 28-dic) y clausura temporal de Sernageomin (23-dic) hasta cumplir exigencias. El 24-dic a las 04:00 (hora de Chile), Anglo American informó que la suspensión de operaciones continuará por 15 días hábiles desde el 24-dic, en línea con Sernageomin; el plazo puede extenderse o acortarse. La SMA rechazó la aclaración pedida por Anglo American y mantuvo la paralización (resolución del 23-dic, informada a las 23:56). 18/19 bocatomas de riego cerradas: se abrió la del Canal de Mallarauco y el resto permanece cerrado (Reporte Mapocho). En la vocería del mediodía del 24-dic el Gobierno anunció una querella por la Ley de Seguridad del Estado contra Anglo American y pidió no comercializar las lechugas regadas por surcos con aguas del Mapocho, tras detectar cobre elevado en una muestra. Agua potable declarada segura. En el corte de las 12:00 del 24-dic (Reporte Mapocho / SISS), el manganeso en la bocatoma San Enrique bajó a 0,795 mg/L (aún sobre el límite de 0,6 mg/L). El Ministerio de Desarrollo Social anunció un plan especial para 33 personas en situación de calle en la ribera del Mapocho, dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa del CDE contra Anglo American y el ministro Mas confirmó que el CEO global Duncan Wanblad salió de Chile la noche del 23-dic tras declarar como imputado.",
+    "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
+    "sources_index": {
+      "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+      "sma_cargos": "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/",
+      "snifa_sanc": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4797",
+      "snifa_mp016": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+      "snifa_mp018": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/538",
+      "reporte_mapocho": "https://www.gob.cl/reportemapocho/",
+      "dga_lab_json": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
+      "dga_lab_portal": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/",
+      "minsal_ap": "https://www.minsal.cl/informedecalidaddelaguapotable/",
+      "siss_14dic": "https://www.siss.gob.cl/589/w3-article-24071.html",
+      "aa_22dic": "https://www.radioagricultura.cl/noticias/nacional/cuatro-semanas-sin-captar-agua-del-mapocho-aguas-andinas-informa-estado-del-suministro-en-la-zona-oriente_20261222/",
+      "elmostrador_23": "https://www.elmostrador.cl/noticias/pais/2026/12/23/crisis-del-mapocho-mas-advierte-que-la-situacion-no-esta-contenida-pese-a-mayor-estabilidad/",
+      "cooperativa_23": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/ministro-mas-anuncio-clausura-de-los-bronces-por-incumplimiento-de/2026-12-23/155702.html",
+      "adn_23": "https://www.adnradio.cl/2026/12/23/el-riesgo-no-ha-sido-eliminado-sernageomin-ordena-clausura-de-los-bronces-tras-incumplimientos-de-anglo-american/",
+      "tvn_23": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/los-bronces-gobierno-descarga-en-cero-emergencia-no-esta-contenida",
+      "reuters_23": "https://www.reuters.com/latam/economia/UTE6LAHKVZPLVHPUURBBYH2WD4-2026-12-23/",
+      "lanacion_23": "https://www.lanacion.com.ar/el-mundo/chile-ordena-el-cierre-de-la-mina-de-anglo-american-que-contamino-el-rio-mapocho-nid23122026/",
+      "ciper_23": "https://www.ciperchile.cl/2026/12/23/radar-23-12-26/",
+      "elpais_23": "https://elpais.com/chile/2026-12-23/chile-clausura-las-faenas-de-la-mina-los-bronces-de-anglo-american-por-incumplir-las-normas-de-seguridad.html",
+      "elpais_21": "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html",
+      "infobae_22": "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/",
+      "campos_22": "https://www.t13.cl/noticia/nacional/campos-confirma-cultivos-fueron-regados-agua-contaminada-mapocho-22-12-2026",
+      "minagri_21": "https://mundoagro.io/cl/minagri-decreta-emergencia-agricola-en-las-52-comunas-de-la-region-metropolitana-tras-cierre-preventivo-de-bocatomas-del-mapocho/",
+      "bocatomas_23": "https://duplos.cl/actualidad/crisis-mapocho-tres-sumarios-sanitarios-minsal-bocatomas-riego/297082/2026/12/23/",
+      "fauna_23": "https://www.t13.cl/noticia/nacional/gobierno-no-reporta-dano-fauna-por-contaminacion-del-mapocho-sag-club-golf-23-12-2026",
+      "mdz_21": "https://www.mdzol.com/sociedad/2026/12/21/contaminacion-del-mapocho-como-podria-llegar-al-mar-y-que-playas-hay-en-la-zona-2003562.html",
+      "desembocadura_23": "https://www.diariosustentable.com/2026/12/fueron-millones-de-litros-cientificos-toman-muestras-en-la-desembocadura-del-maipo-para-medir-el-alcance-de-la-contaminacion-del-mapocho/",
+      "elmaipo_22": "https://elmaipo.cl/contaminacion-del-mapocho-mundaca-encabeza-monitoreo-del-rio-maipo-en-la-provincia-de-san-antonio/",
+      "acidez_22": "https://www.24horas.cl/actualidad/nacional/mapocho-maipo-agua-acidez-los-bronces",
+      "epicentro_21": "https://www.epicentrochile.com/2026/12/21/us80-millones-y-efecto-en-el-pib-la-estimacion-de-la-ministra-ximena-rincon-por-el-cierre-temporal-de-los-bronces/",
+      "lt_peso_23": "https://www.latercera.com/pulso/noticia/el-peso-de-los-bronces-en-las-cifras-de-anglo-american-aporta-el-26-de-su-produccion-de-cobre-y-15-de-su-ebitda-global/",
+      "mediabanco_16": "https://www.mediabanco.com/calidad-del-agua-del-rio-mapocho-muestra-una-mejora-sostenida-desde-el-8-de-diciembre/",
+      "quimicos_22": "https://www.centralnoticia.cl/nacional/2026/12/22/mediciones-del-rio-mapocho/442056/",
+      "sma_ide_uf": "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/UF_total/MapServer/0/query?where=UPPER(Nombre)+LIKE+%27%25BRONCES%25%27&outFields=*&f=json",
+      "x_sma_22": "https://x.com/SMA_CL/status/2135388372185039086",
+      "x_siss_23": "https://x.com/SISS_CHILE/status/2135724104774799822",
+      "24h_muga_23": "https://www.24horas.cl/actualidad/nacional/muga-confirma-su-renuncia-a-enap-peticion-kast",
+      "elpais_protesta_23": "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
+      "lt_cacerolazos_23": "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
+      "lt_cei_23": "https://www.latercera.com/politica/noticia/camara-aprueba-otras-dos-comisiones-investigadoras-referidas-a-crisis-por-derrames-de-los-bronces-incluyen-periodo-del-expresidente-boric/",
+      "lt_muga_23": "https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/",
+      "biobio_sma_aclaracion_23": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/sma-mantiene-paralizacion-en-los-bronces-y-advierte-a-anglo-american-delito-por-incumplir-medidas.shtml",
+      "lt_contraloria_23": "https://www.latercera.com/nacional/noticia/contraloria-instruye-ofensiva-preventiva-a-nivel-nacional-ante-riesgo-de-nuevos-derrames-contaminantes-por-eventuales-lluvias-intensas/",
+      "biobio_rapanui_23": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/gobierno-refuerza-ofensiva-de-kast-contra-los-agoreros-en-medio-de-tension-por-los-bronces.shtml",
+      "x_biobio_sma_23": "https://x.com/biobio/status/2135933156012474754",
+      "biobio_investiga_24": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml",
+      "mega_racionamiento_23": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html",
+      "24horas_colegio_medico_24": "https://www.24horas.cl/actualidad/nacional/colegio-medico-recomienda-consumir-verduras-congeladas-contaminacion-mapocho",
+      "elmostrador_tranques_24": "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/24/un-monstruo-sobre-nuestras-cabezas-los-tranques-de-anglo-american-con-fallas-extremas/",
+      "biobio_toledo_23": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/con-apoyo-oficialista-camara-pide-a-kast-la-renuncia-de-la-ministra-toledo-por-crisis-ambiental.shtml",
+      "cnn_comision_hidricos_23": "https://www.cnnchile.com/pais/crisis-rio-mapocho-comision-de-recursos-hidricos-invita-ceo-global-anglo-american-duncan-wanblad-sesion-de-2027/",
+      "lt_muni_santiago_sma_23": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-le-sube-la-presion-al-gobierno-y-pide-a-la-sma-que-cite-a-declarar-al-ceo-de-anglo-american/",
+      "df_seguros_24": "https://www.df.cl/mercados/seguros/la-estructura-global-de-seguros-de-anglo-cuenta-con-dos-companias-propias",
+      "df_interrogatorio_24": "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la",
+      "mega_celular_ceo_24": "https://www.meganoticias.cl/nacional/539399-ceo-anglo-american-enojo-fiscalia-requerimiento-celular-mega-investiga-24-12-2026.html",
+      "biobio_querella_particulares_23": "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces.shtml",
+      "interferencia_los_machos_24": "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua",
+      "h24_ceo_salida_24": "https://www.24horas.cl/actualidad/nacional/ceo-anglo-american-mapocho-contaminacion",
+      "biobio_ceo_salida_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/desastre-de-los-bronces-ceo-de-anglo-american-se-va-del-pais-tras-entregar-su-celular-a-fiscalia.shtml",
+      "cooperativa_querella_santiago_24": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/santiago-se-querello-contra-anglo-american-por-contaminar-el-rio-mapocho/2026-12-24/081549.html",
+      "cnn_comite_emergencia_24": "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/",
+      "latercera_tribunal_24": "https://www.latercera.com/nacional/noticia/por-vinculos-con-cde-y-defensa-de-anglo-american-dos-ministros-del-tribunal-ambiental-se-inhabilitan-en-causa-por-los-bronces/",
+      "biobio_calle_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/gobierno-anuncia-plan-especial-para-personas-en-situacion-de-calle-que-viven-en-la-ribera-del-mapocho.shtml",
+      "adn_perez_caldera_24": "https://www.adnradio.cl/2026/12/24/ministro-mas-descarta-derrame-en-tranque-perez-caldera-y-califica-de-ilegal-su-uso-por-parte-de-anglo-american/",
+      "latercera_ceo_quiroz_24": "https://www.latercera.com/politica/noticia/mas-confirma-salida-de-chile-del-ceo-de-anglo-american-y-condena-manifestaciones-fuera-de-la-casa-de-quiroz/",
+      "mining_com_24": "https://www.mining.com/anglo-american-extends-los-bronces-halt-for-15-business-days/",
+      "latercera_parque_los_reyes_24": "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/",
+      "cooperativa_lo_barnechea_24": "https://cooperativa.cl/noticias/pais/servicios-basicos/agua/alcalde-de-lo-barnechea-pidio-declarar-emergencia-hidrica-por-crisis-del/2026-12-24/132107.html",
+      "adn_el_monte_24": "https://x.com/adnradiochile/status/2136159973147287919",
+      "snifa_mp016_doc56_24": "https://snifa.sma.gob.cl/General/Descargar/2071300009427",
+      "riotimes_lettuce_24": "https://www.riotimesonline.com/chile-mapocho-lettuce-copper-health-ministry-request/",
+      "diariouno_clausura_24": "https://www.diariouno.com.ar/mineria/chile-ordeno-la-clausura-la-mina-los-bronces-la-contaminacion-del-rio-mapocho-n1629293",
+      "latercera_tribunal_cautelares_24": "https://www.latercera.com/nacional/noticia/tribunal-ambiental-decreta-nuevas-cautelares-en-los-bronces-y-reconoce-inminencia-de-un-perjuicio-irreparable-en-el-rio-mapocho/",
+      "latercera_x_tribunal_cautelares_24": "https://x.com/latercera/status/2136178817979052153",
+      "elmostrador_denuncia_muga_24": "https://www.elmostrador.cl/noticias/pais/2026/12/24/2-600-querellantes-contra-anglo-american-denuncian-a-cristian-muga-ante-el-colegio-de-abogados/",
+      "elmostrador_x_denuncia_muga_24": "https://x.com/elmostrador/status/2136158696833253591",
+      "gobiernodechile_mas_compensaciones_24": "https://x.com/GobiernodeChile/status/2136172671767310418",
+      "enca_cierre_los_bronces_24": "https://x.com/eNCA/status/2136170948868870496",
+      "miningcomau_suspension_24": "https://x.com/miningcomau/status/2136164985957212553",
+      "telesurenglish_aereo_mapocho_24": "https://x.com/telesurenglish/status/2136144003716223100",
+      "latercera_x_parque_los_reyes_24": "https://x.com/latercera/status/2136143104403231046",
+      "biobio_parque_reyes_24": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/peligro-rio-contaminado-cierran-preventivamente-parque-de-los-reyes-tras-desastre-de-los-bronces.shtml",
+      "h24_sna_lechugas_24": "https://www.24horas.cl/actualidad/nacional/lechugas-bajo-alerta-sna-pide-claridad-al-gobierno-advierten-confusion",
+      "reportea_hackeo_24": "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
+      "latimes_24": "https://www.latimes.com/world-nation/story/2026-12-24/british-copper-mine-in-chile-behind-major-toxic-spill-will-remain-closed-for-3-more-weeks",
+      "chv_x_familiares_atropello_24": "https://x.com/chvnoticias/status/2136165958993445139",
+      "gobiernodechile_impulsion_aguas_24": "https://x.com/GobiernodeChile/status/2136195324850933836",
+      "cnnchile_mas_desastre_ecologico_24": "https://x.com/CNNChile/status/2136205791774531599",
+      "cooperativa_renuncia_consejo_sostenibilidad_24": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/renuncia-masiva-sacude-a-organo-consultivo-externo-de-anglo-american/2026-12-24/174509.html",
+      "cooperativa_x_renuncia_consejo_sostenibilidad_24": "https://x.com/Cooperativa/status/2136207028938817939",
+      "biobio_experto_piscinas_deshielos_24": "https://www.biobiochile.cl/biobiotv/programas/expreso-bio-bio/2026/12/24/se-va-a-saturar-experto-advierte-riesgo-en-piscinas-de-los-bronces-ante-proximos-deshielos.shtml",
+      "emol_caida_bursatil_24": "https://www.emol.com/noticias/Economia/2026/12/24/1220902/anglo-american-mapocho-caida-bursatil.html",
+      "france24_es_clausura_los_bronces_23": "https://x.com/France24_es/status/2135900290071109942",
+      "tele13radio_subsecretario_lechugas_24": "https://tele13radio.cl/article/crisis-del-mapocho-subsecretario-de-agricultura-modera-advertencia-del-gobierno-sobre-lechugas",
+      "tele13radio_x_subsecretario_lechugas_24": "https://x.com/Tele13_Radio/status/2136220866820407442",
+      "t13_criteria_responsabilidad_24": "https://www.t13.cl/798109-tw",
+      "t13_x_criteria_24": "https://x.com/T13/status/2136221089303040446",
+      "df_ig_contraloria_relaves_24": "https://www.instagram.com/diariofinanciero/p/DhVYF95pWIF/",
+      "ajplus_mapocho_verde_24": "https://x.com/ajplus/status/2136188948326301792",
+      "mongabaylatam_martinic_24": "https://x.com/MongabayLatam/status/2136222672656761152",
+      "reuters_latam_no_reanudara_24": "https://www.reuters.com/latam/america-latina/QKQDNHFN6NKV7AGYQNUZ3B3FUY-2026-12-24/",
+      "puranoticia_tribunal_cautelares_24": "https://puranoticia.pnt.cl/nacional/tribunal-ambiental-decreta-nuevas-cautelares-y-acoge-parcialmente-medidas",
+      "cnnchile_x_tribunal_cautelares_24": "https://x.com/CNNChile/status/2136219499862819192"
+    },
+    "disclaimer": "Datos recopilados de fuentes oficiales y prensa. No se incluyen cifras no verificadas. Las cifras de superficie agrícola difieren entre fuentes (Gobierno ~12.000 ha; SNA ~35.000 ha)."
+  },
+  "timeline": [
+    {
+      "date": "2026-11-10",
+      "event": "Una de las dos líneas de preparación de cal de Los Bronces queda fuera de servicio; la planta de neutralización (diseñada para 1.500 m3/h) empieza a recibir caudales de deshielo de hasta 2.800 m3/h (promedio normal ~800).",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "event": "Madrugada: una falla eléctrica detiene las bombas de recirculación de la Planta de Cátodos y provoca el primer rebalse de solución minera hacia el estero San Francisco. El alza de manganeso lleva a Aguas Andinas a detener 6 de las 8 plantas que abastecen a Lo Barnechea, Vitacura y Las Condes (~500.000 personas), abasteciendo con agua del Maipo (60%) y fuentes subterráneas (40%).",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+        "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "event": "Anglo American atribuye la falla a un problema eléctrico y a deshielos anómalos. La DGA toma la primera muestra de la incidencia en el río San Francisco (15:21): pH 5,00; Mn 16,0 mg/L; Cu 12,7 mg/L (Informe de ensayo 391/26).",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "event": "Segunda descarga, desde la planta de neutralización. Según la SMA, la empresa notificó recién la tarde del 29-nov (reporte incompleto y fuera de plazo); este hecho es el cargo gravísimo.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+        "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "event": "Club de Golf Los Leones (Las Condes) cierra las compuertas del canal proveniente del Mapocho. DGA muestrea aguas abajo del derrame: Mn 91,5 mg/L y Cu 112 mg/L en la confluencia del estero La Disputada (Informe 397/26).",
+      "sources": [
+        "https://www.t13.cl/noticia/nacional/gobierno-no-reporta-dano-fauna-por-contaminacion-del-mapocho-sag-club-golf-23-12-2026",
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "event": "La SMA ordena medidas urgentes y transitorias (Resolución 3291, expediente MP-016-2026).",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "event": "DGA: en la confluencia La Disputada, Mn 152 mg/L, pH 5,50; en el Mapocho en Los Almendros, Mn 15,9 mg/L y pH 6,39 (Informe 405/26).",
+      "sources": [
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "event": "La SMA complementa las medidas urgentes (Res. 3347).",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Las descargas cesan, pero una inspección posterior detecta un nuevo derrame dos días después.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "event": "El gerente general de Los Bronces, Felipe Rau, declara ante la Comisión de Medio Ambiente del Senado. La SISS afirma que el agua afectada no ingresó a la red de agua potable.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+        "https://www.siss.gob.cl/589/w3-article-24071.html"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "event": "La SMA formula 3 cargos contra Anglo American Sur S.A. (expediente D-310-2026): 1 grave (daño ambiental en la calidad de las aguas), 1 gravísimo (información incompleta y tardía) y 1 leve (sin transmisión de datos en línea del Tranque Pérez Caldera). Multa máxima teórica de hasta 16.000 UTA (~US$13,8 millones), clausura o revocación de la RCA; no puede presentar Programa de Cumplimiento.",
+      "sources": [
+        "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/",
+        "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4797"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "event": "Allanamiento de ~9 horas en Los Bronces encabezado por el fiscal Manuel Zará, con PDI y SMA. Sernageomin alerta deterioro en el Tranque Pérez Caldera, con agua a un metro de rebalsar. Fallas en el clarificador esa noche.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "event": "00:35: quinto y más grave vertimiento, 340 L/s de solución ácida sin neutralizar (pH 3,6) al río San Francisco. El Segundo Tribunal Ambiental, a solicitud de la SMA, autoriza paralizar la producción de Los Bronces por 10 días corridos (MP-018-2026). El Ejecutivo decreta Alerta Sanitaria en la RM; se cierran 19 bocatomas de riego; Minagri declara emergencia agrícola en las 52 comunas de la RM.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/538",
+        "https://mundoagro.io/cl/minagri-decreta-emergencia-agricola-en-las-52-comunas-de-la-region-metropolitana-tras-cierre-preventivo-de-bocatomas-del-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "event": "Según la SMA, los vertimientos bajan de un máximo de 1.230 m3/h a 200 m3/h. Un estudio encargado por la Municipalidad de Lo Barnechea alerta 7 metales sobre el límite de riego (Mn, Cu, Cd, Fe, Co, Al, Zn). El gobernador de Valparaíso encabeza muestreos en el río Maipo (provincia de San Antonio). Anglo American dice que detuvo las descargas el domingo a las 23:51.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+        "https://elmaipo.cl/contaminacion-del-mapocho-mundaca-encabeza-monitoreo-del-rio-maipo-en-la-provincia-de-san-antonio/",
+        "https://www.centralnoticia.cl/nacional/2026/12/22/mediciones-del-rio-mapocho/442056/"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "event": "El ministro Mas dice que 'la emergencia no está contenida'. La ministra de Economía estima ~US$80 millones por los 10 días de cierre. La acción de Anglo American cae hasta 4,7% en Londres. Sernageomin inspecciona el tranque Las Tórtolas y no encuentra hallazgos.",
+      "sources": [
+        "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/",
+        "https://www.epicentrochile.com/2026/12/21/us80-millones-y-efecto-en-el-pib-la-estimacion-de-la-ministra-ximena-rincon-por-el-cierre-temporal-de-los-bronces/",
+        "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html",
+        "https://www.adnradio.cl/2026/12/23/el-riesgo-no-ha-sido-eliminado-sernageomin-ordena-clausura-de-los-bronces-tras-incumplimientos-de-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "event": "Llega a Chile el CEO global Duncan Wanblad y se disculpa. La SMA presenta su tercera denuncia ante el Ministerio Público por presunta información falsa. Aguas Andinas dice que no prevé cortes; 6 de 8 plantas del sector oriente siguen sin captar del Mapocho. El ministro de Agricultura confirma que hubo cultivos regados con agua del Mapocho entre el 25-nov y el 19-dic, y afirma que según ACHIPIA los niveles no implicaban riesgo.",
+      "sources": [
+        "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/",
+        "https://x.com/SMA_CL/status/2135388372185039086",
+        "https://www.radioagricultura.cl/noticias/nacional/cuatro-semanas-sin-captar-agua-del-mapocho-aguas-andinas-informa-estado-del-suministro-en-la-zona-oriente_20261222/",
+        "https://www.t13.cl/noticia/nacional/campos-confirma-cultivos-fueron-regados-agua-contaminada-mapocho-22-12-2026"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Wanblad declara como imputado ante la Fiscalía Oriente. Vocería diaria del Gobierno: 'la situación no está contenida'; la descarga está en 'cero' según el reporte SMA del 22-dic a las 18:00; Mn 0,95 mg/L en la bocatoma San Enrique a las 07:00 (sigue sobre el umbral de 0,6 mg/L para volver a captar). Sernageomin clausura temporalmente la función productiva de Los Bronces porque Anglo no cumplió 4 de las exigencias que vencían el 22-dic. Las 19 bocatomas siguen cerradas (DGA, 10:00). Científicos (SECOS/UC) muestrean el estuario del Maipo; resultados pendientes.",
+      "sources": [
+        "https://www.reuters.com/latam/economia/UTE6LAHKVZPLVHPUURBBYH2WD4-2026-12-23/",
+        "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/los-bronces-gobierno-descarga-en-cero-emergencia-no-esta-contenida",
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/ministro-mas-anuncio-clausura-de-los-bronces-por-incumplimiento-de/2026-12-23/155702.html",
+        "https://www.adnradio.cl/2026/12/23/el-riesgo-no-ha-sido-eliminado-sernageomin-ordena-clausura-de-los-bronces-tras-incumplimientos-de-anglo-american/",
+        "https://www.gob.cl/reportemapocho/",
+        "https://www.diariosustentable.com/2026/12/fueron-millones-de-litros-cientificos-toman-muestras-en-la-desembocadura-del-maipo-para-medir-el-alcance-de-la-contaminacion-del-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "09:30",
+      "event": "El Segundo Tribunal Ambiental inspeccionó Los Bronces para evaluar las medidas cautelares prejudiciales pedidas por el Consejo de Defensa del Estado (CDE) en su demanda de reparación por daño ambiental. El tribunal dijo que los antecedentes no permiten establecer con certeza si subsisten descargas ni el estado de los sistemas de contención, y que la visita no implica pronunciarse sobre las cautelares, que se resolverán después. La noche del martes 22-dic, Anglo American pidió rechazar esas cautelares y controvirtió las imputaciones de culpa o dolo.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/tribunal-ambiental-realiza-inspeccion-en-los-bronces/",
+        "https://www.latercera.com/nacional/noticia/anglo-american-contraataca-pide-rechazar-cautelares-del-cde-y-descarta-culpa-o-dolo-en-dano-ambiental-al-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "El fiscal Manuel Zará confirmó que todos los ejecutivos de Anglo American Sur con algún grado de mando serán citados como imputados. Por ahora no se pedirá una medida cautelar contra el CEO Duncan Wanblad.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/23/crisis-del-mapocho-fiscal-confirma-que-todos-los-ejecutivos-de-anglo-american-seran-citados-como-imputados/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "El ministro de Minería, Daniel Mas, dijo que el Gobierno perdió la confianza en Anglo American y que salió de la reunión con el CEO con un 'primer acuerdo' o compromiso de reparación pronta para los agricultores, sin montos ni plazos. Reiteró que las 19 bocatomas siguen cerradas, que hay 30.000 hectáreas con el riego en riesgo y que se abrirán solo cuando haya certeza de que el agua no contaminará cultivos ni suelo. Descartó riesgo de derrame en el tranque Pérez Caldera.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/",
+        "https://www.elmostrador.cl/noticias/pais/2026/12/23/crisis-de-los-bronces-ministro-mas-afirma-que-el-gobierno-perdio-la-confianza-en-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "La Sala de la Cámara de Diputados aprobó otras dos comisiones especiales investigadoras (CEI) por la crisis de Los Bronces: una, impulsada principalmente por Republicanos, UDI y PDG (94 votos a favor, 2 en contra), sobre la prevención y mitigación durante los gobiernos de Boric y Kast, incluida la fiscalización de la RCA 3159/2007 y el tranque Pérez Caldera; otra, transversal (97 a favor, 6 en contra), que revisa desde el 1-ene-2025 la actuación de Minería, Obras Públicas, Salud, Medio Ambiente e Interior. Se suman a la CEI aprobada el lunes 21-dic. Los comités parlamentarios podrán decidir fusionar las tres.",
+      "sources": [
+        "https://www.latercera.com/politica/noticia/camara-aprueba-otras-dos-comisiones-investigadoras-referidas-a-crisis-por-derrames-de-los-bronces-incluyen-periodo-del-expresidente-boric/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "El abogado Cristián Muga dejó la presidencia del directorio de ENAP después de que el Presidente Kast le pidiera la renuncia por sumarse a la defensa del CEO de Anglo American, Duncan Wanblad. Muga confirmó su salida inmediata y dijo que se estimó incompatible ese trabajo profesional con su rol en ENAP. Según La Tercera, el Gobierno se enteró por la prensa y la Contraloría inició un proceso disciplinario contra Muga.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/muga-confirma-su-renuncia-a-enap-peticion-kast",
+        "https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Según The Clinic, representantes de la OPS y de Naciones Unidas se reunieron el miércoles 23-dic en el Ministerio de Salud con autoridades del Minsal y de Agricultura y Medio Ambiente, en un encuentro liderado por la subsecretaria de Salud Pública, Alejandra Pizarro. Ofrecieron asistencia técnica, incluido un experto en desastres ambientales, y propuestas para enfrentar la crisis. La ONU advirtió que, si las restricciones se prolongan hasta enero de 2027, podrían causar pérdidas de cultivos, menor ingreso, interrupciones en cadenas locales y alzas de alimentos, y probables protestas si la información sigue siendo insuficiente. Indicó que su coordinadora residente convocó una reunión de emergencia del equipo de la ONU en Chile y que se envió una carta a Cancillería ofreciendo apoyo técnico.",
+      "sources": [
+        "https://www.theclinic.cl/2026/12/23/gobierno-convoca-a-la-ops-y-la-onu-experto-en-desastres-brindara-asistencia-tecnica-y-organismos-elaboraran-propuestas-para-solucionar-crisis-del-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "16:22",
+      "event": "Mega Investiga informó, con antecedentes de la SISS incluidos en la documentación que maneja el Consejo de Defensa del Estado, que el sistema de agua potable del sector oriente podría enfrentar un déficit de entre 250 y 550 litros por segundo en una jornada de alta demanda mientras siga suspendida la captación desde el Mapocho. En uno de los escenarios analizados por la sanitaria, eventuales interrupciones podrían afectar a 16.170 clientes (cerca de 40 mil personas), en particular en San Enrique y Quinchamalí. Las proyecciones consideran una demanda de 4,25 m3/s frente a una oferta de entre 3,70 y 4,00 m3/s sin el Mapocho. Se han descartado interrupciones para Navidad y Año Nuevo, pero olas de calor en enero podrían cambiar el escenario. La SISS pidió a la concesionaria informar la vigencia de su plan de emergencia ante escenarios de racionamiento de 300, 600 y 900 L/s, y la empresa pidió plazo adicional para actualizarlo.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:00",
+      "event": "Cientos de personas protestaron desde las 18:00 frente a la Torre Titanium (Las Condes), donde están las oficinas de Anglo American, exigiendo el cierre de Los Bronces y la reparación del Mapocho. Carabineros disolvió la concentración con carros lanzaaguas y lanzagases; luego hubo destrozos y barricadas en Providencia y desórdenes en Plaza Italia, con detenidos sin cifra oficial. Desde las 21:00 se registraron cacerolazos y bocinazos en Providencia, Ñuñoa, San Miguel, Las Condes, Quilicura, La Florida y Santiago Centro.",
+      "sources": [
+        "https://elpais.com/chile/2026-12-24/una-protesta-frente-a-las-oficinas-de-anglo-american-por-el-vertido-toxico-en-el-rio-de-santiago-de-chile-termina-con-destrozos-y-barricadas.html",
+        "https://www.latercera.com/nacional/noticia/reportan-cacerolazos-y-bocinazos-en-contra-de-anglo-american-en-distintas-comunas-de-la-region-metropolitana/",
+        "https://x.com/biobio/status/2135875119939829802"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "19:25",
+      "event": "Ex-Ante informó que una minuta interna del Gobierno califica como \"riesgo crítico\" un eventual desborde del tranque Pérez Caldera hacia el estero San Francisco. Según la minuta, si no se detiene el ingreso de líquidos, el depósito \"podría desbordar hacia el Mapocho entre el 31 de diciembre y la primera semana de enero\". Recoge un acta de Sernageomin del 18-dic: hasta el 14-dic había 1,0 metro entre el nivel del agua y el borde, con un alza de unos cinco centímetros al día, y se proyectaba alcanzar la cota de rebose hacia el 31-dic si seguía el aporte. La misma acta advirtió un \"deterioro estructural\" del muro de más de 120 metros; la empresa respondió que estudios de Arcadis no muestran pérdida de estabilidad. Según la minuta, Anglo American reconoció ante Sernageomin un déficit de manejo de aguas \"de hasta 360 litros por segundo\". El ministro Mas había descartado un riesgo inmediato.",
+      "sources": [
+        "https://www.ex-ante.cl/nacional/los-bronces-minuta-riesgo-critico-desborde/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "21:32",
+      "event": "En el marco de la emergencia de Los Bronces y ante pronósticos de lluvias intensas asociadas a El Niño, la Contraloría General de la República instruyó a sus contralorías regionales y divisiones competentes oficiar a los servicios públicos con atribuciones sobre cauces, depósitos de relaves e instalaciones mineras. Esos servicios tendrán cinco días para informar las medidas preventivas, de monitoreo, control y fiscalización adoptadas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/contraloria-instruye-ofensiva-preventiva-a-nivel-nacional-ante-riesgo-de-nuevos-derrames-contaminantes-por-eventuales-lluvias-intensas/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "23:56",
+      "event": "BioBioChile informó que la SMA, mediante una resolución del miércoles 23-dic, rechazó la solicitud de aclaración de Anglo American sobre la paralización de Los Bronces y mantuvo la medida. La empresa no acompañó antecedentes técnicos que justificaran mantener actividades extractivas y metalúrgicas. El superintendente Emanuel Ibarra Soto advirtió que incumplir medidas provisionales es una infracción de la SMA y un delito del artículo 37 bis letra a) de la LOSMA. La SMA dio a Anglo American un día hábil, desde el 23-dic, para informar alternativas de disposición de solución que reduzcan el flujo hacia la planta de neutralización y el clarificador. La resolución recoge la clausura de Sernageomin: paralización de toda actividad extractiva, de producción y de operaciones unitarias, y cese inmediato del ingreso de PLS, aguas neutralizadas y otras soluciones de proceso al tranque Pérez Caldera 2.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/sma-mantiene-paralizacion-en-los-bronces-y-advierte-a-anglo-american-delito-por-incumplir-medidas.shtml",
+        "https://x.com/biobio/status/2135933156012474754"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": "23:57",
+      "event": "BioBioChile informó que Presidencia suspendió la visita del Presidente Kast a Rapa Nui para seguir monitoreando la emergencia de Los Bronces, y que el Gobierno llamó a las fuerzas políticas a colaborar para superarla.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/gobierno-refuerza-ofensiva-de-kast-contra-los-agoreros-en-medio-de-tension-por-los-bronces.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "00:12",
+      "event": "Cooperativa publicó fotografías aéreas del tranque Pérez Caldera, al 97% de su capacidad, y de los relaves de Los Bronces. Recordó que la instalación, en desuso desde 1992, volvió a usarse de emergencia para contener soluciones de la operación, y que Sernageomin clausuró temporalmente la faena el miércoles por el incumplimiento de los plazos para bombear el líquido acumulado hacia otro sector.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/al-limite-asi-luce-desde-el-aire-el-tranque-perez-caldera/2026-12-24/001231.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "00:24",
+      "event": "BioBioChile informó que el Cogrid del Ministerio de Agricultura notificó, en su último informe de la tarde del miércoles 23-dic, que no existe riesgo agrícola en las aguas del río Mapocho y, por consiguiente, del río Maipo. Según Radio Bío Bío, la Armada compartió bajo reserva con el Gobierno los muestreos tomados en la provincia de San Antonio el fin de semana y a inicios de semana: habrían arrojado un aumento de metales, pero dentro de los parámetros del Ministerio del Medio Ambiente. La Armada dará a conocer esos muestreos este jueves 24-dic. Pescadores y agricultores de San Antonio manifestaron incertidumbre porque el estudio sigue reservado; el presidente del sindicato de pescadores de San Antonio, Cristian Miranda, reportó baja de ventas y desconfianza de los consumidores. Productores de Santo Domingo dijeron que usan agua de napas subterráneas con monitoreos normales. El subsecretario de Agricultura, Francesco Venezian, reiteró que el agua potable está asegurada.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml",
+        "https://x.com/biobio/status/2135942199733084289"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "04:00",
+      "event": "Anglo American informó en un hecho esencial ante la Bolsa de Londres (RNS 6251I, 07:00 GMT, 04:00 hora de Chile) que la suspensión de operaciones de Los Bronces continuará por 15 días hábiles desde el 24-dic, en línea con la decisión de Sernageomin, para dar tiempo a las obras que buscan evitar nuevas descargas desde el sistema de manejo de aguas de la planta de cátodos. El plazo puede extenderse si se requiere más tiempo o acortarse si las obras terminan antes, sujeto a las autoridades. La empresa dijo que evaluará el impacto en producción y costos, y en los procedimientos legales y regulatorios. El CEO Duncan Wanblad dijo que comprometió ante el ministro Mas que la compañía hará lo correcto y acompañará a los directamente afectados, y que no retomará la operación minera hasta eliminar el riesgo de nuevas descargas.",
+      "sources": [
+        "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I",
+        "https://x.com/TickerOfficial/status/2135996147227308077",
+        "https://x.com/JSE_SENS/status/2135997674004349240"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "06:00",
+      "event": "Bío Bío Investiga informó, con antecedentes que Anglo American entregó a la SMA el 22-dic, que la empresa reconoció que las cifras de descarga al estero San Francisco \"no corresponden a mediciones directas\": estima el caudal por balance (lo que entra a la planta de tratamiento menos lo enviado a un embalse y a un tranque). El medidor de ingreso a la planta no entregó datos entre el 28-nov y el 4-dic y la empresa interpoló esos días; sus registros posteriores se consideran \"referenciales\" por inconsistencias instrumentales. La empresa admite diferencias de hasta 25% y que algunos días no permiten establecer con certeza la existencia ni la magnitud de eventuales descargas. Para la descarga de solución ácida del 19-dic se mantuvo constante el caudal del día anterior. Según sus reportes, entre el 27-nov y el 21-dic llegaron al estero unos 340 mil m3 de solución con metales, de ellos unos 71 mil m3 de solución ácida sin tratar, y desde el 30-nov se registran al menos once episodios de llegada de aguas contaminadas al estero o sus afluentes. La empresa rectificó lo informado el 20-dic: de los 475 L/s informados como solución ácida sin tratar, 416 L/s eran de ese tipo y 58 L/s solución tratada; ese día se habrían descargado 35.968 m3 de solución ácida sin tratar, que comenzó a las 00:15 del 19-dic y se detuvo a las 23:51 del 20-dic. Una muestra de solución ácida tomada el 22-dic a la entrada de la planta registró pH 3,3 y 1.337 mg/L de cobre. El 22-dic, siete de las 18 bombas del sistema de solución ácida estaban fuera de servicio, y una de ellas no volvería del taller antes del 15-ene-2027. Una piscina de solución ácida seguía al 97% de su capacidad. Según fuentes citadas, la Fiscalía pidió al CEO Duncan Wanblad entregar su celular, a lo que accedió voluntariamente.",
+      "sources": [
+        "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "La Cámara de Diputadas y Diputados aprobó, con 67 votos a favor y con el respaldo de cuatro parlamentarios oficialistas (Jorge Guzmán de Evópoli, Sara Concha y Francesca Muñoz del Partido Cristiano, y Natalia Romero independiente-UDI), un proyecto de resolución presentado por la bancada del PS que solicita al Presidente Kast la renuncia de la ministra de Medio Ambiente, Francisca Toledo, por su responsabilidad política y administrativa en la gestión de la crisis de Los Bronces. La solicitud es política y no implica la destitución de la ministra. El texto también exige el cese de los vertimientos, la reparación integral del daño en las cuencas del Mapocho y el Maipo y en la zona costera cercana a la desembocadura en Llolleo, indemnizaciones para agricultores, APR y consumidores afectados, reforzar la fiscalización de aguas y suelos y un seguro obligatorio por riesgos ambientales para mineras sujetas al royalty.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/23/con-apoyo-oficialista-camara-pide-a-kast-la-renuncia-de-la-ministra-toledo-por-crisis-ambiental.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "La Municipalidad de Santiago (alcalde Mario Desbordes), parte interesada en el procedimiento sancionatorio D-310-2026 tras su denuncia del 16-dic, ingresó en la mañana del miércoles 23-dic un escrito ante la SMA pidiendo a la fiscal instructora Macarena Meléndez que cite a declarar al CEO de Anglo American, Duncan Wanblad. El municipio calificó la citación como urgente porque el ejecutivo está excepcionalmente en el país.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-le-sube-la-presion-al-gobierno-y-pide-a-la-sma-que-cite-a-declarar-al-ceo-de-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Según CNN Chile, la Comisión de Recursos Hídricos y Desertificación de la Cámara, presidida por el diputado Daniel Bustos (REP), invitó al CEO global de Anglo American, Duncan Wanblad, o a un representante con facultades para comprometer medidas y plazos, a su primera sesión de 2027, el 6 de enero. La comisión buscará que la empresa explique cómo reparará el daño (cuenca, canales de riego y suelos agrícolas), con plazos, financiamiento y protocolos para evitar que se repita. También convocará a la Junta de Vigilancia de la Primera Sección del Río Mapocho y citará al ministro de Obras Públicas, Louis de Grange, o a quien designe.",
+      "sources": [
+        "https://www.cnnchile.com/pais/crisis-rio-mapocho-comision-de-recursos-hidricos-invita-ceo-global-anglo-american-duncan-wanblad-sesion-de-2027/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "Diario Financiero informó que el interrogatorio de Duncan Wanblad ante la Fiscalía Metropolitana Oriente se extendió por más de cuatro horas, con traductora. Según fuentes cercanas a la fiscalía citadas por DF, por ahora no se contemplaría formalizar al ejecutivo, porque la hipótesis es que él no habría tomado directamente las decisiones que generaron la emergencia; la investigación, liderada por la fiscal Lorena Parra, busca identificar a los ejecutivos que tomaron las decisiones durante la emergencia desde las primeras descargas del 25-nov.",
+      "sources": [
+        "https://www.df.cl/empresas/mineria/las-claves-del-interrogatorio-a-duncan-wanblad-y-los-proximos-pasos-de-la"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "Diario Financiero informó que Anglo American contaría con un programa mundial de seguros contratado en el extranjero con coberturas de responsabilidad civil ambiental, en el que Marsh sería el corredor y McLarens el liquidador global, y que el grupo tiene dos aseguradoras cautivas: Coromin Insurance DAC (Irlanda) y Coromin Insurance Limited (Bermudas). Anglo American dijo a DF que por ahora sus esfuerzos están en la contingencia y que aún no tiene nada que comunicar respecto de los seguros comprometidos.",
+      "sources": [
+        "https://www.df.cl/mercados/seguros/la-estructura-global-de-seguros-de-anglo-cuenta-con-dos-companias-propias"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "La Unidad de Investigación de El Mostrador informó que, en su reporte de 2025 para el Estándar Global de Gestión de Relaves para la Industria Minera (GISTM), Anglo American clasificó cuatro de sus seis tranques en Chile (Las Tórtolas, El Torito, Tranque 4 y Pérez Caldera) con \"consecuencia de falla extrema\", es decir, que en caso de colapso era previsible considerar pérdida de vidas y otros impactos, aunque declaró 100% de conformidad con el estándar. Según la nota, Pérez Caldera acumula alrededor de 48 millones de toneladas de residuos y la empresa se había comprometido a trasladarlos a Las Tórtolas. Organizaciones como la Fundación Relaves y la Corporación Defensa de la Cuenca del Mapocho cuestionan la fiscalización voluntaria de los relaves y la falta de mediciones independientes.",
+      "sources": [
+        "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/24/un-monstruo-sobre-nuestras-cabezas-los-tranques-de-anglo-american-con-fallas-extremas/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "07:00",
+      "event": "El Reporte Mapocho oficial (gob.cl) informó que el manganeso en el agua del río en la bocatoma San Enrique fue de 0,828 mg/L a las 07:00 del 24-dic (dato SISS). \"Bajó levemente\", pero sigue sobre el límite de 0,6 mg/L; el reporte precisa que es agua del río, no de la llave. El resto del panel se mantiene: 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos; sin descarga visible al estero San Francisco según la empresa, con verificación de la SMA pendiente (dato del 23-dic, 06:00); 19 de 19 bocatomas de riego cerradas (DGA, 23-dic 10:00); faena clausurada por Sernageomin.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "07:49",
+      "event": "Mega Investiga informó que, tras declarar como imputado el miércoles 23-dic, el CEO global de Anglo American, Duncan Wanblad, entregó voluntariamente su teléfono celular a requerimiento del Ministerio Público, que busca determinar el flujo de comunicaciones internas de la compañía durante la emergencia. Según fuentes citadas por el medio, la diligencia sorprendió al ejecutivo y la casa matriz en Londres habría considerado humillante el trato recibido; tras ello, Wanblad adelantó su regreso a Londres, pese a que contemplaba una agenda más extensa en Chile. El medio también señaló que la casa matriz pidió al entonces presidente de ENAP, Cristián Muga, sumarse a la defensa del CEO la noche del martes 22-dic.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539399-ceo-anglo-american-enojo-fiscalia-requerimiento-celular-mega-investiga-24-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "event": "El abogado Remberto Valdés, de un estudio jurídico de Concepción, presentó ante el Cuarto Juzgado de Garantía de Santiago la primera querella de particulares contra Anglo American por la crisis de Los Bronces, imputando contaminación grave del río Mapocho y entrega deliberada de antecedentes falsos a la SMA. Según BioBioChile, la querella figuraba solo a su nombre, pero se esperaba la incorporación de al menos 2 mil personas, entre ellas comerciantes de la Vega Monumental; el tribunal debe decidir si la admite a trámite. Diario Concepción informó el 24-dic que la acción busca penas de hasta diez años de presidio para los responsables.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces.shtml",
+        "https://www.canal9.cl/episodios/2026/12/23/abogado-y-feriantes-de-concepcion-presentan-primera-querella-de-particulares-por-crisis-en-los-bronces"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "06:00",
+      "event": "Interferencia informó que el 6-jul-2026 Anglo American comunicó al SEA que no había implementado el reemplazo, aprobado en 2007, de la tubería de la quebrada Los Machos, que desvía agua limpia antes de que toque el botadero San Francisco. El 26-nov, un día después del primer derrame, la empresa encontró la tubería obstruida y el agua escurriendo hacia el botadero; no hay medidor de caudal en ese punto, por lo que no se sabe cuánta agua entró ni si llegó al río. La SMA incluyó la obstrucción en el cargo grave de la formulación de cargos del 17-dic, y el CDE la incluyó entre las omisiones señaladas en su demanda por daño ambiental.",
+      "sources": [
+        "https://interferencia.cl/articulos/desde-2007-anglo-american-debia-cambiar-tuberia-que-aparecio-tapada-durante-derrame-agua"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "event": "Según Ex-Ante (23-dic), la Municipalidad de Santiago, encabezada por el alcalde Mario Desbordes, se querelló el martes 22-dic contra Anglo American por la crisis de Los Bronces. El escrito de 23 páginas fue ingresado al Séptimo Juzgado de Garantía de Santiago y su admisibilidad seguía pendiente la mañana del 23-dic. Imputa afectación grave de las aguas y del abastecimiento de agua potable, contaminación con daño a recursos hidrobiológicos, propagación indebida de agentes químicos, envenenamiento de aguas destinadas al consumo público, presentación maliciosa de información incompleta a la SMA y obstaculización de su fiscalización. Desbordes dijo que la contaminación “va para varios años” y pidió que se evalúe el cierre definitivo de la faena.",
+      "sources": [
+        "https://www.ex-ante.cl/nacional/desbordes-ofensiva-contra-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "08:33",
+      "event": "Cooperativa informó que la Municipalidad de Santiago (alcalde Mario Desbordes) presentó una querella dirigida contra la cúpula de Anglo American, en la que pide al tribunal citar como imputados a nueve ejecutivos y encargados y exigir la exhibición de las actas del directorio y de los comités ejecutivos, además de diligencias científicas para determinar cuánto tiempo permanecerán los metales en el agua, los sedimentos y la fauna acuática del Mapocho. Mediante un oficio, el municipio pidió al CDE estudiar medidas precautorias para impedir que la empresa se desprenda de bienes estratégicos, como congelar fondos e instrumentos financieros, impedir la transferencia de derechos de aguas, concesiones mineras y propiedades, y limitar la remesa de utilidades al extranjero. Desbordes dijo: “Si los científicos determinan que la contaminación puede durar siete años, esta empresa debe indemnizar por todo ese período a los agricultores afectados”. El municipio también se incorporó como tercero coadyuvante a la demanda de reparación por daño ambiental del Estado ante el Segundo Tribunal Ambiental.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/santiago-se-querello-contra-anglo-american-por-contaminar-el-rio-mapocho/2026-12-24/081549.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "24 Horas informó que el CEO mundial de Anglo American, Duncan Wanblad, abandonó Chile durante la mañana del jueves 24-dic, en un vuelo de Iberia con rumbo a Madrid para regresar a Europa, tras casi dos días en Santiago. El medio señaló que no está claro si volverá para otra diligencia. BioBioChile (09:01) precisó, citando a 24 Horas, que viajó en el vuelo Iberia 114 y que decidió adelantar su regreso a Londres después de entregar su celular a la Fiscalía, pese a que tenía una agenda más extensa en Chile.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/ceo-anglo-american-mapocho-contaminacion",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/desastre-de-los-bronces-ceo-de-anglo-american-se-va-del-pais-tras-entregar-su-celular-a-fiscalia.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "CNN Chile y 24 Horas informaron que el Presidente José Antonio Kast encabeza este jueves el comité de emergencia ambiental en La Moneda, junto a distintos ministros, para evaluar posibles medidas por el derrame desde Los Bronces. Según ambos medios, se evalúa si los agricultores de la RM podrán retomar el riego de sus cultivos. CNN Chile anticipó una nueva vocería del ministro de Minería, Daniel Mas, durante la mañana.",
+      "sources": [
+        "https://www.cnnchile.com/pais/contaminacion-en-el-rio-mapocho-presidente-kast-encabeza-comite-de-emergencia-ambiental-en-la-moneda/",
+        "https://www.24horas.cl/actualidad/nacional/kast-encabeza-comite-de-emergencia-ambiental"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "El Reporte Mapocho oficial (gob.cl) actualizó su panel del jueves 24-dic. Sobre la descarga al estero San Francisco ahora dice: \"Descarga detenida, según reporte de la empresa. La SMA verificará hoy la contención del remanente\" (fuente SMA, dato del 24-dic, 06:40); antes figuraba \"sin descarga visible\", con verificación de la SMA pendiente (dato del 23-dic, 06:00). La DGA actualizó el dato de riego al 24-dic, 08:00: siguen 19 de 19 bocatomas cerradas. Sin cambios en el manganeso del río en la bocatoma San Enrique (0,828 mg/L a las 07:00, sobre el límite de 0,6 mg/L), en el agua potable (3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos) ni en la clausura de la faena por Sernageomin.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "08:41",
+      "event": "La Oficina del Presidente informó que el Presidente José Antonio Kast encabezó este jueves una nueva sesión del Comité de Emergencia por la contingencia de Los Bronces. Participaron los ministros de Interior (Claudio Alvarado), Hacienda (Jorge Quiroz), Economía (Ximena Rincón), Minería (Daniel Mas), Medio Ambiente (Francisca Toledo), Salud (May Chomali), Obras Públicas y Transportes y Telecomunicaciones (Louis de Grange), Agricultura (Jaime Campos) y el secretario general de Gobierno (Gonzalo Arenas), además del delegado presidencial de la RM, Germán Codina, y subsecretarios. Según Radio Agricultura, se revisó el estado de la emergencia, el cumplimiento de las medidas exigidas a la compañía y las acciones de monitoreo y fiscalización; el comunicado no anunció medidas nuevas ni la reapertura de bocatomas. A las 10:00, la cuenta del Gobierno en X informó que el Presidente encabezaba en La Moneda una nueva reunión del comité, previa a la vocería que actualizará el estado de la situación.",
+      "sources": [
+        "https://x.com/Oficina_Pdte/status/2136064740350677337",
+        "https://www.radioagricultura.cl/noticias/nacional/presidente-kast-encabeza-nuevo-comite-de-emergencia-por-situacion-ambiental-en-los-bronces_20261224/",
+        "https://x.com/GobiernodeChile/status/2136084613365690540"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "09:02",
+      "event": "ADN informó que la alcaldesa de El Monte, Zandra Maulén, advirtió que más de 200 agricultores y entre 600 y 800 hectáreas de la comuna podrían verse afectados por la emergencia del Mapocho, con pérdidas económicas que, según estimaciones preliminares del municipio, superarían los $4 mil millones, y eventuales pérdidas de entre $15 millones y $20 millones por agricultor. Alertó sobre una posible escasez de cebollas y sobre las familias que dependen de pozos y norias, y dijo que el municipio recopila antecedentes para presentar un recurso de protección y evalúa otras acciones judiciales contra Anglo American. En la misma entrevista en ADN Hoy dijo que encontraron algunos peces muertos.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/las-perdidas-son-inmensas-el-monte-advierte-millonarios-danos-por-crisis-del-mapocho-y-alista-acciones-judiciales/",
+        "https://x.com/adnradiochile/status/2136064343133634660"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "09:00",
+      "event": "El Reporte Mapocho oficial actualizó el manganeso en el agua del río en la bocatoma San Enrique: 0,8222 mg/L a las 09:00 del 24-dic (SISS), desde 0,828 mg/L a las 07:00. Bajó levemente, pero sigue sobre el límite de 0,6 mg/L. Sin cambios en el resto del panel: descarga al estero San Francisco detenida según reporte de la empresa, con verificación de la SMA pendiente (dato del 24-dic, 06:40); 19 de 19 bocatomas de riego cerradas (DGA, 24-dic 08:00); 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:08",
+      "event": "La Estación Costera de Investigaciones Marinas (ECIM) de la UC, en Las Cruces, informó en un comunicado que los datos aún preliminares muestran que todavía no hay señales de contaminación en el estuario del río Maipo: el pH y la coloración parecen normales. Los resultados de metales en agua y sedimentos, que se analizarán en la Universidad de Concepción, deberían estar disponibles el 24-dic. Indicó que el color verdoso o café del mar reportado en la costa de la provincia de San Antonio parece deberse a procesos naturales (microalgas y diatomeas favorecidas por El Niño), sin descartar completamente un efecto de las descargas de Los Bronces.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/estacion-de-investigaciones-marinas-uc-aun-no-hay-senales-de-contaminacion-en-el-estuario-del-rio-maipo/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:20",
+      "event": "Diario Financiero informó que cerca de 2.600 afectados del agro y el comercio son parte de la primera querella de particulares contra Anglo American Sur, presentada por el abogado Remberto Valdés, y que la cifra podría escalar hasta los 30 mil en los próximos 15 días. La acción apunta a eventuales delitos de vertimiento de sustancias tóxicas a las aguas y de falsificación u omisión de información ante la SMA, y los querellantes preparan una ampliación.",
+      "sources": [
+        "https://www.df.cl/regiones/cerca-de-2-600-afectados-del-agro-y-el-comercio-encabezan-primera-querella"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:20",
+      "event": "Buenos Días a Todos (TVN) difundió los resultados de un ensayo propio sobre el Mapocho: la cifra más alta de manganeso se registró en El Monte, con 3,18 mg/L, frente a un máximo para riego de 0,2 mg/L (unas 16 veces). Ricardo Salazar, del Centro de Derecho y Gestión de Aguas UC, advirtió contaminación de diferentes metales. TVN no precisó en la descripción la fecha de toma de las muestras.",
+      "sources": [
+        "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/mapocho-supera-16-veces-el-limite-de-manganeso-para-riego-los-resultados"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:21",
+      "event": "Diario Financiero reveló, a partir del acta de la inspección del Segundo Tribunal Ambiental en Los Bronces del 23-dic, que los ministros constataron que solo cinco de las ocho bombas contempladas en el diseño de la Romana San Francisco estaban operativas; esa instalación impulsa las soluciones de la planta de neutralización hacia el embalse Los Bronces. También constataron que el tranque Pérez Caldera contenía no solo agua de deshielos, sino también aguas de procesos mineros, con una laguna de color verde turquesa. En el muro Cut Off, la minera explicó que una estructura de contención tiene volumen limitado y no fue diseñada como embalse de contingencia. El tribunal aún no resolvía las 18 medidas cautelares pedidas por el CDE; DF señaló que se esperaba una decisión durante el jueves 24-dic.",
+      "sources": [
+        "https://www.df.cl/empresas/actualidad/los-hallazgos-del-tribunal-ambiental-tras-ocho-horas-y-media-de-inspeccion"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "10:32",
+      "event": "El gobernador de la Región Metropolitana, Claudio Orrego, dijo en La Tercera que plantearía al ministro de Minería, Daniel Mas, la opción de un estado de catástrofe: “creo que todo el mundo aceptaría un estado de catástrofe por la magnitud de la crisis”, aclarando que no es para tener militares en las calles sino para tener facultades legales de intervenir. Sostuvo que durante mucho tiempo el Gobierno “se compró el diagnóstico de la empresa” y que la reacción presidencial fue tardía.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/gobernador-orrego-por-contaminacion-del-mapocho-creo-que-todo-el-mundo-aceptaria-un-estado-de-catastrofe-por-la-magnitud-de-la-crisis/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:00",
+      "event": "El ministro de Seguridad, Martín Arrau, dijo que está bien manifestarse, pero que eso no da derecho a impedir el tránsito, destruir, quemar ni atacar a Carabineros. Detalló que el miércoles 23-dic cerca de 600 personas se manifestaron en las afueras de las oficinas de Anglo American y que hubo 11 detenidos por desórdenes públicos.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministro-arrau-por-protestas-en-las-afueras-de-anglo-american-no-tenemos-el-derecho-a-impedir-el-transito-a-otras-personas/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:12",
+      "event": "La Tercera informó que el miércoles 23-dic la ministra del Medio Ambiente, Francisca Toledo, encabezó la primera reunión del equipo asesor de contingencia ambiental, integrado por exautoridades, parlamentarios, académicos y organizaciones de la sociedad civil (entre ellos el exministro Marcelo Mena, los senadores Sergio Gahona, Diego Ibáñez, Alfonso de Urresti y Fabiola Campillai, académicos de la UC, U. de Concepción y CEDEUS, y Fundación Terram y Mapocho Vivo). El equipo elaborará una hoja de ruta para evaluar los impactos de mediano y largo plazo en el Mapocho y proponer medidas de recuperación, con un trabajo inicial de al menos dos meses, un informe intermedio y uno final.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministerio-del-medio-ambiente-reune-a-expertos-para-evaluar-impactos-de-las-descargas-de-los-bronces-en-el-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": null,
+      "event": "En el expediente MP-016-2026 de SNIFA aparecieron documentos nuevos respecto de la revisión de las 11:17. La Resolución Exenta N°3509, del 23-dic-2026, otorgó a Aguas Cordillera S.A. la calidad de interesada en ese procedimiento de medidas urgentes y transitorias; la solicitud se había presentado el 16-dic. La constancia de notificación de esa resolución está fechada el 24-dic-2026 y el correo de notificación registra las 10:45 de ese día. Aguas Cordillera sostuvo que desde el 25-nov no ha podido captar agua del Mapocho en forma habitual para las plantas San Enrique, Los Domínicos y Vitacura, y que la planta Lo Gallo ha debido operar al 10% de su capacidad con aguas subterráneas.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2073300009422",
+        "https://snifa.sma.gob.cl/General/Descargar/2070200009423"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "time": null,
+      "event": "El reporte diario de medidas urgentes y transitorias que Anglo American presentó a la SMA por el período entre las 14:00 del 22-dic y las 14:00 del 23-dic, publicado luego en SNIFA, informa que durante la jornada del 23-dic se observó en el sector Trampa de Piedras un escurrimiento puntual de solución PLS, proveniente de los diques ubicados aguas arriba, con un caudal estimado de 1 L/s. La empresa estima que ocurrió entre las 11:00 y las 18:18, cuando cesó al quedar contenido en el Dique N°7, construido ese día tras una inspección junto a funcionarios de la SMA. El volumen total estimado es de 26,28 m³: 10,80 m³ contabilizados en ese reporte y 15,48 m³ que se incorporarían al balance del 24-dic. La empresa lo describe como la única descarga identificada en ese período. El mismo reporte indica que en la madrugada del 23-dic se identificaron tres roturas en la línea de 24 pulgadas, con una filtración aproximada de 20 L/s contenida en los diques, sin descargas hacia el cauce asociadas a esas filtraciones, y que desde el 23-dic no se conducen flujos hacia el tranque Pérez Caldera.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2071400009425"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": null,
+      "event": "Anglo American presentó a la SMA una carta fechada el 24-dic que complementa su presentación del 21-dic y entrega el volumen efectivo de la infraestructura de almacenamiento. Según la empresa, con datos al 23-dic: Embalse Los Bronces, capacidad 2.500.000 m³ y volumen efectivo ~2.000.000 m³; Tranque Pérez Caldera, capacidad 745.000 m³ y ~600.000 m³; Piscinas Cátodos PLS 3, 46.765 m³ de capacidad y ~97%; Piscinas Cátodos PLS 2, 41.208 m³ y ~75%; Tranque Las Tórtolas, capacidad superior a 10.000.000 m³ y ~4.000.000 m³.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2071300009426"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": null,
+      "event": "El Reporte Mapocho oficial incorporó una nueva pregunta frecuente: “¿Es seguro comer lechugas?”. Responde que, según ACHIPIA, el riesgo para las personas por consumir lechuga es insignificante, el nivel más bajo de la escala, y que las lechugas que hoy están en el mercado no representan un peligro para las personas. El panel del día no cambió: manganeso de 0,8222 mg/L en el agua del río en la bocatoma San Enrique (SISS, 24-dic 09:00), sobre el límite de 0,6 mg/L; descarga al estero San Francisco detenida según reporte de la empresa, con verificación de la SMA pendiente (dato del 24-dic, 06:40); 19 de 19 bocatomas de riego cerradas (DGA, 24-dic 08:00); 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:18",
+      "event": "Francisca Crispi, presidenta del Colegio Médico de Santiago, dijo en La Tercera que el Colmed respalda que el agua potable urbana es segura, pero cuestionó la falta de datos públicos sobre el agua potable rural y sobre la inocuidad de las hortalizas, y pidió una mesa técnica y transparentar la información. Reiteró que grupos de riesgo eviten hortalizas de origen dudoso y prioricen verduras de otras regiones, importadas o congeladas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/presidenta-del-colmed-santiago-cuestiona-falta-de-datos-sobre-inocuidad-de-hortalizas-y-solicitan-mesa-tecnica-para-abordar-crisis-del-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "11:57",
+      "event": "En un nuevo comunicado difundido por CNN Chile y El Mostrador, Anglo American dijo que acatará la paralización de Los Bronces y reconoció que el deshielo continúa y que el sistema de manejo de aguas aún presenta condiciones de vulnerabilidad, sin fijar un plazo para superar la emergencia. La empresa aseguró que el tranque Pérez Caldera permanece bajo vigilancia y que, según sus especialistas, no presenta riesgos para su estabilidad física en las condiciones actuales y las previstas a corto plazo.",
+      "sources": [
+        "https://www.elmostrador.cl/noticias/pais/2026/12/24/a-casi-un-mes-de-los-derrames-anglo-american-admite-que-sistema-de-aguas-sigue-vulnerable/",
+        "https://www.cnnchile.com/pais/anglo-american-asegura-que-acoto-paralizacion-de-los-bronces-ademas-empresa-admitio-vulnerabilidades-en-el-sistema-de-manejo-de-aguas/",
+        "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2026/12/24/anglo-american-acata-paralizacion-de-los-bronces-tras-reunion-con-ministro-mas.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:06",
+      "event": "CNN Chile difundió como exclusivo un video que, según el medio, muestra cómo se inundó un área de trabajo de la mina Los Bronces el domingo 20-dic. Según los antecedentes recabados por CNN Chile, la inundación se habría producido por la rotura de una cañería al interior de las instalaciones.",
+      "sources": [
+        "https://x.com/CNNChile/status/2136116250958839882"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:08",
+      "event": "ADN Radio informó que el matinal Contigo en la Mañana de Canal 13 reveló parte de un informe interno de la Unidad de Gestión de Riesgos de Desastres Agrícolas con mediciones del 11-dic del agua usada para regar cultivos en Mallarauco, cuarta sección del río Mapocho. Según las cifras exhibidas, ese día el cobre estaba en 235%, el manganeso en 530% y el hierro en 561% respecto de la normativa; el manganeso alcanzó 1,06 mg/L, frente a un límite de 0,2 mg/L para riego. La nota precisa que las mediciones del agua, por sí solas, no permiten acreditar que las hortalizas comercializadas estén contaminadas.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/revelan-informe-del-gobierno-que-detecto-elevados-niveles-de-metales-antes-del-cierre-de-bocatomas/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:08",
+      "event": "La Tercera (Pulso) informó, según cálculos del director ejecutivo de Núcleo Minero, Álvaro Merino, que Los Bronces dejaría de percibir unos US$179 millones de ingresos por producción de cobre por cada 30 días de detención, al dejar de producir unas 15 mil toneladas mensuales valorizadas a US$11.946 por tonelada. En tres meses, la merma sería de cerca de US$540 millones, sin considerar otros gastos asociados a la crisis.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/los-bronces-perderia-unos-us-180-millones-de-ingresos-por-cada-mes-paralizado/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:11",
+      "event": "La Tercera (Pulso) informó que Sernapesca de la Región Metropolitana presentó una denuncia penal por los reiterados vertimientos desde Los Bronces, por el eventual delito de introducción de agentes contaminantes en aguas del artículo 136 de la Ley General de Pesca y Acuicultura. Adjuntó un informe técnico, “Potencial daño a recursos hidrobiológicos en los ríos San Francisco y Mapocho por descargas de la faena minera Los Bronces”, sobre una inspección del 22-dic en el río San Francisco y el estero Yerba Loca. El informe registra en Corral Quemado un pH de 5,38, bajo el intervalo de referencia de 6,0 a 9,0 de la NCh 1333 para vida acuática, y señala que la falta de capturas y de peces muertos visibles en las riberas inspeccionadas en Lo Barnechea no permite descartar mortalidad en El Monte ni efectos subletales en otros tramos.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/informe-de-sernapesca-advierte-sobre-acidez-y-metales-en-rios-tras-descargas-de-los-bronces-y-deriva-en-denuncia-penal/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:11",
+      "event": "ADN Radio informó que Carabineros detuvo a un conductor de 56 años por el atropello de cuatro mujeres que participaban en una manifestación por la contaminación del Mapocho, en avenida Providencia con Holanda. Dos adolescentes de 15 años y una de 17 resultaron con lesiones graves y una mujer de 27 años con lesiones leves. Según el medio, el conductor abandonó el lugar y fue detenido cerca de las 23:50 en la Clínica Santa María.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/detienen-a-conductor-que-atropello-a-cuatro-mujeres-en-protesta-por-crisis-de-los-bronces-tres-menores-quedaron-graves/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:12",
+      "event": "Las cuentas oficiales del Gobierno de Chile y del Ministerio de Minería informaron en X que las autoridades realizaban la vocería de emergencia por la situación en Los Bronces. Al cierre de esta revisión todavía no había un balance publicado con los anuncios de esa vocería.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136117788238340214",
+        "https://x.com/MinMineria_cl/status/2136117724048752762"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:20",
+      "event": "CNN Chile informó que la ministra del Medio Ambiente, Francisca Toledo, se reunió con representantes de la ONU para coordinar asistencia técnica ante la emergencia del Mapocho. En el encuentro, Toledo y el coordinador residente interino del Sistema de las Naciones Unidas en Chile, Christian Salazar, analizaron iniciativas para apoyar la respuesta y el seguimiento de mediano y largo plazo: fortalecimiento del monitoreo de la calidad del agua del Mapocho, análisis de contaminantes en aguas, suelos y sedimentos, movilización de especialistas internacionales e identificación de medidas de recuperación de ecosistemas. La propuesta considera capacidades del PNUMA, el PNUD y la FAO.",
+      "sources": [
+        "https://www.cnnchile.com/pais/emergencia-en-el-mapocho-ministra-toledo-se-reunio-con-representantes-de-la-onu-para-coordinar-asistencia-tecnica/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:31",
+      "event": "En la segunda vocería de emergencia del día, el ministro de Minería, Daniel Mas, anunció una apertura gradual de las 19 bocatomas de riego cerradas preventivamente y dijo que ese mismo jueves se instruiría la apertura de la bocatoma del canal Mallarauco. Según BioBioChile, la medida se tomó luego de cuatro días consecutivos con niveles de metales pesados por debajo de los límites de la normativa chilena de riego.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml",
+        "https://www.cnnchile.com/pais/gobierno-anuncia-apertura-parcial-de-bocatomas-de-riego-mallarauco-en-medio-de-emergencia-en-el-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:35",
+      "event": "En la misma vocería, la ministra de Salud, May Chomali, pidió a los agricultores que riegan sus lechugas por surcos con aguas de la cuenca del Mapocho que no las comercialicen, como medida preventiva. Según Salud, de las muestras de suelo y hortalizas analizadas (12 según BioBioChile; 11 según Diario Financiero), una lechuga mostró cobre por sobre lo esperado y el resto estuvo dentro de los márgenes del Reglamento Sanitario de los Alimentos; el hallazgo se limitó al cobre. La medida no alcanza a otras hortalizas ni a lechugas de otros sectores o regadas con agua de pozo o hidropónicas. Chomali dijo que el riesgo por consumo de lechugas por cobre es insignificante y que no ha habido pacientes con síntomas atribuibles. El Ministerio de Agricultura informó que hará controles en terreno para eliminar mediante rastraje esas lechugas; hay 432 usuarios de Indap que dependen de las aguas del Mapocho, con 410 hectáreas, de ellas 142 de cultivos hortícolas. Según el subsecretario Francesco Venezian, los afectados deberán llenar una ficha de afectación fitosanitaria para luego ser indemnizados por la pérdida de sus plantaciones de lechugas.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-pide-no-comercializar-lechugas-regadas-por-el-mapocho-tras-detectar-muestra-elevada-de-cobre.shtml",
+        "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:36",
+      "event": "El ministro de Minería, Daniel Mas, anunció que el Gobierno presentará una querella por la Ley de Seguridad del Estado contra Anglo American por la contaminación del agua. Señaló que el delegado presidencial metropolitano, Germán Codina, le confirmó la presentación, basada en información del Consejo de Defensa del Estado (CDE), y que se suma a las querellas del CDE, la SMA, Sernageomin y Sernapesca. En la misma vocería, Mas dijo que en las últimas 24 horas no hubo vertimientos y que la faena está en posición de estabilidad; que se instruyó acelerar 15 proyectos para aumentar la resiliencia ante el peak de deshielos, y que, tras dejar de cargar el tranque Pérez Caldera, la segunda etapa es sacar su contenido, para lo cual se está instalando la tubería para comenzar a bombear.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/gobierno-se-querella-contra-anglo-american-por-ley-de-seguridad-del-estado/2026-12-24/124453.html",
+        "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american",
+        "https://www.cnnchile.com/pais/gobierno-anuncia-apertura-parcial-de-bocatomas-de-riego-mallarauco-en-medio-de-emergencia-en-el-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:42",
+      "event": "El gobernador de Santiago, Claudio Orrego, advirtió que “las hortalizas están en las últimas” y que, si no se abren las compuertas en uno o dos días, se van a perder. Planteó que probablemente el Gobierno tendrá que compensar ahora a los agricultores, sin esperar el fin de un juicio, y pidió transparentar la contaminación del agua, la tierra y los cultivos. Informó que en las muestras de agua río abajo del 23-dic el cobre y el manganeso superaron el límite para riego de 0,2 mg/L cada uno en la bocatoma del canal Las Mercedes y en el canal Lo Aguirre, y que en el canal Mallarauco el sulfato alcanzó 330,1 mg/L, sobre el máximo de 250 mg/L de la NCh 1333.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/las-hortalizas-estan-en-las-ultimas-orrego-por-agua-en-canales-de-riego-tras-crisis-del-rio-mapocho.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:51",
+      "event": "Según Chilevisión, el ministro de Minería, Daniel Mas, informó en la vocería que el nivel de manganeso en el río Mapocho bajó este jueves a 0,83 mg/L, la concentración más baja desde el inicio de las descargas el 25-nov, y dijo que con ello “podemos disminuir aún más las probabilidades de tener alguna restricción de agua”. El Reporte Mapocho registra 0,8222 mg/L en la bocatoma San Enrique a las 09:00 del 24-dic (SISS), aún sobre el límite de 0,6 mg/L.",
+      "sources": [
+        "https://www.chilevision.cl/noticias/nacional/gobierno-informa-que-nivel-de-manganeso-en-el-mapocho-alcanzo-su-punto-mas-bajo-desde-inicio-de-la-crisis/",
+        "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:51",
+      "event": "Cooperativa difundió un comunicado de Anglo American en que la empresa reitera que las actividades de extracción y producción en Los Bronces siguen suspendidas, que el deshielo continúa y que el sistema de manejo de aguas aún presenta condiciones de vulnerabilidad. El CEO global, Duncan Wanblad, dijo que se comprometió con el ministro Mas a que la empresa “haremos lo correcto” y apoyará a quienes se han visto directamente afectados, y que hará una investigación exhaustiva de las causas. Según el medio, la compañía se comprometió a compensar los efectos que resulten atribuibles a Anglo American.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/anglo-american-asegura-que-hara-lo-correcto-y-compensara-efectos-en/2026-12-24/124120.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:58",
+      "event": "El subsecretario de Agricultura, Francesco Venezian, dijo en la vocería que, tras análisis realizados a 145 especies de animales hasta el martes 22-dic, “no reflejamos ninguna afectación” a la flora y fauna. Sobre la muerte de cisnes, patos y peces reportada por el Club de Golf Los Leones, explicó que los animales ya habían sido enterrados y no se les pudieron hacer los análisis, y que se toman análisis adicionales al resto de los animales y a las aguas del tranque.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/gobierno-descarta-muerte-flora-fauna-contaminacion-rio-mapocho"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:59",
+      "event": "BioBioChile informó que las primeras muestras tomadas por la Armada en el río Maipo descartaron, de momento, alteraciones en la calidad del agua de la región de Valparaíso. Según la Delegación Presidencial Regional de Valparaíso, el manganeso fue de 0,02 mg/L en agua potable (máximo normativo 0,1 mg/L) y de 0,049 mg/L en agua de mar (límite de 0,2 mg/L de la norma de riego usada como referencia). El seremi de Minería, Cristian Vasseur, dijo que son muestras del domingo 20-dic y que los resultados de riego y agricultura, con muestras de la PUCV y las seremis de Salud y Agricultura, estarán la próxima semana. La seremi de Salud regional indicó que los muestreos del 20 y 21-dic en la planta de Coopagua en Santo Domingo, sistemas de Esval y el APR de Cuncumén no evidencian deterioro del agua potable.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/muestras-de-la-armada-descartan-de-momento-alteracion-en-calidad-de-agua-de-la-region-de-valparaiso.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:06",
+      "event": "La cuenta oficial del Gobierno de Chile publicó en X una actualización de la emergencia: la faena permanece clausurada hasta nuevo aviso, el agua de la llave continúa siendo apta para el consumo y las lechugas disponibles en el mercado no representan un peligro para las personas, según ACHIPIA.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136131526647550090"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:12",
+      "event": "El Reporte Mapocho oficial actualizó el estado del riego: “18 de 19 bocatomas cerradas. Se abre bocatoma del Canal de Mallarauco. El resto permanece cerrado” (fuente DGA; la página mantiene como fecha del dato el 24-dic, 08:00). Antes figuraba “19 de 19 bocatomas cerradas”. Sin cambios en el resto del panel: manganeso de 0,8222 mg/L en la bocatoma San Enrique (SISS, 24-dic 09:00); descarga al estero San Francisco detenida según reporte de la empresa, con verificación de la SMA pendiente (SMA, 24-dic 06:40); 3 de 3 comunas con suministro normal.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:13",
+      "event": "BioBioChile informó que el Frente Amplio, encabezado por su presidenta Gael Yeomans junto a los parlamentarios Ignacio Achurra, Gonzalo Winter, Tatiana Urrutia y Emilia Schneider, presentó un recurso de protección ante la Corte de Apelaciones de San Miguel contra Anglo American Sur y los ministerios de Salud, Agricultura, Medio Ambiente y Obras Públicas. El recurso acusa omisiones y demora del Ejecutivo, que decretó alerta sanitaria 24 días después del primer vertimiento, y cuestiona la falta de información pública sobre cultivos y animales expuestos. Winter planteó que el Presidente Kast decrete estado de catástrofe.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/fa-presenta-recurso-de-proteccion-contra-anglo-american-y-el-gobierno-tras-desastre-de-los-bronces.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:00",
+      "event": "El Reporte Mapocho oficial actualizó la medición de manganeso en la bocatoma San Enrique: bajó a 0,795 mg/L (fuente SISS, dato de las 12:00; aún sobre el límite de 0,6 mg/L, frente a los 0,8222 mg/L de las 09:00). En riego se mantuvo el registro de 18 de 19 bocatomas cerradas con el Canal de Mallarauco abierto (DGA, dato de las 12:00) y en agua potable 3 de 3 comunas con suministro normal y 2.402 análisis sin incumplimientos.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:35",
+      "event": "En el expediente SNIFA de medidas provisionales MP-016-2026 (Ficha 536) se registraron dos nuevos documentos con fecha 24-dic: una constancia de notificación (doc. 54) y una carta de Anglo American Sur S.A. que complementa su presentación del 21-dic (doc. 55). En paralelo, la SMA informó que el superintendente Emanuel Ibarra se reunió con el SAG y la DGA para coordinar acciones y determinar la extensión, duración y magnitud de la afectación ambiental.",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://x.com/SMA_CL/status/2136138816553467989"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:39",
+      "event": "El ministro Daniel Mas descartó un derrame en el tranque Pérez Caldera (estabilizado al 97% de su capacidad tras detenerse el ingreso de líquidos dos días antes), pero calificó de “ilegal” su uso sin autorización por parte de Anglo American y señaló como agravante que el depósito no está diseñado para recibir solución PLS. En la misma vocería confirmó que el CEO global de Anglo American, Duncan Wanblad, salió de Chile la noche del 23-dic tras declarar como imputado ante la Fiscalía Oriente, y condenó las manifestaciones registradas fuera del domicilio del ministro de Hacienda, Jorge Quiroz (que dejaron un detenido por rayados).",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/ministro-mas-descarta-derrame-en-tranque-perez-caldera-y-califica-de-ilegal-su-uso-por-parte-de-anglo-american/",
+        "https://www.latercera.com/politica/noticia/mas-confirma-salida-de-chile-del-ceo-de-anglo-american-y-condena-manifestaciones-fuera-de-la-casa-de-quiroz/",
+        "https://www.emol.com/noticias/Nacional/2026/12/24/1220924/daniel-mas-ceo-anglo-quiroz.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:55",
+      "event": "La Tercera informó que dos ministros del Segundo Tribunal Ambiental se inhabilitaron en la causa por la demanda del CDE contra Anglo American: el ministro titular Ricardo Pérez Guzmán (por vínculo afectivo con la jefa de la Unidad de Medio Ambiente del CDE, Natalia Alfieri) y el ministro (s) Sebastián Riestra (por haber trabajado anteriormente en el estudio VGC Abogados, que representa a Anglo American).",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/por-vinculos-con-cde-y-defensa-de-anglo-american-dos-ministros-del-tribunal-ambiental-se-inhabilitan-en-causa-por-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "14:02",
+      "event": "El Ministerio de Desarrollo Social y Familia (ministra María Jesús Wulf) anunció un plan especial para personas en situación de calle que viven en la ribera del río Mapocho tras identificar preliminarmente a 33 personas desde el 22-dic: opera una Ruta Social las 24 horas y se sumarán una Ruta Médica por 90 días (20 cupos diarios) y un albergue de emergencia en Renca, en coordinación con 16 municipios, el Gobierno Regional y organizaciones de la sociedad civil.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/gobierno-anuncia-plan-especial-para-personas-en-situacion-de-calle-que-viven-en-la-ribera-del-mapocho.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:52",
+      "event": "La Municipalidad de Santiago anunció el cierre preventivo indefinido del Parque Los Reyes (colindante con el río Mapocho por avenida Presidente Balmaceda) debido a los niveles de metales y contaminantes detectados en el cauce, llamando a evitar permanecer en el sector, realizar actividades deportivas y pasear mascotas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/municipalidad-de-santiago-anuncia-cierre-preventivo-del-parque-los-reyes-por-contaminacion-del-rio-mapocho/",
+        "https://x.com/latercera/status/2136143104403231046"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "13:54",
+      "event": "El alcalde de Lo Barnechea, Felipe Alessandri, solicitó declarar emergencia hídrica para permitir el uso de pozos no inscritos ante el impacto agrícola en cerca de 32 mil hectáreas dependientes del Mapocho, y confirmó que el municipio se incorporó como tercero interesado en la acción legal presentada por el CDE contra Anglo American.",
+      "sources": [
+        "https://cooperativa.cl/noticias/pais/servicios-basicos/agua/alcalde-de-lo-barnechea-pidio-declarar-emergencia-hidrica-por-crisis-del/2026-12-24/132107.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:00",
+      "event": "La alcaldesa de El Monte, Zandra Maulén, advirtió en ADN Radio que el cierre de bocatomas del río Mapocho deja más de 200 agricultores y 600 hectáreas afectadas en la comuna, con pérdidas económicas estimadas en más de $4.000 millones.",
+      "sources": [
+        "https://x.com/adnradiochile/status/2136159973147287919"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:15",
+      "event": "En el expediente SNIFA de medidas provisionales MP-016-2026 (Ficha 536) se registró un tercer documento con fecha 24-dic: una nueva presentación/reporte titular de Anglo American Sur S.A. (doc. 56, 'CARTA ANGLO AMERICAN SUR S.A 24 DE DICIEMBRE').",
+      "sources": [
+        "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+        "https://snifa.sma.gob.cl/General/Descargar/2071300009427"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "14:54",
+      "event": "El abogado Remberto Valdés Hueche, representante de 2.600 personas querellantes contra Anglo American vinculadas a una organización de feriantes del Biobío, presentó una denuncia ante el Colegio de Abogados de Chile contra Cristián Muga (expresidente del directorio de ENAP) por eventuales infracciones éticas y conflicto de interés al defender jurídicamente a la minera y sus ejecutivos mientras encabezaba la empresa estatal.",
+      "sources": [
+        "https://www.elmostrador.cl/noticias/pais/2026/12/24/2-600-querellantes-contra-anglo-american-denuncian-a-cristian-muga-ante-el-colegio-de-abogados/",
+        "https://x.com/elmostrador/status/2136158696833253591"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:14",
+      "event": "Tras su visita inspectiva del 23-dic, el Segundo Tribunal Ambiental declaró admisible la demanda por daño ambiental del CDE, acogió parcialmente sus medidas precautorias y decretó nuevas medidas cautelares de oficio contra Anglo American en Los Bronces, reconociendo expresamente la 'inminencia de un perjuicio irreparable' en el río Mapocho. De oficio ordenó presentar en 3 días hábiles un catastro georreferenciado de áreas potencialmente afectadas fuera del lecho activo (riberas, pozones y zonas de riego), monitoreo de agua/sedimentos/organismos acuáticos, muestreo de agua/suelo/cultivos, restricción de intervenciones en cauces y resguardo de fauna. Sobre las solicitudes del CDE, prohibió toda descarga desde las piscinas PLS N° 2 y N° 3, ordenó captar totalmente los afloramientos del muro Cut Off 2800 (sin descargarlos al tranque Pérez Caldera), exigió energía de emergencia automática para los 4 grupos de bombas esenciales, reserva de cal para al menos 72 horas en la Planta de Neutralización, restablecer transmisión de datos en línea en 48 horas, habilitar en 5 días hábiles un punto de alerta continua en el estero San Francisco, avisar por teléfono en 30 minutos ante contingencias (Aguas Andinas, SISS, SMA y DGA) y presentar un plan de acción integral en 10 días hábiles.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/tribunal-ambiental-decreta-nuevas-cautelares-en-los-bronces-y-reconoce-inminencia-de-un-perjuicio-irreparable-en-el-rio-mapocho/",
+        "https://x.com/latercera/status/2136178817979052153",
+        "https://puranoticia.pnt.cl/nacional/tribunal-ambiental-decreta-nuevas-cautelares-y-acoge-parcialmente-medidas",
+        "https://x.com/CNNChile/status/2136219499862819192"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:46",
+      "event": "La Municipalidad de Santiago decretó el cierre preventivo del Parque de los Reyes por la emergencia ambiental en el río Mapocho —sumándose al Parque de la Familia cerrado el 23-dic por Parquemet—, instaló señalética y lienzos de advertencia ('¡Peligro! Río contaminado') y presentó ocho requerimientos formales de información ante organismos públicos y empresas (Seremi de Salud, Mideso, SISS, Aguas Andinas, Contraloría y MMA, entre otros). La reapertura quedará sujeta a las directrices de la DGA.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/peligro-rio-contaminado-cierran-preventivamente-parque-de-los-reyes-tras-desastre-de-los-bronces.shtml",
+        "https://x.com/biobio/status/2136172126084153705"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:31",
+      "event": "El secretario general de la Sociedad Nacional de Agricultura (SNA), Juan Pablo Matte, pidió al Gobierno comunicar con claridad y precisión el alcance del llamado del Minsal a no comercializar lechugas regadas por surcos con agua del Mapocho (tras detectarse cobre elevado en 1 de 12 muestras), advirtiendo una creciente confusión entre consumidores y pérdidas económicas para pequeños y medianos agricultores, y solicitó medidas de apoyo para el sector.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/lechugas-bajo-alerta-sna-pide-claridad-al-gobierno-advierten-confusion",
+        "https://x.com/24HorasTVN/status/2136183083434959276"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "16:38",
+      "event": "El medio investigativo Reportea (Nicolás Sepúlveda) reveló que un hackeo filtró 14,5 GB con más de 8.200 documentos internos de Los Bronces fechados principalmente entre 2018 y 2026. Uno de los informes internos expone un incidente de enero de 2019 en que colapsó el sistema de reconducción de aguas desde el tranque de relaves Las Tórtolas hacia Los Bronces, provocando el rebalse de más de 400.000 litros (408.000 litros) de agua contaminada hacia el río Colina —usado para riego agrícola— sin constancia de reporte a las autoridades.",
+      "sources": [
+        "https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/",
+        "https://x.com/_reportea/status/2136184789904277575",
+        "https://x.com/nico_sepulvedag/status/2136193119838179739"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "17:20",
+      "event": "El Gobierno de Chile informó en X avances del trabajo público-privado en Los Bronces para sumar equipos que refuercen la capacidad de impulsión de aguas, como parte de las acciones para contener la emergencia ambiental.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136195324850933836"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "18:02",
+      "event": "Tras una fiscalización en terreno en la faena Los Bronces, el ministro de Minería Daniel Mas calificó la crisis como 'un desastre ecológico', señaló que se realizan todos los análisis para determinar la magnitud del daño y reafirmó que 'no va a operar esta empresa hasta que no cumpla todas las medidas que Sernageomin le exija, que pueden ser muchas'.",
+      "sources": [
+        "https://x.com/CNNChile/status/2136205791774531599",
+        "https://x.com/CNNChile/status/2136205411380596795",
+        "https://x.com/CNNChile/status/2136206098713473342"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "18:05",
+      "event": "Renuncia masiva en el Consejo de Sostenibilidad y Cuenta Pública de Anglo American (creado en 2023 junto al BID): sus seis integrantes externos —Jorge Cantallopts (Cesco), Pamela Chávez (UAH/Domolif), María Jaraquemada (Consejo para la Transparencia), Juan Pablo Luna (McGill/UC), Alejandra Stehr (UdeC) y Sebastián Vicuña (UC)— abandonaron en bloque la instancia mediante una carta al Foro Nacional de Sostenibilidad, argumentando que la contingencia impide atender sus solicitudes de información y asegurar la consideración real de sus recomendaciones.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/renuncia-masiva-sacude-a-organo-consultivo-externo-de-anglo-american/2026-12-24/174509.html",
+        "https://x.com/Cooperativa/status/2136207028938817939"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "19:01",
+      "event": "El subsecretario de Agricultura, Francesco Venezian, moderó en Conexión Tele13 (Tele13 Radio) la advertencia del Minsal sobre lechugas regadas con aguas del Mapocho: aclaró que es 'una sugerencia solamente' y no una prohibición, citó un informe de Achipia indicando que el riesgo es 'insignificante', reconoció que el ministerio no puede obligar a informar trazabilidad de origen en mercados como Lo Valledor e informó que los resultados de las muestras de suelo, agua y plantas posteriores al derrame del 19-dic (SAG/INIA) demoran cinco días.",
+      "sources": [
+        "https://tele13radio.cl/article/crisis-del-mapocho-subsecretario-de-agricultura-modera-advertencia-del-gobierno-sobre-lechugas",
+        "https://x.com/Tele13_Radio/status/2136220866820407442"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "19:01",
+      "event": "Agenda Criteria (publicada 24-dic, levantamiento 23-dic, n=802) registró 96% de conocimiento ciudadano de la contaminación del Mapocho: un 87% atribuye alta responsabilidad a Anglo American, un 70% responsabiliza al gobierno de José Antonio Kast y un 57% apunta a la administración de Gabriel Boric.",
+      "sources": [
+        "https://www.t13.cl/798109-tw",
+        "https://x.com/T13/status/2136221089303040446"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "19:33",
+      "event": "El gobernador de la Región Metropolitana, Claudio Orrego, pidió evaluar decretar Estado de Catástrofe para intervenir directamente la mina Los Bronces si Anglo American sigue incumpliendo exigencias, y planteó evaluar la caducidad de la RCA.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/24/gobernador-orrego-pide-evaluar-estado-de-catastrofe-para-intervenir-mina-los-bronces-al-gobierno-no-le-puede-temblar-la-mano/",
+        "https://x.com/adnradiochile/status/2136258123291668781"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "21:10",
+      "event": "La ministra del Medio Ambiente, Francisca Toledo, se reunió con el coordinador residente interino del Sistema de la ONU en Chile, Christian Salazar, para solicitar asistencia técnica internacional en monitoreo de agua, análisis de contaminantes y recuperación de ecosistemas afectados por los derrames de Los Bronces.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-de-kast-pide-asistencia-a-la-onu-para-afrontar-crisis-del-mapocho-desatada-por-anglo-american.shtml",
+        "https://x.com/biobio/status/2136254302486180320"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "22:28",
+      "event": "El gobernador regional de Valparaíso, Rodrigo Mundaca, publicó los resultados sintetizados de laboratorios de la PUCV (LSA-PUCV) y la UPLA (CEAM-UPLA) sobre 8 muestras tomadas en 4 puntos de la cuenca baja del río Maipo entre Cuncumén y Santo Domingo (informe firmado por el Dr. Ariel Muñoz, PUCV): en los 4 puntos el manganeso supera el límite de 0,20 mg/L de la NCh 1333 para riego —desde 0,403 mg/L en agua subterránea de un pozo APR de Cuncumén (P2/M2) hasta 1,080 mg/L en M3—, acompañado de altas concentraciones de cobre (hasta 0,541 mg/L en P1/M1, 0,378 mg/L en P4/M4 y 0,764 mg/L PUCV vs 0,098 mg/L UPLA en P3/M3), aluminio y hierro.",
+      "sources": [
+        "https://x.com/rmunda/status/2136272875367604578",
+        "https://x.com/rmunda/status/2136274205440192928",
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/aguas-del-rio-maipo-tendrian-manganeso-sobre-limite-permitido-segun-analisis-preliminar-de-pucv-y-upla.shtml",
+        "https://soychile.cl/valparaiso/sociedad/2026/12/25/977423/los-bronces-rio-mapocho-maipo.html"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "time": "22:33",
+      "event": "Tras una nueva jornada de fiscalización en Los Bronces, el ministro de Minería Daniel Mas informó a través del Ministerio de Minería que las piscinas que controlan los fluidos provenientes del relave disminuyeron su nivel de ocupación de un 83% a un 78%, otorgando mayor resiliencia al sistema mientras continúa el seguimiento de las medidas instruidas a Anglo American.",
+      "sources": [
+        "https://x.com/MinMineria_cl/status/2136274034564161959"
+      ]
+    }
+  ],
+  "affected_areas": {
+    "origin": {
+      "site": "Faena Los Bronces - Anglo American Sur S.A. (unidad fiscalizable SMA id 229)",
+      "commune": "Lo Barnechea",
+      "region": "Región Metropolitana",
+      "coordinates": {
+        "lat": -33.1674435,
+        "lon": -70.3244411,
+        "source": "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/UF_total/MapServer/0/query?where=UPPER(Nombre)+LIKE+%27%25BRONCES%25%27&outFields=*&f=json"
+      }
+    },
+    "watercourses": [
+      {
+        "name": "Estero / río San Francisco",
+        "role": "Receptor directo de las descargas; afluente cordillerano del Mapocho"
+      },
+      {
+        "name": "Río Mapocho",
+        "role": "Atraviesa Santiago de este a oeste y desemboca en el río Maipo a la altura de El Monte"
+      },
+      {
+        "name": "Río Maipo",
+        "role": "Recibe al Mapocho y desemboca en el océano Pacífico entre San Antonio y Santo Domingo (Región de Valparaíso)"
+      },
+      {
+        "name": "Canales de regadío derivados del Mapocho",
+        "role": "19 bocatomas cerradas preventivamente"
+      }
+    ],
+    "communes": [
+      {
+        "name": "Lo Barnechea",
+        "impact": "Ubicación de la mina; agua potable del sector oriente; estudio municipal de metales"
+      },
+      {
+        "name": "Vitacura",
+        "impact": "Agua potable del sector oriente (captación del Mapocho suspendida)"
+      },
+      {
+        "name": "Las Condes",
+        "impact": "Agua potable del sector oriente; mortandad de aves y peces reportada por Club de Golf Los Leones"
+      },
+      {
+        "name": "El Monte",
+        "impact": "Agricultura de riego; ~21% de la superficie potencialmente expuesta según Colliers (citado por Infobae)"
+      },
+      {
+        "name": "Talagante",
+        "impact": "Agricultura de riego; ~18% según Colliers"
+      },
+      {
+        "name": "Peñaflor",
+        "impact": "Agricultura de riego; ~14% según Colliers; muestreo UC en puente Pelvín"
+      },
+      {
+        "name": "Maipú",
+        "impact": "~10% según Colliers"
+      },
+      {
+        "name": "Padre Hurtado",
+        "impact": "~9% según Colliers"
+      },
+      {
+        "name": "Pudahuel",
+        "impact": "~8% según Colliers"
+      },
+      {
+        "name": "San Antonio / Santo Domingo",
+        "impact": "Desembocadura del Maipo; Santuario de la Naturaleza Humedal Río Maipo; resultados de monitoreo pendientes"
+      }
+    ],
+    "administrative_declarations": [
+      {
+        "measure": "Alerta Sanitaria en la Región Metropolitana (Minsal)",
+        "date": "2026-12-19",
+        "sources": [
+          "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
+          "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html"
+        ]
+      },
+      {
+        "measure": "Emergencia agrícola en las 52 comunas de la Región Metropolitana (Minagri)",
+        "date": "2026-12-19",
+        "sources": [
+          "https://mundoagro.io/cl/minagri-decreta-emergencia-agricola-en-las-52-comunas-de-la-region-metropolitana-tras-cierre-preventivo-de-bocatomas-del-mapocho/"
+        ]
+      },
+      {
+        "measure": "Apertura de la bocatoma del Canal de Mallarauco; 18 de 19 bocatomas siguen cerradas (Reporte Mapocho, DGA)",
+        "date": "2026-12-24",
+        "sources": [
+          "https://www.gob.cl/reportemapocho/",
+          "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml"
+        ]
+      }
+    ],
+    "dga_monitoring_stations": [
+      {
+        "cod_bna": "05717004",
+        "name": "Rio Maipo Antes Rio Mapocho (Ca)",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Isla de Maipo",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.71718644,
+        "lon": -71.01676771
+      },
+      {
+        "cod_bna": "05720001",
+        "name": "Rio Molina Antes Junta San Francisco",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.37364959,
+        "lon": -70.39649271
+      },
+      {
+        "cod_bna": "05720001",
+        "name": "Rio Molina Antes Junta San Francisco",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.37364959,
+        "lon": -70.39649271
+      },
+      {
+        "cod_bna": "05721001",
+        "name": "Estero Yerba Loca Antes Junta San Francisco",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.34451013,
+        "lon": -70.36401633
+      },
+      {
+        "cod_bna": "05721001",
+        "name": "Estero Yerba Loca Antes Junta San Francisco",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.34451013,
+        "lon": -70.36401633
+      },
+      {
+        "cod_bna": "05721002",
+        "name": "Rio San Francisco Antes Estero Yerba Loca",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.34086001,
+        "lon": -70.3637875
+      },
+      {
+        "cod_bna": "05721003",
+        "name": "Rio San Francisco Despues Estero Yerba Loca",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.34573019,
+        "lon": -70.36378821
+      },
+      {
+        "cod_bna": "05721004",
+        "name": "Rio San Francisco Antes Rio Molina",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.37233213,
+        "lon": -70.39815923
+      },
+      {
+        "cod_bna": "05721005",
+        "name": "Rio San Francisco Antes Rio Plomo",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.17052872,
+        "lon": -70.35210275
+      },
+      {
+        "cod_bna": "05721008",
+        "name": "Rio San Francisco Antes Tranque De Relaves",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.17052872,
+        "lon": -70.35210275
+      },
+      {
+        "cod_bna": "05721009",
+        "name": "Rio San Francisco Despues Tranque De Relaves",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.18718702,
+        "lon": -70.35210122
+      },
+      {
+        "cod_bna": "05721016",
+        "name": "Rio San Francisco Antes Junta Estero Yerba Loca",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.30862491,
+        "lon": -70.35734551
+      },
+      {
+        "cod_bna": "05721016",
+        "name": "Rio San Francisco Antes Junta Estero Yerba Loca",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.30862491,
+        "lon": -70.35734551
+      },
+      {
+        "cod_bna": "05722001",
+        "name": "Estero Arrayan En La Montosa",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.32892343,
+        "lon": -70.4594126
+      },
+      {
+        "cod_bna": "05722002",
+        "name": "Rio Mapocho En Los Almendros",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.37067977,
+        "lon": -70.45097329
+      },
+      {
+        "cod_bna": "05722002",
+        "name": "Rio Mapocho En Los Almendros",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.37067977,
+        "lon": -70.45097329
+      },
+      {
+        "cod_bna": "05722006",
+        "name": "Estero Arrayan En Desembocadura (Ca)",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.36135576,
+        "lon": -70.48517809
+      },
+      {
+        "cod_bna": "05722007",
+        "name": "Rio Mapocho En Los Almendros Gprs",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Lo Barnechea",
+        "status_in_registry": "Vigentes",
+        "lat": -33.37067076,
+        "lon": -70.45097314
+      },
+      {
+        "cod_bna": "05730003",
+        "name": "Canal San Carlos En Desembocadura Rio Mapocho",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Providencia",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.41635,
+        "lon": -70.60682819
+      },
+      {
+        "cod_bna": "05730011",
+        "name": "Rio Mapocho En Pte Pudahuel",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Pudahuel",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.43717611,
+        "lon": -70.81878821
+      },
+      {
+        "cod_bna": "05730057",
+        "name": "Rio Mapocho En Pte. Purisima",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Santiago",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.43579672,
+        "lon": -70.63897152
+      },
+      {
+        "cod_bna": "05730058",
+        "name": "Rio Mapocho Despues De Junta E.Colina",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Pudahuel",
+        "status_in_registry": "Vigentes",
+        "lat": -33.44723095,
+        "lon": -70.8237098
+      },
+      {
+        "cod_bna": "05730060",
+        "name": "Rio Mapocho Desp De Junta Con Estero Hualtatas",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Vitacura",
+        "status_in_registry": "Vigentes",
+        "lat": -33.37099806,
+        "lon": -70.52081223
+      },
+      {
+        "cod_bna": "05736001",
+        "name": "Estero Lampa Antes  Rio Mapocho (Ca)",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Pudahuel",
+        "status_in_registry": "Vigentes",
+        "lat": -33.43660498,
+        "lon": -70.82880085
+      },
+      {
+        "cod_bna": "05737002",
+        "name": "Rio Mapocho Rinconada De Maipu",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Maipú",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.49997664,
+        "lon": -70.81879847
+      },
+      {
+        "cod_bna": "05737005",
+        "name": "Rio Mapocho En El Monte",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de El Monte",
+        "status_in_registry": "Vigentes",
+        "lat": -33.68162697,
+        "lon": -70.97463706
+      },
+      {
+        "cod_bna": "05737005",
+        "name": "Rio Mapocho En El Monte",
+        "type": "Fluviométricas",
+        "commune": "Comuna de El Monte",
+        "status_in_registry": "Vigentes",
+        "lat": -33.68162697,
+        "lon": -70.97463706
+      },
+      {
+        "cod_bna": "05737019",
+        "name": "Rio Mapocho En El Trebal",
+        "type": "Fluviométricas",
+        "commune": "Comuna de Maipú",
+        "status_in_registry": "Vigentes",
+        "lat": -33.54361139,
+        "lon": -70.81528614
+      },
+      {
+        "cod_bna": "05737020",
+        "name": "Rio Mapocho D/Junta Con Zanjon De La Aguada",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de Maipú",
+        "status_in_registry": "Vigentes",
+        "lat": -33.49251733,
+        "lon": -70.80286402
+      },
+      {
+        "cod_bna": "05748001",
+        "name": "Rio Maipo En Cabimbao",
+        "type": "Fluviométricas",
+        "commune": "Comuna de San Antonio",
+        "status_in_registry": "Vigentes",
+        "lat": -33.76756426,
+        "lon": -71.53048814
+      },
+      {
+        "cod_bna": "05748001",
+        "name": "Rio Maipo En Cabimbao",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de San Antonio",
+        "status_in_registry": "Vigentes",
+        "lat": -33.76756426,
+        "lon": -71.53048814
+      },
+      {
+        "cod_bna": "05748002",
+        "name": "Rtio Maipo En Desembocadura (Ca)",
+        "type": "Calidad de Aguas",
+        "commune": "Comuna de San Antonio",
+        "status_in_registry": "Suspendidas",
+        "lat": -33.62117896,
+        "lon": -71.61888916
+      }
+    ],
+    "dga_station_registry_note": "Coordenadas del servicio ArcGIS REST de la DGA (Red Hidrométrica Nacional, última actualización declarada julio 2022). 'Vigencia' es el estado en ese registro, no el estado actual."
+  },
+  "measurements_and_impacts": {
+    "drinking_water": {
+      "status": "Según autoridades (SISS, Minsal, gob.cl), el agua potable de la llave es segura y cumple la NCh409/1. Aguas Andinas no capta del Mapocho desde el 25-nov.",
+      "facts": [
+        {
+          "fact": "6 de 8 plantas del sector oriente siguen sin operar; no se prevén cortes. El traspaso desde el Maipo cubre el 60% del consumo del sector oriente.",
+          "as_of": "2026-12-22",
+          "source": "https://www.radioagricultura.cl/noticias/nacional/cuatro-semanas-sin-captar-agua-del-mapocho-aguas-andinas-informa-estado-del-suministro-en-la-zona-oriente_20261222/"
+        },
+        {
+          "fact": "La SISS afirma que Aguas Andinas no captó ni potabilizó agua del Mapocho afectado; el abastecimiento vino del Maipo, fuentes subterráneas y el estero Arrayán. Las plantas no volverán a operar hasta verificar la calidad.",
+          "as_of": "2026-12-14",
+          "source": "https://www.siss.gob.cl/589/w3-article-24071.html"
+        },
+        {
+          "fact": "Reporte oficial: 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos. Manganeso en el agua del río en la bocatoma San Enrique: 0,921 mg/L (23-dic 19:00), sobre el límite de 0,6 mg/L.",
+          "as_of": "2026-12-23",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Manganeso en la bocatoma San Enrique: 0,95 mg/L a las 07:00 del 23-dic, 95% menos que su máximo, pero aún sobre el umbral para volver a captar.",
+          "as_of": "2026-12-23T07:00-03:00",
+          "source": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/los-bronces-gobierno-descarga-en-cero-emergencia-no-esta-contenida"
+        },
+        {
+          "fact": "Informe Minsal de calidad del agua potable (01-nov a 21-dic-2026, 556 muestras, datos SISS): cumple NCh409/1. Manganeso total en agua potable: máximo 0,078 mg/L (04-nov, antes del evento); 0,023 mg/L el 10-dic; límite 0,1 mg/L.",
+          "as_of": "2026-12-21",
+          "source": "https://www.minsal.cl/informedecalidaddelaguapotable/"
+        },
+        {
+          "fact": "José Sáez, gerente general de Aguas Andinas: la cuenta del agua no subirá por Los Bronces; la sanitaria buscará cobrar los sobrecostos a Anglo American. Advirtió que la contingencia podría extenderse varias semanas más, hasta mediados de enero por los deshielos. Descartó cortes inminentes para Navidad y Año Nuevo.",
+          "as_of": "2026-12-23T21:15-03:00",
+          "source": "https://www.centralnoticia.cl/servicios/2026/12/23/cuenta-del-agua-los-bronces/442265/"
+        },
+        {
+          "fact": "Según Mega Investiga, antecedentes de la SISS proyectan un déficit de entre 250 y 550 L/s en el sistema de agua potable del sector oriente en una jornada de alta demanda si sigue suspendida la captación desde el Mapocho; en uno de los escenarios, eventuales interrupciones podrían afectar a 16.170 clientes (cerca de 40 mil personas). Se descartaron interrupciones para Navidad y Año Nuevo.",
+          "as_of": "2026-12-23",
+          "source": "https://www.meganoticias.cl/nacional/539360-escenarios-eventual-racionamiento-agua-40-mil-personas-sector-oriente-mapocho-23-12-2026.html"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,828 mg/L (24-dic 07:00), bajó levemente desde 0,921 mg/L (23-dic 19:00), pero sigue sobre el límite de 0,6 mg/L. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-24T07:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,8222 mg/L (24-dic 09:00), bajó levemente desde 0,828 mg/L (24-dic 07:00), pero sigue sobre el límite de 0,6 mg/L. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-24T09:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        }
+      ],
+      "gaps": [
+        "No hay una API pública de la SISS con resultados de calidad del agua potable; el informe Minsal es un gráfico incrustado en HTML.",
+        "El sitio de Aguas Andinas respondió con un desafío anti-bot (Incapsula) desde este entorno."
+      ]
+    },
+    "river_water_quality": {
+      "official_source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
+      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 17-dic-2026; no hay aún informes DGA publicados de después del vertimiento del 19-dic.",
+      "samples": [
+        {
+          "report": "391/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM DERRAME RIO SAN FRANCISCO",
+          "sample_date": "2026-11-26",
+          "sample_time": "15:21",
+          "station": "Río San Francisco en FRA NSCA Obs.",
+          "station_code": null,
+          "ph": "5,00",
+          "conductivity_uS_cm": "1057,0",
+          "sulfate_mg_l": "611,9",
+          "manganese_mg_l": "16,000",
+          "copper_mg_l": "12,700",
+          "iron_mg_l": "12,400",
+          "arsenic_mg_l": "0,026",
+          "cadmium_mg_l": "0,024",
+          "zinc_mg_l": "4,600",
+          "aluminum_mg_l": "30,800",
+          "report_issued": "2026-12-03",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20391-26.pdf"
+        },
+        {
+          "report": "397/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - DERRAME MINERA LOS BRONCES",
+          "sample_date": "2026-12-01",
+          "sample_time": "16:12",
+          "station": "Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame",
+          "station_code": null,
+          "ph": "6,57",
+          "conductivity_uS_cm": "220,0",
+          "sulfate_mg_l": "55,2",
+          "manganese_mg_l": "0,887",
+          "copper_mg_l": "0,742",
+          "iron_mg_l": "7,100",
+          "arsenic_mg_l": "**",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,245",
+          "aluminum_mg_l": "4,230",
+          "report_issued": "2026-12-14",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf"
+        },
+        {
+          "report": "397/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - DERRAME MINERA LOS BRONCES",
+          "sample_date": "2026-12-01",
+          "sample_time": "16:41",
+          "station": "Confluencia estero La Disputada aguas abajo del derrame",
+          "station_code": null,
+          "ph": "6,34",
+          "conductivity_uS_cm": "4202,0",
+          "sulfate_mg_l": "3338,6",
+          "manganese_mg_l": "91,500",
+          "copper_mg_l": "112,000",
+          "iron_mg_l": "25,200",
+          "arsenic_mg_l": "0,052",
+          "cadmium_mg_l": "0,103",
+          "zinc_mg_l": "17,100",
+          "aluminum_mg_l": "194,000",
+          "report_issued": "2026-12-14",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf"
+        },
+        {
+          "report": "397/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - DERRAME MINERA LOS BRONCES",
+          "sample_date": "2026-12-01",
+          "sample_time": "19:24",
+          "station": "Río San Francisco antes Estero Yerba Loca",
+          "station_code": null,
+          "ph": "6,26",
+          "conductivity_uS_cm": "2621,0",
+          "sulfate_mg_l": "2150,9",
+          "manganese_mg_l": "49,200",
+          "copper_mg_l": "59,000",
+          "iron_mg_l": "24,500",
+          "arsenic_mg_l": "0,053",
+          "cadmium_mg_l": "0,058",
+          "zinc_mg_l": "10,700",
+          "aluminum_mg_l": "111,000",
+          "report_issued": "2026-12-14",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf"
+        },
+        {
+          "report": "405/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-04",
+          "sample_time": "10:38",
+          "station": "Confluencia La Disputada",
+          "station_code": null,
+          "ph": "5,50",
+          "conductivity_uS_cm": "5218,0",
+          "sulfate_mg_l": "5922,7",
+          "manganese_mg_l": "152,000",
+          "copper_mg_l": "17,700",
+          "iron_mg_l": "1,690",
+          "arsenic_mg_l": "0,003",
+          "cadmium_mg_l": "0,157",
+          "zinc_mg_l": "22,700",
+          "aluminum_mg_l": "33,400",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
+        },
+        {
+          "report": "405/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-04",
+          "sample_time": "11:43",
+          "station": "Río San Francisco antes de Estero Yerba Loca",
+          "station_code": null,
+          "ph": "6,01",
+          "conductivity_uS_cm": "3652,0",
+          "sulfate_mg_l": "3749,1",
+          "manganese_mg_l": "82,300",
+          "copper_mg_l": "11,400",
+          "iron_mg_l": "2,570",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": "0,082",
+          "zinc_mg_l": "12,800",
+          "aluminum_mg_l": "22,300",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
+        },
+        {
+          "report": "405/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-04",
+          "sample_time": "12:06",
+          "station": "Estero Yerba Loca antes de Junta Río San Francisco",
+          "station_code": null,
+          "ph": "6,75",
+          "conductivity_uS_cm": "266,1",
+          "sulfate_mg_l": "114,8",
+          "manganese_mg_l": "0,656",
+          "copper_mg_l": "1,500",
+          "iron_mg_l": "9,820",
+          "arsenic_mg_l": "0,009",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,116",
+          "aluminum_mg_l": "9,830",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
+        },
+        {
+          "report": "405/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-04",
+          "sample_time": "12:29",
+          "station": "Río Molina antes de Junta Río San Francisco",
+          "station_code": null,
+          "ph": "7,25",
+          "conductivity_uS_cm": "93,0",
+          "sulfate_mg_l": "10,4",
+          "manganese_mg_l": "0,242",
+          "copper_mg_l": "0,012",
+          "iron_mg_l": "5,620",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,013",
+          "aluminum_mg_l": "6,820",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
+        },
+        {
+          "report": "405/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-04",
+          "sample_time": "12:58",
+          "station": "Río Mapocho en Los Almendros",
+          "station_code": null,
+          "ph": "6,39",
+          "conductivity_uS_cm": "1198,0",
+          "sulfate_mg_l": "749,8",
+          "manganese_mg_l": "15,900",
+          "copper_mg_l": "4,200",
+          "iron_mg_l": "4,220",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": "0,021",
+          "zinc_mg_l": "3,830",
+          "aluminum_mg_l": "13,100",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
+        },
+        {
+          "report": "407/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-07",
+          "sample_time": "11:54",
+          "station": "Las Mercedes",
+          "station_code": null,
+          "ph": "7,16",
+          "conductivity_uS_cm": "936,0",
+          "sulfate_mg_l": "393,8",
+          "manganese_mg_l": "6,020",
+          "copper_mg_l": "0,218",
+          "iron_mg_l": "1,540",
+          "arsenic_mg_l": "**",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,153",
+          "aluminum_mg_l": "2,620",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
+        },
+        {
+          "report": "407/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-07",
+          "sample_time": "13:46",
+          "station": "Esperanza Alto",
+          "station_code": null,
+          "ph": "7,82",
+          "conductivity_uS_cm": "623,0",
+          "sulfate_mg_l": "157,2",
+          "manganese_mg_l": "2,370",
+          "copper_mg_l": "1,460",
+          "iron_mg_l": "12,000",
+          "arsenic_mg_l": "**",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,535",
+          "aluminum_mg_l": "14,700",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
+        },
+        {
+          "report": "407/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-07",
+          "sample_time": "14:26",
+          "station": "Esperanza Bajo",
+          "station_code": null,
+          "ph": "7,92",
+          "conductivity_uS_cm": "608,0",
+          "sulfate_mg_l": "171,5",
+          "manganese_mg_l": "2,590",
+          "copper_mg_l": "1,230",
+          "iron_mg_l": "11,900",
+          "arsenic_mg_l": "**",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,474",
+          "aluminum_mg_l": "14,200",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
+        },
+        {
+          "report": "407/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-07",
+          "sample_time": "14:56",
+          "station": "Bombilla",
+          "station_code": null,
+          "ph": "7,87",
+          "conductivity_uS_cm": "619,0",
+          "sulfate_mg_l": "172,8",
+          "manganese_mg_l": "3,870",
+          "copper_mg_l": "2,110",
+          "iron_mg_l": "14,500",
+          "arsenic_mg_l": "**",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,801",
+          "aluminum_mg_l": "18,800",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
+        },
+        {
+          "report": "407/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-07",
+          "sample_time": "15:24",
+          "station": "TUC Castillo y Santa Cruz",
+          "station_code": null,
+          "ph": "8,05",
+          "conductivity_uS_cm": "658,0",
+          "sulfate_mg_l": "184,2",
+          "manganese_mg_l": "2,030",
+          "copper_mg_l": "0,875",
+          "iron_mg_l": "11,100",
+          "arsenic_mg_l": "**",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,348",
+          "aluminum_mg_l": "12,700",
+          "report_issued": "2026-12-11",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "10:23",
+          "station": "Chinihue",
+          "station_code": null,
+          "ph": "7,70",
+          "conductivity_uS_cm": "1463,0",
+          "sulfate_mg_l": "293,6",
+          "manganese_mg_l": "0,409",
+          "copper_mg_l": "0,166",
+          "iron_mg_l": "4,640",
+          "arsenic_mg_l": "0,007",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,060",
+          "aluminum_mg_l": "4,690",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "10:38",
+          "station": "Manresa",
+          "station_code": null,
+          "ph": "7,80",
+          "conductivity_uS_cm": "1919,0",
+          "sulfate_mg_l": "343,1",
+          "manganese_mg_l": "0,156",
+          "copper_mg_l": "0,031",
+          "iron_mg_l": "3,460",
+          "arsenic_mg_l": "0,005",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,018",
+          "aluminum_mg_l": "3,600",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "10:45",
+          "station": "San José",
+          "station_code": null,
+          "ph": "8,00",
+          "conductivity_uS_cm": "990,0",
+          "sulfate_mg_l": "205,0",
+          "manganese_mg_l": "0,688",
+          "copper_mg_l": "0,363",
+          "iron_mg_l": "6,610",
+          "arsenic_mg_l": "0,008",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,099",
+          "aluminum_mg_l": "7,270",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "11:21",
+          "station": "Lo Aguirre",
+          "station_code": null,
+          "ph": "7,90",
+          "conductivity_uS_cm": "884,0",
+          "sulfate_mg_l": "184,2",
+          "manganese_mg_l": "0,756",
+          "copper_mg_l": "0,384",
+          "iron_mg_l": "7,080",
+          "arsenic_mg_l": "0,008",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,112",
+          "aluminum_mg_l": "7,810",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "11:42",
+          "station": "Paico",
+          "station_code": null,
+          "ph": "7,80",
+          "conductivity_uS_cm": "715,0",
+          "sulfate_mg_l": "158,2",
+          "manganese_mg_l": "1,130",
+          "copper_mg_l": "0,598",
+          "iron_mg_l": "12,300",
+          "arsenic_mg_l": "0,013",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,178",
+          "aluminum_mg_l": "13,600",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "11:56",
+          "station": "San Miguel",
+          "station_code": null,
+          "ph": "8,00",
+          "conductivity_uS_cm": "718,0",
+          "sulfate_mg_l": "155,6",
+          "manganese_mg_l": "1,050",
+          "copper_mg_l": "0,532",
+          "iron_mg_l": "11,100",
+          "arsenic_mg_l": "0,011",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,154",
+          "aluminum_mg_l": "13,600",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "408/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "SEG. RM DERRAME LOS BRONCES",
+          "sample_date": "2026-12-09",
+          "sample_time": "12:27",
+          "station": "Romero",
+          "station_code": null,
+          "ph": "8,00",
+          "conductivity_uS_cm": "548,0",
+          "sulfate_mg_l": "142,9",
+          "manganese_mg_l": "1,190",
+          "copper_mg_l": "0,622",
+          "iron_mg_l": "13,500",
+          "arsenic_mg_l": "0,013",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,182",
+          "aluminum_mg_l": "17,300",
+          "report_issued": "2026-12-16",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
+        },
+        {
+          "report": "411-A/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-10",
+          "sample_time": "11:35",
+          "station": "RIO MAPOCHO EN LOS ALMENDROS",
+          "station_code": null,
+          "ph": "7,20",
+          "conductivity_uS_cm": "275,6",
+          "sulfate_mg_l": "87,1",
+          "manganese_mg_l": "1,460",
+          "copper_mg_l": "1,570",
+          "iron_mg_l": "3,580",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,376",
+          "aluminum_mg_l": "6,330",
+          "report_issued": "2026-12-17",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20411-A-26.pdf"
+        },
+        {
+          "report": "412/26",
+          "report_type": "NSCA",
+          "report_origin": "RM- MAIPO OBSERVACIÓN",
+          "sample_date": "2026-12-10",
+          "sample_time": "10:30",
+          "station": "RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA",
+          "station_code": "05721002-8",
+          "ph": "5,13",
+          "conductivity_uS_cm": "630,0",
+          "sulfate_mg_l": "264,9",
+          "manganese_mg_l": null,
+          "copper_mg_l": "5,520",
+          "iron_mg_l": "2,370",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": null,
+          "zinc_mg_l": "1,620",
+          "aluminum_mg_l": null,
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
+        },
+        {
+          "report": "412/26",
+          "report_type": "NSCA",
+          "report_origin": "RM- MAIPO OBSERVACIÓN",
+          "sample_date": "2026-12-10",
+          "sample_time": "10:50",
+          "station": "ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO",
+          "station_code": "05721001-k",
+          "ph": "6,15",
+          "conductivity_uS_cm": "318,9",
+          "sulfate_mg_l": "137,3",
+          "manganese_mg_l": null,
+          "copper_mg_l": "3,000",
+          "iron_mg_l": "2,400",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": null,
+          "zinc_mg_l": "0,139",
+          "aluminum_mg_l": null,
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
+        },
+        {
+          "report": "412/26",
+          "report_type": "NSCA",
+          "report_origin": "RM- MAIPO OBSERVACIÓN",
+          "sample_date": "2026-12-10",
+          "sample_time": "9:55",
+          "station": "RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO",
+          "station_code": "05720001-4",
+          "ph": "7,44",
+          "conductivity_uS_cm": "100,7",
+          "sulfate_mg_l": "10,3",
+          "manganese_mg_l": null,
+          "copper_mg_l": "0,007",
+          "iron_mg_l": "2,730",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": null,
+          "zinc_mg_l": "< 0,007",
+          "aluminum_mg_l": null,
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
+        },
+        {
+          "report": "412/26",
+          "report_type": "NSCA",
+          "report_origin": "RM- MAIPO OBSERVACIÓN",
+          "sample_date": "2026-12-10",
+          "sample_time": "11:05",
+          "station": "MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO",
+          "station_code": "05721018-4",
+          "ph": "7,48",
+          "conductivity_uS_cm": "77,3",
+          "sulfate_mg_l": "6,3",
+          "manganese_mg_l": null,
+          "copper_mg_l": "0,011",
+          "iron_mg_l": "3,580",
+          "arsenic_mg_l": "0,002",
+          "cadmium_mg_l": null,
+          "zinc_mg_l": "< 0,007",
+          "aluminum_mg_l": null,
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
+        },
+        {
+          "report": "412-A/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-10",
+          "sample_time": "10:30",
+          "station": "Río San Francisco antes de Estero Yerba Loca",
+          "station_code": null,
+          "ph": "5,10",
+          "conductivity_uS_cm": "630,0",
+          "sulfate_mg_l": "264,9",
+          "manganese_mg_l": "5,550",
+          "copper_mg_l": "5,520",
+          "iron_mg_l": "2,370",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "0,009",
+          "zinc_mg_l": "1,620",
+          "aluminum_mg_l": "10,200",
+          "report_issued": "2026-12-17",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf"
+        },
+        {
+          "report": "412-A/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-10",
+          "sample_time": "10:50",
+          "station": "Estero Yerba Loca antes de junta Río San Francisco",
+          "station_code": null,
+          "ph": "6,20",
+          "conductivity_uS_cm": "318,9",
+          "sulfate_mg_l": "137,3",
+          "manganese_mg_l": "0,541",
+          "copper_mg_l": "3,000",
+          "iron_mg_l": "2,400",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,139",
+          "aluminum_mg_l": "4,590",
+          "report_issued": "2026-12-17",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf"
+        },
+        {
+          "report": "412-A/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-10",
+          "sample_time": "9:55",
+          "station": "Rio Molina antes de Junta Río San Francisco",
+          "station_code": null,
+          "ph": "7,40",
+          "conductivity_uS_cm": "100,7",
+          "sulfate_mg_l": "10,3",
+          "manganese_mg_l": "0,113",
+          "copper_mg_l": "0,007",
+          "iron_mg_l": "2,730",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "< 0,007",
+          "aluminum_mg_l": "3,360",
+          "report_issued": "2026-12-17",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "11:11",
+          "station": "Estero Plomito",
+          "station_code": null,
+          "ph": "6,50",
+          "conductivity_uS_cm": "165,4",
+          "sulfate_mg_l": "56,6",
+          "manganese_mg_l": "0,139",
+          "copper_mg_l": "0,018",
+          "iron_mg_l": "0,097",
+          "arsenic_mg_l": "0,002",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,085",
+          "aluminum_mg_l": "0,157",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "11:31",
+          "station": "Estero Dolores",
+          "station_code": null,
+          "ph": "6,50",
+          "conductivity_uS_cm": "1317,0",
+          "sulfate_mg_l": "634,1",
+          "manganese_mg_l": "13,600",
+          "copper_mg_l": "10,000",
+          "iron_mg_l": "4,460",
+          "arsenic_mg_l": "< 0,001",
+          "cadmium_mg_l": "0,018",
+          "zinc_mg_l": "3,480",
+          "aluminum_mg_l": "31,000",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "12:17",
+          "station": "Plomito/Dolores",
+          "station_code": null,
+          "ph": "6,70",
+          "conductivity_uS_cm": "547,0",
+          "sulfate_mg_l": "235,4",
+          "manganese_mg_l": "4,390",
+          "copper_mg_l": "3,260",
+          "iron_mg_l": "1,440",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "1,200",
+          "aluminum_mg_l": "9,970",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "13:01",
+          "station": "Confluencia/ La Disputada",
+          "station_code": null,
+          "ph": "5,10",
+          "conductivity_uS_cm": "867,0",
+          "sulfate_mg_l": "852,3",
+          "manganese_mg_l": "12,800",
+          "copper_mg_l": "11,400",
+          "iron_mg_l": "2,060",
+          "arsenic_mg_l": "0,002",
+          "cadmium_mg_l": "0,017",
+          "zinc_mg_l": "3,090",
+          "aluminum_mg_l": "21,500",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "14:04",
+          "station": "Rio San Francisco antes de Yerba Loca",
+          "station_code": null,
+          "ph": "5,80",
+          "conductivity_uS_cm": "510,0",
+          "sulfate_mg_l": "370,7",
+          "manganese_mg_l": "5,610",
+          "copper_mg_l": "4,920",
+          "iron_mg_l": "2,380",
+          "arsenic_mg_l": "0,003",
+          "cadmium_mg_l": "0,009",
+          "zinc_mg_l": "1,800",
+          "aluminum_mg_l": "10,100",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "14:26",
+          "station": "Estero Yerba loca antes de Junta San Francisco",
+          "station_code": null,
+          "ph": "6,40",
+          "conductivity_uS_cm": "358,8",
+          "sulfate_mg_l": "167,1",
+          "manganese_mg_l": "0,525",
+          "copper_mg_l": "2,610",
+          "iron_mg_l": "0,601",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,149",
+          "aluminum_mg_l": "2,540",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "418/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM- SEG. DERRAME LOS BRONCES",
+          "sample_date": "2026-12-15",
+          "sample_time": "14:48",
+          "station": "Rio Molina antes de Junta San Francisco",
+          "station_code": null,
+          "ph": "7,20",
+          "conductivity_uS_cm": "116,8",
+          "sulfate_mg_l": "12,6",
+          "manganese_mg_l": "0,073",
+          "copper_mg_l": "< 0,007",
+          "iron_mg_l": "1,740",
+          "arsenic_mg_l": "0,002",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "< 0,007",
+          "aluminum_mg_l": "2,080",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
+        },
+        {
+          "report": "423/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - NSCA MAIPO SEGUIMIENTO",
+          "sample_date": "2026-12-17",
+          "sample_time": "11:05",
+          "station": "RIO MAPOCHO EN LOS ALMENDROS",
+          "station_code": "05722002-3",
+          "ph": "7,01",
+          "conductivity_uS_cm": "269,3",
+          "sulfate_mg_l": "83,7",
+          "manganese_mg_l": "1,180",
+          "copper_mg_l": "1,380",
+          "iron_mg_l": "5,120",
+          "arsenic_mg_l": "0,005",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,325",
+          "aluminum_mg_l": "8,350",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20423-26.pdf"
+        },
+        {
+          "report": "424/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - NSCA MAIPO SEGUIMIENTO",
+          "sample_date": "2026-12-17",
+          "sample_time": "10:23",
+          "station": "ESTERO DEL ARRAYAN EN LA MONTOSA",
+          "station_code": "05722001-5",
+          "ph": "6,87",
+          "conductivity_uS_cm": "174,0",
+          "sulfate_mg_l": "39,6",
+          "manganese_mg_l": "0,131",
+          "copper_mg_l": "0,013",
+          "iron_mg_l": "2,840",
+          "arsenic_mg_l": "0,005",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,017",
+          "aluminum_mg_l": "2,590",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
+        },
+        {
+          "report": "424/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - NSCA MAIPO SEGUIMIENTO",
+          "sample_date": "2026-12-17",
+          "sample_time": "11:54",
+          "station": "COLINA EN COMPUERTA VARGAS",
+          "station_code": "05735002-4",
+          "ph": "7,51",
+          "conductivity_uS_cm": "97,3",
+          "sulfate_mg_l": "10,4",
+          "manganese_mg_l": "0,076",
+          "copper_mg_l": "0,007",
+          "iron_mg_l": "1,760",
+          "arsenic_mg_l": "0,004",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "< 0,007",
+          "aluminum_mg_l": "2,010",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
+        },
+        {
+          "report": "424/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM - NSCA MAIPO SEGUIMIENTO",
+          "sample_date": "2026-12-17",
+          "sample_time": "9:50",
+          "station": "MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS",
+          "station_code": "05730060-4",
+          "ph": "6,46",
+          "conductivity_uS_cm": "247,0",
+          "sulfate_mg_l": "74,5",
+          "manganese_mg_l": "0,875",
+          "copper_mg_l": "0,913",
+          "iron_mg_l": "4,090",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,222",
+          "aluminum_mg_l": "5,860",
+          "report_issued": "2026-12-22",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
+        }
+      ],
+      "other_reported_measurements": [
+        {
+          "fact": "Muestra del Gobierno de Santiago del 04-dic en El Arrayán: 18,772 mg/L de manganeso (~94 veces el límite de riego NCh1333 de 0,2 mg/L), según el Colegio de Químicos Farmacéuticos.",
+          "source": "https://www.centralnoticia.cl/nacional/2026/12/22/mediciones-del-rio-mapocho/442056/"
+        },
+        {
+          "fact": "Muestreo exploratorio de académicos UC en la confluencia Mapocho-Maipo (~92 km del origen): pH 4,9 en el Mapocho vs 7,9 en el Maipo.",
+          "as_of": "2026-12-22",
+          "source": "https://www.24horas.cl/actualidad/nacional/mapocho-maipo-agua-acidez-los-bronces"
+        },
+        {
+          "fact": "Muestreo UC cerca del puente Pelvín (Peñaflor): pH neutro, pero Cu >1,5 veces, Fe >3 veces y Mn casi 4 veces el límite de riego.",
+          "as_of": "2026-12-23",
+          "source": "https://www.t13.cl/noticia/nacional/los-metales-encontraron-medicion-agua-del-rio-mapocho-23-12-2026"
+        },
+        {
+          "fact": "Anglo American (dato de la empresa): promedio de Mn 1,9 mg/L en Puente Ñilhue entre el 8 y el 16-dic; 0,8 mg/L el 16-dic.",
+          "source": "https://www.mediabanco.com/calidad-del-agua-del-rio-mapocho-muestra-una-mejora-sostenida-desde-el-8-de-diciembre/"
+        },
+        {
+          "fact": "Según Bío Bío Investiga, los reportes de Anglo American a la SMA estiman unos 340 mil m3 de solución con metales descargados al estero San Francisco entre el 27-nov y el 21-dic, de ellos unos 71 mil m3 de solución ácida sin tratar; la empresa reconoce que son estimaciones indirectas por balance, con diferencias de hasta 25%. Una muestra de solución ácida tomada el 22-dic a la entrada de la planta de tratamiento registró pH 3,3 y 1.337 mg/L de cobre (no es agua de río ni potable).",
+          "as_of": "2026-12-24",
+          "source": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/24/anglo-american-admite-que-calcula-al-ojo-lo-que-bota-al-mapocho-medidor-clave-fallo-en-la-peor-semana.shtml"
+        },
+        {
+          "fact": "Reporte Mapocho (SMA, dato del 24-dic 06:40): \"Descarga detenida, según reporte de la empresa. La SMA verificará hoy la contención del remanente.\"",
+          "as_of": "2026-12-24T06:40-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Ensayo de Buenos Días a Todos (TVN): la cifra más alta de manganeso se registró en El Monte, con 3,18 mg/L, unas 16 veces el máximo para riego de 0,2 mg/L. La descripción no precisa la fecha de muestreo.",
+          "as_of": "2026-12-24",
+          "source": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/mapocho-supera-16-veces-el-limite-de-manganeso-para-riego-los-resultados"
+        },
+        {
+          "fact": "Reporte diario de Anglo American a la SMA (período 22-dic 14:00 a 23-dic 14:00, publicado en SNIFA): escurrimiento puntual de solución PLS en el sector Trampa de Piedras el 23-dic, caudal estimado de 1 L/s entre las 11:00 y las 18:18, volumen total estimado de 26,28 m³, contenido en el Dique N°7. La empresa lo califica como la única descarga identificada en ese período.",
+          "as_of": "2026-12-23",
+          "source": "https://snifa.sma.gob.cl/General/Descargar/2071400009425"
+        },
+        {
+          "fact": "Informe técnico de Sernapesca RM adjunto a su denuncia penal (inspección del 22-dic): pH 5,38 en Corral Quemado, bajo el intervalo de referencia de 6,0 a 9,0 de la NCh 1333 para aguas dulces destinadas a la vida acuática.",
+          "as_of": "2026-12-22",
+          "source": "https://www.latercera.com/pulso/noticia/informe-de-sernapesca-advierte-sobre-acidez-y-metales-en-rios-tras-descargas-de-los-bronces-y-deriva-en-denuncia-penal/"
+        },
+        {
+          "fact": "Informe interno de la Unidad de Gestión de Riesgos de Desastres Agrícolas, difundido por Canal 13 y reseñado por ADN: mediciones del 11-dic en agua de riego de Mallarauco (cuarta sección del Mapocho) con cobre en 235%, manganeso en 530% y hierro en 561% respecto de la normativa; manganeso de 1,06 mg/L frente a un límite de riego de 0,2 mg/L.",
+          "as_of": "2026-12-11",
+          "source": "https://www.adnradio.cl/2026/12/24/revelan-informe-del-gobierno-que-detecto-elevados-niveles-de-metales-antes-del-cierre-de-bocatomas/"
+        },
+        {
+          "fact": "Ministro Mas: el manganeso en el Mapocho bajó el 24-dic a 0,83 mg/L, la concentración más baja desde el inicio de las descargas el 25-nov.",
+          "as_of": "2026-12-24T12:51-03:00",
+          "source": "https://www.chilevision.cl/noticias/nacional/gobierno-informa-que-nivel-de-manganeso-en-el-mapocho-alcanzo-su-punto-mas-bajo-desde-inicio-de-la-crisis/"
+        },
+        {
+          "fact": "Reporte Mapocho (SISS, 24-dic 12:00): manganeso en la bocatoma San Enrique bajó levemente a 0,795 mg/L; aún sobre el límite de referencia de 0,6 mg/L (agua del río sin tratar, no de la llave).",
+          "as_of": "2026-12-24T12:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        }
+      ],
+      "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
+    },
+    "agriculture": {
+      "facts": [
+        {
+          "fact": "19 de 19 bocatomas cerradas.",
+          "as_of": "2026-12-23T10:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Emergencia agrícola declarada para las 52 comunas de la RM.",
+          "as_of": "2026-12-19",
+          "source": "https://mundoagro.io/cl/minagri-decreta-emergencia-agricola-en-las-52-comunas-de-la-region-metropolitana-tras-cierre-preventivo-de-bocatomas-del-mapocho/"
+        },
+        {
+          "fact": "Minagri monitorea a 2.009 pequeños agricultores con 6.800 hectáreas; las tendencias de las muestras van a la baja; la reapertura (total o parcial) se evaluaría esa tarde.",
+          "as_of": "2026-12-23",
+          "source": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/los-bronces-gobierno-descarga-en-cero-emergencia-no-esta-contenida"
+        },
+        {
+          "fact": "SNA: más de 5.000 agricultores sin agua para riego, más del 90% pequeños y medianos, unas 35.000 ha.",
+          "as_of": "2026-12-21",
+          "source": "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html"
+        },
+        {
+          "fact": "Gobierno: unas 12.000 ha podrían resultar perjudicadas (cifra distinta a la de la SNA).",
+          "as_of": "2026-12-22",
+          "source": "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/"
+        },
+        {
+          "fact": "Colliers (consultora, citado por BioBioChile/Infobae): pérdidas de USD 80 millones si la emergencia se controla en 1-2 semanas, hasta USD 350 millones si se pierde la temporada completa.",
+          "as_of": "2026-12-22",
+          "source": "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/"
+        },
+        {
+          "fact": "Ministro de Agricultura: hubo cultivos regados con agua del Mapocho entre el 25-nov y el 19-dic; según ACHIPIA, los niveles no implicaban riesgo para la salud ni para la producción.",
+          "as_of": "2026-12-22",
+          "source": "https://www.t13.cl/noticia/nacional/campos-confirma-cultivos-fueron-regados-agua-contaminada-mapocho-22-12-2026"
+        },
+        {
+          "fact": "Aún no hay mecanismos concretos de compensación; el ministro Mas dice que Anglo American está disponible para reparar a los agricultores.",
+          "as_of": "2026-12-23",
+          "source": "https://www.elmostrador.cl/noticias/pais/2026/12/23/crisis-del-mapocho-mas-advierte-que-la-situacion-no-esta-contenida-pese-a-mayor-estabilidad/"
+        },
+        {
+          "fact": "Ministro Mas: las 19 bocatomas siguen cerradas; hay 30.000 hectáreas con el riego en riesgo. Se abrirán solo cuando exista certeza de que el agua no contaminará hortalizas ni suelo. Monitoreos dos veces al día.",
+          "as_of": "2026-12-23",
+          "source": "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/"
+        },
+        {
+          "fact": "Ministro Mas: de la reunión con el CEO de Anglo American salió un 'primer acuerdo' o compromiso de reparación pronta para los agricultores. La minera admite responsabilidad y está disponible para compensaciones más prontas. No se mencionaron montos ni plazos.",
+          "as_of": "2026-12-23",
+          "source": "https://www.latercera.com/pulso/noticia/mas-le-dijo-al-ceo-de-anglo-american-que-se-perdio-la-confianza-en-la-compania-y-habla-de-un-primer-acuerdo-de-reparacion-para-los-agricultores/"
+        },
+        {
+          "fact": "El Cogrid del Ministerio de Agricultura notificó en su informe de la tarde del 23-dic que no existe riesgo agrícola en las aguas del Mapocho y, por consiguiente, del Maipo. Muestreos de la Armada en la provincia de San Antonio, compartidos bajo reserva, habrían mostrado un aumento de metales dentro de los parámetros del Ministerio del Medio Ambiente; la Armada los dará a conocer el 24-dic.",
+          "as_of": "2026-12-24T00:24-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml"
+        },
+        {
+          "fact": "Reporte Mapocho: 19 de 19 bocatomas siguen cerradas (DGA, dato del 24-dic, 08:00).",
+          "as_of": "2026-12-24T08:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Alcaldesa de El Monte, Zandra Maulén: más de 200 agricultores y entre 600 y 800 ha de la comuna podrían verse afectados; pérdidas preliminares estimadas por el municipio superiores a $4 mil millones, y de $15 a $20 millones por agricultor.",
+          "as_of": "2026-12-24T09:02-03:00",
+          "source": "https://www.adnradio.cl/2026/12/24/las-perdidas-son-inmensas-el-monte-advierte-millonarios-danos-por-crisis-del-mapocho-y-alista-acciones-judiciales/"
+        },
+        {
+          "fact": "Reporte Mapocho: nueva pregunta frecuente “¿Es seguro comer lechugas?”. Según ACHIPIA, el riesgo para las personas por consumir lechuga es insignificante y las lechugas que hoy están en el mercado no representan un peligro para las personas.",
+          "as_of": "2026-12-24",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte Mapocho: 18 de 19 bocatomas cerradas; se abre la bocatoma del Canal de Mallarauco y el resto permanece cerrado (DGA; la página indica dato del 24-dic, 08:00).",
+          "as_of": "2026-12-24T13:12-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Ministro Mas anunció apertura gradual de las 19 bocatomas de riego, comenzando el 24-dic con la del canal Mallarauco; según BioBioChile, tras cuatro días consecutivos con metales pesados bajo los límites de la norma de riego.",
+          "as_of": "2026-12-24T12:31-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml"
+        },
+        {
+          "fact": "Salud pidió, como medida preventiva, no comercializar las lechugas regadas por surcos con aguas de la cuenca del Mapocho: una muestra de lechuga presentó cobre por sobre lo esperado; el resto de las muestras estuvo dentro del Reglamento Sanitario de los Alimentos. Agricultura eliminará mediante rastraje esas lechugas; 432 usuarios Indap dependen del Mapocho (410 ha, 142 ha hortícolas).",
+          "as_of": "2026-12-24T12:35-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-pide-no-comercializar-lechugas-regadas-por-el-mapocho-tras-detectar-muestra-elevada-de-cobre.shtml"
+        },
+        {
+          "fact": "Subsecretario Venezian: los agricultores afectados por la eliminación de lechugas deberán llenar una ficha de afectación fitosanitaria para luego ser indemnizados.",
+          "as_of": "2026-12-24",
+          "source": "https://www.df.cl/economia-y-politica/pais/gobierno-se-querella-por-ley-de-seguridad-del-estado-contra-anglo-american"
+        },
+        {
+          "fact": "Orrego: muestras de agua río abajo del 23-dic con cobre y manganeso sobre el límite de riego de 0,2 mg/L en la bocatoma del canal Las Mercedes y en el canal Lo Aguirre; sulfato de 330,1 mg/L en el canal Mallarauco (máximo 250 mg/L, NCh 1333).",
+          "as_of": "2026-12-24T12:42-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/las-hortalizas-estan-en-las-ultimas-orrego-por-agua-en-canales-de-riego-tras-crisis-del-rio-mapocho.shtml"
+        },
+        {
+          "fact": "El Monte: más de 200 agricultores y 600 hectáreas afectadas, con pérdidas estimadas en más de $4.000 millones por el cierre de bocatomas del Mapocho (alcaldesa Zandra Maulén en ADN Radio).",
+          "as_of": "2026-12-24T15:00-03:00",
+          "source": "https://x.com/adnradiochile/status/2136159973147287919"
+        }
+      ],
+      "gaps": [
+        "No hay un dataset oficial público con hectáreas, predios o pérdidas por comuna.",
+        "No hay resultados públicos de análisis de suelo o de productos agrícolas (Achipia/SAG) en formato de datos."
+      ]
+    },
+    "coastal_ecosystem": {
+      "facts": [
+        {
+          "fact": "Al 21-dic las autoridades no habían confirmado que la contaminación llegara al océano Pacífico. Esval informó Mn 0,06 mg/L en el agua potable de San Antonio (límite 0,1).",
+          "as_of": "2026-12-21",
+          "source": "https://www.mdzol.com/sociedad/2026/12/21/contaminacion-del-mapocho-como-podria-llegar-al-mar-y-que-playas-hay-en-la-zona-2003562.html"
+        },
+        {
+          "fact": "El 20-dic el GORE Valparaíso muestreó agua y sedimentos del Maipo en la provincia de San Antonio (As, Pb, Cd, B, Zn, Mn, pH, conductividad, turbiedad); resultados esperados la semana siguiente. Más de 5.000 personas dependen de agua potable rural en esa zona.",
+          "as_of": "2026-12-22",
+          "source": "https://elmaipo.cl/contaminacion-del-mapocho-mundaca-encabeza-monitoreo-del-rio-maipo-en-la-provincia-de-san-antonio/"
+        },
+        {
+          "fact": "El 23-dic científicos de SECOS, el Centro UC Observatorio de la Costa y otras universidades muestrearon agua y sedimentos del estuario del Maipo; resultados de laboratorio pendientes.",
+          "as_of": "2026-12-23",
+          "source": "https://www.diariosustentable.com/2026/12/fueron-millones-de-litros-cientificos-toman-muestras-en-la-desembocadura-del-maipo-para-medir-el-alcance-de-la-contaminacion-del-mapocho/"
+        },
+        {
+          "fact": "El Gobierno dijo que el SAG 'no reporta daño en la fauna'; el Club de Golf Los Leones reportó muerte de cisnes, patos y peces en su laguna alimentada por un canal del Mapocho; el SAG está verificando.",
+          "as_of": "2026-12-23",
+          "source": "https://www.t13.cl/noticia/nacional/gobierno-no-reporta-dano-fauna-por-contaminacion-del-mapocho-sag-club-golf-23-12-2026"
+        },
+        {
+          "fact": "SAG fiscalizó la mañana del 23-dic el Club de Golf Los Leones y tomó muestras de agua de la laguna, que serán analizadas en el Laboratorio de Lo Aguirre. No encontró aves muertas ni ejemplares con signos de afectación; la mortalidad habría ocurrido días antes y no hubo acceso a los cuerpos para necropsia. Un cisne coscoroba trasladado a una clínica estaba en buenas condiciones; se le tomaron muestras para descartar influenza aviar. El SAG señala que hasta la fecha no ha detectado fauna silvestre directamente afectada por la contaminación del Mapocho.",
+          "as_of": "2026-12-23T16:57-03:00",
+          "source": "http://www.sag.gob.cl/noticias/sag-realiza-fiscalizacion-y-toma-de-muestras-para-investigar-mortalidad-de-aves-en-club-de-golf-los-leones"
+        },
+        {
+          "fact": "Radio Bío Bío: la Armada emitió un informe con muestreos del río Maipo en la provincia de San Antonio (fin de semana e inicio de semana), compartido bajo reserva al Gobierno; las muestras habrían arrojado un aumento de metales dentro de los parámetros del Ministerio del Medio Ambiente. La Armada dará a conocer los muestreos el jueves 24-dic. Pescadores de San Antonio reportaron baja de ventas.",
+          "as_of": "2026-12-24T00:24-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/gobierno-asegura-que-no-existe-riesgo-agricola-en-aguas-del-rio-maipo-tras-contaminacion-en-mapocho.shtml"
+        },
+        {
+          "fact": "La ECIM-UC informó que datos preliminares muestran que todavía no hay señales de contaminación en el estuario del río Maipo (pH y coloración aparentemente normales); resultados de metales en agua y sedimentos esperados el 24-dic.",
+          "as_of": "2026-12-24",
+          "source": "https://www.latercera.com/nacional/noticia/estacion-de-investigaciones-marinas-uc-aun-no-hay-senales-de-contaminacion-en-el-estuario-del-rio-maipo/"
+        },
+        {
+          "fact": "Armada, muestras del río Maipo del 20-dic: manganeso 0,02 mg/L en agua potable (máximo 0,1 mg/L) y 0,049 mg/L en agua de mar (referencia 0,2 mg/L); la Delegación de Valparaíso descarta, de momento, alteración de la calidad del agua. Resultados de riego y agricultura esperados la próxima semana.",
+          "as_of": "2026-12-24T12:59-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/muestras-de-la-armada-descartan-de-momento-alteracion-en-calidad-de-agua-de-la-region-de-valparaiso.shtml"
+        },
+        {
+          "fact": "Subsecretario de Agricultura Francesco Venezian: análisis a 145 especies de animales hasta el 22-dic no reflejan afectación a la flora y fauna; los animales muertos del Club de Golf Los Leones ya estaban enterrados y no pudieron analizarse.",
+          "as_of": "2026-12-24T12:58-03:00",
+          "source": "https://www.24horas.cl/actualidad/nacional/gobierno-descarta-muerte-flora-fauna-contaminacion-rio-mapocho"
+        }
+      ],
+      "gaps": [
+        "No hay resultados oficiales publicados sobre metales en la desembocadura del Maipo, el humedal o el medio marino.",
+        "No se encontró un feed abierto de SERNAPESCA, DIRECTEMAR o IFOP sobre esta emergencia."
+      ]
+    },
+    "economy": {
+      "facts": [
+        {
+          "fact": "Ministra de Economía Ximena Rincón: 10 días de cierre ≈ US$80 millones; impactará en el PIB.",
+          "as_of": "2026-12-21",
+          "source": "https://www.epicentrochile.com/2026/12/21/us80-millones-y-efecto-en-el-pib-la-estimacion-de-la-ministra-ximena-rincon-por-el-cierre-temporal-de-los-bronces/"
+        },
+        {
+          "fact": "Ministro de Hacienda Jorge Quiroz: Los Bronces por sí solo tiene un impacto de entre 0,2 y 0,3 puntos del PIB; prevé caídas de producción en diciembre y enero.",
+          "as_of": "2026-12-21",
+          "source": "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html"
+        },
+        {
+          "fact": "Acción de Anglo American cayó hasta 4,7% en Londres el 21-dic.",
+          "source": "https://elpais.com/chile/2026-12-21/la-contaminacion-del-rio-mapocho-pone-bajo-presion-a-anglo-american-estamos-haciendo-todo-lo-que-esta-a-nuestro-alcance.html"
+        },
+        {
+          "fact": "Los Bronces produjo 137 mil t de cobre a septiembre de 2026 (26% del cobre de Anglo American). Expertos estiman casi 7 mil t y casi US$80 millones de ingresos menos por los 10 días de paralización.",
+          "as_of": "2026-12-23",
+          "source": "https://www.latercera.com/pulso/noticia/el-peso-de-los-bronces-en-las-cifras-de-anglo-american-aporta-el-26-de-su-produccion-de-cobre-y-15-de-su-ebitda-global/"
+        },
+        {
+          "fact": "Pérdidas agrícolas estimadas por Colliers: USD 80-350 millones (estimación privada).",
+          "source": "https://www.infobae.com/america/america-latina/2026/12/22/agricultores-chilenos-podrian-perder-hasta-usd-350-millones-por-contaminacion-del-principal-rio-santiaguino/"
+        },
+        {
+          "fact": "El tesorero general Hernán Nobizelli advirtió que la clausura de Los Bronces podría impactar la recaudación fiscal de 2027; el perjuicio lo evaluarían Hacienda y el SII. No dio una cifra.",
+          "as_of": "2026-12-23T20:09-03:00",
+          "source": "https://www.cooperativa.cl/noticias/pais/organismos-del-estado/tesoreria-advirtio-que-clausura-de-los-bronces-podria-impactar-en-la/2026-12-23/200154.html"
+        },
+        {
+          "fact": "Anglo American (RNS del 24-dic): la suspensión de operaciones de Los Bronces continuará por 15 días hábiles desde el 24-dic. La empresa evaluará el impacto en producción de cobre y costos, y en los procedimientos legales y regulatorios, y entregará nuevas actualizaciones.",
+          "as_of": "2026-12-24T04:00-03:00",
+          "source": "https://www.ticker.app/lse/AAL/rns/2026-12-24/los-bronces-mine-operations-suspended-for-further-15-days/6251I"
+        },
+        {
+          "fact": "Álvaro Merino (Núcleo Minero), citado por La Tercera: unos US$179 millones menos de ingresos por producción de cobre por cada 30 días de detención de Los Bronces; cerca de US$540 millones en tres meses.",
+          "as_of": "2026-12-24",
+          "source": "https://www.latercera.com/pulso/noticia/los-bronces-perderia-unos-us-180-millones-de-ingresos-por-cada-mes-paralizado/"
+        }
+      ],
+      "gaps": [
+        "No hay cifras oficiales consolidadas del costo total (producción, agricultura, remediación).",
+        "La paralización ambiental vence el 28-dic y la clausura de Sernageomin no tiene fecha de término, así que el impacto final es desconocido."
+      ]
+    }
+  },
+  "open_data_sources": [
+    {
+      "name": "Reporte Mapocho (Gobierno de Chile)",
+      "institution": "Gobierno de Chile",
+      "url": "https://www.gob.cl/reportemapocho/",
+      "http_status": 200,
+      "format": "HTML (panel oficial; sin API detectada)",
+      "update_frequency": "Varias veces al día (muestra hora del dato)",
+      "integration_notes": "Fuente oficial de estado diario: bocatomas, Mn en San Enrique, estado de la descarga, clausura. Requiere scraping de HTML."
+    },
+    {
+      "name": "DGA - Informes Laboratorio Ambiental (JSON)",
+      "institution": "Dirección General de Aguas (MOP)",
+      "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
+      "http_status": 200,
+      "format": "JSON público (application/json), con informes de ensayo, estaciones, parámetros y valores",
+      "update_frequency": "Por informe emitido (campo 'generado' con timestamp); los informes salen días después del muestreo",
+      "integration_notes": "MEJOR FUENTE ESTRUCTURADA encontrada. PDFs: https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf (verificado 200 application/pdf). Portal: https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/"
+    },
+    {
+      "name": "DGA - Red Hidrométrica Nacional (ArcGIS REST)",
+      "institution": "DGA / MOP",
+      "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0/query?where=1%3D1&outFields=*&f=json",
+      "http_status": 200,
+      "format": "ArcGIS REST JSON (f=json; f=geojson NO soportado, devuelve 400)",
+      "update_frequency": "Registro de estaciones (metadata indica julio 2022)",
+      "integration_notes": "Solo metadatos y coordenadas de estaciones (fluviometría, calidad de aguas, etc.), sin mediciones."
+    },
+    {
+      "name": "DGA - Banco Nacional de Aguas (BNA Consultas)",
+      "institution": "DGA",
+      "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+      "http_status": 200,
+      "format": "Aplicación web de reportes (formularios); sin API",
+      "update_frequency": "Histórico oficial",
+      "integration_notes": "Respondió 403 con curl simple y 200 con User-Agent de navegador."
+    },
+    {
+      "name": "DGA - Sistema Hidrométrico en Línea (SAT)",
+      "institution": "DGA",
+      "url": "https://dga.mop.gob.cl/sistema-hidrometrico-en-linea/",
+      "http_status": 200,
+      "format": "Página que enlaza a snia.mop.gob.cl/sat (login) y mapas con verificación anti-bot",
+      "update_frequency": "Datos en línea mayormente horarios (según la DGA), provisorios",
+      "integration_notes": "Incluye calidad de agua (pH, OD, turbiedad). Acceso automatizado limitado: el login SAT y la verificación anti-bot impiden la descarga directa."
+    },
+    {
+      "name": "SMA - SNIFA procedimiento sancionatorio D-310-2026",
+      "institution": "Superintendencia del Medio Ambiente",
+      "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4797",
+      "http_status": 200,
+      "format": "HTML + documentos PDF descargables",
+      "update_frequency": "Por actuación",
+      "integration_notes": "Expediente público con formulación de cargos y escritos."
+    },
+    {
+      "name": "SMA - SNIFA medidas provisionales MP-016-2026 y MP-018-2026",
+      "institution": "SMA",
+      "url": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
+      "http_status": 200,
+      "format": "HTML + PDFs (reportes diarios de Anglo American, resoluciones)",
+      "update_frequency": "Casi diaria (cartas diarias del titular)",
+      "integration_notes": "MP-016-2026 tiene 49 documentos, incluidas cartas diarias de Anglo hasta el 22-dic. MP-018-2026: https://snifa.sma.gob.cl/MedidaProvisional/Ficha/538 (incluye resolución del 23-dic). Los PDFs podrían contener datos de monitoreo; no se extrajeron."
+    },
+    {
+      "name": "SMA - SNIFA Datos Abiertos",
+      "institution": "SMA",
+      "url": "https://snifa.sma.gob.cl/DatosAbiertos",
+      "http_status": 200,
+      "format": "Carpetas de Google Drive (descargas)",
+      "update_frequency": "No especificada",
+      "integration_notes": "Incluye sancionatorios, fiscalizaciones, unidades fiscalizables, RILES. No es tiempo real."
+    },
+    {
+      "name": "SMA - Portal RSS",
+      "institution": "SMA",
+      "url": "https://portal.sma.gob.cl/index.php/feed/",
+      "http_status": 200,
+      "format": "RSS (application/rss+xml)",
+      "update_frequency": "Por comunicado",
+      "integration_notes": "Útil para detectar comunicados nuevos de la SMA."
+    },
+    {
+      "name": "SMA - IDE (ArcGIS REST)",
+      "institution": "SMA",
+      "url": "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE?f=json",
+      "http_status": 200,
+      "format": "ArcGIS REST JSON",
+      "update_frequency": "No especificada",
+      "integration_notes": "Capas UF_total, Medidas_provisionales, Procedimientos_sancionatorios, Monitoreo_ambiental. UF Los Bronces: id 229, coords -33.1674435,-70.3244411. La capa de medidas provisionales solo mostró expedientes de 2014-2016 para Los Bronces (desactualizada)."
+    },
+    {
+      "name": "Minsal - Informe de calidad del agua potable",
+      "institution": "Ministerio de Salud",
+      "url": "https://www.minsal.cl/informedecalidaddelaguapotable/",
+      "http_status": 200,
+      "format": "HTML con informe incrustado (gráficos); sin API",
+      "update_frequency": "Periódica (cubre 01-nov a 21-dic-2026)",
+      "integration_notes": "Datos de la SISS; incluye manganeso, cobre, turbiedad, cloro."
+    },
+    {
+      "name": "SISS - sitio institucional",
+      "institution": "Superintendencia de Servicios Sanitarios",
+      "url": "https://www.siss.gob.cl/",
+      "http_status": 200,
+      "format": "HTML (comunicados)",
+      "update_frequency": "Por comunicado",
+      "integration_notes": "Sin dataset abierto de la SISS en datos.gob.cl (0 datasets)."
+    },
+    {
+      "name": "Aguas Andinas",
+      "institution": "Aguas Andinas",
+      "url": "https://www.aguasandinas.cl/",
+      "http_status": 200,
+      "format": "HTML protegido por anti-bot (Incapsula)",
+      "update_frequency": "n/a",
+      "integration_notes": "No se pudo leer el contenido desde este entorno."
+    },
+    {
+      "name": "SENAPRED - Alertas",
+      "institution": "SENAPRED",
+      "url": "https://www.senapred.cl/alertas/",
+      "http_status": 200,
+      "format": "Aplicación web JavaScript (SPA)",
+      "update_frequency": "Tiempo real",
+      "integration_notes": "El contenido se carga en el navegador; no se verificó un endpoint público de datos."
+    },
+    {
+      "name": "RETC - Datos abiertos",
+      "institution": "Ministerio del Medio Ambiente",
+      "url": "https://datosretc.mma.gob.cl/api/3/action/package_list",
+      "http_status": 200,
+      "format": "CKAN API (JSON) + CSV/XLSX",
+      "update_frequency": "Anual",
+      "integration_notes": "Emisiones históricas (p. ej. emisiones al agua), no sirve para seguimiento en tiempo real."
+    },
+    {
+      "name": "SINCA - Calidad del aire",
+      "institution": "MMA",
+      "url": "https://sinca.mma.gob.cl/",
+      "http_status": 403,
+      "format": "n/a",
+      "update_frequency": "n/a",
+      "integration_notes": "Respondió 403 desde este entorno. Es calidad del aire, poco relevante para este evento de agua."
+    },
+    {
+      "name": "ODEPA - Datos abiertos",
+      "institution": "ODEPA (Minagri)",
+      "url": "https://datos.odepa.gob.cl/api/3/action/package_list",
+      "http_status": 200,
+      "format": "CKAN API (JSON) + CSV; datastore_search disponible",
+      "update_frequency": "Semanal aprox. (CSV 2026 modificado 18-dic-2026)",
+      "integration_notes": "Precios mayoristas de frutas y hortalizas 2026: https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6/download/precio_mayorista_fruta-hortaliza_2026.csv . Sirve para ver efectos en precios de hortalizas en Lo Valledor."
+    },
+    {
+      "name": "datos.gob.cl",
+      "institution": "Gobierno de Chile",
+      "url": "https://datos.gob.cl/api/3/action/package_search?q=calidad+agua&rows=5",
+      "http_status": 200,
+      "format": "CKAN API (JSON)",
+      "update_frequency": "Variable",
+      "integration_notes": "Pocos datasets relevantes; DGA tiene 2 (mapoteca, derechos de agua)."
+    },
+    {
+      "name": "Banco Central de Chile - SieteWS",
+      "institution": "Banco Central de Chile",
+      "url": "https://si3.bcentral.cl/SieteWS/SieteWS.asmx?WSDL",
+      "http_status": 200,
+      "format": "Web service SOAP (GetSeries, SearchSeries)",
+      "update_frequency": "Según serie (mensual para actividad)",
+      "integration_notes": "Requiere credenciales de usuario registradas. Útil para Imacec/PIB y producción minera."
+    },
+    {
+      "name": "COCHILCO - Base de datos electrónica",
+      "institution": "COCHILCO",
+      "url": "https://www.cochilco.cl/web/estadisticas-base-de-datos-electronica/",
+      "http_status": 200,
+      "format": "HTML / descargas",
+      "update_frequency": "Mensual",
+      "integration_notes": "Producción de cobre; no se verificó API."
+    },
+    {
+      "name": "IDE Chile / Geoportal",
+      "institution": "IDE Chile",
+      "url": "https://www.ide.cl/",
+      "http_status": 200,
+      "format": "Portal / geoportal",
+      "update_frequency": "Variable",
+      "integration_notes": "Capas base territoriales."
+    },
+    {
+      "name": "IDE Minagri",
+      "institution": "Ministerio de Agricultura",
+      "url": "https://ide.minagri.gob.cl/",
+      "http_status": 200,
+      "format": "Portal geoespacial",
+      "update_frequency": "Variable",
+      "integration_notes": "Capas agrícolas de contexto."
+    },
+    {
+      "name": "SERNAPESCA",
+      "institution": "SERNAPESCA",
+      "url": "https://www.sernapesca.cl/",
+      "http_status": 200,
+      "format": "HTML",
+      "update_frequency": "n/a",
+      "integration_notes": "Sin datos específicos de la emergencia encontrados."
+    },
+    {
+      "name": "Sernageomin",
+      "institution": "Sernageomin",
+      "url": "https://www.sernageomin.cl/",
+      "http_status": 200,
+      "format": "HTML",
+      "update_frequency": "n/a",
+      "integration_notes": "Catálogo de relaves: las URLs probadas dieron 404."
+    },
+    {
+      "name": "SEA - SEIA",
+      "institution": "Servicio de Evaluación Ambiental",
+      "url": "https://seia.sea.gob.cl/",
+      "http_status": 200,
+      "format": "HTML",
+      "update_frequency": "n/a",
+      "integration_notes": "Expediente RCA 3159/2007 enlazado desde SNIFA: http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1737662"
+    }
+  ]
+}
