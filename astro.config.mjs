@@ -9,6 +9,7 @@ export default defineConfig({
   site: "https://mapocho-status.vercel.app",
   trailingSlash: "never",
   adapter: vercel(),
+  redirects: { "/prensa/calle": "/prensa/rrss" },
   integrations: [
     react(),
     sitemap({ filter: (pagina) => !pagina.endsWith("/prensa/oficial") }),

@@ -53,19 +53,24 @@ bun run build
 
 ### Prensa y publicaciones
 
-`/prensa` tiene tres secciones: Oficial (`/prensa` y `/prensa/oficial`), Extranjera (`/prensa/extranjera`) y La Calle (`/prensa/calle`). Se alimentan solo de `src/data/press_feed.json`. Para agregar un tweet, una publicación de Instagram o una nota bastan su `url` y su `section`:
+`/prensa` tiene tres pestañas: Oficial (`/prensa` y `/prensa/oficial`), Extranjera (`/prensa/extranjera`) y RRSS (`/prensa/rrss`). Las dos primeras muestran las notas; RRSS reúne todas las publicaciones de X e Instagram. Se alimentan solo de `src/data/press_feed.json`. Para agregar un tweet, una publicación de Instagram o una nota bastan su `url` y su `section`:
 
 ```json
 { "url": "https://www.instagram.com/p/DhTqvgeMWjO/", "section": "calle" }
 ```
 
-- `section`: `oficial`, `extranjera` o `calle`.
+- `section`: `oficial`, `extranjera` o `calle`. En una publicación es su origen, y RRSS permite filtrar por él. `calle` es solo para publicaciones de X o Instagram: si una nota la usa, el build falla. `/prensa/calle` redirige a `/prensa/rrss`.
 - `source`, `title` y `text` son opcionales y van copiados literalmente. En X e Instagram son lo que se ve si el widget no carga.
 - `published_at` solo hace falta en las notas: en X e Instagram la hora se obtiene del id.
 
 Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora: al 23 de diciembre de 2026 X respondía 403 a la API que usa. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
 
-"Últimas noticias", en la portada (`src/components/UltimasNoticias.astro`), muestra las cuatro notas más recientes de la sección Oficial y enlaza a cada una en `/prensa`. Una nota entra si tiene `title`, `published_at` y al menos uno de `category`, `country`, `summary` o `highlights`.
+- `src/components/PrensaEdicion.tsx` muestra un día a la vez: las tres notas con resumen más recientes y el resto por mañana, tarde y noche. Las notas sin `published_at` ni `date` quedan en "Sin fecha", y las que marcan las 00:00 en punto, en "Sin hora registrada".
+- `src/components/PrensaRrss.tsx` muestra las publicaciones con su widget (`PrensaWidget.tsx`). Si no carga, quedan el texto y el enlace.
+- `/prensa#id` y `/prensa/rrss#id` abren esa nota o publicación.
+- Sin JavaScript se ve la lista completa, que está en el `<noscript>` de la página.
+
+"Últimas noticias", en la portada (`src/components/UltimasNoticias.astro`), muestra las cuatro entradas más recientes de la sección Oficial y enlaza a cada una en `/prensa`, o en `/prensa/rrss` si es una publicación. Una nota entra si tiene `title`, `published_at` y al menos uno de `category`, `country`, `summary` o `highlights`.
 
 ### Mapa de la contaminación (`/mapa`)
 

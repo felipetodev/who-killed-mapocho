@@ -45,21 +45,6 @@ export interface OpenDataSource {
   integration_notes: string;
 }
 
-export interface PressNewsItem {
-  id: string;
-  date: string;
-  published_at?: string;
-  source: string;
-  category?: string;
-  country?: string;
-  title: string;
-  summary: string;
-  highlights?: string[];
-  article_url?: string;
-  x_post_url?: string;
-  instagram_post_url?: string;
-}
-
 export interface EmergencyData {
   metadata: {
     title: string;

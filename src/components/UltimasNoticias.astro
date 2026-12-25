@@ -1,12 +1,13 @@
 ---
 import pressFeed from "../data/press_feed.json";
-import { latestNotes, SECTIONS } from "../lib/feed";
+import { latestNotes } from "../lib/feed";
+import { PESTANAS } from "../lib/prensa";
 import { formatDayShortCL, hostFromUrl, shortSource } from "../lib/format";
 
-const prensa = SECTIONS.oficial.href;
+const prensa = PESTANAS.oficial.href;
 const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
   (nota) => ({
-    href: `${prensa}#${nota.id}`,
+    href: `${nota.kind === "article" ? prensa : PESTANAS.rrss.href}#${nota.id}`,
     titulo: nota.title,
     resumen: nota.summary ?? nota.text,
     medio: shortSource(nota.source ?? hostFromUrl(nota.url)),
