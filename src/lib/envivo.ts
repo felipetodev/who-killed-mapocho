@@ -87,6 +87,7 @@ const CLAVES: Record<LabNumericField, string> = {
   cadmium_mg_l: "Cd",
   zinc_mg_l: "Zn",
   aluminum_mg_l: "Al",
+  selenium_mg_l: "Se",
 };
 
 interface Informe {

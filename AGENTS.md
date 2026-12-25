@@ -96,8 +96,9 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 
 ### Gráfico del laboratorio (`/laboratorio`)
 
-- `src/lib/lab-chart.ts` compara cada muestra de `emergency_data.json` con el límite para riego. Los límites son los de `mapa.ts`, más el del zinc (NCh1333, Tabla 1).
+- `src/lib/lab-chart.ts` compara cada muestra de `emergency_data.json` con el límite para riego. Los límites son los de `mapa.ts`, más los del zinc, el arsénico, el cadmio y el selenio (NCh1333, Tabla 1).
 - Si dos informes repiten una muestra (mismo lugar, día y hora), se usa el que trae más valores. La tabla sí muestra todos.
+- El arsénico puede venir en dos filas del informe, una por método. Se copia el valor medido, no la marca (`**` o `***`) que remite a la otra fila. En el 407/26, `**` significa que sigue en análisis.
 - La línea une solo muestras del mismo lugar. Un lugar escrito de otra forma se reconoce igual si `ubicar` (`mapa.ts`) lo calza.
 
 ### Mapa del río

@@ -15,6 +15,7 @@ export const LAB_FIELDS: {
   { key: "conductivity_uS_cm", label: "Conductividad", unit: "µS/cm" },
   { key: "arsenic_mg_l", label: "Arsénico", unit: "mg/L" },
   { key: "cadmium_mg_l", label: "Cadmio", unit: "mg/L" },
+  { key: "selenium_mg_l", label: "Selenio", unit: "mg/L" },
 ];
 
 export function parseLabValue(raw: string | null): {

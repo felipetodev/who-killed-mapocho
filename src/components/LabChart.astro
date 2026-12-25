@@ -1,4 +1,5 @@
 ---
+import Icono from "./Icono.astro";
 import LabExplorer from "./LabExplorer";
 import type { EmergencyData } from "../lib/types";
 import { construirMuestras, vertimientoSinInformes } from "../lib/lab-chart";
@@ -13,6 +14,10 @@ const muestras = construirMuestras(data);
 const repetidas =
   data.measurements_and_impacts.river_water_quality.samples.length -
   muestras.length;
+const arsenicoPendiente =
+  data.measurements_and_impacts.river_water_quality.samples.filter(
+    (s) => s.report === "407/26" && s.arsenic_mg_l === "**",
+  ).length;
 ---
 
 <h2 class="titular titular-2">pH y metales en las muestras DGA</h2>
@@ -36,6 +41,24 @@ const repetidas =
     dos informes y se {repetidas === 1 ? "usa" : "usan"} una sola vez.
   </p>
 )}
+<div class="vacios">
+  <h3>
+    <Icono nombre="pendiente" />
+    Mediciones que faltan
+  </h3>
+  <ul class="mt-2 grid max-w-3xl gap-2">
+    <li>
+      <strong>Flúor:</strong> los informes de la DGA no lo miden, así que no hay
+      datos para mostrar.
+    </li>
+    {arsenicoPendiente > 0 && (
+      <li>
+        <strong>Arsénico:</strong> el informe 407/26 lo marca “en proceso de
+        análisis” en sus {arsenicoPendiente} muestras. No están en el gráfico.
+      </li>
+    )}
+  </ul>
+</div>
 <noscript>
   <p class="meta mt-4">
     Para cambiar de parámetro se necesita JavaScript. Todos los valores están en{" "}

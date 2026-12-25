@@ -80,6 +80,18 @@
       "on_site": "Se muestran por nombre, sin ubicación."
     },
     {
+      "id": "fluoruro",
+      "path": "measurements_and_impacts.river_water_quality.samples[]",
+      "missing": "Los informes de la DGA no miden flúor (fluoruro). La NCh1333 sí le fija un límite para riego: 1 mg/L.",
+      "on_site": "El laboratorio avisa que no hay mediciones."
+    },
+    {
+      "id": "arsenico-informe-407",
+      "path": "measurements_and_impacts.river_water_quality.samples[].arsenic_mg_l",
+      "missing": "El informe 407/26 marca el arsénico de sus 5 muestras con \"**\": parámetro en proceso de análisis.",
+      "on_site": "La tabla muestra \"**\" y el gráfico de arsénico no incluye esas muestras."
+    },
+    {
       "id": "hechos-sin-fecha",
       "path": "measurements_and_impacts.economy.facts, river_water_quality.other_reported_measurements",
       "missing": "Dos hechos de economía y dos mediciones reportadas por terceros no tienen as_of.",

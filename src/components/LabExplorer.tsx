@@ -88,6 +88,7 @@ export default function LabExplorer({
   const valor = actual.valores[clave]!;
   const mismoLugar = conValor.filter((m) => m.lugar === actual.lugar);
   const p = param(clave);
+  const lineaAlta = alto(clave === "ph" ? PH_MAX : p.limite!);
 
   function buscar(event: MouseEvent) {
     let mejor: { id: string; d: number } | null = null;
@@ -131,7 +132,11 @@ export default function LabExplorer({
                 <SegmentedControlItem key={item.key} value={item.key}>
                   <span>{item.label}</span>
                   <strong>
-                    {item.key === "ph" ? v.texto : `${cifra(v.veces!)}×`}
+                    {item.key === "ph"
+                      ? v.texto
+                      : v.bajoDeteccion
+                        ? "No detectado"
+                        : `${cifra(v.veces!)}×`}
                   </strong>
                 </SegmentedControlItem>
               )
@@ -145,10 +150,12 @@ export default function LabExplorer({
       </p>
 
       <p className="titular titular-3 mt-9" role="status">
-        {fuera} de {conValor.length} muestras{" "}
+        {fuera === 0
+          ? `Ninguna de las ${conValor.length} muestras`
+          : `${fuera} de ${conValor.length} muestras`}{" "}
         {clave === "ph"
-          ? "están fuera del rango de pH"
-          : `superan el límite de ${p.frase}`}{" "}
+          ? `${fuera === 0 ? "está" : "están"} fuera del rango de pH`
+          : `${fuera === 0 ? "supera" : "superan"} el límite de ${p.frase}`}{" "}
         para riego.
       </p>
 
@@ -232,10 +239,9 @@ export default function LabExplorer({
               {vertimiento && (
                 <div
                   className="lab-derrame"
-                  data-ph={clave === "ph" ? "" : undefined}
                   style={{ left: `${eje.x(vertimiento)}%` }}
                 >
-                  <span>
+                  <span style={{ top: lineaAlta < 96 ? lineaAlta + 8 : 8 }}>
                     {fechaCorta(vertimiento)}: quinto vertimiento. Sin informes
                     posteriores.
                   </span>

@@ -25,6 +25,7 @@ export interface LabSample {
   cadmium_mg_l: string | null;
   zinc_mg_l: string | null;
   aluminum_mg_l: string | null;
+  selenium_mg_l: string | null;
   report_issued: string;
   pdf_url: string;
 }
@@ -107,4 +108,5 @@ export type LabNumericField =
   | "arsenic_mg_l"
   | "cadmium_mg_l"
   | "zinc_mg_l"
-  | "aluminum_mg_l";
+  | "aluminum_mg_l"
+  | "selenium_mg_l";
