@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-25T15:10:02.693Z",
+  "consultado": "2026-12-25T23:13:27.946Z",
   "actualizado": "viernes 25 de diciembre de 2026",
   "estados": [
     {
@@ -16,9 +16,9 @@
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,693 mg/L en la bocatoma San Enrique.",
-      "detalle": "El manganeso sigue bajando: 98% menos que el máximo del 19 de diciembre (47,7 mg/L). La línea de captación es 0,6 mg/L. Es agua del río, no de la llave.",
-      "fuente": "SISS · Dato del 25 de diciembre a las 07:00."
+      "valor": "0,601 mg/L en la bocatoma San Enrique.",
+      "detalle": "Hoy a las 17:00 y 18:00 estuvo bajo la línea de captaciónn (0,6 mg/L). Para captar agua del río debe mantenerse bajo ese nivel de forma sostenida. Es agua del río, no de la llave.",
+      "fuente": "SISS · Dato del 25 de diciembre a las 19:00."
     },
     {
       "titulo": "Riego",
