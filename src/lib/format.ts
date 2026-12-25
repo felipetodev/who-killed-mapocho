@@ -52,6 +52,16 @@ export function formatDateTimeCL(iso: string): string {
     .replace(/\s([ap]\.)\s(m\.)/, "\u00a0$1\u00a0$2");
 }
 
+const DAY_SHORT = new Intl.DateTimeFormat("es-CL", {
+  day: "numeric",
+  month: "short",
+  timeZone: SANTIAGO,
+});
+
+export function formatDayShortCL(iso: string): string {
+  return `${DAY_SHORT.format(new Date(iso)).replace(/\.$/, "")}.`;
+}
+
 export function formatAsOf(asOf: string): string {
   if (asOf.includes("T")) {
     return formatDateTimeCL(asOf);
@@ -67,9 +77,12 @@ export function hostFromUrl(url: string): string {
   }
 }
 
+export function shortSource(source: string): string {
+  return source.replace(/\s*\([^)]*\)\s*$/, "").trim() || source;
+}
+
 export function pressArticleLinkLabel(source: string): string {
-  const shortSource = source.replace(/\s*\([^)]*\)\s*$/, "").trim();
-  return `Leer nota en ${shortSource || source}`;
+  return `Leer nota en ${shortSource(source)}`;
 }
 
 export function sortPressNewsNewestFirst<

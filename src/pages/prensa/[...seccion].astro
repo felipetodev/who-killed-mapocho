@@ -6,6 +6,7 @@ import pressFeed from "../../data/press_feed.json";
 import { formatDateTimeCL, hostFromUrl } from "../../lib/format";
 import {
   buildFeed,
+  isRichNote,
   notesForSection,
   postsForSection,
   SECTIONS,
@@ -51,15 +52,6 @@ function toPressCard(item: FeedItem): PressNewsItem {
       item.instagram_post_url ??
       (item.kind === "instagram" ? item.url : undefined),
   };
-}
-
-function isRichNote(item: FeedItem): boolean {
-  return Boolean(
-    item.category ||
-    item.country ||
-    item.summary ||
-    (item.highlights && item.highlights.length > 0),
-  );
 }
 
 const { section } = Astro.props as { section: Section };
