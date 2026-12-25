@@ -1,23 +1,23 @@
 {
-  "consultado": "2026-12-25T12:15:47.212Z",
+  "consultado": "2026-12-25T15:10:02.693Z",
   "actualizado": "viernes 25 de diciembre de 2026",
   "estados": [
     {
       "titulo": "Agua potable",
       "valor": "3 de 3 comunas con suministro normal.",
-      "detalle": "2.402 análisis sin incumplimientos. El agua de la llave no tiene manganeso ni otros metales del derrame.",
+      "detalle": "2.402 análisis sin incumplimientos. El agua de la llave no tiene manganeso ni otros metales del derrame. Hoy viene 60% del río Maipo y 40% de pozos.",
       "fuente": "SISS"
     },
     {
       "titulo": "Descarga al estero",
-      "valor": "Descarga detenida, según reporte de la empresa.",
-      "detalle": "La SMA verificará hoy la contención del remanente.",
-      "fuente": "SMA · Dato del 24 de diciembre, 06:40"
+      "valor": "No hay nuevas descargas De acuerdo al reporte se mantiene la condición de ayer.",
+      "detalle": "Existen remanentes provenientes de un dique que contactan con el río. Fiscalizadores van en camino a constatar la situación y el avance de los trabajos de contención.",
+      "fuente": "SMA · Dato del 25 de diciembre"
     },
     {
       "titulo": "Manganeso en el río",
       "valor": "0,693 mg/L en la bocatoma San Enrique.",
-      "detalle": "Bajó levemente. Aún está sobre el límite (0,6 mg/L). Es agua del río, no de la llave.",
+      "detalle": "El manganeso sigue bajando: 98% menos que el máximo del 19 de diciembre (47,7 mg/L). La línea de captación es 0,6 mg/L. Es agua del río, no de la llave.",
       "fuente": "SISS · Dato del 25 de diciembre a las 07:00."
     },
     {
@@ -31,6 +31,12 @@
       "valor": "Sernageomin dispone clausura temporal de la función productiva de Los Bronces tras incumplimientos de Anglo American",
       "detalle": "La compañía cesó el vertimiento de soluciones al tranque Pérez Caldera. No obstante, no cumplió en forma íntegra las restantes obligaciones. La determinación exceptúa los procesos destinados a la correcta gestión del agua, la mitigación de la emergencia y el aseguramiento de la estabilidad física y química del tranque Pérez Caldera. A la fecha, no se evidencia un riesgo de vertimiento de soluciones al río. El Servicio mantendrá sus equipos permanentemente en terreno para supervisar la evolución de la contingencia y verificar el cumplimiento de las disposiciones impartidas.",
       "fuente": "Ministerio de Minería"
+    },
+    {
+      "titulo": "Paralización",
+      "valor": "La paralización lleva 6 días vigente.",
+      "detalle": "A esto se suma la orden del SERNAGEOMIN, con quien coordinaremos la fiscalización de la detención de las actividades.",
+      "fuente": "Gobierno de Chile · 25 de diciembre"
     }
   ]
 }
