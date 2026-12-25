@@ -5,6 +5,10 @@ dist/
 
 # deps
 node_modules/
+# El lockfile del proyecto es bun.lock.
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
 # env
 .env
@@ -20,4 +24,6 @@ pnpm-debug.log*
 # editor
 .DS_Store
 .idea/
-.vscode/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
