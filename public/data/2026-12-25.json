@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-25",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-25T13:14:00-03:00",
+    "last_updated": "2026-12-25T15:54:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1083,6 +1083,14 @@
       "sources": [
         "https://www.latercera.com/nacional/noticia/gobierno-ingresa-querella-por-lse-contra-anglo-american-y-acusa-a-la-minera-de-envenenar-las-aguas-del-rio-mapocho/"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "14:47",
+      "event": "En conversación con Meganoticias, el subsecretario de Agricultura, Francesco Venezian, dijo que la muestra de lechuga que motivó las medidas preventivas se tomó el 14-dic, cinco días antes del derrame del 19-dic, y que de 15 muestras solo una lechuga, en un solo predio, registró el hallazgo. Indicó que hay 36 agricultores que plantan lechugas y que eso corresponde a 14 hectáreas regadas por el río Mapocho, cifra distinta de las 18 hectáreas informadas antes. Reiteró que en las ferias no hay trazabilidad porque no se les puede exigir informar desde qué comuna o región vienen las hortalizas, y dijo que a través de Indap pueden seguir a dónde se comercializa esa producción. Señaló que todavía no llegaban los resultados de las últimas muestras, que se toman cada semana y demoran entre cinco y siete días.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539478-subsecretario-agricultura-identificacion-hortalizas-regadas-agua-contaminada-derrame-rio-mapocho-25-12-2026.html"
+      ]
     }
   ],
   "affected_areas": {
@@ -1555,6 +1563,7 @@
           "cadmium_mg_l": "0,024",
           "zinc_mg_l": "4,600",
           "aluminum_mg_l": "30,800",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-03",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20391-26.pdf"
         },
@@ -1576,6 +1585,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,245",
           "aluminum_mg_l": "4,230",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-14",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf"
         },
@@ -1597,6 +1607,7 @@
           "cadmium_mg_l": "0,103",
           "zinc_mg_l": "17,100",
           "aluminum_mg_l": "194,000",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-14",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf"
         },
@@ -1618,6 +1629,7 @@
           "cadmium_mg_l": "0,058",
           "zinc_mg_l": "10,700",
           "aluminum_mg_l": "111,000",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-14",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf"
         },
@@ -1639,6 +1651,7 @@
           "cadmium_mg_l": "0,157",
           "zinc_mg_l": "22,700",
           "aluminum_mg_l": "33,400",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
         },
@@ -1660,6 +1673,7 @@
           "cadmium_mg_l": "0,082",
           "zinc_mg_l": "12,800",
           "aluminum_mg_l": "22,300",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
         },
@@ -1681,6 +1695,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,116",
           "aluminum_mg_l": "9,830",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
         },
@@ -1702,6 +1717,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,013",
           "aluminum_mg_l": "6,820",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
         },
@@ -1723,6 +1739,7 @@
           "cadmium_mg_l": "0,021",
           "zinc_mg_l": "3,830",
           "aluminum_mg_l": "13,100",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf"
         },
@@ -1744,6 +1761,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,153",
           "aluminum_mg_l": "2,620",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
         },
@@ -1765,6 +1783,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,535",
           "aluminum_mg_l": "14,700",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
         },
@@ -1786,6 +1805,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,474",
           "aluminum_mg_l": "14,200",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
         },
@@ -1807,6 +1827,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,801",
           "aluminum_mg_l": "18,800",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
         },
@@ -1828,6 +1849,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,348",
           "aluminum_mg_l": "12,700",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-11",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf"
         },
@@ -1849,6 +1871,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,060",
           "aluminum_mg_l": "4,690",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1870,6 +1893,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,018",
           "aluminum_mg_l": "3,600",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1891,6 +1915,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,099",
           "aluminum_mg_l": "7,270",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1912,6 +1937,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,112",
           "aluminum_mg_l": "7,810",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1933,6 +1959,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,178",
           "aluminum_mg_l": "13,600",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1954,6 +1981,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,154",
           "aluminum_mg_l": "13,600",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1975,6 +2003,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,182",
           "aluminum_mg_l": "17,300",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-16",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf"
         },
@@ -1996,6 +2025,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,376",
           "aluminum_mg_l": "6,330",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-17",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20411-A-26.pdf"
         },
@@ -2017,6 +2047,7 @@
           "cadmium_mg_l": null,
           "zinc_mg_l": "1,620",
           "aluminum_mg_l": null,
+          "selenium_mg_l": null,
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
         },
@@ -2038,6 +2069,7 @@
           "cadmium_mg_l": null,
           "zinc_mg_l": "0,139",
           "aluminum_mg_l": null,
+          "selenium_mg_l": null,
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
         },
@@ -2059,6 +2091,7 @@
           "cadmium_mg_l": null,
           "zinc_mg_l": "< 0,007",
           "aluminum_mg_l": null,
+          "selenium_mg_l": null,
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
         },
@@ -2080,6 +2113,7 @@
           "cadmium_mg_l": null,
           "zinc_mg_l": "< 0,007",
           "aluminum_mg_l": null,
+          "selenium_mg_l": null,
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf"
         },
@@ -2101,6 +2135,7 @@
           "cadmium_mg_l": "0,009",
           "zinc_mg_l": "1,620",
           "aluminum_mg_l": "10,200",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-17",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf"
         },
@@ -2122,6 +2157,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,139",
           "aluminum_mg_l": "4,590",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-17",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf"
         },
@@ -2143,6 +2179,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "< 0,007",
           "aluminum_mg_l": "3,360",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-17",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf"
         },
@@ -2164,6 +2201,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,085",
           "aluminum_mg_l": "0,157",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2185,6 +2223,7 @@
           "cadmium_mg_l": "0,018",
           "zinc_mg_l": "3,480",
           "aluminum_mg_l": "31,000",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2206,6 +2245,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "1,200",
           "aluminum_mg_l": "9,970",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2227,6 +2267,7 @@
           "cadmium_mg_l": "0,017",
           "zinc_mg_l": "3,090",
           "aluminum_mg_l": "21,500",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2248,6 +2289,7 @@
           "cadmium_mg_l": "0,009",
           "zinc_mg_l": "1,800",
           "aluminum_mg_l": "10,100",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2269,6 +2311,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,149",
           "aluminum_mg_l": "2,540",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2290,6 +2333,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "< 0,007",
           "aluminum_mg_l": "2,080",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf"
         },
@@ -2311,6 +2355,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,325",
           "aluminum_mg_l": "8,350",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20423-26.pdf"
         },
@@ -2332,6 +2377,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,017",
           "aluminum_mg_l": "2,590",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
         },
@@ -2353,6 +2399,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "< 0,007",
           "aluminum_mg_l": "2,010",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
         },
@@ -2374,6 +2421,7 @@
           "cadmium_mg_l": "< 0,007",
           "zinc_mg_l": "0,222",
           "aluminum_mg_l": "5,860",
+          "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
         }
