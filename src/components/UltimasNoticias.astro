@@ -1,7 +1,7 @@
 ---
 import pressFeed from "../data/press_feed.json";
 import { latestNotes, SECTIONS } from "../lib/feed";
-import { formatDayTimeCL, hostFromUrl, shortSource } from "../lib/format";
+import { formatDayShortCL, hostFromUrl, shortSource } from "../lib/format";
 
 const prensa = SECTIONS.oficial.href;
 const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
@@ -11,7 +11,7 @@ const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
     resumen: nota.summary ?? nota.text,
     medio: shortSource(nota.source ?? hostFromUrl(nota.url)),
     iso: nota.published_at!,
-    fecha: formatDayTimeCL(nota.published_at!),
+    fecha: formatDayShortCL(nota.published_at!),
   }),
 );
 ---

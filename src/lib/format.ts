@@ -52,17 +52,14 @@ export function formatDateTimeCL(iso: string): string {
     .replace(/\s([ap]\.)\s(m\.)/, "\u00a0$1\u00a0$2");
 }
 
-const DAY_TIME = new Intl.DateTimeFormat("es-CL", {
+const DAY_SHORT = new Intl.DateTimeFormat("es-CL", {
   day: "numeric",
-  month: "long",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
+  month: "short",
   timeZone: SANTIAGO,
 });
 
-export function formatDayTimeCL(iso: string): string {
-  return DAY_TIME.format(new Date(iso));
+export function formatDayShortCL(iso: string): string {
+  return `${DAY_SHORT.format(new Date(iso)).replace(/\.$/, "")}.`;
 }
 
 export function formatAsOf(asOf: string): string {
