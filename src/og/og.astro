@@ -9,24 +9,84 @@ import type { EmergencyData } from "../lib/types";
 const lugares = construirLugares(raw as EmergencyData);
 ---
 
-<Base title="Imagen para compartir" description="Plantilla de la imagen para compartir.">
+<Base
+  title="Imagen para compartir"
+  description="Plantilla de la imagen para compartir."
+>
   <div id="contenido" class="og">
-    <div class="rio"><RioPortada lugares={lugares} /></div>
-    <p class="marca"><Marca class="emblema" />Observatorio Mapocho</p>
-    <h1 class="titular">Emergencia del<br />río Mapocho</h1>
+    <div class="rio">
+      <RioPortada lugares={lugares} />
+    </div>
+    <p class="marca">
+      <Marca class="emblema" />
+      Observatorio Mapocho
+    </p>
+    <h1 class="titular">
+      Emergencia del
+      <br />
+      río Mapocho
+    </h1>
     <p class="bajada-og">Datos abiertos, con sus fuentes</p>
   </div>
 </Base>
 
 <style>
-  :global(html) { font-size: 25px; }
-  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--color-paper); }
-  .rio { position: absolute; left: 70px; top: -6px; width: 1070px; }
-  .rio :global([data-id="confluencia"]) { display: none; }
-  .rio :global([data-id="humedal"] span) { max-width: none; width: 11.5rem; text-wrap: wrap; transform: translateY(-85%); }
-  .marca, .titular, .bajada-og { position: absolute; left: 64px; }
-  .marca { top: 48px; display: flex; align-items: center; gap: 14px; font-family: var(--font-serif); font-size: 34px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
-  .marca :global(.emblema) { width: 42px; height: 42px; }
-  .titular { top: 122px; font-size: 104px; letter-spacing: -0.042em; line-height: 0.98; }
-  .bajada-og { top: 350px; color: var(--color-ink-soft); font-size: 28px; line-height: 1.3; }
+  :global(html) {
+    font-size: 25px;
+  }
+  .og {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+  .rio {
+    position: absolute;
+    left: 70px;
+    top: -6px;
+    width: 1070px;
+  }
+  .rio :global([data-id="confluencia"]) {
+    display: none;
+  }
+  .rio :global([data-id="humedal"] span) {
+    max-width: none;
+    width: 11.5rem;
+    text-wrap: wrap;
+    transform: translateY(-85%);
+  }
+  .marca,
+  .titular,
+  .bajada-og {
+    position: absolute;
+    left: 64px;
+  }
+  .marca {
+    top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .marca :global(.emblema) {
+    width: 42px;
+    height: 42px;
+  }
+  .titular {
+    top: 122px;
+    font-size: 104px;
+    letter-spacing: -0.042em;
+    line-height: 0.98;
+  }
+  .bajada-og {
+    top: 350px;
+    color: var(--color-ink-soft);
+    font-size: 28px;
+    line-height: 1.3;
+  }
 </style>

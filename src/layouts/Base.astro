@@ -9,14 +9,33 @@ interface Props {
   indexar?: boolean;
 }
 
-const { title, description, canonica = Astro.url.pathname, indexar = true } = Astro.props;
+const {
+  title,
+  description,
+  canonica = Astro.url.pathname,
+  indexar = true,
+} = Astro.props;
 const url = new URL(canonica, Astro.site);
 const inicio = new URL("/", Astro.site).href;
 const datosEstructurados = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${inicio}#sitio`, url: inicio, name: "Observatorio Mapocho", inLanguage: "es-CL" },
-    { "@type": "WebPage", "@id": url.href, url: url.href, name: title, description, inLanguage: "es-CL", isPartOf: { "@id": `${inicio}#sitio` } },
+    {
+      "@type": "WebSite",
+      "@id": `${inicio}#sitio`,
+      url: inicio,
+      name: "Observatorio Mapocho",
+      inLanguage: "es-CL",
+    },
+    {
+      "@type": "WebPage",
+      "@id": url.href,
+      url: url.href,
+      name: title,
+      description,
+      inLanguage: "es-CL",
+      isPartOf: { "@id": `${inicio}#sitio` },
+    },
   ],
 };
 const imagen = new URL("/og.png", Astro.site);
@@ -26,17 +45,27 @@ const imagen = new URL("/og.png", Astro.site);
 <html lang="es-CL">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <script is:inline>
       (() => {
         const oscuro = matchMedia("(prefers-color-scheme: dark)");
-        const guardado = () => { try { return localStorage.getItem("tema"); } catch { return null; } };
+        const guardado = () => {
+          try {
+            return localStorage.getItem("tema");
+          } catch {
+            return null;
+          }
+        };
         const aplicar = () => {
           const tema = guardado() ?? (oscuro.matches ? "oscuro" : "claro");
           document.documentElement.dataset.tema = tema;
-          document.querySelector('meta[name="theme-color"]').content = tema === "oscuro" ? "#0c0f10" : "#ffffff";
+          document.querySelector('meta[name="theme-color"]').content =
+            tema === "oscuro" ? "#0c0f10" : "#ffffff";
         };
         aplicar();
         oscuro.addEventListener("change", aplicar);
@@ -51,7 +80,11 @@ const imagen = new URL("/og.png", Astro.site);
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
-    {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    {indexar ? (
+      <link rel="canonical" href={url} />
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Observatorio Mapocho" />
     <meta property="og:locale" content="es_CL" />
@@ -62,25 +95,34 @@ const imagen = new URL("/og.png", Astro.site);
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Emergencia del río Mapocho: el recorrido del agua desde la mina Los Bronces hasta la desembocadura del Maipo." />
+    <meta
+      property="og:image:alt"
+      content="Emergencia del río Mapocho: el recorrido del agua desde la mina Los Bronces hasta la desembocadura del Maipo."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@fe_ossandon" />
     <meta name="twitter:creator" content="@fe_ossandon" />
-    {indexar && <script is:inline type="application/ld+json" set:html={JSON.stringify(datosEstructurados).replaceAll("<", "\\u003c")} />}
-    {
-      import.meta.env.PROD && (
-        <script
-          is:inline
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id="e649bb0f-87cd-4347-8e08-6c02402b3d26"
-          data-domains={Astro.site?.hostname}
-        />
-      )
-    }
+    {indexar && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(datosEstructurados).replaceAll("<", "\\u003c")}
+      />
+    )}
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="e649bb0f-87cd-4347-8e08-6c02402b3d26"
+        data-domains={Astro.site?.hostname}
+      />
+    )}
   </head>
   <body class="min-h-screen antialiased">
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">
+      Saltar al contenido
+    </a>
     <slot />
   </body>
 </html>

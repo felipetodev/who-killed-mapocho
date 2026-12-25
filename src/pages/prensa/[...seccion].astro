@@ -4,14 +4,30 @@ import PressCard from "../../components/PressCard.astro";
 import Posts from "../../components/Posts.astro";
 import pressFeed from "../../data/press_feed.json";
 import { formatDateTimeCL, hostFromUrl } from "../../lib/format";
-import { buildFeed, notesForSection, postsForSection, SECTIONS, type FeedItem, type Section } from "../../lib/feed";
+import {
+  buildFeed,
+  notesForSection,
+  postsForSection,
+  SECTIONS,
+  type FeedItem,
+  type Section,
+} from "../../lib/feed";
 import type { PressNewsItem } from "../../lib/types";
 
 export function getStaticPaths() {
   return [
-    { params: { seccion: undefined }, props: { section: "oficial" as Section } },
-    { params: { seccion: "oficial" }, props: { section: "oficial" as Section } },
-    { params: { seccion: "extranjera" }, props: { section: "extranjera" as Section } },
+    {
+      params: { seccion: undefined },
+      props: { section: "oficial" as Section },
+    },
+    {
+      params: { seccion: "oficial" },
+      props: { section: "oficial" as Section },
+    },
+    {
+      params: { seccion: "extranjera" },
+      props: { section: "extranjera" as Section },
+    },
     { params: { seccion: "calle" }, props: { section: "calle" as Section } },
   ];
 }
@@ -28,32 +44,50 @@ function toPressCard(item: FeedItem): PressNewsItem {
     title: item.title ?? "",
     summary: item.summary ?? item.text ?? "",
     highlights: item.highlights,
-    article_url: item.article_url ?? (item.kind === "article" ? item.url : undefined),
+    article_url:
+      item.article_url ?? (item.kind === "article" ? item.url : undefined),
     x_post_url: item.x_post_url ?? (item.kind === "x" ? item.url : undefined),
-    instagram_post_url: item.instagram_post_url ?? (item.kind === "instagram" ? item.url : undefined),
+    instagram_post_url:
+      item.instagram_post_url ??
+      (item.kind === "instagram" ? item.url : undefined),
   };
 }
 
 function isRichNote(item: FeedItem): boolean {
-  return Boolean(item.category || item.country || item.summary || (item.highlights && item.highlights.length > 0));
+  return Boolean(
+    item.category ||
+    item.country ||
+    item.summary ||
+    (item.highlights && item.highlights.length > 0),
+  );
 }
 
 const { section } = Astro.props as { section: Section };
 const { label, about } = SECTIONS[section];
 const feed = buildFeed(pressFeed.items);
 const notes = notesForSection(feed, section).filter(isRichNote);
-const articles = feed.filter((item) => item.section === section && item.kind === "article" && !isRichNote(item));
+const articles = feed.filter(
+  (item) =>
+    item.section === section && item.kind === "article" && !isRichNote(item),
+);
 const posts = postsForSection(feed, section);
 ---
 
-<Page title={`Prensa: ${label} · Emergencia Mapocho`} description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`} canonica={SECTIONS[section].href}>
+<Page
+  title={`Prensa: ${label} · Emergencia Mapocho`}
+  description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`}
+  canonica={SECTIONS[section].href}
+>
   <section class="marco pagina">
     <h1 class="titular titular-1">Prensa</h1>
     <p class="bajada">{about}</p>
     <nav aria-label="Secciones de prensa" class="pestanas mt-10">
       {Object.entries(SECTIONS).map(([key, item]) => (
         <a href={item.href} aria-current={key === section ? "page" : undefined}>
-          {item.label}<span class="cuenta">{feed.filter((entry) => entry.section === key).length}</span>
+          {item.label}
+          <span class="cuenta">
+            {feed.filter((entry) => entry.section === key).length}
+          </span>
         </a>
       ))}
     </nav>
@@ -61,17 +95,31 @@ const posts = postsForSection(feed, section);
     {notes.length + articles.length > 0 && (
       <>
         <h2 class="titular titular-2 mb-6 mt-14">Notas</h2>
-        {notes.map((item) => <PressCard item={toPressCard(item)} />)}
+        {notes.map((item) => (
+          <PressCard item={toPressCard(item)} />
+        ))}
         {articles.map((item) => (
           <article class="fila">
             <p class="fila-nombre">
-              <strong class="block font-semibold">{item.source ?? hostFromUrl(item.url)}</strong>
-              {item.published_at && <time class="meta" datetime={item.published_at}>{formatDateTimeCL(item.published_at)}</time>}
+              <strong class="block font-semibold">
+                {item.source ?? hostFromUrl(item.url)}
+              </strong>
+              {item.published_at && (
+                <time class="meta" datetime={item.published_at}>
+                  {formatDateTimeCL(item.published_at)}
+                </time>
+              )}
             </p>
             <div class="min-w-0 max-w-3xl">
               {item.title && <h3 class="titular titular-3">{item.title}</h3>}
               {item.text && <p class="mt-3">{item.text}</p>}
-              <a class="enlace mt-4 inline-block font-medium" href={item.url} rel="noreferrer">Leer nota en {hostFromUrl(item.url)}</a>
+              <a
+                class="enlace mt-4 inline-block font-medium"
+                href={item.url}
+                rel="noreferrer"
+              >
+                Leer nota en {hostFromUrl(item.url)}
+              </a>
             </div>
           </article>
         ))}
@@ -85,6 +133,8 @@ const posts = postsForSection(feed, section);
       </>
     )}
 
-    {notes.length + articles.length + posts.length === 0 && <p class="bajada">Aún no hay publicaciones en esta sección.</p>}
+    {notes.length + articles.length + posts.length === 0 && (
+      <p class="bajada">Aún no hay publicaciones en esta sección.</p>
+    )}
   </section>
 </Page>

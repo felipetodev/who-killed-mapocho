@@ -51,7 +51,8 @@ export function sampleSortKey(sample: LabSample): string {
 
 export function latestSampleDate(samples: LabSample[]): string {
   return samples.reduce(
-    (latest, sample) => (sample.sample_date > latest ? sample.sample_date : latest),
+    (latest, sample) =>
+      sample.sample_date > latest ? sample.sample_date : latest,
     samples[0]?.sample_date ?? "",
   );
 }

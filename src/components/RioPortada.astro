@@ -2,49 +2,103 @@
 import geometry from "../data/map_geometry.json";
 import type { Lugar } from "../lib/mapa";
 
-interface Props { lugares: Lugar[] }
+interface Props {
+  lugares: Lugar[];
+}
 
 const ANCHO = 1000;
-const OESTE = -71.66, ESTE = -70.22, NORTE = -33.1, SUR = -33.84;
+const OESTE = -71.66,
+  ESTE = -70.22,
+  NORTE = -33.1,
+  SUR = -33.84;
 const escala = ANCHO / (ESTE - OESTE);
 const estirar = 1 / Math.cos((33.45 * Math.PI) / 180);
 const alto = Math.round((NORTE - SUR) * escala * estirar);
-const punto = ([lon, lat]: number[]) => [(lon - OESTE) * escala, (NORTE - lat) * escala * estirar];
+const punto = ([lon, lat]: number[]) => [
+  (lon - OESTE) * escala,
+  (NORTE - lat) * escala * estirar,
+];
 
 function trazo(lineas: number[][][]) {
-  return lineas.map((linea) => {
-    const puntos = linea.map(punto);
-    const pocos = puntos.filter((_, i) => i === 0 || i === puntos.length - 1 || i % 3 === 0);
-    const decimas = pocos.map((p) => p.map((n) => Math.round(n * 10)));
-    return decimas.map(([x, y], i) => {
-      const [ax, ay] = decimas[i - 1] ?? [0, 0];
-      return `${i === 0 ? "M" : "l"}${(x - ax) / 10} ${(y - ay) / 10}`;
-    }).join("").replace(/(?<!\d)0\./g, ".").replaceAll(" -", "-");
-  }).join("");
+  return lineas
+    .map((linea) => {
+      const puntos = linea.map(punto);
+      const pocos = puntos.filter(
+        (_, i) => i === 0 || i === puntos.length - 1 || i % 3 === 0,
+      );
+      const decimas = pocos.map((p) => p.map((n) => Math.round(n * 10)));
+      return decimas
+        .map(([x, y], i) => {
+          const [ax, ay] = decimas[i - 1] ?? [0, 0];
+          return `${i === 0 ? "M" : "l"}${(x - ax) / 10} ${(y - ay) / 10}`;
+        })
+        .join("")
+        .replace(/(?<!\d)0\./g, ".")
+        .replaceAll(" -", "-");
+    })
+    .join("");
 }
-const lineas = (recibe: boolean) => geometry.cauces.features
-  .filter((f) => f.properties.recibe === recibe)
-  .map((f) => (f.geometry.coordinates as number[][]).filter(([, lat]) => lat > SUR + 0.03))
-  .filter((linea) => linea.length > 1);
+const lineas = (recibe: boolean) =>
+  geometry.cauces.features
+    .filter((f) => f.properties.recibe === recibe)
+    .map((f) =>
+      (f.geometry.coordinates as number[][]).filter(
+        ([, lat]) => lat > SUR + 0.03,
+      ),
+    )
+    .filter((linea) => linea.length > 1);
 const principal = trazo(lineas(true));
 const otros = trazo(lineas(false));
 
 const curvas = [104, 84, 65, 47, 30];
-const NOMBRES: Record<string, string> = { mina: "izquierda", "san-enrique": "arriba", confluencia: "abajo", humedal: "derecha" };
-const marcas = Astro.props.lugares.filter((lugar) => NOMBRES[lugar.id]).map((lugar) => {
-  const [x, y] = punto(lugar.punto);
-  return { id: lugar.id, nombre: lugar.nombre, lado: NOMBRES[lugar.id], x: (x / ANCHO) * 100, y: (y / alto) * 100 };
-});
+const NOMBRES: Record<string, string> = {
+  mina: "izquierda",
+  "san-enrique": "arriba",
+  confluencia: "abajo",
+  humedal: "derecha",
+};
+const marcas = Astro.props.lugares
+  .filter((lugar) => NOMBRES[lugar.id])
+  .map((lugar) => {
+    const [x, y] = punto(lugar.punto);
+    return {
+      id: lugar.id,
+      nombre: lugar.nombre,
+      lado: NOMBRES[lugar.id],
+      x: (x / ANCHO) * 100,
+      y: (y / alto) * 100,
+    };
+  });
 ---
 
-<div class="rio-portada" style={`aspect-ratio:${ANCHO}/${alto}`} aria-hidden="true">
-  <svg viewBox={`0 0 ${ANCHO} ${alto}`} fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <defs><path id="rp-principal" d={principal} /></defs>
+<div
+  class="rio-portada"
+  style={`aspect-ratio:${ANCHO}/${alto}`}
+  aria-hidden="true"
+>
+  <svg
+    viewBox={`0 0 ${ANCHO} ${alto}`}
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <defs>
+      <path id="rp-principal" d={principal} />
+    </defs>
     <g class="curvas">
       {curvas.map((w, i) => (
         <>
-          <use href="#rp-principal" stroke="var(--color-river-2)" stroke-width={w} style={`stroke-opacity:${0.16 + i * 0.11}`} />
-          <use href="#rp-principal" stroke="var(--color-paper)" stroke-width={w - 2} />
+          <use
+            href="#rp-principal"
+            stroke="var(--color-river-2)"
+            stroke-width={w}
+            style={`stroke-opacity:${0.16 + i * 0.11}`}
+          />
+          <use
+            href="#rp-principal"
+            stroke="var(--color-paper)"
+            stroke-width={w - 2}
+          />
         </>
       ))}
     </g>
@@ -52,37 +106,111 @@ const marcas = Astro.props.lugares.filter((lugar) => NOMBRES[lugar.id]).map((lug
     <use class="principal" href="#rp-principal" />
   </svg>
   {marcas.map((marca) => (
-    <span class="lugar" data-lado={marca.lado} data-id={marca.id} style={`left:${marca.x.toFixed(2)}%;top:${marca.y.toFixed(2)}%`}><span>{marca.nombre}</span></span>
+    <span
+      class="lugar"
+      data-lado={marca.lado}
+      data-id={marca.id}
+      style={`left:${marca.x.toFixed(2)}%;top:${marca.y.toFixed(2)}%`}
+    >
+      <span>{marca.nombre}</span>
+    </span>
   ))}
 </div>
 
 <style>
-  .rio-portada { position: relative; }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .otros { stroke: var(--color-river-2); stroke-width: 1.75; }
-  .principal { stroke: var(--color-spill); stroke-width: 4.5; }
+  .rio-portada {
+    position: relative;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .otros {
+    stroke: var(--color-river-2);
+    stroke-width: 1.75;
+  }
+  .principal {
+    stroke: var(--color-spill);
+    stroke-width: 4.5;
+  }
   .lugar {
-    position: absolute; width: 0.8125rem; height: 0.8125rem; margin: -0.40625rem 0 0 -0.40625rem; border-radius: 999px;
-    background: var(--color-paper); border: 3px solid var(--color-ink);
+    position: absolute;
+    width: 0.8125rem;
+    height: 0.8125rem;
+    margin: -0.40625rem 0 0 -0.40625rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    border: 3px solid var(--color-ink);
   }
   .lugar span {
-    position: absolute; width: max-content; max-width: 9rem; font-size: 0.875rem; font-weight: 500; line-height: 1.25; text-wrap: balance;
-    text-shadow: 0 0 3px var(--color-paper), 0 0 3px var(--color-paper), 0 0 6px var(--color-paper), 0 0 6px var(--color-paper);
+    position: absolute;
+    width: max-content;
+    max-width: 9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+    text-shadow:
+      0 0 3px var(--color-paper),
+      0 0 3px var(--color-paper),
+      0 0 6px var(--color-paper),
+      0 0 6px var(--color-paper);
   }
-  [data-lado="izquierda"] span { right: 1.1rem; top: 50%; transform: translateY(-50%); }
-  [data-lado="derecha"] span { left: 1.1rem; top: 50%; transform: translateY(-50%); }
-  [data-lado="arriba"] span { right: 0.7rem; bottom: 0.7rem; text-align: right; }
-  [data-lado="abajo"] span { right: -0.5rem; top: 1rem; text-align: right; }
+  [data-lado="izquierda"] span {
+    right: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  [data-lado="derecha"] span {
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  [data-lado="arriba"] span {
+    right: 0.7rem;
+    bottom: 0.7rem;
+    text-align: right;
+  }
+  [data-lado="abajo"] span {
+    right: -0.5rem;
+    top: 1rem;
+    text-align: right;
+  }
 
   /* En un teléfono no cabe sin tapar el cauce. */
-  @media (max-width: 40rem) { [data-id="confluencia"] { display: none; } }
+  @media (max-width: 40rem) {
+    [data-id="confluencia"] {
+      display: none;
+    }
+  }
 
   /* Entra una vez, en el sentido del agua: de la cordillera al mar. */
   @media (prefers-reduced-motion: no-preference) {
-    .principal, .otros { animation: bajar 1.5s cubic-bezier(0.5, 0, 0.15, 1) backwards; }
-    .curvas { animation: aparecer 900ms ease-out 500ms backwards; }
-    .lugar { animation: aparecer 400ms ease-out 900ms backwards; }
+    .principal,
+    .otros {
+      animation: bajar 1.5s cubic-bezier(0.5, 0, 0.15, 1) backwards;
+    }
+    .curvas {
+      animation: aparecer 900ms ease-out 500ms backwards;
+    }
+    .lugar {
+      animation: aparecer 400ms ease-out 900ms backwards;
+    }
   }
-  @keyframes bajar { from { clip-path: inset(-10% -10% -10% 110%); } to { clip-path: inset(-10%); } }
-  @keyframes aparecer { from { opacity: 0; } }
+  @keyframes bajar {
+    from {
+      clip-path: inset(-10% -10% -10% 110%);
+    }
+    to {
+      clip-path: inset(-10%);
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
 </style>

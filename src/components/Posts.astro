@@ -2,42 +2,96 @@
 import type { FeedItem } from "../lib/feed";
 import { formatDateTimeCL } from "../lib/format";
 
-interface Props { posts: FeedItem[] }
+interface Props {
+  posts: FeedItem[];
+}
 const { posts } = Astro.props;
 ---
 
 <ul class="mural" data-mural>
   {posts.map((post) => (
-    <li class="publicacion" data-post={post.kind} data-post-id={post.id} data-post-url={post.url}>
+    <li
+      class="publicacion"
+      data-post={post.kind}
+      data-post-id={post.id}
+      data-post-url={post.url}
+    >
       <article class="card p-5 sm:p-6" data-post-copy>
-        <h3 class="break-words text-lg font-semibold leading-snug">{post.source ?? (post.handle ? `@${post.handle}` : "Instagram")}</h3>
+        <h3 class="break-words text-lg font-semibold leading-snug">
+          {post.source ?? (post.handle ? `@${post.handle}` : "Instagram")}
+        </h3>
         <p class="meta">
           {post.source && post.handle && <span>@{post.handle} · </span>}
-          <time datetime={post.published_at}>{formatDateTimeCL(post.published_at!)}</time>
+          <time datetime={post.published_at}>
+            {formatDateTimeCL(post.published_at!)}
+          </time>
         </p>
-        {post.text && <p class="mt-3 whitespace-pre-line break-words">{post.text}</p>}
-        <a class="mt-3 inline-flex min-h-11 items-center font-medium" href={post.url} rel="noreferrer"><span class="enlace">Ver publicación en {post.kind === "x" ? "X" : "Instagram"}</span></a>
+        {post.text && (
+          <p class="mt-3 whitespace-pre-line break-words">{post.text}</p>
+        )}
+        <a
+          class="mt-3 inline-flex min-h-11 items-center font-medium"
+          href={post.url}
+          rel="noreferrer"
+        >
+          <span class="enlace">
+            Ver publicación en {post.kind === "x" ? "X" : "Instagram"}
+          </span>
+        </a>
       </article>
     </li>
   ))}
 </ul>
 
 <style is:global>
-  .mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1.5rem; }
-  .publicacion { position: relative; min-width: 0; }
+  .mural {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .publicacion {
+    position: relative;
+    min-width: 0;
+  }
   /* El widget se arma sobre la copia, sin verse, y la reemplaza cuando está listo. */
-  .publicacion-widget[inert] { position: absolute; inset: 0 0 auto; opacity: 0; }
-  .publicacion-widget:not([inert]) { animation: publicacion-entra 200ms ease-out; }
+  .publicacion-widget[inert] {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+  }
+  .publicacion-widget:not([inert]) {
+    animation: publicacion-entra 200ms ease-out;
+  }
   /* Sin esto, en tema oscuro el navegador pinta de blanco el fondo del iframe. */
-  .publicacion-widget iframe { color-scheme: light; }
-  .publicacion-widget .twitter-tweet { margin: 0 auto !important; }
-  .publicacion-widget .instagram-media { min-width: 0 !important; margin: 0 auto !important; }
-  @keyframes publicacion-entra { from { opacity: 0; } }
+  .publicacion-widget iframe {
+    color-scheme: light;
+  }
+  .publicacion-widget .twitter-tweet {
+    margin: 0 auto !important;
+  }
+  .publicacion-widget .instagram-media {
+    min-width: 0 !important;
+    margin: 0 auto !important;
+  }
+  @keyframes publicacion-entra {
+    from {
+      opacity: 0;
+    }
+  }
 </style>
 
 <script>
   type Socials = Window & {
-    twttr?: { widgets?: { createTweet(id: string, el: HTMLElement, options: Record<string, unknown>): Promise<HTMLElement | undefined> } };
+    twttr?: {
+      widgets?: {
+        createTweet(
+          id: string,
+          el: HTMLElement,
+          options: Record<string, unknown>,
+        ): Promise<HTMLElement | undefined>;
+      };
+    };
     instgrm?: { Embeds: { process(): void } };
   };
   const socials = window as Socials;
@@ -45,25 +99,35 @@ const { posts } = Astro.props;
   const scripts = new Map<string, Promise<void>>();
   function load(src: string) {
     if (!scripts.has(src)) {
-      scripts.set(src, new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = src;
-        script.async = true;
-        script.onload = () => resolve();
-        script.onerror = () => reject(new Error(`No cargó ${src}`));
-        document.head.append(script);
-      }));
+      scripts.set(
+        src,
+        new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src;
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error(`No cargó ${src}`));
+          document.head.append(script);
+        }),
+      );
     }
     return scripts.get(src)!;
   }
 
-  const temaActual = () => (document.documentElement.dataset.tema === "oscuro" ? "dark" : "light");
+  const temaActual = () =>
+    document.documentElement.dataset.tema === "oscuro" ? "dark" : "light";
 
   async function embedX(item: HTMLElement, slot: HTMLElement) {
     const id = item.dataset.postId ?? "";
     if (!/^\d+$/.test(id)) throw new Error("id de X inválido");
     await load("https://platform.x.com/widgets.js");
-    const tweet = await socials.twttr?.widgets?.createTweet(id, slot, { lang: "es", dnt: true, theme: temaActual(), align: "center", conversation: "none" });
+    const tweet = await socials.twttr?.widgets?.createTweet(id, slot, {
+      lang: "es",
+      dnt: true,
+      theme: temaActual(),
+      align: "center",
+      conversation: "none",
+    });
     if (!tweet) throw new Error("publicación no disponible");
   }
 
@@ -77,11 +141,16 @@ const { posts } = Astro.props;
     slot.append(quote);
     const cargo = new Promise<void>((resolve) => {
       const observer = new MutationObserver(() => {
-        if (!(Number(slot.querySelector("iframe")?.getAttribute("height")) > 0)) return;
+        if (!(Number(slot.querySelector("iframe")?.getAttribute("height")) > 0))
+          return;
         observer.disconnect();
         resolve();
       });
-      observer.observe(slot, { subtree: true, childList: true, attributeFilter: ["height"] });
+      observer.observe(slot, {
+        subtree: true,
+        childList: true,
+        attributeFilter: ["height"],
+      });
     });
     await load("https://www.instagram.com/embed.js");
     socials.instgrm?.Embeds.process();
@@ -99,7 +168,9 @@ const { posts } = Astro.props;
     try {
       await (item.dataset.post === "x" ? embedX : embedInstagram)(item, slot);
       if (ultimo.get(item) !== slot) return slot.remove();
-      item.querySelectorAll(".publicacion-widget").forEach((otro) => { if (otro !== slot) otro.remove(); });
+      item.querySelectorAll(".publicacion-widget").forEach((otro) => {
+        if (otro !== slot) otro.remove();
+      });
       item.querySelector<HTMLElement>("[data-post-copy]")!.hidden = true;
       slot.inert = false;
     } catch {
@@ -116,8 +187,13 @@ const { posts } = Astro.props;
     function ordenar() {
       const estilo = getComputedStyle(ul);
       const gap = Number.parseFloat(estilo.columnGap);
-      const minimo = 20 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const n = Math.max(1, Math.min(3, Math.floor((ul.clientWidth + gap) / (minimo + gap))));
+      const minimo =
+        20 *
+        Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const n = Math.max(
+        1,
+        Math.min(3, Math.floor((ul.clientWidth + gap) / (minimo + gap))),
+      );
       if (n !== columnas) {
         columnas = n;
         fijas.clear();
@@ -132,7 +208,8 @@ const { posts } = Astro.props;
         item.style.gridArea = `1 / ${columna + 1}`;
         item.style.marginTop = `${altos[columna]}px`;
         previasListas &&= "asentada" in item.dataset;
-        if (previasListas && inicio + altos[columna] < innerHeight) fijas.set(item, columna);
+        if (previasListas && inicio + altos[columna] < innerHeight)
+          fijas.set(item, columna);
         altos[columna] += medidas[i] + gap;
       });
     }
@@ -154,11 +231,15 @@ const { posts } = Astro.props;
     },
     { rootMargin: "600px" },
   );
-  document.querySelectorAll("[data-post]").forEach((item) => observer.observe(item));
+  document
+    .querySelectorAll("[data-post]")
+    .forEach((item) => observer.observe(item));
 
   new MutationObserver(() => {
-    document.querySelectorAll<HTMLElement>('[data-post="x"][data-tema-widget]').forEach((item) => {
-      if (item.dataset.temaWidget !== temaActual()) show(item);
-    });
+    document
+      .querySelectorAll<HTMLElement>('[data-post="x"][data-tema-widget]')
+      .forEach((item) => {
+        if (item.dataset.temaWidget !== temaActual()) show(item);
+      });
   }).observe(document.documentElement, { attributeFilter: ["data-tema"] });
 </script>

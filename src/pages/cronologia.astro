@@ -3,16 +3,24 @@ import Page from "../layouts/Page.astro";
 import CronologiaExplorer from "../components/CronologiaExplorer";
 import raw from "../data/emergency_data.json";
 import type { EmergencyData } from "../lib/types";
-import { construirDias, groupTimelineByDay, type TimelineDay } from "../lib/cronologia";
+import {
+  construirDias,
+  groupTimelineByDay,
+  type TimelineDay,
+} from "../lib/cronologia";
 import { formatDateCL, hostFromUrl } from "../lib/format";
 import "../styles/cronologia.css";
 
 const days = groupTimelineByDay((raw as EmergencyData).timeline);
 
-const groups = (day: TimelineDay) => [
-  { label: undefined, items: day.timed },
-  { label: day.timed.length > 0 ? "Sin hora registrada" : undefined, items: day.untimed },
-].filter((group) => group.items.length > 0);
+const groups = (day: TimelineDay) =>
+  [
+    { label: undefined, items: day.timed },
+    {
+      label: day.timed.length > 0 ? "Sin hora registrada" : undefined,
+      items: day.untimed,
+    },
+  ].filter((group) => group.items.length > 0);
 ---
 
 <Page
@@ -27,7 +35,9 @@ const groups = (day: TimelineDay) => [
       <ol class="mt-10">
         {days.map((day) => (
           <li class="fila" id={`dia-${day.date}`}>
-            <h2 class="fila-nombre titular titular-3"><time datetime={day.date}>{formatDateCL(day.date)}</time></h2>
+            <h2 class="fila-nombre titular titular-3">
+              <time datetime={day.date}>{formatDateCL(day.date)}</time>
+            </h2>
             <div class="min-w-0">
               {groups(day).map((group) => (
                 <>
@@ -37,8 +47,16 @@ const groups = (day: TimelineDay) => [
                       <li>
                         <p>{item.event}</p>
                         <p class="meta crono-fuentes">
-                          {item.time && <time datetime={`${day.date}T${item.time}`}>{item.time}</time>}
-                          {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
+                          {item.time && (
+                            <time datetime={`${day.date}T${item.time}`}>
+                              {item.time}
+                            </time>
+                          )}
+                          {item.sources.map((source) => (
+                            <a class="enlace" href={source} rel="noreferrer">
+                              {hostFromUrl(source)}
+                            </a>
+                          ))}
                         </p>
                       </li>
                     ))}

@@ -22,8 +22,15 @@ export function formatDateShortCL(isoDate: string): string {
   }).format(date);
 }
 
-const MONTH = new Intl.DateTimeFormat("es-CL", { month: "long", timeZone: "UTC" });
-const DAY_MONTH = new Intl.DateTimeFormat("es-CL", { day: "numeric", month: "long", timeZone: "UTC" });
+const MONTH = new Intl.DateTimeFormat("es-CL", {
+  month: "long",
+  timeZone: "UTC",
+});
+const DAY_MONTH = new Intl.DateTimeFormat("es-CL", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
 
 export function formatMonthCL(isoDate: string): string {
   const label = MONTH.format(new Date(`${isoDate}T12:00:00Z`));
@@ -40,7 +47,9 @@ export function formatDateTimeCL(iso: string): string {
     dateStyle: "long",
     timeStyle: "short",
     timeZone: SANTIAGO,
-  }).format(date).replace(/\s([ap]\.)\s(m\.)/, "\u00a0$1\u00a0$2");
+  })
+    .format(date)
+    .replace(/\s([ap]\.)\s(m\.)/, "\u00a0$1\u00a0$2");
 }
 
 export function formatAsOf(asOf: string): string {
@@ -63,9 +72,9 @@ export function pressArticleLinkLabel(source: string): string {
   return `Leer nota en ${shortSource || source}`;
 }
 
-export function sortPressNewsNewestFirst<T extends { published_at?: string; date: string }>(
-  items: T[],
-): T[] {
+export function sortPressNewsNewestFirst<
+  T extends { published_at?: string; date: string },
+>(items: T[]): T[] {
   return [...items].sort((a, b) => {
     const aKey = a.published_at ?? a.date;
     const bKey = b.published_at ?? b.date;

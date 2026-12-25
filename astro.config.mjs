@@ -16,7 +16,8 @@ export default defineConfig({
       name: "plantilla-og",
       hooks: {
         "astro:config:setup": ({ command, injectRoute }) => {
-          if (command === "dev") injectRoute({ pattern: "/og", entrypoint: "./src/og/og.astro" });
+          if (command === "dev")
+            injectRoute({ pattern: "/og", entrypoint: "./src/og/og.astro" });
         },
       },
     },

@@ -8,7 +8,10 @@ const TIME_ZONE = "America/Santiago";
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SNAPSHOT_FILE_RE = /^\d{4}-\d{2}-\d{2}\.json$/;
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 const sourcePath = path.join(repoRoot, "src/data/emergency_data.json");
 const dataDir = path.join(repoRoot, "public/data");
 const indexPath = path.join(dataDir, "index.json");
@@ -130,13 +133,23 @@ async function buildIndex() {
 
 async function main() {
   const override = parseDateOverride(process.argv.slice(2));
-  const emergencyData = await readJson(sourcePath, "src/data/emergency_data.json");
+  const emergencyData = await readJson(
+    sourcePath,
+    "src/data/emergency_data.json",
+  );
 
-  if (emergencyData === null || typeof emergencyData !== "object" || Array.isArray(emergencyData)) {
+  if (
+    emergencyData === null ||
+    typeof emergencyData !== "object" ||
+    Array.isArray(emergencyData)
+  ) {
     fail("src/data/emergency_data.json must be a JSON object.");
   }
 
-  const snapshotDate = resolveSnapshotDate(emergencyData?.metadata?.last_updated, override);
+  const snapshotDate = resolveSnapshotDate(
+    emergencyData?.metadata?.last_updated,
+    override,
+  );
   const snapshot = {
     snapshot_date: snapshotDate,
     ...emergencyData,
@@ -151,7 +164,9 @@ async function main() {
   await writePrettyJson(indexPath, index);
 
   console.log(`Wrote public/data/${snapshotDate}.json`);
-  console.log(`Wrote public/data/index.json (${index.dates.length} snapshot${index.dates.length === 1 ? "" : "s"})`);
+  console.log(
+    `Wrote public/data/index.json (${index.dates.length} snapshot${index.dates.length === 1 ? "" : "s"})`,
+  );
 }
 
 await main();

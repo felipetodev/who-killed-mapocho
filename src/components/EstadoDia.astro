@@ -5,7 +5,13 @@ import estadoDia from "../data/estado_dia.json";
 import Icono, { type NombreIcono } from "./Icono.astro";
 
 const reporte: Reporte = estadoDia;
-const ICONOS: [RegExp, NombreIcono][] = [[/potable/i, "gota"], [/descarga/i, "descarga"], [/manganeso|calidad/i, "matraz"], [/riego/i, "brote"], [/faena|clausura/i, "candado"]];
+const ICONOS: [RegExp, NombreIcono][] = [
+  [/potable/i, "gota"],
+  [/descarga/i, "descarga"],
+  [/manganeso|calidad/i, "matraz"],
+  [/riego/i, "brote"],
+  [/faena|clausura/i, "candado"],
+];
 const numero = (texto: string) => Number(texto.replace(",", "."));
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
@@ -13,20 +19,34 @@ const estados = reporte.estados.map((estado) => {
   const valor = estado.valor.replace(/\.$/, "");
   const fraccion = valor.match(/^(\d+) de (\d+)\s+(.+)$/);
   const medicion = valor.match(/^(\d+(?:,\d+)?)\s*(mg\/L)\s+(.+)$/);
-  const limite = medicion && estado.detalle.match(/límite \((\d+(?:,\d+)?)\s*mg\/L\)/)?.[1];
-  const partes = fraccion && { hechas: Number(fraccion[1]), total: Number(fraccion[2]) };
-  const escala = medicion && limite ? Math.max(numero(medicion[1]), numero(limite)) * 1.2 : 0;
+  const limite =
+    medicion && estado.detalle.match(/límite \((\d+(?:,\d+)?)\s*mg\/L\)/)?.[1];
+  const partes = fraccion && {
+    hechas: Number(fraccion[1]),
+    total: Number(fraccion[2]),
+  };
+  const escala =
+    medicion && limite
+      ? Math.max(numero(medicion[1]), numero(limite)) * 1.2
+      : 0;
   return {
     titulo: estado.titulo.charAt(0) + estado.titulo.slice(1).toLowerCase(),
-    icono: ICONOS.find(([patron]) => patron.test(estado.titulo))?.[1] ?? ("documento" as NombreIcono),
+    icono:
+      ICONOS.find(([patron]) => patron.test(estado.titulo))?.[1] ??
+      ("documento" as NombreIcono),
     valor,
     cifra: fraccion ? `${fraccion[1]} de ${fraccion[2]}` : medicion?.[1],
     unidad: medicion?.[2],
     resto: fraccion?.[3] ?? medicion?.[3],
     partes: partes && partes.total <= 40 ? partes : null,
-    medida: medicion && limite && escala > 0
-      ? { limite, sobre: numero(medicion[1]) > numero(limite), estilo: `--limite:${pct(numero(limite) / escala)};--valor:${pct(numero(medicion[1]) / escala)}` }
-      : null,
+    medida:
+      medicion && limite && escala > 0
+        ? {
+            limite,
+            sobre: numero(medicion[1]) > numero(limite),
+            estilo: `--limite:${pct(numero(limite) / escala)};--valor:${pct(numero(medicion[1]) / escala)}`,
+          }
+        : null,
     detalle: estado.detalle,
     fuente: estado.fuente.replace(/\.$/, ""),
     larga: valor.length > 70,
@@ -49,24 +69,72 @@ function columnas(estado: (typeof estados)[number]): number {
 <section class="marco mt-16 md:mt-24">
   <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
     <h2 class="titular titular-2">Estado del día</h2>
-    <p class="meta">Copia del {formatDateTimeCL(reporte.consultado)} · <a class="enlace" href="https://www.gob.cl/reportemapocho/" rel="noreferrer">Reporte Mapocho, gob.cl</a></p>
+    <p class="meta">
+      Copia del {formatDateTimeCL(reporte.consultado)} ·{" "}
+      <a
+        class="enlace"
+        href="https://www.gob.cl/reportemapocho/"
+        rel="noreferrer"
+      >
+        Reporte Mapocho, gob.cl
+      </a>
+    </p>
   </div>
   <ul class="tablero">
     {estados.map((estado) => (
-      <li class:list={["pieza", { principal: estado === principal, alta: estado === principal && alLado }]} style={`--columnas:${columnas(estado)};--largo:${estado.cifra?.length ?? 1}`}>
-        <h3 class="nombre"><Icono nombre={estado.icono} />{estado.titulo}</h3>
+      <li
+        class:list={[
+          "pieza",
+          {
+            principal: estado === principal,
+            alta: estado === principal && alLado,
+          },
+        ]}
+        style={`--columnas:${columnas(estado)};--largo:${estado.cifra?.length ?? 1}`}
+      >
+        <h3 class="nombre">
+          <Icono nombre={estado.icono} />
+          {estado.titulo}
+        </h3>
         {estado.cifra ? (
-          <p class="titular valor"><span class="cifra">{estado.cifra}{estado.unidad && <small> {estado.unidad}</small>}</span> <span class="resto">{estado.resto}</span></p>
-        ) : <p class="titular frase">{estado.valor}</p>}
+          <p class="titular valor">
+            <span class="cifra">
+              {estado.cifra}
+              {estado.unidad && <small> {estado.unidad}</small>}
+            </span>{" "}
+            <span class="resto">{estado.resto}</span>
+          </p>
+        ) : (
+          <p class="titular frase">{estado.valor}</p>
+        )}
         {estado.medida && (
-          <div class="medidor" data-dibujo aria-hidden="true" style={estado.medida.estilo}>
-            <div class="carril"><i class="hasta"></i>{estado.medida.sobre && <i class="sobre"></i>}</div>
-            <span class="marca">Límite del reporte: {estado.medida.limite} mg/L</span>
+          <div
+            class="medidor"
+            data-dibujo
+            aria-hidden="true"
+            style={estado.medida.estilo}
+          >
+            <div class="carril">
+              <i class="hasta"></i>
+              {estado.medida.sobre && <i class="sobre"></i>}
+            </div>
+            <span class="marca">
+              Límite del reporte: {estado.medida.limite} mg/L
+            </span>
           </div>
         )}
         {estado.partes && (
-          <div class:list={["partes", { agua: estado.icono === "gota" }]} data-dibujo aria-hidden="true">
-            {Array.from({ length: estado.partes.total }, (_, i) => <i class:list={{ hecha: i < estado.partes!.hechas }} style={`--i:${i}`}></i>)}
+          <div
+            class:list={["partes", { agua: estado.icono === "gota" }]}
+            data-dibujo
+            aria-hidden="true"
+          >
+            {Array.from({ length: estado.partes.total }, (_, i) => (
+              <i
+                class:list={{ hecha: i < estado.partes!.hechas }}
+                style={`--i:${i}`}
+              ></i>
+            ))}
           </div>
         )}
         {estado.detalle && <p class="detalle">{estado.detalle}</p>}
@@ -78,13 +146,16 @@ function columnas(estado: (typeof estados)[number]): number {
 
 <script>
   const dibujos = document.querySelectorAll<HTMLElement>("[data-dibujo]");
-  const observador = new IntersectionObserver((entradas) => {
-    for (const { isIntersecting, target } of entradas) {
-      if (!isIntersecting) continue;
-      (target as HTMLElement).dataset.dibujo = "visto";
-      observador.unobserve(target);
-    }
-  }, { threshold: 0.5 });
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const { isIntersecting, target } of entradas) {
+        if (!isIntersecting) continue;
+        (target as HTMLElement).dataset.dibujo = "visto";
+        observador.unobserve(target);
+      }
+    },
+    { threshold: 0.5 },
+  );
   for (const dibujo of dibujos) {
     dibujo.dataset.dibujo = "espera";
     observador.observe(dibujo);
@@ -92,54 +163,207 @@ function columnas(estado: (typeof estados)[number]): number {
 </script>
 
 <style>
-  .tablero { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
-  .pieza { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; background: var(--color-paper-2); border-radius: 0.875rem; }
-  .nombre { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
-  .valor { margin-top: 1.75rem; }
-  .cifra { display: block; font-size: clamp(3rem, 2.4rem + 2vw, 4rem); line-height: 0.95; letter-spacing: -0.05em; white-space: nowrap; font-variant-numeric: lining-nums; }
-  .cifra small { margin-left: 0.12em; font-size: 0.36em; letter-spacing: -0.03em; }
-  .resto { display: block; margin-top: 0.4rem; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; }
-  .frase { margin-top: 1.25rem; font-size: 1.875rem; text-wrap: balance; }
-  .detalle { margin-top: 1.25rem; max-width: 44rem; text-wrap: pretty; }
-  .pieza .meta { margin-top: auto; padding-top: 1rem; }
+  .tablero {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .pieza {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--color-paper-2);
+    border-radius: 0.875rem;
+  }
+  .nombre {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+  }
+  .valor {
+    margin-top: 1.75rem;
+  }
+  .cifra {
+    display: block;
+    font-size: clamp(3rem, 2.4rem + 2vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+  .cifra small {
+    margin-left: 0.12em;
+    font-size: 0.36em;
+    letter-spacing: -0.03em;
+  }
+  .resto {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .frase {
+    margin-top: 1.25rem;
+    font-size: 1.875rem;
+    text-wrap: balance;
+  }
+  .detalle {
+    margin-top: 1.25rem;
+    max-width: 44rem;
+    text-wrap: pretty;
+  }
+  .pieza .meta {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
 
   /* La cifra llena el ancho de la tarjeta; con más dígitos, se achica. */
-  .principal { container-type: inline-size; }
-  .principal .cifra { font-size: min(28cqi, 140cqi / var(--largo), 10.5rem); line-height: 0.88; letter-spacing: -0.06em; }
-  .principal .resto { margin-top: 0.75rem; font-size: 1.625rem; }
+  .principal {
+    container-type: inline-size;
+  }
+  .principal .cifra {
+    font-size: min(28cqi, 140cqi / var(--largo), 10.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+  }
+  .principal .resto {
+    margin-top: 0.75rem;
+    font-size: 1.625rem;
+  }
 
-  .medidor { position: relative; margin-top: 2.5rem; padding-top: 2rem; }
-  .carril { position: relative; height: 2.5rem; overflow: hidden; background: color-mix(in srgb, var(--color-ink) 9%, transparent); border-radius: 0.5rem; }
-  .carril i { position: absolute; inset-block: 0; }
-  .hasta { left: 0; width: min(var(--limite), var(--valor)); background: var(--color-ink); }
-  .sobre { left: var(--limite); width: calc(var(--valor) - var(--limite)); background: var(--color-spill); }
-  .medidor::after { content: ""; position: absolute; top: 1.5rem; bottom: -0.4rem; left: var(--limite); width: 2px; margin-left: -1px; background: var(--color-ink); box-shadow: 0 0 0 2px var(--color-paper-2); }
+  .medidor {
+    position: relative;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+  .carril {
+    position: relative;
+    height: 2.5rem;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+    border-radius: 0.5rem;
+  }
+  .carril i {
+    position: absolute;
+    inset-block: 0;
+  }
+  .hasta {
+    left: 0;
+    width: min(var(--limite), var(--valor));
+    background: var(--color-ink);
+  }
+  .sobre {
+    left: var(--limite);
+    width: calc(var(--valor) - var(--limite));
+    background: var(--color-spill);
+  }
+  .medidor::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    bottom: -0.4rem;
+    left: var(--limite);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 2px var(--color-paper-2);
+  }
   /* Se corre en proporción a su lugar, así nunca se sale de la tarjeta. */
-  .marca { position: absolute; top: 0; left: var(--limite); font-size: 0.9375rem; font-weight: 500; line-height: 1.3; white-space: nowrap; transform: translateX(calc(var(--limite) * -1)); }
+  .marca {
+    position: absolute;
+    top: 0;
+    left: var(--limite);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    transform: translateX(calc(var(--limite) * -1));
+  }
 
-  .partes { display: flex; gap: 4px; margin-top: 1.5rem; }
-  .partes i { flex: 1; height: 2.5rem; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--color-rule-strong); }
-  .partes .hecha { background: var(--color-ink); box-shadow: none; }
-  .agua i { border-radius: 0.5rem; }
-  .agua .hecha { background: var(--color-river); }
+  .partes {
+    display: flex;
+    gap: 4px;
+    margin-top: 1.5rem;
+  }
+  .partes i {
+    flex: 1;
+    height: 2.5rem;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1.5px var(--color-rule-strong);
+  }
+  .partes .hecha {
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+  .agua i {
+    border-radius: 0.5rem;
+  }
+  .agua .hecha {
+    background: var(--color-river);
+  }
 
   @media (min-width: 60rem) {
-    .tablero { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .pieza { grid-column: span var(--columnas); padding: 1.75rem; }
-    .alta { grid-column: 1 / span var(--columnas); grid-row: 1 / span 2; }
-    .principal .carril { height: 7.5rem; }
-    .principal .detalle { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.02em; }
+    .tablero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .pieza {
+      grid-column: span var(--columnas);
+      padding: 1.75rem;
+    }
+    .alta {
+      grid-column: 1 / span var(--columnas);
+      grid-row: 1 / span 2;
+    }
+    .principal .carril {
+      height: 7.5rem;
+    }
+    .principal .detalle {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
     /* El alto que sobra al igualar las tarjetas vecinas se reparte sobre y bajo la barra. */
-    .alta .medidor { margin-block: auto; }
-    .alta .detalle, .alta .meta { margin-top: 0; }
+    .alta .medidor {
+      margin-block: auto;
+    }
+    .alta .detalle,
+    .alta .meta {
+      margin-top: 0;
+    }
   }
 
   @media screen and (prefers-reduced-motion: no-preference) {
-    [data-dibujo="espera"] .hecha { opacity: 0; }
-    [data-dibujo="espera"] .carril { clip-path: inset(0 100% 0 0); }
-    [data-dibujo="visto"] .hecha { transform-origin: top; animation: estado-cerrar 240ms var(--ease-salida) calc(var(--i) * 14ms) backwards; }
-    [data-dibujo="visto"] .carril { animation: estado-avanzar 280ms var(--ease-salida) backwards; }
+    [data-dibujo="espera"] .hecha {
+      opacity: 0;
+    }
+    [data-dibujo="espera"] .carril {
+      clip-path: inset(0 100% 0 0);
+    }
+    [data-dibujo="visto"] .hecha {
+      transform-origin: top;
+      animation: estado-cerrar 240ms var(--ease-salida) calc(var(--i) * 14ms)
+        backwards;
+    }
+    [data-dibujo="visto"] .carril {
+      animation: estado-avanzar 280ms var(--ease-salida) backwards;
+    }
   }
-  @keyframes estado-cerrar { from { opacity: 0; transform: scaleY(0.2); } }
-  @keyframes estado-avanzar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes estado-cerrar {
+    from {
+      opacity: 0;
+      transform: scaleY(0.2);
+    }
+  }
+  @keyframes estado-avanzar {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
 </style>

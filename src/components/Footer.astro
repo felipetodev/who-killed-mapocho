@@ -12,12 +12,17 @@ const { disclaimer, lastUpdated } = Astro.props;
 <footer class="mt-24 bg-paper-2 md:mt-32">
   <div class="marco grid gap-x-16 gap-y-8 py-14 md:grid-cols-2 md:py-16">
     <div>
-      <p class="titular flex items-center gap-3 text-[1.75rem]"><Marca class="h-8 w-8" />Mapocho Status</p>
+      <p class="titular flex items-center gap-3 text-[1.75rem]">
+        <Marca class="h-8 w-8" />
+        Mapocho Status
+      </p>
       <p class="mt-5 max-w-md">
-        Tablero cívico independiente. No es un sitio oficial del Gobierno de Chile ni de Anglo American.
+        Tablero cívico independiente. No es un sitio oficial del Gobierno de
+        Chile ni de Anglo American.
       </p>
       <p class="meta mt-3 max-w-md">
-        Las cifras salen de <code>emergency_data.json</code>. El mapa suma lecturas de gob.cl y del laboratorio de la DGA.
+        Las cifras salen de <code>emergency_data.json</code>. El mapa suma
+        lecturas de gob.cl y del laboratorio de la DGA.
       </p>
     </div>
     <div class="meta space-y-3">
@@ -25,11 +30,19 @@ const { disclaimer, lastUpdated } = Astro.props;
       <p>Última actualización del dataset: {lastUpdated} (America/Santiago).</p>
       <p>
         Endpoint abierto:{" "}
-        <a class="enlace" href="/api/emergency_data.json">/api/emergency_data.json</a>
+        <a class="enlace" href="/api/emergency_data.json">
+          /api/emergency_data.json
+        </a>
       </p>
       <p>
         Proyecto open source:{" "}
-        <a class="enlace" href="https://github.com/felipetodev/who-killed-mapocho" rel="noreferrer">github.com/felipetodev/who-killed-mapocho</a>
+        <a
+          class="enlace"
+          href="https://github.com/felipetodev/who-killed-mapocho"
+          rel="noreferrer"
+        >
+          github.com/felipetodev/who-killed-mapocho
+        </a>
       </p>
     </div>
   </div>

@@ -1,8 +1,10 @@
 import type { LabNumericField, LabSample } from "./types";
 
 export const REPORTE_URL = "https://www.gob.cl/reportemapocho/";
-export const LAB_URL = "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json";
-const LAB_PDF = "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/";
+export const LAB_URL =
+  "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json";
+const LAB_PDF =
+  "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/";
 const DESDE = "2026-11-25";
 
 export interface Estado {
@@ -18,7 +20,10 @@ export interface Reporte {
   estados: Estado[];
 }
 
-export interface Laboratorio { generado: string; muestras: LabSample[] }
+export interface Laboratorio {
+  generado: string;
+  muestras: LabSample[];
+}
 
 export interface EnVivo {
   consultado: string;
@@ -26,7 +31,14 @@ export interface EnVivo {
   laboratorio: Laboratorio | null;
 }
 
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+};
 
 function text(html: string): string {
   return html
@@ -41,17 +53,27 @@ function text(html: string): string {
 }
 
 export function parseReporte(html: string): Omit<Reporte, "consultado"> | null {
-  const pick = (block: string, pattern: RegExp) => text(block.match(pattern)?.[1] ?? "");
+  const pick = (block: string, pattern: RegExp) =>
+    text(block.match(pattern)?.[1] ?? "");
   const estados = [...html.matchAll(/<li class=['"]est['"]>([\s\S]*?)<\/li>/g)]
     .map(([, block]) => ({
       titulo: pick(block, /class=['"]et['"]>([\s\S]*?)<\/div>/),
-      valor: pick(block, /class=['"]eh['"]>([\s\S]*?)<\/div>/).replace(/(\d)(mg\/L)/, "$1 $2"),
+      valor: pick(block, /class=['"]eh['"]>([\s\S]*?)<\/div>/).replace(
+        /(\d)(mg\/L)/,
+        "$1 $2",
+      ),
       detalle: pick(block, /<p>([\s\S]*?)<\/p>/),
-      fuente: pick(block, /<small>([\s\S]*?)<\/small>/).replace(/^Fuente:\s*/, ""),
+      fuente: pick(block, /<small>([\s\S]*?)<\/small>/).replace(
+        /^Fuente:\s*/,
+        "",
+      ),
     }))
     .filter((estado) => estado.titulo && estado.valor);
   if (estados.length === 0) return null;
-  return { actualizado: text(html.match(/Actualizado:([^<]*)</)?.[1] ?? ""), estados };
+  return {
+    actualizado: text(html.match(/Actualizado:([^<]*)</)?.[1] ?? ""),
+    estados,
+  };
 }
 
 const CLAVES: Record<LabNumericField, string> = {
@@ -75,22 +97,45 @@ interface Informe {
   estaciones?: unknown;
   parametros?: unknown;
 }
-interface Estacion { nombre?: unknown; corto?: unknown; codigo?: unknown; fecha?: unknown; hora?: unknown }
+interface Estacion {
+  nombre?: unknown;
+  corto?: unknown;
+  codigo?: unknown;
+  fecha?: unknown;
+  hora?: unknown;
+}
 
-const lista = <T>(value: unknown): T[] => (Array.isArray(value) ? value.filter((item) => item && typeof item === "object") : []);
-const cadena = (value: unknown): string => (typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "");
+const lista = <T>(value: unknown): T[] =>
+  Array.isArray(value)
+    ? value.filter((item) => item && typeof item === "object")
+    : [];
+const cadena = (value: unknown): string =>
+  typeof value === "string"
+    ? value.trim()
+    : typeof value === "number"
+      ? String(value)
+      : "";
 const iso = (value: unknown) => {
   const fecha = cadena(value).match(/^(\d{2})-(\d{2})-(\d{4})$/);
   return fecha ? `${fecha[3]}-${fecha[2]}-${fecha[1]}` : "";
 };
 
 export function parseLaboratorio(raw: unknown): Laboratorio | null {
-  const { generado, informes } = (raw ?? {}) as { generado?: unknown; informes?: unknown };
+  const { generado, informes } = (raw ?? {}) as {
+    generado?: unknown;
+    informes?: unknown;
+  };
   let omitidas = 0;
   const muestras = lista<Informe>(informes).flatMap((informe) => {
     const numero = cadena(informe.numero);
-    const valores = new Map(lista<{ clave?: unknown; valores?: unknown }>(informe.parametros).map((p) => [p.clave, p.valores]));
-    const estaciones = Array.isArray(informe.estaciones) ? (informe.estaciones as (Estacion | null)[]) : [];
+    const valores = new Map(
+      lista<{ clave?: unknown; valores?: unknown }>(informe.parametros).map(
+        (p) => [p.clave, p.valores],
+      ),
+    );
+    const estaciones = Array.isArray(informe.estaciones)
+      ? (informe.estaciones as (Estacion | null)[])
+      : [];
     return estaciones.flatMap((estacion, i): LabSample[] => {
       const station = cadena(estacion?.corto) || cadena(estacion?.nombre);
       const sample_date = iso(estacion?.fecha);
@@ -101,35 +146,50 @@ export function parseLaboratorio(raw: unknown): Laboratorio | null {
       const campos = Object.fromEntries(
         Object.entries(CLAVES).map(([campo, clave]) => {
           const columna = valores.get(clave);
-          return [campo, (Array.isArray(columna) && cadena(columna[i])) || null];
+          return [
+            campo,
+            (Array.isArray(columna) && cadena(columna[i])) || null,
+          ];
         }),
       ) as Record<LabNumericField, string | null>;
-      return [{
-        report: numero,
-        report_type: cadena(informe.tipoMuestra),
-        report_origin: cadena(informe.procedencia),
-        sample_date,
-        sample_time: cadena(estacion?.hora),
-        station,
-        station_code: cadena(estacion?.codigo) || null,
-        ...campos,
-        report_issued: iso(informe.fechaEmision),
-        pdf_url: `${LAB_PDF}${encodeURIComponent(`Informe de ensayo ${numero.replace("/", "-")}.pdf`)}`,
-      }];
+      return [
+        {
+          report: numero,
+          report_type: cadena(informe.tipoMuestra),
+          report_origin: cadena(informe.procedencia),
+          sample_date,
+          sample_time: cadena(estacion?.hora),
+          station,
+          station_code: cadena(estacion?.codigo) || null,
+          ...campos,
+          report_issued: iso(informe.fechaEmision),
+          pdf_url: `${LAB_PDF}${encodeURIComponent(`Informe de ensayo ${numero.replace("/", "-")}.pdf`)}`,
+        },
+      ];
     });
   });
-  if (omitidas > 0) console.error(`Laboratorio DGA: ${omitidas} muestras omitidas por venir incompletas`);
+  if (omitidas > 0)
+    console.error(
+      `Laboratorio DGA: ${omitidas} muestras omitidas por venir incompletas`,
+    );
   const recientes = muestras.filter((m) => m.sample_date >= DESDE);
-  return recientes.length > 0 ? { generado: cadena(generado), muestras: recientes } : null;
+  return recientes.length > 0
+    ? { generado: cadena(generado), muestras: recientes }
+    : null;
 }
 
 type Lectura<T> = { datos: T; error: null } | { datos: null; error: string };
 
-async function leer<T>(url: string, parse: (response: Response) => Promise<T | null>): Promise<Lectura<T>> {
+async function leer<T>(
+  url: string,
+  parse: (response: Response) => Promise<T | null>,
+): Promise<Lectura<T>> {
   let error: string;
   try {
     const response = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; lector-datos-abiertos/1.0)" },
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; lector-datos-abiertos/1.0)",
+      },
       signal: AbortSignal.timeout(8_000),
     });
     if (response.ok) {
@@ -141,16 +201,22 @@ async function leer<T>(url: string, parse: (response: Response) => Promise<T | n
       error = `HTTP ${response.status}${filtro ? ` (Cloudflare: ${filtro})` : ""}`;
     }
   } catch (causa) {
-    error = causa instanceof Error && causa.name === "TimeoutError" ? "no respondió en 8 segundos" : "no se pudo conectar o leer";
+    error =
+      causa instanceof Error && causa.name === "TimeoutError"
+        ? "no respondió en 8 segundos"
+        : "no se pudo conectar o leer";
     console.error(causa);
   }
   console.error(`${url}: ${error}`);
   return { datos: null, error };
 }
 
-export const leerReporte = () => leer(REPORTE_URL, async (response) => parseReporte(await response.text()));
+export const leerReporte = () =>
+  leer(REPORTE_URL, async (response) => parseReporte(await response.text()));
 
 export async function leerEnVivo(): Promise<EnVivo> {
-  const { datos, error } = await leer(LAB_URL, async (response) => parseLaboratorio(await response.json()));
+  const { datos, error } = await leer(LAB_URL, async (response) =>
+    parseLaboratorio(await response.json()),
+  );
   return { consultado: new Date().toISOString(), error, laboratorio: datos };
 }
