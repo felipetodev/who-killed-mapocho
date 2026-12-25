@@ -360,15 +360,11 @@
 .lab-derrame span {
   position: absolute;
   right: 0.5rem;
-  top: 0.5rem;
   width: 9rem;
   font-size: 0.8125rem;
   line-height: 1.3;
   text-align: right;
   color: var(--color-ink-soft);
-}
-.lab-derrame[data-ph] span {
-  top: 2.4rem;
 }
 .lab-ficha {
   align-self: start;

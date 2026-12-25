@@ -1,132 +1,113 @@
 ---
 import Page from "../../layouts/Page.astro";
-import PressCard from "../../components/PressCard.astro";
-import Posts from "../../components/Posts.astro";
+import PrensaEdicion from "../../components/PrensaEdicion";
+import PrensaEnlaces from "../../components/PrensaEnlaces";
+import PrensaRrss from "../../components/PrensaRrss";
 import pressFeed from "../../data/press_feed.json";
-import { formatDateTimeCL, hostFromUrl } from "../../lib/format";
+import { SECTIONS } from "../../lib/feed";
 import {
-  buildFeed,
-  isRichNote,
-  notesForSection,
-  postsForSection,
-  SECTIONS,
-  type FeedItem,
-  type Section,
-} from "../../lib/feed";
-import type { PressNewsItem } from "../../lib/types";
+  nombreDia,
+  notasPorPestana,
+  PESTANAS,
+  porDia,
+  type Pestana,
+} from "../../lib/prensa";
+import "../../styles/prensa.css";
 
 export function getStaticPaths() {
+  const ruta = (seccion: string | undefined, pestana: Pestana) => ({
+    params: { seccion },
+    props: { pestana },
+  });
   return [
-    {
-      params: { seccion: undefined },
-      props: { section: "oficial" as Section },
-    },
-    {
-      params: { seccion: "oficial" },
-      props: { section: "oficial" as Section },
-    },
-    {
-      params: { seccion: "extranjera" },
-      props: { section: "extranjera" as Section },
-    },
-    { params: { seccion: "calle" }, props: { section: "calle" as Section } },
+    ruta(undefined, "oficial"),
+    ruta("oficial", "oficial"),
+    ruta("extranjera", "extranjera"),
+    ruta("rrss", "rrss"),
   ];
 }
 
-function toPressCard(item: FeedItem): PressNewsItem {
-  const publishedAt = item.published_at;
-  return {
-    id: item.id,
-    date: item.date ?? publishedAt?.slice(0, 10) ?? "",
-    published_at: publishedAt,
-    source: item.source ?? hostFromUrl(item.url),
-    category: item.category,
-    country: item.country,
-    title: item.title ?? "",
-    summary: item.summary ?? item.text ?? "",
-    highlights: item.highlights,
-    article_url:
-      item.article_url ?? (item.kind === "article" ? item.url : undefined),
-    x_post_url: item.x_post_url ?? (item.kind === "x" ? item.url : undefined),
-    instagram_post_url:
-      item.instagram_post_url ??
-      (item.kind === "instagram" ? item.url : undefined),
-  };
-}
-
-const { section } = Astro.props as { section: Section };
-const { label, about } = SECTIONS[section];
-const feed = buildFeed(pressFeed.items);
-const notes = notesForSection(feed, section).filter(isRichNote);
-const articles = feed.filter(
-  (item) =>
-    item.section === section && item.kind === "article" && !isRichNote(item),
-);
-const posts = postsForSection(feed, section);
+const { pestana } = Astro.props as { pestana: Pestana };
+const { label, about, href } = PESTANAS[pestana];
+const todas = notasPorPestana(pressFeed.items);
+const notas = todas[pestana];
+const pestanas = Object.entries(PESTANAS) as [
+  Pestana,
+  (typeof PESTANAS)[Pestana],
+][];
 ---
 
 <Page
   title={`Prensa: ${label} · Emergencia Mapocho`}
   description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`}
-  canonica={SECTIONS[section].href}
+  canonica={href}
 >
-  <section class="marco pagina">
+  <section class="marco pagina pr">
     <h1 class="titular titular-1">Prensa</h1>
-    <p class="bajada">{about}</p>
+    <div class="pr-bajadas">
+      {pestanas.map(([key, item]) => (
+        <p class="bajada" data-otra={key === pestana ? undefined : ""}>
+          {item.about}
+        </p>
+      ))}
+    </div>
     <nav aria-label="Secciones de prensa" class="pestanas mt-10">
-      {Object.entries(SECTIONS).map(([key, item]) => (
-        <a href={item.href} aria-current={key === section ? "page" : undefined}>
+      {pestanas.map(([key, item]) => (
+        <a href={item.href} aria-current={key === pestana ? "page" : undefined}>
           {item.label}
-          <span class="cuenta">
-            {feed.filter((entry) => entry.section === key).length}
-          </span>
+          <span class="cuenta">{todas[key].length}</span>
         </a>
       ))}
     </nav>
 
-    {notes.length + articles.length > 0 && (
-      <>
-        <h2 class="titular titular-2 mb-6 mt-14">Notas</h2>
-        {notes.map((item) => (
-          <PressCard item={toPressCard(item)} />
-        ))}
-        {articles.map((item) => (
-          <article class="fila">
-            <p class="fila-nombre">
-              <strong class="block font-semibold">
-                {item.source ?? hostFromUrl(item.url)}
-              </strong>
-              {item.published_at && (
-                <time class="meta" datetime={item.published_at}>
-                  {formatDateTimeCL(item.published_at)}
-                </time>
-              )}
-            </p>
-            <div class="min-w-0 max-w-3xl">
-              {item.title && <h3 class="titular titular-3">{item.title}</h3>}
-              {item.text && <p class="mt-3">{item.text}</p>}
-              <a
-                class="enlace mt-4 inline-block font-medium"
-                href={item.url}
-                rel="noreferrer"
-              >
-                Leer nota en {hostFromUrl(item.url)}
-              </a>
-            </div>
-          </article>
-        ))}
-      </>
-    )}
-
-    {posts.length > 0 && (
-      <>
-        <h2 class="titular titular-2 mb-8 mt-14">Publicaciones</h2>
-        <Posts posts={posts} />
-      </>
-    )}
-
-    {notes.length + articles.length + posts.length === 0 && (
+    {notas.length === 0 ? (
       <p class="bajada">Aún no hay publicaciones en esta sección.</p>
+    ) : pestana === "rrss" ? (
+      <PrensaRrss client:load notas={notas} />
+    ) : (
+      <PrensaEdicion client:load notas={notas} />
     )}
+    <noscript>
+      <ol class="mt-10">
+        {porDia(notas).map((grupo) => (
+          <li class="fila">
+            <h2 class="fila-nombre titular titular-3">
+              {nombreDia(grupo.dia)}
+            </h2>
+            <ul class="hechos min-w-0">
+              {grupo.notas.map((nota) => (
+                <li>
+                  <p class="font-semibold">{nota.titulo}</p>
+                  <p class="meta">
+                    {[
+                      pestana === "rrss" && SECTIONS[nota.origen].label,
+                      nota.fuente,
+                      nota.hora,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                  {nota.resumen && <p class="mt-2">{nota.resumen}</p>}
+                  {nota.puntos.length > 0 && (
+                    <ul class="mt-2 list-disc pl-5">
+                      {nota.puntos.map((punto) => (
+                        <li>{punto}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <PrensaEnlaces nota={nota} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      {pestana === "rrss" && (
+        <p class="meta">
+          La Calle es lo que publican las personas. Este sitio no verifica su
+          contenido.
+        </p>
+      )}
+    </noscript>
   </section>
 </Page>

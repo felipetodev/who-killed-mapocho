@@ -25,6 +25,7 @@ export interface LabSample {
   cadmium_mg_l: string | null;
   zinc_mg_l: string | null;
   aluminum_mg_l: string | null;
+  selenium_mg_l: string | null;
   report_issued: string;
   pdf_url: string;
 }
@@ -43,21 +44,6 @@ export interface OpenDataSource {
   format: string;
   update_frequency: string;
   integration_notes: string;
-}
-
-export interface PressNewsItem {
-  id: string;
-  date: string;
-  published_at?: string;
-  source: string;
-  category?: string;
-  country?: string;
-  title: string;
-  summary: string;
-  highlights?: string[];
-  article_url?: string;
-  x_post_url?: string;
-  instagram_post_url?: string;
 }
 
 export interface EmergencyData {
@@ -122,4 +108,5 @@ export type LabNumericField =
   | "arsenic_mg_l"
   | "cadmium_mg_l"
   | "zinc_mg_l"
-  | "aluminum_mg_l";
+  | "aluminum_mg_l"
+  | "selenium_mg_l";

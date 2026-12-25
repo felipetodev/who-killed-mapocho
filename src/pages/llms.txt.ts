@@ -60,9 +60,9 @@ ${[
     "lo que publican medios de otros países.",
   ),
   enlace(
-    "La Calle",
-    "/prensa/calle",
-    "lo que graban y publican las personas. Este sitio no verifica su contenido.",
+    "Redes sociales",
+    "/prensa/rrss",
+    "publicaciones de organismos, medios y personas en X e Instagram. Este sitio no verifica el contenido de las de La Calle.",
   ),
 ].join("\n")}
 

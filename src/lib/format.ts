@@ -81,10 +81,6 @@ export function shortSource(source: string): string {
   return source.replace(/\s*\([^)]*\)\s*$/, "").trim() || source;
 }
 
-export function pressArticleLinkLabel(source: string): string {
-  return `Leer nota en ${shortSource(source)}`;
-}
-
 export function sortPressNewsNewestFirst<
   T extends { published_at?: string; date: string },
 >(items: T[]): T[] {

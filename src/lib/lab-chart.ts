@@ -11,6 +11,9 @@ export type Clave = Extract<
   | "iron_mg_l"
   | "zinc_mg_l"
   | "sulfate_mg_l"
+  | "arsenic_mg_l"
+  | "cadmium_mg_l"
+  | "selenium_mg_l"
 >;
 const delMapa = (key: Clave) => PARAMETROS.find((p) => p.key === key)!.limite;
 export const PARAMS: {
@@ -51,6 +54,14 @@ export const PARAMS: {
     frase: "sulfatos",
     limite: delMapa("sulfate_mg_l"),
   },
+  {
+    key: "arsenic_mg_l",
+    label: "Arsénico",
+    frase: "arsénico",
+    limite: 0.1,
+  },
+  { key: "cadmium_mg_l", label: "Cadmio", frase: "cadmio", limite: 0.01 },
+  { key: "selenium_mg_l", label: "Selenio", frase: "selenio", limite: 0.02 },
 ];
 export const param = (key: Clave) => PARAMS.find((p) => p.key === key)!;
 

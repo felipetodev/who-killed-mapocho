@@ -1,20 +1,7 @@
 export const SECTIONS = {
-  oficial: {
-    label: "Oficial",
-    href: "/prensa",
-    about: "Organismos públicos y prensa chilena.",
-  },
-  extranjera: {
-    label: "Extranjera",
-    href: "/prensa/extranjera",
-    about: "Lo que publican medios de otros países.",
-  },
-  calle: {
-    label: "La Calle",
-    href: "/prensa/calle",
-    about:
-      "Lo que graban y publican las personas. Este sitio no verifica su contenido.",
-  },
+  oficial: { label: "Oficial" },
+  extranjera: { label: "Extranjera" },
+  calle: { label: "La Calle" },
 } as const;
 export type Section = keyof typeof SECTIONS;
 
@@ -45,7 +32,7 @@ export interface FeedItem extends Omit<RawFeedItem, "section"> {
 
 const X_POST = /https:\/\/(?:x|twitter)\.com\/(\w+)\/status\/(\d+)/;
 const INSTAGRAM_POST =
-  /https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([\w-]+)/;
+  /https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(?:p|reel)\/([\w-]+)/;
 const BASE64 =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
@@ -86,6 +73,10 @@ function read(item: RawFeedItem): FeedItem {
       published_at: item.published_at ?? instagramDate(instagram[1]),
     };
   }
+  if (section === "calle")
+    throw new Error(
+      `press_feed.json: "calle" solo admite publicaciones de X o Instagram (${item.url})`,
+    );
   return { ...item, section, kind: "article", id: item.id ?? item.url };
 }
 
@@ -111,10 +102,7 @@ export function linkedUrls(item: FeedItem): string[] {
   ].filter((url): url is string => Boolean(url));
 }
 
-export function notesForSection(
-  feed: FeedItem[],
-  section: Section,
-): FeedItem[] {
+function notesForSection(feed: FeedItem[], section: Section): FeedItem[] {
   const items = feed.filter((item) => item.section === section);
   const articleLinks = new Set(
     items
@@ -128,7 +116,7 @@ export function notesForSection(
   });
 }
 
-export function isRichNote(item: FeedItem): boolean {
+function isRichNote(item: FeedItem): boolean {
   return Boolean(
     item.category ||
     item.country ||
@@ -145,15 +133,6 @@ export function latestNotes(
   return notesForSection(buildFeed(items), section)
     .filter((item) => item.published_at && isRichNote(item))
     .slice(0, count);
-}
-
-export function postsForSection(
-  feed: FeedItem[],
-  section: Section,
-): FeedItem[] {
-  return feed.filter(
-    (item) => item.section === section && item.kind !== "article",
-  );
 }
 
 export function recommendationsFromFeed(items: RawFeedItem[]): {
