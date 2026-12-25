@@ -53,41 +53,73 @@ const impactAreas: {
   <section class="marco pagina">
     <p class="antetitulo">Impacto por área</p>
     <h1 class="titular titular-1">Qué se sabe, y qué sigue pendiente</h1>
-    <p class="bajada">Cada hecho cita su fuente. Cuando el dataset declara un vacío, se muestra como pendiente.</p>
+    <p class="bajada">
+      Cada hecho cita su fuente. Cuando el dataset declara un vacío, se muestra
+      como pendiente.
+    </p>
 
     <nav aria-label="Áreas" class="pestanas mt-10">
-      {impactAreas.map((area) => <a href={`#${area.id}`}>{area.title}<span class="cuenta">{area.facts.length}</span></a>)}
+      {impactAreas.map((area) => (
+        <a href={`#${area.id}`}>
+          {area.title}
+          <span class="cuenta">{area.facts.length}</span>
+        </a>
+      ))}
     </nav>
 
     {impactAreas.map((area, i) => (
       <article class:list={["fila", i === 0 && "border-t-0!"]} id={area.id}>
-        <h2 class="fila-nombre titular titular-3 flex items-center gap-3"><Icono nombre={area.icon} />{area.title}</h2>
+        <h2 class="fila-nombre titular titular-3 flex items-center gap-3">
+          <Icono nombre={area.icon} />
+          {area.title}
+        </h2>
         <div class="min-w-0">
-          {area.status && <p class="titular titular-3 mb-7 max-w-2xl" style="line-height:1.35">{area.status}</p>}
+          {area.status && (
+            <p
+              class="titular titular-3 mb-7 max-w-2xl"
+              style="line-height: 1.35"
+            >
+              {area.status}
+            </p>
+          )}
           <ul class="hechos">
             {area.facts.map((item) => (
               <li>
                 <p>{item.fact}</p>
                 <p class="meta">
                   {item.as_of && <span>Al {formatAsOf(item.as_of)} · </span>}
-                  <a class="enlace" href={item.source} rel="noreferrer">{hostFromUrl(item.source)}</a>
+                  <a class="enlace" href={item.source} rel="noreferrer">
+                    {hostFromUrl(item.source)}
+                  </a>
                 </p>
               </li>
             ))}
           </ul>
           <div class="vacios">
-            <h3><Icono nombre="pendiente" />Vacíos declarados</h3>
-            <ul>{area.gaps.map((gap) => <li>{gap}</li>)}</ul>
+            <h3>
+              <Icono nombre="pendiente" />
+              Vacíos declarados
+            </h3>
+            <ul>
+              {area.gaps.map((gap) => (
+                <li>{gap}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </article>
     ))}
 
     <article class="fila">
-      <h2 class="fila-nombre titular titular-3">Comunas con impacto descrito</h2>
+      <h2 class="fila-nombre titular titular-3">
+        Comunas con impacto descrito
+      </h2>
       <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
         {data.affected_areas.communes.map((commune) => (
-          <div><dt class="font-semibold">{commune.name}</dt><dd class="mt-0.5">{commune.impact}</dd></div>
+          <div>
+            <dt class="font-semibold">{commune.name}</dt>
+            <dd class="mt-0.5">{commune.impact}</dd>
+          </div>
         ))}
       </dl>
     </article>
@@ -96,27 +128,46 @@ const impactAreas: {
       <h2 class="fila-nombre titular titular-3">Origen y cauces</h2>
       <div>
         <p class="max-w-2xl">
-          {data.affected_areas.origin.site} · {data.affected_areas.origin.commune}, {data.affected_areas.origin.region}.
-          Coordenadas SMA: {data.affected_areas.origin.coordinates.lat}, {data.affected_areas.origin.coordinates.lon}
-          (<a class="enlace" href={data.affected_areas.origin.coordinates.source} rel="noreferrer">{hostFromUrl(data.affected_areas.origin.coordinates.source)}</a>).
+          {data.affected_areas.origin.site} ·{" "}
+          {data.affected_areas.origin.commune},{" "}
+          {data.affected_areas.origin.region}. Coordenadas SMA:{" "}
+          {data.affected_areas.origin.coordinates.lat},{" "}
+          {data.affected_areas.origin.coordinates.lon}(
+          <a
+            class="enlace"
+            href={data.affected_areas.origin.coordinates.source}
+            rel="noreferrer"
+          >
+            {hostFromUrl(data.affected_areas.origin.coordinates.source)}
+          </a>
+          ).
         </p>
         <dl class="mt-7 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {data.affected_areas.watercourses.map((course) => (
-            <div><dt class="font-semibold">{course.name}</dt><dd class="mt-0.5">{course.role}</dd></div>
+            <div>
+              <dt class="font-semibold">{course.name}</dt>
+              <dd class="mt-0.5">{course.role}</dd>
+            </div>
           ))}
         </dl>
       </div>
     </article>
 
     <article class="fila">
-      <h2 class="fila-nombre titular titular-3">Declaraciones administrativas</h2>
+      <h2 class="fila-nombre titular titular-3">
+        Declaraciones administrativas
+      </h2>
       <ul class="hechos">
         {data.affected_areas.administrative_declarations.map((item) => (
           <li>
             <p>{item.measure}</p>
             <p class="meta flex flex-wrap gap-x-4">
               <span>{formatDateCL(item.date)}</span>
-              {item.sources.map((source) => <a class="enlace" href={source} rel="noreferrer">{hostFromUrl(source)}</a>)}
+              {item.sources.map((source) => (
+                <a class="enlace" href={source} rel="noreferrer">
+                  {hostFromUrl(source)}
+                </a>
+              ))}
             </p>
           </li>
         ))}

@@ -10,15 +10,30 @@ export interface Pasada {
   escenas: { id: string; bbox: [number, number, number, number] }[];
 }
 
-interface Item { id: string; bbox: number[]; properties: { datetime: string; "eo:cloud_cover": number } }
+interface Item {
+  id: string;
+  bbox: number[];
+  properties: { datetime: string; "eo:cloud_cover": number };
+}
 
 async function buscar(filtro: object, signal: AbortSignal): Promise<Item[]> {
   const response = await fetch(`${PC}/stac/v1/search`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      collections: ["sentinel-2-l2a"], datetime: "2026-11-10T00:00:00Z/..", limit: 500, ...filtro,
-      fields: { include: ["id", "bbox", "properties.datetime", "properties.eo:cloud_cover"], exclude: ["assets", "links", "geometry"] },
+      collections: ["sentinel-2-l2a"],
+      datetime: "2026-11-10T00:00:00Z/..",
+      limit: 500,
+      ...filtro,
+      fields: {
+        include: [
+          "id",
+          "bbox",
+          "properties.datetime",
+          "properties.eo:cloud_cover",
+        ],
+        exclude: ["assets", "links", "geometry"],
+      },
     }),
     signal,
   });
@@ -39,7 +54,10 @@ export async function buscarPasadas(signal: AbortSignal): Promise<Pasada[]> {
       nubes: Math.round(item.properties["eo:cloud_cover"]),
       escenas: cuenca
         .filter((otra) => pasadaDe(otra.id) === pasadaDe(item.id))
-        .map(({ id, bbox }) => ({ id, bbox: bbox as [number, number, number, number] })),
+        .map(({ id, bbox }) => ({
+          id,
+          bbox: bbox as [number, number, number, number],
+        })),
     }))
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
@@ -49,11 +67,16 @@ export const NUBES_MAX = 40;
 export const teselasSentinel = (id: string) =>
   `${PC}/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?collection=sentinel-2-l2a&item=${id}&assets=visual&asset_bidx=visual%7C1%2C2%2C3&nodata=0`;
 
-const GOES = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_GeoColor/default";
-export const teselasGoes = (hora: string) => `${GOES}/${hora}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png`;
+const GOES =
+  "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_GeoColor/default";
+export const teselasGoes = (hora: string) =>
+  `${GOES}/${hora}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png`;
 
 export async function ultimaGoes(signal: AbortSignal): Promise<string> {
-  const response = await fetch(`${GOES}/default/GoogleMapsCompatible_Level7/6/38/19.png`, { signal, cache: "no-store" });
+  const response = await fetch(
+    `${GOES}/default/GoogleMapsCompatible_Level7/6/38/19.png`,
+    { signal, cache: "no-store" },
+  );
   const hora = response.headers.get("layer-time-actual");
   if (!response.ok || !hora) throw new Error(`GOES: HTTP ${response.status}`);
   return hora;

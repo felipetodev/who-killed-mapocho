@@ -7,5 +7,9 @@ if (error) {
   process.exit(1);
 }
 const reporte = { consultado: new Date().toISOString(), ...datos };
-await writeFile(new URL("../src/data/estado_dia.json", import.meta.url), `${JSON.stringify(reporte, null, 2)}\n`);
-for (const { titulo, valor, fuente } of reporte.estados) console.log(`${titulo}: ${valor} (${fuente})`);
+await writeFile(
+  new URL("../src/data/estado_dia.json", import.meta.url),
+  `${JSON.stringify(reporte, null, 2)}\n`,
+);
+for (const { titulo, valor, fuente } of reporte.estados)
+  console.log(`${titulo}: ${valor} (${fuente})`);

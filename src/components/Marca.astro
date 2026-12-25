@@ -1,8 +1,17 @@
 ---
-interface Props { class?: string }
+interface Props {
+  class?: string;
+}
 ---
 
-<svg class={Astro.props.class} viewBox="0 0 48 48" fill="none" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">
+<svg
+  class={Astro.props.class}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke-width="3.4"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
   <path stroke="var(--color-river-2)" d="M13 4c-9 10 1 15 0 22S5 36 8 44" />
   <path stroke="var(--color-river)" d="M21 4c-9 10 1 15 0 22s-8 10-5 18" />
   <path stroke="var(--color-spill)" d="M29 4c-9 10 1 15 0 22s-8 10-5 18" />

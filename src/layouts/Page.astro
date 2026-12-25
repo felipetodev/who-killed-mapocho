@@ -18,5 +18,8 @@ interface Props {
   <main id="contenido" class="overflow-x-clip">
     <slot />
   </main>
-  <Footer disclaimer={data.metadata.disclaimer} lastUpdated={formatDateTimeCL(data.metadata.last_updated)} />
+  <Footer
+    disclaimer={data.metadata.disclaimer}
+    lastUpdated={formatDateTimeCL(data.metadata.last_updated)}
+  />
 </Base>

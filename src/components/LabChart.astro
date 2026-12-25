@@ -5,20 +5,43 @@ import { construirMuestras, vertimientoSinInformes } from "../lib/lab-chart";
 import { NORMA_URL } from "../lib/mapa";
 import "../styles/lab.css";
 
-interface Props { data: EmergencyData }
+interface Props {
+  data: EmergencyData;
+}
 const { data } = Astro.props;
 const muestras = construirMuestras(data);
-const repetidas = data.measurements_and_impacts.river_water_quality.samples.length - muestras.length;
+const repetidas =
+  data.measurements_and_impacts.river_water_quality.samples.length -
+  muestras.length;
 ---
 
 <h2 class="titular titular-2">pH y metales en las muestras DGA</h2>
 <p class="meta mt-3 max-w-2xl">
-  Cada punto es una muestra. Sobre la línea punteada, el agua supera el límite para riego de la <a class="enlace" href={NORMA_URL} rel="noreferrer">NCh1333</a>. Elige un punto para ver de dónde es y cómo cambió ese lugar.
+  Cada punto es una muestra. Sobre la línea punteada, el agua supera el límite
+  para riego de la{" "}
+  <a class="enlace" href={NORMA_URL} rel="noreferrer">
+    NCh1333
+  </a>
+  . Elige un punto para ver de dónde es y cómo cambió ese lugar.
 </p>
-<LabExplorer client:visible muestras={muestras} vertimiento={vertimientoSinInformes(data, muestras)} />
+<LabExplorer
+  client:visible
+  muestras={muestras}
+  vertimiento={vertimientoSinInformes(data, muestras)}
+/>
 {repetidas > 0 && (
-  <p class="meta mt-4">El gráfico cuenta {muestras.length} muestras: {repetidas === 1 ? "1 viene repetida" : `${repetidas} vienen repetidas`} en dos informes y se {repetidas === 1 ? "usa" : "usan"} una sola vez.</p>
+  <p class="meta mt-4">
+    El gráfico cuenta {muestras.length} muestras:{" "}
+    {repetidas === 1 ? "1 viene repetida" : `${repetidas} vienen repetidas`} en
+    dos informes y se {repetidas === 1 ? "usa" : "usan"} una sola vez.
+  </p>
 )}
 <noscript>
-  <p class="meta mt-4">Para cambiar de parámetro se necesita JavaScript. Todos los valores están en <a class="enlace" href="#muestras">la tabla de muestras</a>.</p>
+  <p class="meta mt-4">
+    Para cambiar de parámetro se necesita JavaScript. Todos los valores están en{" "}
+    <a class="enlace" href="#muestras">
+      la tabla de muestras
+    </a>
+    .
+  </p>
 </noscript>

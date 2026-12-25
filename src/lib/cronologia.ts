@@ -14,11 +14,14 @@ export function groupTimelineByDay(timeline: TimelineEvent[]): TimelineDay[] {
     (item.time ? day.timed : day.untimed).push(item);
     days.set(date, day);
   }
-  for (const day of days.values()) day.timed.sort((a, b) => a.time!.localeCompare(b.time!));
+  for (const day of days.values())
+    day.timed.sort((a, b) => a.time!.localeCompare(b.time!));
   return [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function latestTimelineEvent(timeline: TimelineEvent[]): TimelineEvent | undefined {
+export function latestTimelineEvent(
+  timeline: TimelineEvent[],
+): TimelineEvent | undefined {
   const day = groupTimelineByDay(timeline).at(-1);
   return day?.timed.at(-1) ?? day?.untimed.at(-1);
 }
@@ -44,7 +47,15 @@ export function construirDias(days: TimelineDay[]): Dia[] {
     date,
     hechos: [...timed, ...untimed].map((item, i) => {
       const [entrada, ...otras] = item.event.split(CORTE);
-      return { id: `${date}-${i}`, date, time: item.time || undefined, entrada, resto: otras.join(" "), frases: otras.length, sources: item.sources };
+      return {
+        id: `${date}-${i}`,
+        date,
+        time: item.time || undefined,
+        entrada,
+        resto: otras.join(" "),
+        frases: otras.length,
+        sources: item.sources,
+      };
     }),
   }));
 }

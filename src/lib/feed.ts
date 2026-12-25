@@ -1,7 +1,20 @@
 export const SECTIONS = {
-  oficial: { label: "Oficial", href: "/prensa", about: "Organismos públicos y prensa chilena." },
-  extranjera: { label: "Extranjera", href: "/prensa/extranjera", about: "Lo que publican medios de otros países." },
-  calle: { label: "La Calle", href: "/prensa/calle", about: "Lo que graban y publican las personas. Este sitio no verifica su contenido." },
+  oficial: {
+    label: "Oficial",
+    href: "/prensa",
+    about: "Organismos públicos y prensa chilena.",
+  },
+  extranjera: {
+    label: "Extranjera",
+    href: "/prensa/extranjera",
+    about: "Lo que publican medios de otros países.",
+  },
+  calle: {
+    label: "La Calle",
+    href: "/prensa/calle",
+    about:
+      "Lo que graban y publican las personas. Este sitio no verifica su contenido.",
+  },
 } as const;
 export type Section = keyof typeof SECTIONS;
 
@@ -31,17 +44,26 @@ export interface FeedItem extends Omit<RawFeedItem, "section"> {
 }
 
 const X_POST = /https:\/\/(?:x|twitter)\.com\/(\w+)\/status\/(\d+)/;
-const INSTAGRAM_POST = /https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([\w-]+)/;
-const BASE64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const INSTAGRAM_POST =
+  /https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([\w-]+)/;
+const BASE64 =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
-const xDate = (id: string) => new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
+const xDate = (id: string) =>
+  new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
 function instagramDate(code: string) {
-  const id = [...code].reduce((sum, char) => sum * 64n + BigInt(BASE64.indexOf(char)), 0n);
+  const id = [...code].reduce(
+    (sum, char) => sum * 64n + BigInt(BASE64.indexOf(char)),
+    0n,
+  );
   return new Date(Number((id >> 23n) + 1314220021721n)).toISOString();
 }
 
 function read(item: RawFeedItem): FeedItem {
-  if (!(item.section in SECTIONS)) throw new Error(`press_feed.json: section "${item.section}" no existe (${item.url})`);
+  if (!(item.section in SECTIONS))
+    throw new Error(
+      `press_feed.json: section "${item.section}" no existe (${item.url})`,
+    );
   const section = item.section as Section;
   const x = item.url.match(X_POST);
   if (x) {
@@ -69,19 +91,35 @@ function read(item: RawFeedItem): FeedItem {
 
 export function buildFeed(items: RawFeedItem[]): FeedItem[] {
   const feed = new Map<string, FeedItem>();
-  for (const item of items.map(read)) if (!feed.has(item.id)) feed.set(item.id, item);
-  const time = (item: FeedItem) => (item.published_at ? Date.parse(item.published_at) : item.date ? Date.parse(item.date) : 0);
+  for (const item of items.map(read))
+    if (!feed.has(item.id)) feed.set(item.id, item);
+  const time = (item: FeedItem) =>
+    item.published_at
+      ? Date.parse(item.published_at)
+      : item.date
+        ? Date.parse(item.date)
+        : 0;
   return [...feed.values()].sort((a, b) => time(b) - time(a));
 }
 
 export function linkedUrls(item: FeedItem): string[] {
-  return [item.url, item.article_url, item.x_post_url, item.instagram_post_url].filter((url): url is string => Boolean(url));
+  return [
+    item.url,
+    item.article_url,
+    item.x_post_url,
+    item.instagram_post_url,
+  ].filter((url): url is string => Boolean(url));
 }
 
-export function notesForSection(feed: FeedItem[], section: Section): FeedItem[] {
+export function notesForSection(
+  feed: FeedItem[],
+  section: Section,
+): FeedItem[] {
   const items = feed.filter((item) => item.section === section);
   const articleLinks = new Set(
-    items.filter((item) => item.kind === "article").flatMap((item) => linkedUrls(item)),
+    items
+      .filter((item) => item.kind === "article")
+      .flatMap((item) => linkedUrls(item)),
   );
   return items.filter((item) => {
     if (!item.title) return false;
@@ -90,8 +128,13 @@ export function notesForSection(feed: FeedItem[], section: Section): FeedItem[] 
   });
 }
 
-export function postsForSection(feed: FeedItem[], section: Section): FeedItem[] {
-  return feed.filter((item) => item.section === section && item.kind !== "article");
+export function postsForSection(
+  feed: FeedItem[],
+  section: Section,
+): FeedItem[] {
+  return feed.filter(
+    (item) => item.section === section && item.kind !== "article",
+  );
 }
 
 export function recommendationsFromFeed(items: RawFeedItem[]): {
