@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-25",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-25T13:14:00-03:00",
+    "last_updated": "2026-12-25T15:15:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1082,6 +1082,14 @@
       "event": "El Gobierno, a través del delegado presidencial de la RM Germán Codina, ingresó formalmente la querella invocando la Ley de Seguridad del Estado (LSE) contra Anglo American por el delito de envenenar aguas destinadas al uso o consumo públicos, imputando dolo eventual al gerente general de Los Bronces Felipe Rau, a la gerenta de Medio Ambiente Kattherine Ferrada y a todos quienes resulten responsables. Según el texto al que accedió La Tercera, la acción pide a la Fiscalía y la PDI tomar declaración e indagar el rol de la directora ejecutiva (i) de Anglo American en Chile, Tzveta Tchorbadjieva, y evaluar medidas cautelares personales; detalla un atraso de casi 11 horas en el aviso del episodio del 25-nov (rebalse del muro Cut Off 2800 a las 03:40 y detención de captación San Enrique a las 14:37 tras detección propia de Aguas Cordillera) y acusa que el 2-dic a las 17:00, contraviniendo la Res. Ex. 3291 de la SMA, desviaron la descarga desde el reactor de la Planta de Neutralización directo al río San Francisco sin pasar por el clarificador, triplicando el caudal de ~150 a 500 L/s, además de ocultar inicialmente la rotura del clarificador.",
       "sources": [
         "https://www.latercera.com/nacional/noticia/gobierno-ingresa-querella-por-lse-contra-anglo-american-y-acusa-a-la-minera-de-envenenar-las-aguas-del-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "14:47",
+      "event": "En conversación con Meganoticias, el subsecretario de Agricultura, Francesco Venezian, dijo que la muestra de lechuga que motivó las medidas preventivas se tomó el 14-dic, cinco días antes del derrame del 19-dic, y que de 15 muestras solo una lechuga, en un solo predio, registró el hallazgo. Indicó que hay 36 agricultores que plantan lechugas y que eso corresponde a 14 hectáreas regadas por el río Mapocho, cifra distinta de las 18 hectáreas informadas antes. Reiteró que en las ferias no hay trazabilidad porque no se les puede exigir informar desde qué comuna o región vienen las hortalizas, y dijo que a través de Indap pueden seguir a dónde se comercializa esa producción. Señaló que todavía no llegaban los resultados de las últimas muestras, que se toman cada semana y demoran entre cinco y siete días.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539478-subsecretario-agricultura-identificacion-hortalizas-regadas-agua-contaminada-derrame-rio-mapocho-25-12-2026.html"
       ]
     }
   ],
