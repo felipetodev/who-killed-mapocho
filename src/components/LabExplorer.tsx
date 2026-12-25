@@ -135,7 +135,7 @@ export default function LabExplorer({
                     {item.key === "ph"
                       ? v.texto
                       : v.bajoDeteccion
-                        ? "No detectado"
+                        ? v.texto.replace(" mg/L", "")
                         : `${cifra(v.veces!)}×`}
                   </strong>
                 </SegmentedControlItem>
@@ -146,7 +146,8 @@ export default function LabExplorer({
       </div>
       <p className="meta mt-2">
         Bajo cada nombre, el valor más alto frente al límite. En el pH, el más
-        bajo.
+        bajo. El signo &lt; significa que se midió, pero hay menos de lo que el
+        laboratorio puede detectar.
       </p>
 
       <p className="titular titular-3 mt-9" role="status">
