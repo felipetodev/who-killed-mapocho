@@ -49,7 +49,7 @@ function describe(sample: LabSample) {
 function buildRiver(data: EmergencyData) {
   const { watercourses, communes, dga_monitoring_stations, origin } = data.affected_areas;
   // Los canales se nombran por el río del que derivan, así que no se les asignan sus estaciones.
-  const keys = watercourses.map((course) => (/^canal/.test(plain(course.name)) ? null : riverIn(course.name)));
+  const keys = watercourses.map((course) => (plain(course.name).startsWith("canal") ? null : riverIn(course.name)));
   const samples = [...data.measurements_and_impacts.river_water_quality.samples].sort((a, b) => sampleSortKey(b).localeCompare(sampleSortKey(a)));
 
   const byCode = Map.groupBy(dga_monitoring_stations, (station) => station.cod_bna);

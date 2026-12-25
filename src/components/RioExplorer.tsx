@@ -69,8 +69,6 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
   const [indice, setIndice] = useState(0);
   const [nombreEstacion] = useState(() => createTooltipController<string>());
   const cuadro = useRef(0);
-  const desde = useRef(0);
-  desde.current = t;
 
   useEffect(() => () => cancelAnimationFrame(cuadro.current), []);
 
@@ -78,7 +76,7 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
     if (i < 0 || i >= pasos.length) return;
     cancelAnimationFrame(cuadro.current);
     setIndice(i);
-    const a = desde.current, b = pasos[i].t;
+    const a = t, b = pasos[i].t;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || a === b) return setT(b);
     const inicio = performance.now();
     const paso = (ahora: number) => {
@@ -140,11 +138,13 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
           />
         ))}
         {ruta.comunas.map((c) => (
+          // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atajo para el mouse; con teclado se usa el control deslizante
           <i
             key={c.name} className="rec-punto" data-pasado={c.t <= t + 0.002 ? "" : undefined}
             style={{ left: `${c.x}%`, top: `${c.y}%` }} onClick={() => ir(pasos.findIndex((item) => item.id === c.name))}
           />
         ))}
+        {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atajo para el mouse; con teclado se usa el control deslizante */}
         <i className="rec-origen" data-actual={enOrigen ? "" : undefined} style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }} onClick={() => ir(0)} />
         <span className="rec-origen-nombre" style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }}>{ruta.origen.corto}</span>
         {!enOrigen && <i className="rec-marcador" style={{ left: `${marcador.x}%`, top: `${marcador.y}%` }} />}
