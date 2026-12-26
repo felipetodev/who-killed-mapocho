@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-25",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-25T16:15:00-03:00",
+    "last_updated": "2026-12-25T22:22:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1107,6 +1107,127 @@
       "sources": [
         "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/incertidumbre-y-miedo-en-cinturon-agricola-de-santiago-tras-derrame-en/2026-12-25/154433.html",
         "https://www.adnradio.cl/2026/12/25/las-tierras-se-vuelven-un-desierto-agricultores-de-maria-pinto-y-curacavi-llevan-cinco-dias-sin-riego-por-derrame-en-los-bronces-y-temen-perdidas/"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "12:56",
+      "event": "Investigación de Última Prensa reveló, a partir de los documentos internos de Los Bronces, que el 10 de diciembre de 2026 (con 15 días de derrame en curso) la gerente de Seguridad, Salud Ocupacional y Medio Ambiente de la faena, Carla Carreño, firmó y revalidó hasta diciembre de 2029 el manual de comunicaciones SHE Way que establece que 'la comunicación externa de los aspectos ambientales a las partes interesadas será por excepción, según los requerimientos de éstas' para 'evitar generar falsas alarmas'. El reporte documenta además 24 documentos internos validados entre el 22 de noviembre y el 18 de diciembre, incluidos seis manuales firmados en menos de cinco minutos el 17 de diciembre, día en que la SMA formuló cargos (D-310-2026).",
+      "sources": [
+        "https://ultimaprensa.cl/p/en-pleno-derrame-anglo-american-difundio-regla-informar-autoridades-solo-si-preguntan"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "16:35",
+      "event": "Aguas Andinas publicó una aclaración oficial sobre el origen del agua potable de Santiago ante los resultados en el río Maipo: precisó que el 60% del suministro de Lo Barnechea, Las Condes y Vitacura proveniente del Maipo se capta en la Toma Independiente (entrada del Cajón del Maipo, hacia las plantas Las Vizcachas, La Florida y Padre Hurtado), decenas de kilómetros aguas arriba de El Monte (confluencia Maipo-Mapocho), mientras que las muestras de riego PUCV/UPLA se tomaron aguas abajo entre Cuncumén y Santo Domingo (provincia de San Antonio).",
+      "sources": [
+        "https://x.com/aguas_andinas/status/2136546438805151978"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "16:45",
+      "event": "Investigadores del Centro Avanzado de Tecnología para la Minería (AMTC) de la Universidad de Chile (Salvador Quezada-Cid, Aldo Muñoz-Sepúlveda, Santiago Montserrat y el director Huberto Estay) presentaron al Ministerio de Obras Públicas (subsecretario Nicolás Balmaceda, junto a DGA y DOH) una propuesta técnica en evaluación para recuperar el río Mapocho: aumentar de manera controlada el aporte de aguas del río Maipo mediante el Canal San Carlos para diluir metales y neutralizar acidez, y utilizar en una segunda etapa la laguna del Parque Fluvial La Familia (Quinta Normal) como zona de decantación y retiro de sedimentos, con rescate preventivo de su macrofauna. El MOP indicó que sigue en análisis sin decisión definitiva.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/las-alternativas-que-se-evaluan-para-recuperar-el-rio-mapocho-canal-san",
+        "https://x.com/24HorasTVN/status/2136548897199681880"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "17:14",
+      "event": "El Ministerio de Minería informó en X que el ministro Daniel Mas supervisó en terreno los avances de las medidas exigidas a Anglo American por la emergencia ambiental, acompañado de registro fotográfico oficial.",
+      "sources": [
+        "https://x.com/MinMineria_cl/status/2136556086031495415"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "17:16",
+      "event": "El Gobierno informó que el subsecretario de Agricultura, Francesco Venezian, junto al seremi de Agricultura RM y al alcalde de Peñaflor, Rodrigo Cornejo, visitó a un productor local para constatar en terreno la reanudación del riego en zonas agrícolas tras la reapertura de la bocatoma del Canal de Mallarauco.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136556817157091651"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "17:45",
+      "event": "El alcalde de Providencia, Jaime Bellolio, respaldó declarar zona de catástrofe en Santiago ante el aviso de altas temperaturas de la DMC (hasta 33 °C) que podrían acelerar deshielos y rebalses en piscinas de Los Bronces. Afirmó haber perdido 'absolutamente todo tipo de confianza en la empresa y sus datos', planteó instalar una base estatal permanente en la faena y detalló que Providencia cerró los accesos de ciclistas al lecho del Mapocho, suspendió la limpieza municipal del cauce (dos veces por semana) y retiró a personas en situación de calle del río, manteniendo abiertos los parques en superficie.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/bellolio-respalda-declarar-zona-de-catastrofe-en-santiago-y-dice-que-perdio-la-confianza-en-anglo-american/",
+        "https://x.com/latercera/status/2136563884639006728"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "17:46",
+      "event": "Académicos de la Facultad de Ciencias Veterinarias y Pecuarias (Favet) de la Universidad de Chile (Luis Alberto Raggi, Alberto Alaniz, Diego García, René Quispe y Constanza Cabello) advirtieron en BioBioChile que los metales pesados y la acidez del Mapocho generan riesgo de mortandad masiva de peces, malformaciones óseas, alteraciones en huevos y daño oxidativo en el ADN de aves (en plena temporada de crianza), acumulación silenciosa de cobre en ganado ovino y amenazas para fauna nativa (rana chilena, sapito de cuatro ojos, coipo, pato jergón, garza chica y yeco), con contaminantes capaces de persistir años en sedimentos.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/25/crisis-del-rio-mapocho-advierten-riesgo-de-mortandad-masiva-de-peces-y-malformaciones-en-aves.shtml",
+        "https://x.com/biobio/status/2136565267048321260"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "18:00",
+      "event": "El presidente de la CPC, Antonio Walker, condenó públicamente a Anglo American señalando que 'no ha respetado al país ni la institucionalidad. Tampoco al mundo empresarial', cuestionó que la minera no realizara inversiones preventivas ante El Niño (a diferencia de Andina y El Teniente de Codelco) y estimó el impacto agrícola en 35.000 hectáreas y más de 5.000 agricultores (90% pequeños productores), algunos con cinco a seis días sin poder regar.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/economia/empresarios-arremeten-contra-anglo-american"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "18:27",
+      "event": "Tras supervisar en terreno las medidas correctivas en Los Bronces, el ministro de Minería Daniel Mas anunció una reunión para la tarde del sábado 26 de diciembre en el Ministerio de Minería con la CEO local de Anglo American y su equipo ejecutivo para abordar regantes, agua potable, impacto medioambiental y compensaciones. Informó que 8 de los 17 proyectos instruidos están terminados, que otras mineras facilitaron 9 equipos (4 en instalación y 5 de respaldo), que los vertimientos a Pérez Caldera siguen interrumpidos desde el 22-dic con pruebas de succión previstas para el sábado 26 y que se han registrado deshielos con caudales máximos de 4.300 m³/h en el estero Francisco Millán. También confirmó la revisión del tranque de relaves Las Tórtolas (Colina) y del embalse Los Bronces, la conformación de una segunda mesa de trabajo con la U. de Chile y la PUC, y reiteró el respaldo a la querella bajo Ley de Seguridad del Estado ('sin transar un minuto en que la culpa la tiene Anglo American').",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/25/la-culpa-la-tiene-anglo-american-mas-cita-a-ceo-local-de-minera-por-contaminacion-del-rio-mapocho.shtml",
+        "https://x.com/GobiernodeChile/status/2136568577918705833",
+        "https://x.com/MinMineria_cl/status/2136568192617341355"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "18:30",
+      "event": "La Bancada de Diputados de la UDI (Flor Weisse y Jaime Coloma, representante de Talagante, Melipilla y Maipo) solicitó al Gobierno exigir de inmediato un millonario fondo de compensación y reparación a Anglo American para indemnizar a feriantes, agricultores y campesinos afectados por la crisis del Mapocho.",
+      "sources": [
+        "https://www.latercera.com/politica/noticia/bancada-udi-insta-al-gobierno-a-exigir-millonario-fondo-de-compensacion-a-anglo-american-por-crisis-en-el-mapocho/",
+        "https://x.com/latercera/status/2136575210707128622"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:46",
+      "event": "El Presidente José Antonio Kast encabezó en La Moneda una reunión con autoridades de Gobierno para monitorear la contingencia ambiental por la emergencia en Los Bronces, según informó oficialmente Gobierno de Chile.",
+      "sources": [
+        "https://x.com/GobiernodeChile/status/2136594552555196820"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "20:02",
+      "event": "El ministro de Minería, Daniel Mas, y el subsecretario de Minería, Álvaro González, participaron en una nueva reunión técnica del COGRID liderado por SENAPRED para continuar coordinando el trabajo interinstitucional ante la emergencia ambiental generada por Los Bronces.",
+      "sources": [
+        "https://x.com/MinMineria_cl/status/2136598430034080178"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:00",
+      "event": "Reporte Mapocho (Gob.cl / SISS, corte de las 19:00): el manganeso en el río Mapocho en la bocatoma San Enrique bajó a 0,601 mg/L (desde 0,693 mg/L a las 07:00). El panel oficial consigna que a las 17:00 y 18:00 el nivel estuvo bajo la línea de captación (0,6 mg/L), aunque advierte que debe mantenerse bajo ese umbral de forma sostenida para volver a captar agua del río. Se mantienen 3 de 3 comunas con agua potable normal (2.402 análisis sin incumplimientos, 60% río Maipo y 40% pozos), 18 de 19 bocatomas de riego cerradas (DGA, 24-dic 12:00) y sin nuevas descargas principales al estero según SMA (con remanentes de un dique en contacto con el río).",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "21:18",
+      "event": "Tras reunión de la Mesa Técnica en SENAPRED, la ministra de Salud, May Chomali, anuncia la reapertura total de las 19 bocatomas de riego del río Mapocho —instruyendo al MOP levantar todos los cierres vigentes— tras confirmar con dos muestras diarias por bocatoma (analizadas junto a ACHIPIA y MOP) que el agua es segura para el riego. El panel oficial Reporte Mapocho (Gob.cl) actualiza el estado de riego a 'Se abren todas la bocatomas para riego' (14 campañas de muestreo DGA) y el Ministerio de Agricultura confirma la restauración del riego con monitoreo continuo. Sin embargo, Minsal mantiene por hoy la medida precautoria de no comercializar lechugas regadas por surcos y canales del Mapocho a la espera de últimos antecedentes entre la noche del 25-dic y la mañana del 26-dic.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/",
+        "https://www.emol.com/noticias/Nacional/2026/12/25/1220993/gobierno-anuncia-apertura-bocatomas-riego.html",
+        "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
+        "https://x.com/MinagriCL/status/2136632672327995434"
       ]
     }
   ],
