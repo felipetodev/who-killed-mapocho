@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-26",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T12:00:00-03:00",
+    "last_updated": "2026-12-26T17:32:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1322,6 +1322,24 @@
       "sources": [
         "https://www.latercera.com/nacional/noticia/lo-barnechea-las-condes-y-vitacura-se-querellan-contra-anglo-american-acusan-a-la-minera-de-presentacion-maliciosa-de-informacion-incompleta/",
         "https://x.com/biobio/status/2136837707322281994"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "12:11",
+      "event": "Anglo American informó, mediante un comunicado, que evaluaciones de Arcadis concluyeron que el tranque de relaves Pérez Caldera mantiene su estabilidad y cumple los criterios de seguridad, incluso ante escenarios sísmicos extremos. Al 25 de diciembre, la laguna acumulaba aproximadamente 620 mil metros cúbicos de líquido, equivalentes al 64% de su capacidad prevista.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/26/anglo-american-afirma-que-tranque-perez-caldera-esta-estable-y-que-cumple-los-criterios-de-seguridad.shtml",
+        "https://www.emol.com/noticias/Nacional/2026/12/26/1221021/anglo-american-bronces-perez-caldera.html",
+        "https://www.latercera.com/nacional/noticia/anglo-american-asegura-que-tranque-perez-caldera-de-los-bronces-mantiene-su-estabilidad-pese-a-acumulacion-de-liquido/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "17:27",
+      "event": "Tele13 Radio informó que el expresidente Gabriel Boric se comunicó telefónicamente esta tarde con el Presidente José Antonio Kast para ofrecer su colaboración frente a la crisis ambiental del río Mapocho y le hizo llegar un documento con propuestas divididas en tres ejes, elaborado junto a diez de sus exministros.",
+      "sources": [
+        "https://x.com/Tele13_Radio/status/2136921928099119441"
       ]
     }
   ],
