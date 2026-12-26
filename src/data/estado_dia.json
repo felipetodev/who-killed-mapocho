@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-26T13:13:21.437Z",
+  "consultado": "2026-12-26T14:09:13.946Z",
   "actualizado": "sábado 26 de diciembre de 2026",
   "estados": [
     {
@@ -10,9 +10,9 @@
     },
     {
       "titulo": "Descarga al estero",
-      "valor": "No hay nuevas descargas De acuerdo al reporte se mantiene la condición de ayer.",
-      "detalle": "Existen remanentes provenientes de un dique que contactan con el río. Fiscalizadores van en camino a constatar la situación y el avance de los trabajos de contención.",
-      "fuente": "SMA · Dato del 25 de diciembre"
+      "valor": "Sin derrames al estero el 24 y el 25 de diciembre.",
+      "detalle": "Hoy partiría el primer retiro de solución desde el tranque Pérez Caldera, que no tiene nuevos ingresos.",
+      "fuente": "Sernageomin"
     },
     {
       "titulo": "Manganeso en el río",
@@ -22,9 +22,9 @@
     },
     {
       "titulo": "Riego",
-      "valor": "Se abren todas la bocatomas para riego.",
+      "valor": "Se abren todas las bocatomas para el riego.",
       "detalle": "La DGA lleva 14 campañas de muestreo, con resultados públicos.",
-      "fuente": "Gobierno de Chile · Dato del 25 de diciembre."
+      "fuente": "Gobierno de Chile"
     },
     {
       "titulo": "FAENA CLAUSURADA",
