@@ -1,6 +1,6 @@
 import {
   AttributionControl,
-  Map as MapaBase,
+  Map as MapLibreMap,
   NavigationControl,
   Popup,
   ScaleControl,
@@ -12,27 +12,30 @@ import {
 import type * as GeoJSON from "geojson";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { ComunaMapa, Lugar, MuestraEnMapa, Punto } from "./mapa";
-import { teselasGoes, teselasSentinel, type Pasada } from "./satelite";
+import type { MapCommune, Place, MappedSample, Point } from "./map";
+import { goesTiles, sentinelTiles, type SatellitePass } from "./satellite";
 
-type Coleccion = GeoJSON.FeatureCollection;
-export interface Geometria {
-  cauces: Coleccion;
-  canales: Coleccion;
-  zonas: Coleccion;
-  comunas: Coleccion;
+type Collection = GeoJSON.FeatureCollection;
+export interface MapGeometry {
+  cauces: Collection;
+  canales: Collection;
+  zonas: Collection;
+  comunas: Collection;
 }
-export type Seleccion = { tipo: "muestra" | "lugar" | "comuna"; id: string };
-export type Imagen =
-  | { modo: "detalle" }
-  | { modo: "fecha"; pasada: Pasada | null }
-  | { modo: "nubes"; hora: string | null };
+export type Selection = { kind: "sample" | "place" | "commune"; id: string };
+export type MapImage =
+  | { mode: "detail" }
+  | { mode: "date"; pass: SatellitePass | null }
+  | { mode: "clouds"; time: string | null };
 
 const INK = "#1b1a16";
-const RECIBE = "#ffd23f";
-const vacia = (): Coleccion => ({ type: "FeatureCollection", features: [] });
-const punto = (
-  coordinates: Punto,
+const DOWNSTREAM_COLOR = "#ffd23f";
+const emptyCollection = (): Collection => ({
+  type: "FeatureCollection",
+  features: [],
+});
+const pointFeature = (
+  coordinates: Point,
   properties: Record<string, unknown>,
 ): GeoJSON.Feature => ({
   type: "Feature",
@@ -40,12 +43,12 @@ const punto = (
   geometry: { type: "Point", coordinates },
 });
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
-const CUENCA: [Punto, Punto] = [
+const BASIN: [Point, Point] = [
   [-71.68, -33.8],
   [-70.24, -33.13],
 ];
 
-const FLUJO = [
+const FLOW = [
   [0, 4, 3],
   [0.5, 4, 2.5],
   [1, 4, 2],
@@ -62,7 +65,7 @@ const FLUJO = [
   [0, 3.5, 3, 0.5],
 ];
 
-const texto = (size: number) => ({
+const labelText = (size: number) => ({
   "text-font": ["Noto Sans Bold"],
   "text-size": size,
 });
@@ -72,24 +75,27 @@ const halo = {
   "text-halo-width": 1.6,
 };
 
-function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
-  const conImpacto = [
+function mapStyle(
+  geo: MapGeometry,
+  communes: MapCommune[],
+): StyleSpecification {
+  const affectedOnly = [
     "in",
     ["get", "nombre"],
-    ["literal", comunas.map((c) => c.nombre)],
+    ["literal", communes.map((c) => c.name)],
   ] as unknown as boolean;
   return {
     version: 8,
     glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
     sources: {
-      detalle: {
+      detail: {
         type: "raster",
         tiles: [`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`],
         tileSize: 256,
         maxzoom: 18,
         attribution: "Imagen: Esri, Maxar, Earthstar Geographics",
       },
-      relieve: {
+      terrain: {
         type: "raster-dem",
         tiles: [
           "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
@@ -99,38 +105,38 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
         encoding: "terrarium",
         attribution: "Relieve: Mapzen / AWS",
       },
-      comunas: {
+      communes: {
         type: "geojson",
         data: geo.comunas,
         promoteId: "nombre",
         attribution: "Comunas: IDE SMA",
       },
-      canales: {
+      canals: {
         type: "geojson",
         data: geo.canales,
         attribution: "Ríos: © OpenStreetMap",
       },
-      cauces: { type: "geojson", data: geo.cauces },
-      zonas: { type: "geojson", data: geo.zonas },
-      muestras: { type: "geojson", data: vacia(), promoteId: "id" },
-      lugares: { type: "geojson", data: vacia(), promoteId: "id" },
+      courses: { type: "geojson", data: geo.cauces },
+      zones: { type: "geojson", data: geo.zonas },
+      samples: { type: "geojson", data: emptyCollection(), promoteId: "id" },
+      places: { type: "geojson", data: emptyCollection(), promoteId: "id" },
     },
     layers: [
       {
-        id: "fondo",
+        id: "background",
         type: "background",
         paint: { "background-color": "#20251f" },
       },
       {
-        id: "detalle",
+        id: "detail",
         type: "raster",
-        source: "detalle",
+        source: "detail",
         paint: { "raster-saturation": -0.15, "raster-brightness-max": 0.88 },
       },
       {
-        id: "comunas-rm",
+        id: "communes-region",
         type: "line",
-        source: "comunas",
+        source: "communes",
         paint: {
           "line-color": "#ffffff",
           "line-opacity": 0.22,
@@ -138,56 +144,56 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
         },
       },
       {
-        id: "comunas",
+        id: "communes",
         type: "fill",
-        source: "comunas",
-        filter: conImpacto,
+        source: "communes",
+        filter: affectedOnly,
         paint: {
           "fill-color": "#ffffff",
           "fill-opacity": [
             "case",
-            ["boolean", ["feature-state", "elegida"], false],
+            ["boolean", ["feature-state", "selected"], false],
             0.3,
             0.09,
           ],
         },
       },
       {
-        id: "comunas-borde",
+        id: "communes-border",
         type: "line",
-        source: "comunas",
-        filter: conImpacto,
+        source: "communes",
+        filter: affectedOnly,
         paint: {
           "line-color": "#ffffff",
           "line-opacity": 0.85,
           "line-width": [
             "case",
-            ["boolean", ["feature-state", "elegida"], false],
+            ["boolean", ["feature-state", "selected"], false],
             3,
             1.25,
           ],
         },
       },
       {
-        id: "canales",
+        id: "canals",
         type: "line",
-        source: "canales",
+        source: "canals",
         paint: {
-          "line-color": RECIBE,
+          "line-color": DOWNSTREAM_COLOR,
           "line-width": 2,
           "line-dasharray": [2, 1.5],
         },
       },
       {
-        id: "zonas",
+        id: "zones",
         type: "line",
-        source: "zonas",
-        paint: { "line-color": RECIBE, "line-width": 2 },
+        source: "zones",
+        paint: { "line-color": DOWNSTREAM_COLOR, "line-width": 2 },
       },
       {
-        id: "afluentes",
+        id: "tributaries",
         type: "line",
-        source: "cauces",
+        source: "courses",
         filter: ["!", ["get", "recibe"]],
         paint: {
           "line-color": "#9fd3e0",
@@ -196,9 +202,9 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
         },
       },
       {
-        id: "cauce-borde",
+        id: "course-border",
         type: "line",
-        source: "cauces",
+        source: "courses",
         filter: ["get", "recibe"],
         layout: { "line-cap": "round", "line-join": "round" },
         paint: {
@@ -208,48 +214,48 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
         },
       },
       {
-        id: "cauce",
+        id: "course",
         type: "line",
-        source: "cauces",
+        source: "courses",
         filter: ["get", "recibe"],
         layout: { "line-cap": "round", "line-join": "round" },
         paint: {
-          "line-color": RECIBE,
+          "line-color": DOWNSTREAM_COLOR,
           "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.75, 14, 5],
         },
       },
       {
-        id: "cauce-flujo",
+        id: "course-flow",
         type: "line",
-        source: "cauces",
+        source: "courses",
         filter: ["get", "recibe"],
         paint: {
           "line-color": "#8a5a00",
           "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5, 14, 3],
-          "line-dasharray": FLUJO[0],
+          "line-dasharray": FLOW[0],
         },
       },
       {
-        id: "comunas-nombre",
+        id: "communes-name",
         type: "symbol",
-        source: "comunas",
-        filter: conImpacto,
+        source: "communes",
+        filter: affectedOnly,
         minzoom: 9,
         layout: {
-          ...texto(13),
+          ...labelText(13),
           "text-field": ["get", "nombre"],
           "text-max-width": 7,
         },
         paint: { ...halo, "text-opacity": 0.9 },
       },
       {
-        id: "lugares",
+        id: "places",
         type: "circle",
-        source: "lugares",
+        source: "places",
         paint: {
           "circle-radius": [
             "case",
-            ["boolean", ["feature-state", "elegida"], false],
+            ["boolean", ["feature-state", "selected"], false],
             9,
             6,
           ],
@@ -259,53 +265,53 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
         },
       },
       {
-        id: "muestras",
+        id: "samples",
         type: "circle",
-        source: "muestras",
-        layout: { "circle-sort-key": ["get", "nivel"] },
+        source: "samples",
+        layout: { "circle-sort-key": ["get", "level"] },
         paint: {
           "circle-radius": [
             "+",
-            ["*", 2, ["get", "nivel"]],
-            ["case", ["boolean", ["feature-state", "elegida"], false], 12, 8],
+            ["*", 2, ["get", "level"]],
+            ["case", ["boolean", ["feature-state", "selected"], false], 12, 8],
           ],
           "circle-color": ["get", "color"],
           "circle-stroke-color": "#ffffff",
-          "circle-stroke-opacity": ["case", [">", ["get", "dias"], 7], 0.4, 1],
+          "circle-stroke-opacity": ["case", [">", ["get", "days"], 7], 0.4, 1],
           "circle-stroke-width": [
             "case",
-            ["boolean", ["feature-state", "elegida"], false],
+            ["boolean", ["feature-state", "selected"], false],
             4,
             2,
           ],
         },
       },
       {
-        id: "muestras-valor",
+        id: "samples-value",
         type: "symbol",
-        source: "muestras",
+        source: "samples",
         layout: {
-          ...texto(14),
+          ...labelText(14),
           "text-field": [
             "case",
-            [">", ["get", "nivel"], 0],
-            ["get", "corto"],
+            [">", ["get", "level"], 0],
+            ["get", "short"],
             "",
           ],
           "text-variable-anchor": ["left", "right", "bottom", "top"],
           "text-radial-offset": 1.35,
-          "symbol-sort-key": ["-", 0, ["get", "nivel"]],
+          "symbol-sort-key": ["-", 0, ["get", "level"]],
         },
         paint: halo,
       },
       {
-        id: "lugares-nombre",
+        id: "places-name",
         type: "symbol",
-        source: "lugares",
+        source: "places",
         minzoom: 8.2,
         layout: {
-          ...texto(14),
-          "text-field": ["get", "nombre"],
+          ...labelText(14),
+          "text-field": ["get", "name"],
           "text-variable-anchor": ["left", "right", "top", "bottom"],
           "text-radial-offset": 0.9,
           "text-max-width": 9,
@@ -317,47 +323,49 @@ function estilo(geo: Geometria, comunas: ComunaMapa[]): StyleSpecification {
   };
 }
 
-export interface MapaGl {
-  muestras(items: MuestraEnMapa[]): void;
-  lugares(datos: Record<string, string>): void;
-  imagen(imagen: Imagen): void;
-  capa(capa: "comunas" | "canales" | "lugares", visible: boolean): void;
-  relieve(activo: boolean): void;
-  elegir(seleccion: Seleccion | null): void;
-  volar(centro: Punto, zoom: number): void;
-  verTodo(): void;
-  destruir(): void;
+export type MapLayer = "places" | "communes" | "canals";
+
+export interface MapView {
+  setSamples(items: MappedSample[]): void;
+  setPlaces(labels: Record<string, string>): void;
+  setImage(image: MapImage): void;
+  setLayerVisible(layer: MapLayer, visible: boolean): void;
+  setTerrain(enabled: boolean): void;
+  select(selection: Selection | null): void;
+  flyTo(center: Point, zoom: number): void;
+  fitBasin(): void;
+  destroy(): void;
 }
 
-interface Opciones {
-  geometria: Geometria;
-  comunas: ComunaMapa[];
-  lugares: Lugar[];
-  alElegir: (seleccion: Seleccion | null) => void;
+interface MapOptions {
+  geometry: MapGeometry;
+  communes: MapCommune[];
+  places: Place[];
+  onSelect: (selection: Selection | null) => void;
 }
 
-export function crearMapa(
+export function createMap(
   container: HTMLElement,
-  { geometria, comunas, lugares, alElegir }: Opciones,
-): Promise<MapaGl> {
+  { geometry, communes, places, onSelect }: MapOptions,
+): Promise<MapView> {
   setWorkerUrl(workerUrl);
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ancho = container.clientWidth > 700;
-  const encuadre = {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wide = container.clientWidth > 700;
+  const framing = {
     padding: {
       top: 56,
       bottom: 48,
-      left: ancho ? 40 : 24,
-      right: ancho ? 130 : 40,
+      left: wide ? 40 : 24,
+      right: wide ? 130 : 40,
     },
   };
 
   return new Promise((resolve, reject) => {
-    const map = new MapaBase({
+    const map = new MapLibreMap({
       container,
-      style: estilo(geometria, comunas),
-      bounds: CUENCA,
-      fitBoundsOptions: encuadre,
+      style: mapStyle(geometry, communes),
+      bounds: BASIN,
+      fitBoundsOptions: framing,
       maxBounds: [
         [-73, -35],
         [-69, -32],
@@ -388,66 +396,71 @@ export function crearMapa(
     map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
     map.addControl(new AttributionControl({ compact: true }), "bottom-right");
 
-    let cargado = false;
+    let loaded = false;
     map.on("error", ({ error }) => {
-      if (cargado) return;
+      if (loaded) return;
       map.remove();
       reject(error);
     });
 
     map.once("style.load", () => {
-      cargado = true;
-      let reloj = 0;
-      let paso = 0;
-      if (!quieto) {
-        reloj = window.setInterval(() => {
+      loaded = true;
+      let timer = 0;
+      let step = 0;
+      if (!reducedMotion) {
+        timer = window.setInterval(() => {
           if (document.hidden) return;
-          paso = (paso + 1) % FLUJO.length;
-          map.setPaintProperty("cauce-flujo", "line-dasharray", FLUJO[paso]);
+          step = (step + 1) % FLOW.length;
+          map.setPaintProperty("course-flow", "line-dasharray", FLOW[step]);
         }, 90);
       }
 
-      const TIPOS = {
-        muestras: "muestra",
-        lugares: "lugar",
-        comunas: "comuna",
+      const KIND_BY_LAYER = {
+        samples: "sample",
+        places: "place",
+        communes: "commune",
       } as const;
-      const bajo = ({ point }: MapMouseEvent) => {
-        const cerca = map.queryRenderedFeatures(
+      const featureAt = ({ point }: MapMouseEvent) => {
+        const nearby = map.queryRenderedFeatures(
           [
             [point.x - 10, point.y - 10],
             [point.x + 10, point.y + 10],
           ],
-          { layers: ["muestras", "lugares"] },
+          { layers: ["samples", "places"] },
         );
         const feature =
-          cerca.find((f) => f.layer.id === "muestras") ??
-          cerca[0] ??
-          map.queryRenderedFeatures(point, { layers: ["comunas"] })[0];
+          nearby.find((f) => f.layer.id === "samples") ??
+          nearby[0] ??
+          map.queryRenderedFeatures(point, { layers: ["communes"] })[0];
         return feature
-          ? { tipo: TIPOS[feature.layer.id as keyof typeof TIPOS], feature }
+          ? {
+              kind: KIND_BY_LAYER[
+                feature.layer.id as keyof typeof KIND_BY_LAYER
+              ],
+              feature,
+            }
           : null;
       };
       const popup = new Popup({
         closeButton: false,
         closeOnClick: false,
         offset: 16,
-        className: "mapa-popup",
+        className: "map-popup",
       });
       map.on("click", (event) => {
-        const hit = bajo(event);
-        alElegir(hit && { tipo: hit.tipo, id: String(hit.feature.id) });
+        const hit = featureAt(event);
+        onSelect(hit && { kind: hit.kind, id: String(hit.feature.id) });
       });
       map.on("mousemove", (event) => {
-        const hit = bajo(event);
+        const hit = featureAt(event);
         map.getCanvas().style.cursor = hit ? "pointer" : "";
-        if (hit?.tipo !== "muestra") return void popup.remove();
-        const { nombre, valor, comparacion } = hit.feature.properties;
+        if (hit?.kind !== "sample") return void popup.remove();
+        const { name, value, comparison } = hit.feature.properties;
         const box = document.createElement("div");
         for (const [tag, content] of [
-          ["strong", nombre],
-          ["span", valor],
-          ["span", comparacion],
+          ["strong", name],
+          ["span", value],
+          ["span", comparison],
         ]) {
           const line = document.createElement(tag);
           line.textContent = content;
@@ -455,54 +468,54 @@ export function crearMapa(
         }
         popup
           .setLngLat(
-            (hit.feature.geometry as GeoJSON.Point).coordinates as Punto,
+            (hit.feature.geometry as GeoJSON.Point).coordinates as Point,
           )
           .setDOMContent(box)
           .addTo(map);
       });
       map.on("mouseout", () => popup.remove());
 
-      let imagenes: string[] = [];
-      let vista = { pitch: 0, bearing: 0 };
-      let elegida: { source: string; id: string } | null = null;
-      const FUENTES = {
-        muestra: "muestras",
-        lugar: "lugares",
-        comuna: "comunas",
+      let imageIds: string[] = [];
+      let camera = { pitch: 0, bearing: 0 };
+      let selected: { source: string; id: string } | null = null;
+      const SOURCE_BY_KIND = {
+        sample: "samples",
+        place: "places",
+        commune: "communes",
       } as const;
 
       resolve({
-        muestras(items) {
-          (map.getSource("muestras") as GeoJSONSource).setData({
+        setSamples(items) {
+          (map.getSource("samples") as GeoJSONSource).setData({
             type: "FeatureCollection",
-            features: items.map(({ ubicacion, lectura, dias }) =>
-              punto(ubicacion.punto, {
-                id: ubicacion.id,
-                nombre: ubicacion.nombre,
-                dias,
-                ...lectura,
+            features: items.map(({ location, reading, days }) =>
+              pointFeature(location.point, {
+                id: location.id,
+                name: location.name,
+                days,
+                ...reading,
               }),
             ),
           });
         },
-        lugares(datos) {
-          (map.getSource("lugares") as GeoJSONSource).setData({
+        setPlaces(labels) {
+          (map.getSource("places") as GeoJSONSource).setData({
             type: "FeatureCollection",
-            features: lugares.map((l) =>
-              punto(l.punto, {
+            features: places.map((l) =>
+              pointFeature(l.point, {
                 id: l.id,
-                nombre: datos[l.id] ? `${l.nombre}\n${datos[l.id]}` : l.nombre,
+                name: labels[l.id] ? `${l.name}\n${labels[l.id]}` : l.name,
               }),
             ),
           });
         },
-        imagen(nueva) {
-          for (const id of imagenes) {
+        setImage(next) {
+          for (const id of imageIds) {
             map.removeLayer(id);
             map.removeSource(id);
           }
-          imagenes = [];
-          const agregar = (
+          imageIds = [];
+          const addRaster = (
             id: string,
             source: Parameters<typeof map.addSource>[1],
             paint: object = {},
@@ -514,20 +527,20 @@ export function crearMapa(
                 type: "raster",
                 source: id,
                 paint: {
-                  "raster-fade-duration": quieto ? 0 : 300,
+                  "raster-fade-duration": reducedMotion ? 0 : 300,
                   "raster-brightness-max": 0.88,
                   ...paint,
                 },
               },
-              "comunas-rm",
+              "communes-region",
             );
-            imagenes.push(id);
+            imageIds.push(id);
           };
-          if (nueva.modo === "fecha") {
-            for (const { id, bbox } of nueva.pasada?.escenas ?? []) {
-              agregar(id, {
+          if (next.mode === "date") {
+            for (const { id, bbox } of next.pass?.scenes ?? []) {
+              addRaster(id, {
                 type: "raster",
-                tiles: [teselasSentinel(id)],
+                tiles: [sentinelTiles(id)],
                 tileSize: 256,
                 minzoom: 7,
                 maxzoom: 14,
@@ -535,12 +548,12 @@ export function crearMapa(
                 attribution: "Sentinel-2: Copernicus, vía Planetary Computer",
               });
             }
-          } else if (nueva.modo === "nubes" && nueva.hora) {
-            agregar(
+          } else if (next.mode === "clouds" && next.time) {
+            addRaster(
               "goes",
               {
                 type: "raster",
-                tiles: [teselasGoes(nueva.hora)],
+                tiles: [goesTiles(next.time)],
                 tileSize: 256,
                 maxzoom: 7,
                 attribution: "GOES-19: NOAA, vía NASA GIBS",
@@ -549,17 +562,17 @@ export function crearMapa(
             );
           }
         },
-        capa(capa, visible) {
+        setLayerVisible(layer, visible) {
           const ids = {
-            comunas: [
-              "comunas",
-              "comunas-borde",
-              "comunas-nombre",
-              "comunas-rm",
+            communes: [
+              "communes",
+              "communes-border",
+              "communes-name",
+              "communes-region",
             ],
-            canales: ["canales"],
-            lugares: ["lugares", "lugares-nombre", "zonas"],
-          }[capa];
+            canals: ["canals"],
+            places: ["places", "places-name", "zones"],
+          }[layer];
           for (const id of ids)
             map.setLayoutProperty(
               id,
@@ -567,39 +580,39 @@ export function crearMapa(
               visible ? "visible" : "none",
             );
         },
-        relieve(activo) {
-          if (activo === Boolean(map.getTerrain())) return;
+        setTerrain(enabled) {
+          if (enabled === Boolean(map.getTerrain())) return;
           map.setTerrain(
-            activo ? { source: "relieve", exaggeration: 1.3 } : null,
+            enabled ? { source: "terrain", exaggeration: 1.3 } : null,
           );
-          vista = activo
+          camera = enabled
             ? { pitch: 62, bearing: 20 }
             : { pitch: 0, bearing: 0 };
-          map.easeTo({ ...vista, duration: quieto ? 0 : 900 });
+          map.easeTo({ ...camera, duration: reducedMotion ? 0 : 900 });
         },
-        elegir(seleccion) {
-          if (elegida) map.setFeatureState(elegida, { elegida: false });
-          elegida = seleccion && {
-            source: FUENTES[seleccion.tipo],
-            id: seleccion.id,
+        select(selection) {
+          if (selected) map.setFeatureState(selected, { selected: false });
+          selected = selection && {
+            source: SOURCE_BY_KIND[selection.kind],
+            id: selection.id,
           };
-          if (elegida) map.setFeatureState(elegida, { elegida: true });
+          if (selected) map.setFeatureState(selected, { selected: true });
         },
-        volar: (center, zoom) =>
+        flyTo: (center, zoom) =>
           void map.flyTo({
             center,
             zoom,
-            ...vista,
-            duration: quieto ? 0 : 1800,
+            ...camera,
+            duration: reducedMotion ? 0 : 1800,
           }),
-        verTodo: () =>
-          void map.fitBounds(CUENCA, {
-            ...encuadre,
-            ...vista,
-            duration: quieto ? 0 : 1200,
+        fitBasin: () =>
+          void map.fitBounds(BASIN, {
+            ...framing,
+            ...camera,
+            duration: reducedMotion ? 0 : 1200,
           }),
-        destruir() {
-          clearInterval(reloj);
+        destroy() {
+          clearInterval(timer);
           map.remove();
         },
       });

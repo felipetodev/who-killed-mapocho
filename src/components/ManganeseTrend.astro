@@ -1,0 +1,255 @@
+---
+import { formatAsOf, formatDayShortCL } from "../lib/format";
+import { timestamp, parseDecimal, type Reading } from "../lib/manganese";
+
+interface Props {
+  readings: Reading[];
+  limit?: { name: string; value: string } | null;
+  peak?: { day: string; value: string } | null;
+}
+
+const { readings, limit, peak } = Astro.props;
+const START = peak ? 17 : 4;
+const END = 96;
+const MIN_GAP = 17;
+
+const times = readings.reduce<number[]>(
+  (previous, { fecha }) => [
+    ...previous,
+    Math.max(timestamp(fecha), previous.at(-1) ?? 0),
+  ],
+  [],
+);
+const duration = times.at(-1)! - times[0] || 1;
+const ceiling =
+  Math.max(
+    ...readings.map(({ valor }) => parseDecimal(valor)),
+    limit ? parseDecimal(limit.value) : 0,
+  ) * 1.3;
+const y = (value: string) => 100 - (parseDecimal(value) / ceiling) * 100;
+
+const points = readings.map((reading, i) => ({
+  ...reading,
+  x: START + ((times[i] - times[0]) / duration) * (END - START),
+  y: y(reading.valor),
+  below: limit
+    ? parseDecimal(reading.valor) < parseDecimal(limit.value)
+    : false,
+}));
+type Point = (typeof points)[number];
+const first = points[0];
+const last = points.at(-1)!;
+
+const spaceOut = (fixed: Point[], candidates: Point[]) =>
+  candidates.reduceRight(
+    (picked, point) =>
+      picked.every(({ x }) => Math.abs(x - point.x) >= MIN_GAP)
+        ? [...picked, point]
+        : picked,
+    fixed,
+  );
+const labeled = spaceOut([last, first], points);
+const dayMarks = spaceOut(
+  [],
+  points.filter(
+    ({ fecha }, i) => fecha.slice(0, 10) !== points[i - 1]?.fecha.slice(0, 10),
+  ),
+);
+---
+
+<div class="trend-chart" data-drawing>
+  <div class="plot">
+    <div aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        {limit && (
+          <line
+            class="limit-line"
+            x1="0"
+            x2="100"
+            y1={y(limit.value)}
+            y2={y(limit.value)}
+          ></line>
+        )}
+        <g class="trace">
+          {peak && (
+            <line
+              class="off-scale"
+              x1="4"
+              y1="0"
+              x2={first.x}
+              y2={first.y}
+            ></line>
+          )}
+          <polyline
+            points={points.map((p) => `${p.x},${p.y}`).join(" ")}
+          ></polyline>
+        </g>
+      </svg>
+      {points.map((p) => (
+        <i
+          class:list={["dot", { last: p === last }]}
+          style={`left:${p.x}%;top:${p.y}%`}
+        ></i>
+      ))}
+      {labeled.map((p) => (
+        <span
+          class:list={["label", { end: p === last, below: p.below }]}
+          style={`left:${p.x}%;top:${p.y}%`}
+        >
+          {p.valor}
+        </span>
+      ))}
+    </div>
+    {peak && (
+      <p class="peak">
+        <strong>{peak.value} mg/L</strong> el {peak.day}, fuera de la escala
+      </p>
+    )}
+    {limit && (
+      <p class="limit" style={`top:${y(limit.value)}%`}>
+        {limit.name}: {limit.value} mg/L
+      </p>
+    )}
+  </div>
+  <div class="days" aria-hidden="true">
+    {dayMarks.map((p) => (
+      <span class:list={{ end: p.x > 90 }} style={`left:${p.x}%`}>
+        {formatDayShortCL(new Date(timestamp(p.fecha)).toISOString())}
+      </span>
+    ))}
+  </div>
+  <ul class="sr-only">
+    {readings.map(({ fecha, valor }) => (
+      <li>
+        {formatAsOf(fecha)}: {valor} mg/L
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .trend-chart {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: 1.75rem;
+  }
+  .plot {
+    position: relative;
+    flex: 1;
+    min-height: 15rem;
+    border-bottom: 1px solid var(--color-rule-strong);
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  svg * {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  polyline {
+    stroke: var(--color-ink);
+  }
+  /* Dashed: there is no data between the peak and the first reading. */
+  .off-scale {
+    stroke: var(--color-spill);
+    stroke-dasharray: 5 5;
+  }
+  .limit-line {
+    stroke: var(--color-river);
+    stroke-width: 1.5;
+  }
+  .dot {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem;
+    border-radius: 50%;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 2px var(--color-paper-2);
+  }
+  .last {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: -0.4375rem;
+    background: var(--color-spill);
+  }
+  .label {
+    --x: -10%;
+    --y: -1.7rem;
+    position: absolute;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    transform: translate(var(--x), var(--y));
+  }
+  .label.end {
+    --x: -75%;
+  }
+  .label.below {
+    --y: 0.8rem;
+  }
+  .peak,
+  .limit {
+    position: absolute;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .peak {
+    top: -0.35rem;
+    left: 10%;
+  }
+  .peak strong {
+    font-weight: 600;
+    color: var(--color-alert);
+  }
+  .limit {
+    left: 0;
+    padding-top: 0.4rem;
+    color: var(--color-river);
+  }
+  .days {
+    position: relative;
+    height: 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+  .days span {
+    position: absolute;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .days .end {
+    transform: translateX(-78%);
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-drawing="waiting"] :is(.trace, .dot, .label) {
+      opacity: 0;
+    }
+    [data-drawing="seen"] .trace {
+      animation: trend-draw 700ms var(--ease-out-quint) backwards;
+    }
+    [data-drawing="seen"] :is(.dot, .label) {
+      animation: trend-fade-in 200ms ease-out 260ms backwards;
+    }
+  }
+  @keyframes trend-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes trend-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

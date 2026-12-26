@@ -29,27 +29,27 @@ import {
   SliderThumb,
   SliderTrack,
 } from "@ui-sdk/react/slider";
-import type { Course, Ruta, Station } from "../lib/river";
+import type { Course, Route, Station } from "../lib/river";
 
 const plain = (text: string) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-const cauceEnFrase = (name: string) =>
+const courseInSentence = (name: string) =>
   name.replace(/^Estero \/ /, "").replace(/^R/, "r");
 
-function Desplegable({
-  titulo,
+function Disclosure({
+  title,
   children,
 }: {
-  titulo: ReactNode;
+  title: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <Collapsible className="desp">
-      <CollapsibleTrigger className="desp-boton">
-        <span>{titulo}</span>
+    <Collapsible className="disclosure">
+      <CollapsibleTrigger className="disclosure-trigger">
+        <span>{title}</span>
         <svg
-          className="desp-flecha"
+          className="disclosure-chevron"
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
@@ -63,12 +63,14 @@ function Desplegable({
           />
         </svg>
       </CollapsibleTrigger>
-      <CollapsiblePanel className="desp-cuerpo">{children}</CollapsiblePanel>
+      <CollapsiblePanel className="disclosure-panel">
+        {children}
+      </CollapsiblePanel>
     </Collapsible>
   );
 }
 
-function Estaciones({ stations }: { stations: Station[] }) {
+function StationList({ stations }: { stations: Station[] }) {
   if (stations.length === 0)
     return (
       <p className="leading-snug">
@@ -89,7 +91,7 @@ function Estaciones({ stations }: { stations: Station[] }) {
   );
 }
 
-function Muestra({ sample }: { sample: Course["sample"] }) {
+function LatestSample({ sample }: { sample: Course["sample"] }) {
   if (!sample)
     return (
       <p className="leading-snug">
@@ -110,14 +112,14 @@ function Muestra({ sample }: { sample: Course["sample"] }) {
       </dl>
       <p className="mt-2 flex flex-wrap gap-x-5">
         <a
-          className="inline-flex min-h-11 items-center enlace"
+          className="inline-flex min-h-11 items-center link"
           href={sample.pdf}
           rel="noreferrer"
         >
           Informe {sample.report} (PDF)
         </a>
         <a
-          className="inline-flex min-h-11 items-center enlace"
+          className="inline-flex min-h-11 items-center link"
           href="/laboratorio"
         >
           Ver todas las muestras
@@ -127,213 +129,220 @@ function Muestra({ sample }: { sample: Course["sample"] }) {
   );
 }
 
-const DURACION = 300;
-const PASOS_RANGO = 1000;
-const salida = (k: number) => 1 - (1 - k) ** 3;
+const DURATION = 300;
+const RANGE_STEPS = 1000;
+const easeOut = (k: number) => 1 - (1 - k) ** 3;
 
-export default function RioExplorer({ ruta }: { ruta: Ruta }) {
-  const { pasos } = ruta;
-  const puntos = useMemo(
-    () => ruta.puntos.split(" ").map((punto) => punto.split(",").map(Number)),
-    [ruta.puntos],
+export default function RiverExplorer({ route }: { route: Route }) {
+  const { steps } = route;
+  const points = useMemo(
+    () => route.points.split(" ").map((point) => point.split(",").map(Number)),
+    [route.points],
   );
   const [t, setT] = useState(0);
-  const [indice, setIndice] = useState(0);
-  const [nombreEstacion] = useState(() => createTooltipController<string>());
-  const cuadro = useRef(0);
+  const [index, setIndex] = useState(0);
+  const [stationTooltip] = useState(() => createTooltipController<string>());
+  const frame = useRef(0);
 
-  useEffect(() => () => cancelAnimationFrame(cuadro.current), []);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  function ir(i: number) {
-    if (i < 0 || i >= pasos.length) return;
-    cancelAnimationFrame(cuadro.current);
-    setIndice(i);
+  function goTo(i: number) {
+    if (i < 0 || i >= steps.length) return;
+    cancelAnimationFrame(frame.current);
+    setIndex(i);
     const a = t,
-      b = pasos[i].t;
+      b = steps[i].t;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || a === b)
       return setT(b);
-    const inicio = performance.now();
-    const paso = (ahora: number) => {
-      const k = Math.min(1, (ahora - inicio) / DURACION);
-      setT(a + (b - a) * salida(k));
-      if (k < 1) cuadro.current = requestAnimationFrame(paso);
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - startTime) / DURATION);
+      setT(a + (b - a) * easeOut(k));
+      if (k < 1) frame.current = requestAnimationFrame(step);
     };
-    cuadro.current = requestAnimationFrame(paso);
+    frame.current = requestAnimationFrame(step);
   }
 
-  function mover(valor: number, razon: string) {
-    if (razon === "step-key" || razon === "accessibility-adjust") {
-      if (valor <= 0) return ir(0);
-      if (valor >= PASOS_RANGO) return ir(pasos.length - 1);
-      return ir(indice + (valor > t * PASOS_RANGO ? 1 : -1));
+  function slideTo(value: number, reason: string) {
+    if (reason === "step-key" || reason === "accessibility-adjust") {
+      if (value <= 0) return goTo(0);
+      if (value >= RANGE_STEPS) return goTo(steps.length - 1);
+      return goTo(index + (value > t * RANGE_STEPS ? 1 : -1));
     }
-    cancelAnimationFrame(cuadro.current);
-    setT(valor / PASOS_RANGO);
-    setIndice(
+    cancelAnimationFrame(frame.current);
+    setT(value / RANGE_STEPS);
+    setIndex(
       Math.max(
         0,
-        pasos.findLastIndex((paso) => paso.t <= valor / PASOS_RANGO + 0.002),
+        steps.findLastIndex((step) => step.t <= value / RANGE_STEPS + 0.002),
       ),
     );
   }
 
-  const todo = useMemo(
-    () => puntos.map(([x, y]) => `${x},${y}`).join(" "),
-    [puntos],
+  const fullPath = useMemo(
+    () => points.map(([x, y]) => `${x},${y}`).join(" "),
+    [points],
   );
-  const frente = useMemo(() => {
+  const front = useMemo(() => {
     const i = Math.max(
       1,
-      puntos.findIndex((p) => p[2] >= t),
+      points.findIndex((p) => p[2] >= t),
     );
-    const [a, b] = [puntos[i - 1], puntos[i]];
+    const [a, b] = [points[i - 1], points[i]];
     const k = (t - a[2]) / (b[2] - a[2] || 1);
     return { i, x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k };
-  }, [puntos, t]);
-  const avance = `${puntos
-    .slice(0, frente.i)
+  }, [points, t]);
+  const progress = `${points
+    .slice(0, front.i)
     .map(([x, y]) => `${x},${y}`)
-    .join(" ")} ${frente.x.toFixed(2)},${frente.y.toFixed(2)}`;
+    .join(" ")} ${front.x.toFixed(2)},${front.y.toFixed(2)}`;
 
-  const paso = pasos[indice];
-  const enViaje = Math.abs(t - paso.t) > 0.002;
-  const enOrigen = indice === 0 && t === 0;
-  const marcador = frente;
-  const tramo = ruta.tramos.find((item) => item.id === paso.cauce);
-  const comuna =
-    paso.tipo === "comuna"
-      ? ruta.comunas.find((c) => c.name === paso.id)
+  const step = steps[index];
+  const moving = Math.abs(t - step.t) > 0.002;
+  const atOrigin = index === 0 && t === 0;
+  const marker = front;
+  const reach = route.reaches.find((item) => item.id === step.course);
+  const commune =
+    step.kind === "commune"
+      ? route.communes.find((c) => c.name === step.id)
       : undefined;
-  const tramoActual = tramo ?? ruta.tramos[0];
-  const idsEstaciones = comuna
-    ? comuna.estaciones
-    : paso.tipo === "cauce"
-      ? tramoActual.estaciones
+  const currentReach = reach ?? route.reaches[0];
+  const stationIds = commune
+    ? commune.stations
+    : step.kind === "course"
+      ? currentReach.stations
       : [];
-  const estaciones = ruta.estaciones.filter((station) =>
-    idsEstaciones.includes(station.id),
+  const stations = route.stations.filter((station) =>
+    stationIds.includes(station.id),
   );
-  const dondeEstaciones = comuna ? "en la comuna" : "en este cauce";
+  const stationsScope = commune ? "en la comuna" : "en este cauce";
 
   return (
-    <div className="rec">
-      <div className="rec-vista">
+    <div className="river">
+      <div className="river-view">
         <div
-          className="rec-mapa"
-          style={{ aspectRatio: ruta.ratio }}
+          className="river-map"
+          style={{ aspectRatio: route.ratio }}
           aria-hidden="true"
         >
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            {ruta.contexto.map((linea) => (
+            {route.context.map((line) => (
               <polyline
-                key={linea.slice(0, 24)}
-                className="rec-contexto"
-                points={linea}
+                key={line.slice(0, 24)}
+                className="river-context"
+                points={line}
               />
             ))}
-            <polyline className="rec-cauce" points={todo} />
-            {!enOrigen && <polyline className="rec-avance" points={avance} />}
-            {!enOrigen && <polyline className="rec-flujo" points={avance} />}
+            <polyline className="river-course" points={fullPath} />
+            {!atOrigin && (
+              <polyline className="river-progress" points={progress} />
+            )}
+            {!atOrigin && <polyline className="river-flow" points={progress} />}
           </svg>
-          <span className="rec-ref" style={{ right: "2.5%", top: "58%" }}>
+          <span
+            className="river-landmark"
+            style={{ right: "2.5%", top: "58%" }}
+          >
             Cordillera
             <br />
             de los Andes
           </span>
-          <span className="rec-ref" style={{ left: "2%", top: "12%" }}>
+          <span className="river-landmark" style={{ left: "2%", top: "12%" }}>
             Océano
             <br />
             Pacífico
           </span>
           <span
-            className="rec-ref rec-ref-ciudad"
+            className="river-landmark river-landmark-city"
             style={{
-              left: `${ruta.santiago.x}%`,
-              top: `${ruta.santiago.y + 7}%`,
+              left: `${route.santiago.x}%`,
+              top: `${route.santiago.y + 7}%`,
             }}
           >
             Santiago
           </span>
-          {ruta.estaciones.map((station) => (
+          {route.stations.map((station) => (
             <TooltipTrigger
               key={station.id}
-              controller={nombreEstacion}
+              controller={stationTooltip}
               payload={station.name}
               aria-label={`Estación DGA: ${station.name}`}
               tabIndex={-1}
-              className="rec-estacion"
-              data-activa={
-                String(station.course) === tramoActual.id ? "" : undefined
+              className="river-station"
+              data-active={
+                String(station.course) === currentReach.id ? "" : undefined
               }
               style={{ left: `${station.x}%`, top: `${station.y}%` }}
             />
           ))}
-          {ruta.comunas.map((c) => (
-            // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atajo para el mouse; con teclado se usa el control deslizante
+          {route.communes.map((c) => (
+            // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut; the slider covers keyboard use
             <i
               key={c.name}
-              className="rec-punto"
-              data-pasado={c.t <= t + 0.002 ? "" : undefined}
+              className="river-stop"
+              data-passed={c.t <= t + 0.002 ? "" : undefined}
               style={{ left: `${c.x}%`, top: `${c.y}%` }}
-              onClick={() => ir(pasos.findIndex((item) => item.id === c.name))}
+              onClick={() =>
+                goTo(steps.findIndex((item) => item.id === c.name))
+              }
             />
           ))}
-          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atajo para el mouse; con teclado se usa el control deslizante */}
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut; the slider covers keyboard use */}
           <i
-            className="rec-origen"
-            data-actual={enOrigen ? "" : undefined}
-            style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }}
-            onClick={() => ir(0)}
+            className="river-origin"
+            data-current={atOrigin ? "" : undefined}
+            style={{ left: `${route.origin.x}%`, top: `${route.origin.y}%` }}
+            onClick={() => goTo(0)}
           />
           <span
-            className="rec-origen-nombre"
-            style={{ left: `${ruta.origen.x}%`, top: `${ruta.origen.y}%` }}
+            className="river-origin-name"
+            style={{ left: `${route.origin.x}%`, top: `${route.origin.y}%` }}
           >
-            {ruta.origen.corto}
+            {route.origin.shortName}
           </span>
-          {!enOrigen && (
+          {!atOrigin && (
             <i
-              className="rec-marcador"
-              style={{ left: `${marcador.x}%`, top: `${marcador.y}%` }}
+              className="river-marker"
+              style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
             />
           )}
-          {indice > 0 && !enViaje && (
+          {index > 0 && !moving && (
             <span
-              className="rec-etiqueta"
-              data-lado={marcador.x > 55 ? "izquierda" : "derecha"}
-              style={{ left: `${marcador.x}%`, top: `${marcador.y}%` }}
+              className="river-label"
+              data-side={marker.x > 55 ? "left" : "right"}
+              style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
             >
-              {paso.nombre}
+              {step.name}
             </span>
           )}
         </div>
 
-        <Tooltip controller={nombreEstacion} toggleable delay={150}>
-          <TooltipContent<string> className="rec-tip" sideOffset={8}>
+        <Tooltip controller={stationTooltip} toggleable delay={150}>
+          <TooltipContent<string> className="river-tip" sideOffset={8}>
             {(state) => (state.payload ? `Estación DGA: ${state.payload}` : "")}
           </TooltipContent>
         </Tooltip>
-        <div className="rec-pista">
+        <div className="river-slider">
           <span className="meta">Mar</span>
-          <div className="rec-carril" dir="rtl">
+          <div className="river-track" dir="rtl">
             <Slider
-              value={Math.round(t * PASOS_RANGO)}
+              value={Math.round(t * RANGE_STEPS)}
               min={0}
-              max={PASOS_RANGO}
+              max={RANGE_STEPS}
               step={1}
-              format={() => paso.nombre}
-              onValueChange={(valor, details) =>
-                mover(valor as number, details.reason)
+              format={() => step.name}
+              onValueChange={(value, details) =>
+                slideTo(value as number, details.reason)
               }
             >
               <SliderControl>
                 <SliderTrack>
-                  <span className="rec-marcas" aria-hidden="true">
-                    {pasos.map((item) => (
+                  <span className="river-ticks" aria-hidden="true">
+                    {steps.map((item) => (
                       <i
                         key={item.id}
-                        data-tipo={item.tipo}
-                        data-pasado={item.t <= t + 0.002 ? "" : undefined}
+                        data-kind={item.kind}
+                        data-passed={item.t <= t + 0.002 ? "" : undefined}
                         style={{ right: `${item.t * 100}%` }}
                       />
                     ))}
@@ -346,75 +355,75 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
           </div>
           <span className="meta">Mina</span>
         </div>
-        <ul className="rec-leyenda meta" aria-hidden="true">
+        <ul className="river-legend meta" aria-hidden="true">
           <li>
-            <i className="rec-punto rec-clave" />
+            <i className="river-stop river-key" />
             Comunas
           </li>
           <li>
-            <i className="rec-estacion rec-clave" data-activa="" />
+            <i className="river-station river-key" data-active="" />
             <span>
               Estaciones DGA{" "}
-              <span className="rec-larga">
-                del {cauceEnFrase(tramoActual.name)}
+              <span className="river-long">
+                del {courseInSentence(currentReach.name)}
               </span>
-              <span className="rec-corta">del cauce</span>
+              <span className="river-short">del cauce</span>
             </span>
           </li>
           <li>
-            <i className="rec-estacion rec-clave" />
+            <i className="river-station river-key" />
             <span>
-              Otras<span className="rec-larga"> estaciones DGA</span>
+              Otras<span className="river-long"> estaciones DGA</span>
             </span>
           </li>
         </ul>
       </div>
 
-      <div className="rec-pie">
-        <div className="rec-ficha" role="status">
+      <div className="river-footer">
+        <div className="river-card" role="status">
           <p className="meta">
-            Parada {indice + 1} de {pasos.length}
-            {paso.tipo === "origen" && " · Donde empieza"}
-            {paso.tipo === "cauce" && " · Cauce"}
-            {paso.tipo === "comuna" && tramo && ` · Comuna, ${tramo.name}`}
+            Parada {index + 1} de {steps.length}
+            {step.kind === "origin" && " · Donde empieza"}
+            {step.kind === "course" && " · Cauce"}
+            {step.kind === "commune" && reach && ` · Comuna, ${reach.name}`}
           </p>
-          <h3 className="titular titular-3 mt-1">{paso.nombre}</h3>
-          <p className="mt-2 max-w-xl">{paso.texto}</p>
-          {paso.tipo === "cauce" &&
-            tramo &&
-            ruta.canales &&
-            tramo.name.includes("Mapocho") && (
+          <h3 className="headline headline-3 mt-1">{step.name}</h3>
+          <p className="mt-2 max-w-xl">{step.text}</p>
+          {step.kind === "course" &&
+            reach &&
+            route.canals &&
+            reach.name.includes("Mapocho") && (
               <p className="meta mt-2 max-w-xl">
-                {ruta.canales.name}: {ruta.canales.role.toLowerCase()}.
+                {route.canals.name}: {route.canals.role.toLowerCase()}.
               </p>
             )}
           <h4 className="mt-5 font-semibold">
-            Última muestra DGA en el {cauceEnFrase(tramoActual.name)}
+            Última muestra DGA en el {courseInSentence(currentReach.name)}
           </h4>
           <div className="mt-1">
-            <Muestra sample={tramoActual.sample} />
+            <LatestSample sample={currentReach.sample} />
           </div>
-          {estaciones.length > 0 && (
-            <Desplegable
-              key={paso.id}
-              titulo={
-                estaciones.length === 1
-                  ? `1 estación DGA ${dondeEstaciones}`
-                  : `${estaciones.length} estaciones DGA ${dondeEstaciones}`
+          {stations.length > 0 && (
+            <Disclosure
+              key={step.id}
+              title={
+                stations.length === 1
+                  ? `1 estación DGA ${stationsScope}`
+                  : `${stations.length} estaciones DGA ${stationsScope}`
               }
             >
-              <Estaciones stations={estaciones} />
-            </Desplegable>
+              <StationList stations={stations} />
+            </Disclosure>
           )}
         </div>
 
-        <div className="rec-mandos">
+        <div className="river-controls">
           <div className="flex gap-2">
             <Button
-              className="boton rec-seguir"
-              disabled={indice === pasos.length - 1}
+              className="button river-next"
+              disabled={index === steps.length - 1}
               focusableWhenDisabled
-              onClick={() => ir(indice + 1)}
+              onClick={() => goTo(index + 1)}
             >
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
@@ -425,13 +434,13 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
                   strokeLinejoin="round"
                 />
               </svg>
-              <span>{indice === 0 ? "Seguir el agua" : "Río abajo"}</span>
+              <span>{index === 0 ? "Seguir el agua" : "Río abajo"}</span>
             </Button>
             <Button
-              className="boton rec-volver"
-              disabled={indice === 0}
+              className="button river-back"
+              disabled={index === 0}
               focusableWhenDisabled
-              onClick={() => ir(indice - 1)}
+              onClick={() => goTo(index - 1)}
             >
               <span>Río arriba</span>
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -447,9 +456,9 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
           </div>
           <div className="mt-5">
             <Combobox
-              value={comuna?.name ?? null}
+              value={commune?.name ?? null}
               onValueChange={(name: string | null) => {
-                if (name) ir(pasos.findIndex((item) => item.id === name));
+                if (name) goTo(steps.findIndex((item) => item.id === name));
               }}
               itemToLabel={(value: string) => value}
               autoHighlight
@@ -469,13 +478,13 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
               <div className="relative mt-2">
                 <ComboboxInput
                   placeholder="Escribe o elige una comuna"
-                  className="comuna-input"
+                  className="commune-input"
                   onFocus={(event) => event.currentTarget.select()}
                 />
                 <div className="absolute inset-y-0 right-0 flex">
                   <ComboboxClear
                     aria-label="Borrar comuna"
-                    className="comuna-btn"
+                    className="commune-button"
                   >
                     <svg
                       className="h-4 w-4"
@@ -492,7 +501,7 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
                   </ComboboxClear>
                   <ComboboxTrigger
                     aria-label="Ver todas las comunas"
-                    className="comuna-btn"
+                    className="commune-button"
                   >
                     <svg
                       className="h-4 w-4"
@@ -511,18 +520,18 @@ export default function RioExplorer({ ruta }: { ruta: Ruta }) {
                   </ComboboxTrigger>
                 </div>
               </div>
-              <ComboboxContent className="comuna-popup">
+              <ComboboxContent className="commune-popup">
                 <ComboboxEmpty className="leading-snug [&:not(:empty)]:px-4 [&:not(:empty)]:py-3">
                   Los datos no describen un impacto para esa comuna.
                 </ComboboxEmpty>
-                <ComboboxList className="comuna-list">
-                  {ruta.comunas.map((c) => (
+                <ComboboxList className="commune-list">
+                  {route.communes.map((c) => (
                     <ComboboxItem
                       key={c.name}
                       value={c.name}
                       label={c.name}
                       keywords={[plain(c.name)]}
-                      className="comuna-item"
+                      className="commune-item"
                     >
                       {c.name}
                     </ComboboxItem>

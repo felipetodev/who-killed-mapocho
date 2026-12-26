@@ -6,11 +6,11 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { dev } from "astro";
 
-const opcion = (nombre, defecto) =>
-  process.argv.find((arg) => arg.startsWith(`--${nombre}=`))?.split("=")[1] ??
-  defecto;
-const tema = opcion("tema", "oscuro");
-const salida = resolve(opcion("salida", "public/og.png"));
+const flag = (name, fallback) =>
+  process.argv.find((arg) => arg.startsWith(`--${name}=`))?.split("=")[1] ??
+  fallback;
+const theme = flag("tema", "oscuro");
+const output = resolve(flag("salida", "public/og.png"));
 
 const chrome = [
   process.env.CHROME_PATH,
@@ -18,47 +18,47 @@ const chrome = [
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-].find((ruta) => ruta && existsSync(ruta));
+].find((path) => path && existsSync(path));
 if (!chrome)
   throw new Error("No se encontró Chrome. Indica su ruta en CHROME_PATH.");
 
-const temporal = await mkdtemp(join(tmpdir(), "og-"));
-const servidor = await dev({
+const tempDir = await mkdtemp(join(tmpdir(), "og-"));
+const server = await dev({
   devToolbar: { enabled: false },
   logLevel: "error",
   server: { port: 4399 },
 });
 try {
-  const url = `http://localhost:${servidor.address.port}/og`;
-  const respuesta = await fetch(url);
-  if (!respuesta.ok) throw new Error(`${url} respondió ${respuesta.status}`);
-  const captura = join(temporal, "og.png");
+  const url = `http://localhost:${server.address.port}/og`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} respondió ${response.status}`);
+  const screenshot = join(tempDir, "og.png");
   await promisify(execFile)(
     chrome,
     [
       "--headless=new",
-      `--user-data-dir=${join(temporal, "perfil")}`,
+      `--user-data-dir=${join(tempDir, "perfil")}`,
       "--no-first-run",
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
       "--force-prefers-reduced-motion",
       "--window-size=1200,630",
-      `--blink-settings=preferredColorScheme=${tema === "oscuro" ? 0 : 1}`,
+      `--blink-settings=preferredColorScheme=${theme === "oscuro" ? 0 : 1}`,
       "--virtual-time-budget=8000",
-      `--screenshot=${captura}`,
+      `--screenshot=${screenshot}`,
       url,
     ],
     { timeout: 60_000 },
   );
-  const png = await readFile(captura);
+  const png = await readFile(screenshot);
   const [width, height] = [png.readUInt32BE(16), png.readUInt32BE(20)];
   if (width !== 1200 || height !== 630)
     throw new Error(`La captura mide ${width} × ${height}, no 1200 × 630.`);
-  await writeFile(salida, png);
-  console.log(`Imagen guardada en ${salida}`);
+  await writeFile(output, png);
+  console.log(`Imagen guardada en ${output}`);
 } finally {
-  await servidor.stop();
-  await rm(temporal, {
+  await server.stop();
+  await rm(tempDir, {
     recursive: true,
     force: true,
     maxRetries: 5,

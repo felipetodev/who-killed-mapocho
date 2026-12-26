@@ -1,59 +1,57 @@
 ---
 import pressFeed from "../data/press_feed.json";
 import { latestNotes } from "../lib/feed";
-import { PESTANAS } from "../lib/prensa";
+import { TABS } from "../lib/press";
 import { formatDayShortCL, hostFromUrl, shortSource } from "../lib/format";
 
-const prensa = PESTANAS.oficial.href;
-const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
-  (nota) => ({
-    href: `${nota.kind === "article" ? prensa : PESTANAS.rrss.href}#${nota.id}`,
-    titulo: nota.title,
-    resumen: nota.summary ?? nota.text,
-    medio: shortSource(nota.source ?? hostFromUrl(nota.url)),
-    iso: nota.published_at!,
-    fecha: formatDayShortCL(nota.published_at!),
+const pressHref = TABS.oficial.href;
+const [lead, ...others] = latestNotes(pressFeed.items, "oficial", 4).map(
+  (note) => ({
+    href: `${note.kind === "article" ? pressHref : TABS.social.href}#${note.id}`,
+    title: note.title,
+    summary: note.summary ?? note.text,
+    outlet: shortSource(note.source ?? hostFromUrl(note.url)),
+    iso: note.published_at!,
+    date: formatDayShortCL(note.published_at!),
   }),
 );
 ---
 
-{principal && (
-  <section class="marco mt-16 md:mt-24" aria-labelledby="noticias-titulo">
+{lead && (
+  <section class="page-width mt-16 md:mt-24" aria-labelledby="news-heading">
     <div class="flex flex-wrap items-baseline justify-between gap-x-8">
-      <h2 id="noticias-titulo" class="titular titular-2">
+      <h2 id="news-heading" class="headline headline-2">
         Últimas noticias
       </h2>
-      <a class="ir" href={prensa}>
+      <a class="arrow-link" href={pressHref}>
         Ver todas las noticias
       </a>
     </div>
-    <div class="cuerpo">
+    <div class="news-grid">
       <article>
         <p class="meta">
-          {principal.medio} ·{" "}
-          <time datetime={principal.iso}>{principal.fecha}</time>
+          {lead.outlet} · <time datetime={lead.iso}>{lead.date}</time>
         </p>
-        <h3 class="titular grande">
-          <a href={principal.href}>{principal.titulo}</a>
+        <h3 class="headline large">
+          <a href={lead.href}>{lead.title}</a>
         </h3>
-        <p class="resumen">{principal.resumen}</p>
+        <p class="summary">{lead.summary}</p>
         <a
-          class="ir"
-          href={principal.href}
-          aria-label={`Seguir en Prensa: ${principal.titulo}`}
+          class="arrow-link"
+          href={lead.href}
+          aria-label={`Seguir en Prensa: ${lead.title}`}
         >
           Seguir en Prensa
         </a>
       </article>
       <ul>
-        {demas.map((noticia) => (
+        {others.map((story) => (
           <li>
             <h3>
-              <a href={noticia.href}>{noticia.titulo}</a>
+              <a href={story.href}>{story.title}</a>
             </h3>
             <p class="meta">
-              {noticia.medio} ·{" "}
-              <time datetime={noticia.iso}>{noticia.fecha}</time>
+              {story.outlet} · <time datetime={story.iso}>{story.date}</time>
             </p>
           </li>
         ))}
@@ -63,19 +61,19 @@ const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
 )}
 
 <style>
-  .cuerpo {
+  .news-grid {
     display: grid;
     gap: 1.5rem 4rem;
     margin-top: 1rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-rule);
   }
-  .grande {
+  .large {
     margin-top: 0.5rem;
     font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
     line-height: 1.15;
   }
-  .resumen {
+  .summary {
     display: -webkit-box;
     max-width: 38rem;
     margin-block: 0.85rem 0.35rem;
@@ -105,7 +103,7 @@ const [principal, ...demas] = latestNotes(pressFeed.items, "oficial", 4).map(
     transition: color 150ms ease-out;
   }
   @media (min-width: 60rem) {
-    .cuerpo {
+    .news-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
     li:first-child {

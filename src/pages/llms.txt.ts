@@ -4,10 +4,10 @@ import { formatDateTimeCL } from "../lib/format";
 
 export const GET: APIRoute = ({ site }) => {
   const { last_updated, status, summary, disclaimer } = data.metadata;
-  const enlace = (nombre: string, ruta: string, texto: string) =>
-    `- [${nombre}](${new URL(ruta, site)}): ${texto}`;
+  const link = (name: string, path: string, text: string) =>
+    `- [${name}](${new URL(path, site)}): ${text}`;
 
-  const texto = `# Observatorio Mapocho
+  const text = `# Observatorio Mapocho
 
 > Tablero cívico independiente de datos abiertos sobre la emergencia ambiental de la mina Los Bronces (Anglo American) y el río Mapocho, en la Región Metropolitana de Chile. No es un sitio oficial del Gobierno de Chile ni de Anglo American.
 
@@ -27,39 +27,39 @@ Al usar estos datos:
 ## Páginas
 
 ${[
-  enlace(
+  link(
     "Inicio",
     "/",
     "estado de la emergencia, agua de la llave, recomendaciones y recorrido del agua por comuna.",
   ),
-  enlace(
+  link(
     "Mapa",
     "/mapa",
     "muestras de agua, lugares y comunas afectadas sobre imágenes de satélite.",
   ),
-  enlace(
+  link(
     "Impacto",
     "/impacto",
     "agua potable, agricultura, costa y economía, con los vacíos declarados.",
   ),
-  enlace(
+  link(
     "Laboratorio",
     "/laboratorio",
     "muestras del Laboratorio Ambiental de la DGA, con pH, metales e informes en PDF.",
   ),
-  enlace(
+  link(
     "Cronología",
     "/cronologia",
     "hechos en orden de fecha, con sus fuentes.",
   ),
-  enlace("Fuentes y API", "/fuentes", "catálogo de fuentes y estaciones DGA."),
-  enlace("Prensa oficial", "/prensa", "organismos públicos y prensa chilena."),
-  enlace(
+  link("Fuentes y API", "/fuentes", "catálogo de fuentes y estaciones DGA."),
+  link("Prensa oficial", "/prensa", "organismos públicos y prensa chilena."),
+  link(
     "Prensa extranjera",
     "/prensa/extranjera",
     "lo que publican medios de otros países.",
   ),
-  enlace(
+  link(
     "Redes sociales",
     "/prensa/rrss",
     "publicaciones de organismos, medios y personas en X e Instagram. Este sitio no verifica el contenido de las de La Calle.",
@@ -69,17 +69,17 @@ ${[
 ## Datos
 
 ${[
-  enlace(
+  link(
     "Dataset completo",
     "/api/emergency_data.json",
     "JSON con metadatos, cronología, áreas afectadas, mediciones, impactos y fuentes.",
   ),
-  enlace(
+  link(
     "Muestras de la DGA en vivo",
     "/api/en-vivo.json",
     "muestras leídas del laboratorio de la DGA. Si la lectura falla, `laboratorio` es `null` y `error` trae el motivo.",
   ),
-  enlace(
+  link(
     "Histórico diario",
     "/data/index.json",
     "índice de las copias diarias del dataset.",
@@ -87,7 +87,7 @@ ${[
 ].join("\n")}
 `;
 
-  return new Response(texto, {
+  return new Response(text, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

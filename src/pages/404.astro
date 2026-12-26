@@ -5,19 +5,19 @@ import Page from "../layouts/Page.astro";
 <Page
   title="Página no encontrada · Emergencia Mapocho"
   description="La página solicitada no existe."
-  indexar={false}
+  indexable={false}
 >
-  <section class="marco pagina">
-    <p class="antetitulo">Error 404</p>
-    <h1 class="titular titular-1">Esta página no está en el tablero</h1>
-    <p class="bajada">
+  <section class="page-width page">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="headline headline-1">Esta página no está en el tablero</h1>
+    <p class="lede">
       Vuelve al inicio o consulta el JSON abierto de la emergencia.
     </p>
     <p class="mt-8 flex flex-wrap items-center gap-x-8">
-      <a class="ir" href="/">
+      <a class="arrow-link" href="/">
         Ir al tablero
       </a>
-      <a class="enlace" href="/api/emergency_data.json">
+      <a class="link" href="/api/emergency_data.json">
         /api/emergency_data.json
       </a>
     </p>

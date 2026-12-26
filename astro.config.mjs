@@ -12,9 +12,9 @@ export default defineConfig({
   redirects: { "/prensa/calle": "/prensa/rrss" },
   integrations: [
     react(),
-    sitemap({ filter: (pagina) => !pagina.endsWith("/prensa/oficial") }),
+    sitemap({ filter: (page) => !page.endsWith("/prensa/oficial") }),
     {
-      name: "plantilla-og",
+      name: "og-template",
       hooks: {
         "astro:config:setup": ({ command, injectRoute }) => {
           if (command === "dev")
@@ -28,7 +28,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: "Newsreader",
       options: { experimental: { variableAxis: { opsz: [["6", "72"]] } } },
-      cssVariable: "--fuente-serif",
+      cssVariable: "--webfont-serif",
       weights: ["400 600"],
       styles: ["normal"],
       subsets: ["latin"],
@@ -37,7 +37,7 @@ export default defineConfig({
     {
       provider: fontProviders.google(),
       name: "Geist",
-      cssVariable: "--fuente-sans",
+      cssVariable: "--webfont-sans",
       weights: ["400 700"],
       styles: ["normal"],
       subsets: ["latin"],

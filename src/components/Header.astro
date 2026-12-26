@@ -1,43 +1,43 @@
 ---
-import Icono from "./Icono.astro";
-import Marca from "./Marca.astro";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 
 const links = [
-  { href: "/", label: "Inicio", icono: "inicio" },
-  { href: "/mapa", label: "Mapa", icono: "mapa" },
-  { href: "/impacto", label: "Impacto", icono: "gota" },
-  { href: "/prensa", label: "Prensa", icono: "prensa" },
-  { href: "/laboratorio", label: "Laboratorio", icono: "matraz" },
-  { href: "/cronologia", label: "Cronología", icono: "reloj" },
-  { href: "/fuentes", label: "Fuentes y API", icono: "datos" },
+  { href: "/", label: "Inicio", icon: "home" },
+  { href: "/mapa", label: "Mapa", icon: "map" },
+  { href: "/impacto", label: "Impacto", icon: "drop" },
+  { href: "/prensa", label: "Prensa", icon: "press" },
+  { href: "/laboratorio", label: "Laboratorio", icon: "flask" },
+  { href: "/cronologia", label: "Cronología", icon: "clock" },
+  { href: "/fuentes", label: "Fuentes y API", icon: "data" },
 ] as const;
 const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) =>
   href === current || current.startsWith(`${href}/`) ? "page" : undefined;
 ---
 
-<header class="cabecera">
-  <div class="marco barra">
-    <a href="/" class="marca">
-      <Marca class="emblema" />
+<header class="site-header">
+  <div class="page-width bar">
+    <a href="/" class="brand">
+      <Logo class="emblem" />
       Observatorio Mapocho
     </a>
-    <nav aria-label="Páginas del sitio" class="ancha">
+    <nav aria-label="Páginas del sitio" class="wide-nav">
       {links.slice(1).map((link) => (
         <a href={link.href} aria-current={isCurrent(link.href)}>
           {link.label}
         </a>
       ))}
     </nav>
-    <div class="acciones">
+    <div class="actions">
       <button
         type="button"
-        class="redondo tema"
-        data-tema-boton
+        class="round-button theme-toggle"
+        data-theme-toggle
         aria-label="Cambiar entre tema claro y oscuro"
       >
         <svg
-          class="sol"
+          class="sun"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -49,7 +49,7 @@ const isCurrent = (href: string) =>
           <path d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.4-6.4-1.4 1.4M7 17l-1.4 1.4m12.8 0L17 17M7 7 5.6 5.6" />
         </svg>
         <svg
-          class="luna"
+          class="moon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -62,7 +62,7 @@ const isCurrent = (href: string) =>
       </button>
       <button
         type="button"
-        class="redondo abrir"
+        class="round-button menu-button"
         popovertarget="menu"
         aria-label="Menú"
       >
@@ -84,7 +84,7 @@ const isCurrent = (href: string) =>
       {links.map((link) => (
         <li>
           <a href={link.href} aria-current={isCurrent(link.href)}>
-            <Icono nombre={link.icono} />
+            <Icon name={link.icon} />
             {link.label}
           </a>
         </li>
@@ -94,22 +94,22 @@ const isCurrent = (href: string) =>
 </header>
 
 <style>
-  .cabecera {
+  .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
     background: var(--color-paper);
     border-bottom: 1px solid var(--color-rule);
-    view-transition-name: cabecera;
+    view-transition-name: site-header;
   }
-  .barra {
+  .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     height: 4rem;
   }
-  .marca {
+  .brand {
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -120,11 +120,11 @@ const isCurrent = (href: string) =>
     font-weight: 500;
     letter-spacing: -0.035em;
   }
-  .marca :global(.emblema) {
+  .brand :global(.emblem) {
     width: 1.625rem;
     height: 1.625rem;
   }
-  .ancha {
+  .wide-nav {
     display: none;
     align-self: stretch;
     gap: 1.6rem;
@@ -132,7 +132,7 @@ const isCurrent = (href: string) =>
     font-size: 0.96875rem;
     font-weight: 500;
   }
-  .ancha a {
+  .wide-nav a {
     display: flex;
     align-items: center;
     margin-bottom: -1px;
@@ -140,15 +140,15 @@ const isCurrent = (href: string) =>
     border-block: 2px solid transparent;
     transition: color 150ms ease-out;
   }
-  .ancha a[aria-current] {
+  .wide-nav a[aria-current] {
     color: var(--color-ink);
     border-bottom-color: currentColor;
   }
-  .acciones {
+  .actions {
     display: flex;
     margin-right: -0.625rem;
   }
-  .redondo {
+  .round-button {
     display: grid;
     place-items: center;
     width: 2.75rem;
@@ -157,25 +157,25 @@ const isCurrent = (href: string) =>
     color: var(--color-ink-soft);
     cursor: pointer;
     transition:
-      transform 160ms var(--ease-salida),
+      transform 160ms var(--ease-out-quint),
       color 150ms ease-out;
   }
-  .redondo svg {
+  .round-button svg {
     width: 1.375rem;
     height: 1.375rem;
   }
-  .redondo:active {
+  .round-button:active {
     transform: scale(0.94);
   }
-  /* Sin JavaScript manda el tema del sistema y el botón sobra. */
-  .tema {
+  /* Without JavaScript the system theme applies and the button is not needed. */
+  .theme-toggle {
     display: none;
   }
-  :global([data-tema]) .tema {
+  :global([data-theme]) .theme-toggle {
     display: grid;
   }
-  :global([data-tema="claro"]) .sol,
-  :global([data-tema="oscuro"]) .luna {
+  :global([data-theme="light"]) .sun,
+  :global([data-theme="dark"]) .moon {
     display: none;
   }
 
@@ -197,7 +197,7 @@ const isCurrent = (href: string) =>
     transform: translateY(-0.5rem);
     transition:
       opacity 180ms ease-out,
-      transform 220ms var(--ease-salida),
+      transform 220ms var(--ease-out-quint),
       display 220ms allow-discrete,
       overlay 220ms allow-discrete;
   }
@@ -231,8 +231,8 @@ const isCurrent = (href: string) =>
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .ancha a:hover,
-    .redondo:hover {
+    .wide-nav a:hover,
+    .round-button:hover {
       color: var(--color-ink);
     }
     #menu a:hover {
@@ -240,19 +240,19 @@ const isCurrent = (href: string) =>
     }
   }
   @media (max-width: 23.4rem) {
-    .barra {
+    .bar {
       gap: 0.75rem;
     }
-    .marca {
+    .brand {
       gap: 0.5rem;
       font-size: 1.0625rem;
     }
   }
   @media (min-width: 60rem) {
-    .ancha {
+    .wide-nav {
       display: flex;
     }
-    .abrir,
+    .menu-button,
     #menu {
       display: none;
     }
@@ -270,12 +270,14 @@ const isCurrent = (href: string) =>
 </style>
 
 <script>
-  document.querySelector("[data-tema-boton]")?.addEventListener("click", () => {
-    const tema =
-      document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
-    try {
-      localStorage.setItem("tema", tema);
-    } catch {}
-    window.dispatchEvent(new Event("tema"));
-  });
+  document
+    .querySelector("[data-theme-toggle]")
+    ?.addEventListener("click", () => {
+      const next =
+        document.documentElement.dataset.theme === "dark" ? "claro" : "oscuro";
+      try {
+        localStorage.setItem("tema", next);
+      } catch {}
+      window.dispatchEvent(new Event("themechange"));
+    });
 </script>

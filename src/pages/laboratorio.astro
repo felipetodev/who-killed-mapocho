@@ -1,6 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
-import Icono from "../components/Icono.astro";
+import Icon from "../components/Icon.astro";
 import LabChart from "../components/LabChart.astro";
 import raw from "../data/emergency_data.json";
 import type { EmergencyData } from "../lib/types";
@@ -34,16 +34,14 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
   title="Laboratorio DGA · Emergencia Mapocho"
   description="Muestras de agua publicadas por el Laboratorio Ambiental de la DGA: tabla con filtros, pH y metales, e informes en PDF."
 >
-  <section class="marco pagina">
-    <p class="antetitulo">Muestras de laboratorio DGA</p>
-    <h1 class="titular titular-1">Informes de ensayo publicados</h1>
-    <p class="bajada">
-      {data.measurements_and_impacts.river_water_quality.note}
-    </p>
+  <section class="page-width page">
+    <p class="eyebrow">Muestras de laboratorio DGA</p>
+    <h1 class="headline headline-1">Informes de ensayo publicados</h1>
+    <p class="lede">{data.measurements_and_impacts.river_water_quality.note}</p>
     <p class="meta mt-5">
       Fuente oficial:{" "}
       <a
-        class="enlace"
+        class="link"
         href={data.measurements_and_impacts.river_water_quality.official_source}
         rel="noreferrer"
       >
@@ -58,9 +56,9 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
     </div>
 
     <div id="muestras" class="mt-20" data-lab-table>
-      <h2 class="titular titular-2 mb-6">Todas las muestras</h2>
+      <h2 class="headline headline-2 mb-6">Todas las muestras</h2>
       <div class="grid gap-4 md:grid-cols-4">
-        <label class="campo md:col-span-2">
+        <label class="field md:col-span-2">
           Buscar estación, informe u origen
           <input
             type="search"
@@ -68,7 +66,7 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
             placeholder="Ej. Almendros, 405/26, Mapocho"
           />
         </label>
-        <label class="campo">
+        <label class="field">
           Fecha de muestreo
           <select data-lab-date>
             <option value="">Todas</option>
@@ -77,7 +75,7 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
             ))}
           </select>
         </label>
-        <label class="campo">
+        <label class="field">
           Informe
           <select data-lab-report>
             <option value="">Todos</option>
@@ -148,7 +146,7 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
                 })}
                 <td>{formatDateShortCL(sample.report_issued)}</td>
                 <td>
-                  <a class="enlace" href={sample.pdf_url} rel="noreferrer">
+                  <a class="link" href={sample.pdf_url} rel="noreferrer">
                     PDF
                   </a>
                 </td>
@@ -160,19 +158,19 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
     </div>
 
     <article class="mt-20">
-      <h2 class="titular titular-2">Otras mediciones reportadas</h2>
+      <h2 class="headline headline-2">Otras mediciones reportadas</h2>
       <p class="meta mb-8 mt-3">
         No forman parte de los informes DGA de la tabla. Se listan porque están
         en el dataset, con su fuente.
       </p>
-      <ul class="hechos">
+      <ul class="facts">
         {data.measurements_and_impacts.river_water_quality.other_reported_measurements.map(
           (item) => (
             <li>
               <p>{item.fact}</p>
               <p class="meta">
                 {item.as_of && <span>Al {formatAsOf(item.as_of)} · </span>}
-                <a class="enlace" href={item.source} rel="noreferrer">
+                <a class="link" href={item.source} rel="noreferrer">
                   {hostFromUrl(item.source)}
                 </a>
               </p>
@@ -180,9 +178,9 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
           ),
         )}
       </ul>
-      <div class="vacios">
+      <div class="data-gaps">
         <h3>
-          <Icono nombre="pendiente" />
+          <Icon name="pending" />
           Discrepancia registrada
         </h3>
         <p class="mt-2 max-w-3xl">

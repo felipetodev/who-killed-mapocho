@@ -14,17 +14,17 @@ const institutions = uniqueSorted(
   title="Fuentes y API · Emergencia Mapocho"
   description="Catálogo de fuentes abiertas, estaciones DGA y API JSON con todos los datos de este sitio."
 >
-  <section class="marco pagina">
-    <p class="antetitulo">Catálogo de fuentes abiertas y API</p>
-    <h1 class="titular titular-1">Fuentes oficiales verificadas</h1>
-    <p class="bajada">
+  <section class="page-width page">
+    <p class="eyebrow">Catálogo de fuentes abiertas y API</p>
+    <h1 class="headline headline-1">Fuentes oficiales verificadas</h1>
+    <p class="lede">
       Institución, formato, frecuencia y enlace directo, tal como están en el
       dataset. El estado HTTP es el observado al recopilar los datos.
     </p>
 
     <div class="mt-12" data-source-table>
       <div class="grid gap-4 md:grid-cols-3">
-        <label class="campo md:col-span-2">
+        <label class="field md:col-span-2">
           Buscar fuente
           <input
             type="search"
@@ -32,7 +32,7 @@ const institutions = uniqueSorted(
             placeholder="Ej. DGA, CKAN, SNIFA, JSON"
           />
         </label>
-        <label class="campo">
+        <label class="field">
           Institución
           <select data-source-institution>
             <option value="">Todas</option>
@@ -54,14 +54,14 @@ const institutions = uniqueSorted(
             data-institution={source.institution}
             data-search={`${source.name} ${source.institution} ${source.format} ${source.update_frequency} ${source.integration_notes}`.toLowerCase()}
           >
-            <h2 class="titular text-[1.3125rem] leading-snug">
-              <a class="enlace" href={source.url} rel="noreferrer">
+            <h2 class="headline text-[1.3125rem] leading-snug">
+              <a class="link" href={source.url} rel="noreferrer">
                 {source.name}
               </a>
             </h2>
             <p class="meta mt-1">{source.institution}</p>
             <p class="mt-3 text-base">{source.integration_notes}</p>
-            <dl class="datos meta">
+            <dl class="details meta">
               <dt>Formato</dt>
               <dd>{source.format}</dd>
               <dt>Actualización</dt>
@@ -75,7 +75,7 @@ const institutions = uniqueSorted(
     </div>
 
     <article class="mt-20" id="api">
-      <h2 class="titular titular-2">API abierta de este tablero</h2>
+      <h2 class="headline headline-2">API abierta de este tablero</h2>
       <p class="mt-3 max-w-2xl">
         El mismo archivo que alimenta el sitio se publica como JSON estático.
         Cualquiera puede consumirlo sin clave.
@@ -87,7 +87,7 @@ const institutions = uniqueSorted(
         >
           /api/emergency_data.json
         </code>
-        <button class="boton" type="button" data-copy-api>
+        <button class="button" type="button" data-copy-api>
           Copiar URL
         </button>
       </div>
@@ -106,14 +106,14 @@ const institutions = uniqueSorted(
       </ul>
       <p class="mt-5">
         También puedes abrir el JSON directamente:{" "}
-        <a class="enlace" href="/api/emergency_data.json">
+        <a class="link" href="/api/emergency_data.json">
           /api/emergency_data.json
         </a>
       </p>
     </article>
 
     <article class="mt-20">
-      <h2 class="titular titular-2">
+      <h2 class="headline headline-2">
         Estaciones DGA en el registro hidrométrico
       </h2>
       <p class="mt-3 max-w-3xl">
@@ -150,11 +150,11 @@ const institutions = uniqueSorted(
     </article>
 
     <article class="mt-20">
-      <h2 class="titular titular-2">Todos los enlaces usados</h2>
+      <h2 class="headline headline-2">Todos los enlaces usados</h2>
       <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
         {Object.values(data.metadata.sources_index).map((url) => (
           <li class="min-w-0 border-t border-rule py-3 text-[0.9375rem]">
-            <a class="enlace break-all" href={url} rel="noreferrer">
+            <a class="link break-all" href={url} rel="noreferrer">
               {url}
             </a>
           </li>
@@ -165,13 +165,13 @@ const institutions = uniqueSorted(
 </Page>
 
 <style>
-  .datos {
+  .details {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.2rem 1rem;
     margin-top: 0.9rem;
   }
-  .datos dd {
+  .details dd {
     color: var(--color-ink);
   }
 </style>

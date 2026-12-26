@@ -1,8 +1,8 @@
 import type { EmergencyData, LabNumericField, LabSample } from "./types";
 import { parseLabValue, sampleSortKey } from "./lab";
-import { PARAMETROS, PH_MAX, PH_MIN, ubicar } from "./mapa";
+import { PARAMETERS, PH_MAX, PH_MIN, locate } from "./map";
 
-export type Clave = Extract<
+export type ParamKey = Extract<
   LabNumericField,
   | "ph"
   | "manganese_mg_l"
@@ -15,76 +15,77 @@ export type Clave = Extract<
   | "cadmium_mg_l"
   | "selenium_mg_l"
 >;
-const delMapa = (key: Clave) => PARAMETROS.find((p) => p.key === key)!.limite;
+const mapLimit = (key: ParamKey) =>
+  PARAMETERS.find((p) => p.key === key)!.limit;
 export const PARAMS: {
-  key: Clave;
+  key: ParamKey;
   label: string;
-  frase: string;
-  limite: number | null;
+  phrase: string;
+  limit: number | null;
 }[] = [
-  { key: "ph", label: "pH", frase: "pH", limite: null },
+  { key: "ph", label: "pH", phrase: "pH", limit: null },
   {
     key: "manganese_mg_l",
     label: "Manganeso",
-    frase: "manganeso",
-    limite: delMapa("manganese_mg_l"),
+    phrase: "manganeso",
+    limit: mapLimit("manganese_mg_l"),
   },
   {
     key: "copper_mg_l",
     label: "Cobre",
-    frase: "cobre",
-    limite: delMapa("copper_mg_l"),
+    phrase: "cobre",
+    limit: mapLimit("copper_mg_l"),
   },
   {
     key: "aluminum_mg_l",
     label: "Aluminio",
-    frase: "aluminio",
-    limite: delMapa("aluminum_mg_l"),
+    phrase: "aluminio",
+    limit: mapLimit("aluminum_mg_l"),
   },
   {
     key: "iron_mg_l",
     label: "Hierro",
-    frase: "hierro",
-    limite: delMapa("iron_mg_l"),
+    phrase: "hierro",
+    limit: mapLimit("iron_mg_l"),
   },
-  { key: "zinc_mg_l", label: "Zinc", frase: "zinc", limite: 2 },
+  { key: "zinc_mg_l", label: "Zinc", phrase: "zinc", limit: 2 },
   {
     key: "sulfate_mg_l",
     label: "Sulfatos",
-    frase: "sulfatos",
-    limite: delMapa("sulfate_mg_l"),
+    phrase: "sulfatos",
+    limit: mapLimit("sulfate_mg_l"),
   },
   {
     key: "arsenic_mg_l",
     label: "Arsénico",
-    frase: "arsénico",
-    limite: 0.1,
+    phrase: "arsénico",
+    limit: 0.1,
   },
-  { key: "cadmium_mg_l", label: "Cadmio", frase: "cadmio", limite: 0.01 },
-  { key: "selenium_mg_l", label: "Selenio", frase: "selenio", limite: 0.02 },
+  { key: "cadmium_mg_l", label: "Cadmio", phrase: "cadmio", limit: 0.01 },
+  { key: "selenium_mg_l", label: "Selenio", phrase: "selenio", limit: 0.02 },
 ];
-export const param = (key: Clave) => PARAMS.find((p) => p.key === key)!;
+export const param = (key: ParamKey) => PARAMS.find((p) => p.key === key)!;
 
-export interface Valor {
+export interface LabValue {
   num: number;
-  texto: string;
-  bajoDeteccion: boolean;
-  veces: number | null;
-  fuera: boolean;
+  text: string;
+  belowDetection: boolean;
+  ratio: number | null;
+  exceeds: boolean;
 }
-export interface Muestra {
+export interface Sample {
   id: string;
-  fecha: string;
-  hora: string;
-  lugar: string;
-  nombre: string;
+  date: string;
+  time: string;
+  place: string;
+  name: string;
   literal: string;
-  informe: string;
+  report: string;
   pdf: string;
-  valores: Partial<Record<Clave, Valor>>;
+  values: Partial<Record<ParamKey, LabValue>>;
 }
 
-const NOMBRES: Record<string, string> = {
+const PLACE_NAMES: Record<string, string> = {
   disputada: "Confluencia La Disputada",
   "05721002": "Río San Francisco",
   "05721001": "Estero Yerba Loca",
@@ -96,96 +97,99 @@ const NOMBRES: Record<string, string> = {
   "05721018": "Estero Manzanito",
 };
 
-function leer(sample: LabSample, key: Clave): Valor | undefined {
+function readValue(sample: LabSample, key: ParamKey): LabValue | undefined {
   const { kind, value, display } = parseLabValue(sample[key]);
   if (value === null) return undefined;
-  const bajoDeteccion = kind === "below";
+  const belowDetection = kind === "below";
   if (key === "ph")
     return {
       num: value,
-      texto: display,
-      bajoDeteccion,
-      veces: null,
-      fuera: value < PH_MIN || value > PH_MAX,
+      text: display,
+      belowDetection,
+      ratio: null,
+      exceeds: value < PH_MIN || value > PH_MAX,
     };
-  const veces = value / param(key).limite!;
+  const ratio = value / param(key).limit!;
   return {
     num: value,
-    texto: `${display} mg/L`,
-    bajoDeteccion,
-    veces,
-    fuera: !bajoDeteccion && veces > 1,
+    text: `${display} mg/L`,
+    belowDetection,
+    ratio,
+    exceeds: !belowDetection && ratio > 1,
   };
 }
 
-export function construirMuestras(data: EmergencyData): Muestra[] {
-  const estaciones = data.affected_areas.dga_monitoring_stations;
-  const unicas = new Map<string, Muestra>();
-  const orden = [
+export function buildSamples(data: EmergencyData): Sample[] {
+  const stations = data.affected_areas.dga_monitoring_stations;
+  const unique = new Map<string, Sample>();
+  const ordered = [
     ...data.measurements_and_impacts.river_water_quality.samples,
   ].sort((a, b) => sampleSortKey(a).localeCompare(sampleSortKey(b)));
-  for (const s of orden) {
-    const lugar = /^confluencia\W+(estero )?la disputada/i.test(s.station)
+  for (const s of ordered) {
+    const place = /^confluencia\W+(estero )?la disputada/i.test(s.station)
       ? "disputada"
-      : (ubicar(s, estaciones)?.id ?? s.station);
-    const id = `${lugar}|${s.sample_date}|${s.sample_time}`;
-    const valores = Object.fromEntries(
+      : (locate(s, stations)?.id ?? s.station);
+    const id = `${place}|${s.sample_date}|${s.sample_time}`;
+    const values = Object.fromEntries(
       PARAMS.flatMap(({ key }) => {
-        const v = leer(s, key);
+        const v = readValue(s, key);
         return v ? [[key, v]] : [];
       }),
-    ) as Muestra["valores"];
-    const previa = unicas.get(id);
+    ) as Sample["values"];
+    const previous = unique.get(id);
     if (
-      previa &&
-      Object.keys(previa.valores).length >= Object.keys(valores).length
+      previous &&
+      Object.keys(previous.values).length >= Object.keys(values).length
     )
       continue;
-    unicas.set(id, {
+    unique.set(id, {
       id,
-      fecha: s.sample_date,
-      hora: s.sample_time,
-      lugar,
-      nombre: NOMBRES[lugar] ?? s.station,
+      date: s.sample_date,
+      time: s.sample_time,
+      place,
+      name: PLACE_NAMES[place] ?? s.station,
       literal: s.station,
-      informe: s.report,
+      report: s.report,
       pdf: s.pdf_url,
-      valores,
+      values,
     });
   }
-  return [...unicas.values()];
+  return [...unique.values()];
 }
 
-export function vertimientoSinInformes(
+export function spillWithoutReports(
   data: EmergencyData,
-  muestras: Muestra[],
+  samples: Sample[],
 ): string | null {
-  const fecha = data.timeline
+  const date = data.timeline
     .find((item) => item.event.includes("quinto y más grave vertimiento"))
     ?.date.slice(0, 10);
-  return fecha && muestras.every((m) => m.fecha < fecha) ? fecha : null;
+  return date && samples.every((m) => m.date < date) ? date : null;
 }
 
-const uno = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 1 });
-const cero = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
-const tres = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 3 });
-export const cifra = (veces: number) => (veces < 10 ? uno : cero).format(veces);
-export const numero = (n: number) => tres.format(n);
+const oneDecimal = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 1 });
+const integer = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
+const threeDecimals = new Intl.NumberFormat("es-CL", {
+  maximumFractionDigits: 3,
+});
+export const formatRatio = (ratio: number) =>
+  (ratio < 10 ? oneDecimal : integer).format(ratio);
+export const formatNumber = (n: number) => threeDecimals.format(n);
 
-export function comparar(key: Clave, v: Valor): string {
+export function compare(key: ParamKey, v: LabValue): string {
   if (key === "ph")
-    return !v.fuera
+    return !v.exceeds
       ? "Dentro del rango de riego"
       : v.num < PH_MIN
         ? "Más ácido que el rango de riego"
         : "Más alcalino que el rango de riego";
-  if (v.bajoDeteccion) return "Bajo el límite de detección";
-  return v.fuera
-    ? `${cifra(v.veces!)} veces el límite de riego`
+  if (v.belowDetection) return "Bajo el límite de detección";
+  return v.exceeds
+    ? `${formatRatio(v.ratio!)} veces el límite de riego`
     : "Dentro del límite de riego";
 }
 
-const MESES = [
+const MONTHS = [
   "ene",
   "feb",
   "mar",
@@ -199,49 +203,49 @@ const MESES = [
   "nov",
   "dic",
 ];
-export const mesCorto = (fecha: string) => MESES[Number(fecha.slice(5, 7)) - 1];
-export const fechaCorta = (fecha: string) =>
-  `${Number(fecha.slice(8, 10))} ${mesCorto(fecha)}`;
+export const shortMonth = (date: string) =>
+  MONTHS[Number(date.slice(5, 7)) - 1];
+export const shortDate = (date: string) =>
+  `${Number(date.slice(8, 10))} ${shortMonth(date)}`;
 
-export function peor(muestras: Muestra[], key: Clave): Muestra | undefined {
-  const gravedad = (m: Muestra) =>
-    (key === "ph" ? -1 : 1) * m.valores[key]!.num;
-  return muestras
-    .filter((m) => m.valores[key])
-    .reduce<Muestra | undefined>(
-      (a, b) => (!a || gravedad(b) > gravedad(a) ? b : a),
+export function worst(samples: Sample[], key: ParamKey): Sample | undefined {
+  const severity = (m: Sample) => (key === "ph" ? -1 : 1) * m.values[key]!.num;
+  return samples
+    .filter((m) => m.values[key])
+    .reduce<Sample | undefined>(
+      (a, b) => (!a || severity(b) > severity(a) ? b : a),
       undefined,
     );
 }
 
-export function escala(muestras: Muestra[], key: Clave) {
-  const nums = muestras.flatMap((m) => m.valores[key]?.num ?? []);
+export function scale(samples: Sample[], key: ParamKey) {
+  const nums = samples.flatMap((m) => m.values[key]?.num ?? []);
   if (key === "ph") {
     const lo = Math.min(PH_MIN, ...nums) - 0.6,
       hi = Math.max(PH_MAX, ...nums) + 0.4;
-    const marcas = Array.from(
+    const ticks = Array.from(
       { length: Math.floor(hi) - Math.ceil(lo) + 1 },
       (_, i) => Math.ceil(lo) + i,
     );
-    return { y: (n: number) => (n - lo) / (hi - lo), marcas };
+    return { y: (n: number) => (n - lo) / (hi - lo), ticks };
   }
-  const limite = param(key).limite!;
-  const lo = Math.log10(Math.min(limite, ...nums) / 1.7),
-    hi = Math.log10(Math.max(limite, ...nums) * 1.7);
-  const marcas = Array.from(
+  const limit = param(key).limit!;
+  const lo = Math.log10(Math.min(limit, ...nums) / 1.7),
+    hi = Math.log10(Math.max(limit, ...nums) * 1.7);
+  const ticks = Array.from(
     { length: Math.floor(hi) - Math.ceil(lo) + 1 },
     (_, i) => 10 ** (Math.ceil(lo) + i),
   );
-  return { y: (n: number) => (Math.log10(n) - lo) / (hi - lo), marcas };
+  return { y: (n: number) => (Math.log10(n) - lo) / (hi - lo), ticks };
 }
 
-export function ejeFechas(muestras: Muestra[], hasta: string | null) {
-  const dias = [...new Set(muestras.map((m) => m.fecha))].sort();
-  const inicio = Date.parse(dias[0]),
-    fin = Date.parse(hasta ?? dias.at(-1)!);
+export function dateAxis(samples: Sample[], until: string | null) {
+  const days = [...new Set(samples.map((m) => m.date))].sort();
+  const start = Date.parse(days[0]),
+    end = Date.parse(until ?? days.at(-1)!);
   return {
-    dias,
-    x: (fecha: string) =>
-      3 + ((Date.parse(fecha) - inicio) / (fin - inicio || 1)) * 94,
+    days,
+    x: (date: string) =>
+      3 + ((Date.parse(date) - start) / (end - start || 1)) * 94,
   };
 }

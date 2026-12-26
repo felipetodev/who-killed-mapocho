@@ -1,25 +1,25 @@
 import { writeFile } from "node:fs/promises";
 
 const OVERPASS = "https://overpass-api.de/api/interpreter";
-const COMUNAS =
+const COMMUNES_URL =
   "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Limites/MapServer/2/query";
 const BOX = "(-33.95,-71.72,-33.05,-70.20)";
 
-const RECIBE = {
+const DOWNSTREAM = {
   "Río San Francisco": ([lon, lat]) =>
     lat <= -33.2295 || (lat <= -33.2225 && lon <= -70.3445),
   "Río Mapocho": () => true,
   "Río Maipo": ([lon]) => lon <= -71.0225,
 };
-const AFLUENTES = ["Estero Yerba Loca", "Río Molina", "Estero El Arrayán"];
-const CANALES = [
+const TRIBUTARIES = ["Estero Yerba Loca", "Río Molina", "Estero El Arrayán"];
+const CANALS = [
   "Canal Las Mercedes",
   "Canal Esperanza Alto",
   "Canal Castillo",
   "Canal Santa Cruz",
 ];
-const TRANQUE = 474884772;
-const HUMEDAL = 895696753;
+const DAM = 474884772;
+const WETLAND = 895696753;
 
 async function post(url, params) {
   const response = await fetch(url, {
@@ -75,12 +75,12 @@ function split(points, test) {
   return runs.filter((run) => run.points.length > 1);
 }
 
-const names = [...Object.keys(RECIBE), ...AFLUENTES, ...CANALES].join("|");
+const names = [...Object.keys(DOWNSTREAM), ...TRIBUTARIES, ...CANALS].join("|");
 const [osm, limits] = await Promise.all([
   post(OVERPASS, {
-    data: `[out:json][timeout:50];(way["waterway"]["name"~"^(${names})$"]${BOX};way(id:${TRANQUE},${HUMEDAL}););out tags geom;`,
+    data: `[out:json][timeout:50];(way["waterway"]["name"~"^(${names})$"]${BOX};way(id:${DAM},${WETLAND}););out tags geom;`,
   }),
-  post(COMUNAS, {
+  post(COMMUNES_URL, {
     where: "CUT_REG='13' OR CUT_COM IN ('05601','05606')",
     outFields: "COMUNA",
     returnGeometry: "true",
@@ -95,21 +95,21 @@ if (limits.features?.length !== 54)
     `Se esperaban 54 comunas y llegaron ${limits.features?.length}`,
   );
 
-const cauces = [];
-const canales = [];
-const zonas = [];
+const courses = [];
+const canals = [];
+const zones = [];
 for (const way of osm.elements) {
   const name = way.tags.name;
   const points = way.geometry.map((p) => [p.lon, p.lat]);
-  if (way.id === TRANQUE || way.id === HUMEDAL) {
-    zonas.push(
-      feature({ id: way.id === TRANQUE ? "tranque" : "humedal" }, "Polygon", [
+  if (way.id === DAM || way.id === WETLAND) {
+    zones.push(
+      feature({ id: way.id === DAM ? "tranque" : "humedal" }, "Polygon", [
         round(points),
       ]),
     );
-  } else if (name in RECIBE) {
-    for (const run of split(points, RECIBE[name])) {
-      cauces.push(
+  } else if (name in DOWNSTREAM) {
+    for (const run of split(points, DOWNSTREAM[name])) {
+      courses.push(
         feature(
           { nombre: name, recibe: run.state },
           "LineString",
@@ -118,19 +118,19 @@ for (const way of osm.elements) {
       );
     }
   } else {
-    (AFLUENTES.includes(name) ? cauces : canales).push(
+    (TRIBUTARIES.includes(name) ? courses : canals).push(
       feature(
-        { nombre: name, ...(AFLUENTES.includes(name) && { recibe: false }) },
+        { nombre: name, ...(TRIBUTARIES.includes(name) && { recibe: false }) },
         "LineString",
         round(simplify(points, 0.0001)),
       ),
     );
   }
 }
-if (zonas.length !== 2)
+if (zones.length !== 2)
   throw new Error("Falta el tranque o el humedal en OpenStreetMap");
 
-const comunas = limits.features.map(({ attributes, geometry }) =>
+const communes = limits.features.map(({ attributes, geometry }) =>
   feature(
     { nombre: attributes.COMUNA },
     "MultiPolygon",
@@ -155,15 +155,15 @@ await writeFile(
       },
     ],
     retrieved: new Date().toISOString().slice(0, 10),
-    cauces: collection(cauces),
-    canales: collection(canales),
-    zonas: collection(zonas),
-    comunas: collection(comunas),
+    cauces: collection(courses),
+    canales: collection(canals),
+    zonas: collection(zones),
+    comunas: collection(communes),
   })}\n`,
 );
 console.log({
-  cauces: cauces.length,
-  canales: canales.length,
-  zonas: zonas.length,
-  comunas: comunas.length,
+  cauces: courses.length,
+  canales: canals.length,
+  zonas: zones.length,
+  comunas: communes.length,
 });

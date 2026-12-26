@@ -153,7 +153,7 @@ function buildRiver(data: EmergencyData) {
   };
 }
 
-const ANCLAS: Record<string, [number, number]> = {
+const COMMUNE_POINTS: Record<string, [number, number]> = {
   "Lo Barnechea": [-70.37, -33.35],
   Vitacura: [-70.57, -33.385],
   "Las Condes": [-70.6, -33.405],
@@ -167,48 +167,48 @@ const ANCLAS: Record<string, [number, number]> = {
 };
 const SANTIAGO: [number, number] = [-70.65, -33.44];
 
-export interface Parada {
+export interface Stop {
   name: string;
   impact: string;
   t: number;
   x: number;
   y: number;
-  cauce: string;
-  estaciones: string[];
+  course: string;
+  stations: string[];
 }
-export interface Tramo {
+export interface Reach {
   id: string;
   name: string;
   role: string;
   sample: Course["sample"];
-  desde: number;
-  hasta: number;
-  estaciones: string[];
+  start: number;
+  end: number;
+  stations: string[];
 }
-export interface Paso {
+export interface Step {
   id: string;
-  tipo: "origen" | "cauce" | "comuna";
-  nombre: string;
-  texto: string;
+  kind: "origin" | "course" | "commune";
+  name: string;
+  text: string;
   t: number;
   x: number;
   y: number;
-  cauce: string | null;
+  course: string | null;
 }
-export interface Ruta {
-  puntos: string;
-  contexto: string[];
-  tramos: Omit<Tramo, "role" | "desde" | "hasta">[];
-  comunas: Omit<Parada, "impact" | "cauce">[];
-  pasos: Omit<Paso, "x" | "y">[];
-  canales: { name: string; role: string } | null;
-  estaciones: Station[];
-  origen: { corto: string; x: number; y: number };
+export interface Route {
+  points: string;
+  context: string[];
+  reaches: Omit<Reach, "role" | "start" | "end">[];
+  communes: Omit<Stop, "impact" | "course">[];
+  steps: Omit<Step, "x" | "y">[];
+  canals: { name: string; role: string } | null;
+  stations: Station[];
+  origin: { shortName: string; x: number; y: number };
   santiago: { x: number; y: number };
   ratio: number;
 }
 
-export function buildRuta(data: EmergencyData): Ruta {
+export function buildRoute(data: EmergencyData): Route {
   const base = buildRiver(data);
   const { dga_monitoring_stations, origin } = data.affected_areas;
 
@@ -227,45 +227,45 @@ export function buildRuta(data: EmergencyData): Ruta {
   type P = { x: number; y: number };
   const dist = (a: P, b: P) => Math.hypot((a.x - b.x) * ratio, a.y - b.y);
   const parse = (line: string): P[] =>
-    line.split(" ").map((par) => {
-      const [x, y] = par.split(",").map(Number);
+    line.split(" ").map((pair) => {
+      const [x, y] = pair.split(",").map(Number);
       return { x, y };
     });
   const text = (line: P[]) =>
     line.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
 
-  const camino: (P & { cauce: string })[] = [];
-  const contexto: string[] = [];
+  const path: (P & { course: string })[] = [];
+  const context: string[] = [];
   for (const course of base.courses.filter((item) => item.lines.length > 0)) {
     const lines = course.lines.map(parse);
-    const fin = camino.at(-1);
+    const end = path.at(-1);
     let best = { l: 0, i: 0, d: Infinity };
-    if (fin)
+    if (end)
       lines.forEach((line, l) =>
         line.forEach((p, i) => {
-          const d = dist(p, fin);
+          const d = dist(p, end);
           if (d < best.d) best = { l, i, d };
         }),
       );
     lines.forEach((line, l) => {
-      if (l !== best.l) return void contexto.push(text(line));
-      if (best.i > 0) contexto.push(text(line.slice(0, best.i + 1)));
-      camino.push(
-        ...line.slice(best.i).map((p) => ({ ...p, cauce: course.id })),
+      if (l !== best.l) return void context.push(text(line));
+      if (best.i > 0) context.push(text(line.slice(0, best.i + 1)));
+      path.push(
+        ...line.slice(best.i).map((p) => ({ ...p, course: course.id })),
       );
     });
   }
-  const acumulado = [0];
-  for (let i = 1; i < camino.length; i++)
-    acumulado.push(acumulado[i - 1] + dist(camino[i - 1], camino[i]));
-  const total = acumulado.at(-1)!;
-  const ts = acumulado.map((d) => d / total);
+  const cumulative = [0];
+  for (let i = 1; i < path.length; i++)
+    cumulative.push(cumulative[i - 1] + dist(path[i - 1], path[i]));
+  const total = cumulative.at(-1)!;
+  const ts = cumulative.map((d) => d / total);
 
-  const proyectar = (p: P) => {
-    let best = { d: Infinity, t: 0, x: 0, y: 0, cauce: camino[0].cauce };
-    for (let i = 1; i < camino.length; i++) {
-      const a = camino[i - 1],
-        b = camino[i];
+  const projectOnPath = (p: P) => {
+    let best = { d: Infinity, t: 0, x: 0, y: 0, course: path[0].course };
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1],
+        b = path[i];
       const ax = a.x * ratio,
         bx = b.x * ratio,
         px = p.x * ratio;
@@ -287,113 +287,115 @@ export function buildRuta(data: EmergencyData): Ruta {
           d,
           t: ts[i - 1] + (ts[i] - ts[i - 1]) * k,
           ...q,
-          cauce: b.cauce,
+          course: b.course,
         };
     }
     return best;
   };
 
-  const comunas: Parada[] = base.communes
-    .filter((commune) => ANCLAS[commune.name])
+  const communes: Stop[] = base.communes
+    .filter((commune) => COMMUNE_POINTS[commune.name])
     .map((commune) => {
-      const { t, x, y, cauce } = proyectar(at(ANCLAS[commune.name]));
+      const { t, x, y, course } = projectOnPath(
+        at(COMMUNE_POINTS[commune.name]),
+      );
       const names = commune.name.split(" / ");
       return {
         ...commune,
         t,
         x,
         y,
-        cauce,
-        estaciones: base.stations
+        course,
+        stations: base.stations
           .filter((station) => names.includes(station.commune))
           .map((station) => station.id),
       };
     })
     .sort((a, b) => a.t - b.t);
 
-  const tramos: Tramo[] = base.courses
-    .filter((course) => camino.some((p) => p.cauce === course.id))
+  const reaches: Reach[] = base.courses
+    .filter((course) => path.some((p) => p.course === course.id))
     .map((course) => ({
       id: course.id,
       name: course.name,
       role: course.role,
       sample: course.sample,
-      desde: ts[camino.findIndex((p) => p.cauce === course.id)],
-      hasta: ts[camino.findLastIndex((p) => p.cauce === course.id)],
-      estaciones: base.stations
+      start: ts[path.findIndex((p) => p.course === course.id)],
+      end: ts[path.findLastIndex((p) => p.course === course.id)],
+      stations: base.stations
         .filter((station) => String(station.course) === course.id)
         .map((station) => station.id),
     }));
 
   const o = { x: base.origin.x, y: base.origin.y };
-  const corto = origin.site.split(" - ")[0];
-  const pasos: Paso[] = [
+  const shortName = origin.site.split(" - ")[0];
+  const steps: Step[] = [
     {
-      id: "origen",
-      tipo: "origen" as const,
-      nombre: corto,
-      texto: `${origin.site}. ${origin.commune}, ${origin.region}.`,
+      id: "origin",
+      kind: "origin" as const,
+      name: shortName,
+      text: `${origin.site}. ${origin.commune}, ${origin.region}.`,
       t: 0,
       ...o,
-      cauce: null,
+      course: null,
     },
-    ...tramos.map((tramo) => {
+    ...reaches.map((reach) => {
       const t =
-        tramo.desde === 0
-          ? (comunas.find((c) => c.cauce === tramo.id)?.t ?? tramo.hasta) / 2
-          : tramo.desde;
+        reach.start === 0
+          ? (communes.find((c) => c.course === reach.id)?.t ?? reach.end) / 2
+          : reach.start;
       const i = Math.max(
         1,
         ts.findIndex((value) => value >= t),
       );
       const k = (t - ts[i - 1]) / (ts[i] - ts[i - 1] || 1);
       return {
-        id: `cauce-${tramo.id}`,
-        tipo: "cauce" as const,
-        nombre: tramo.name,
-        texto: tramo.role,
+        id: `course-${reach.id}`,
+        kind: "course" as const,
+        name: reach.name,
+        text: reach.role,
         t,
-        x: camino[i - 1].x + (camino[i].x - camino[i - 1].x) * k,
-        y: camino[i - 1].y + (camino[i].y - camino[i - 1].y) * k,
-        cauce: tramo.id,
+        x: path[i - 1].x + (path[i].x - path[i - 1].x) * k,
+        y: path[i - 1].y + (path[i].y - path[i - 1].y) * k,
+        course: reach.id,
       };
     }),
-    ...comunas.map((c) => ({
+    ...communes.map((c) => ({
       id: c.name,
-      tipo: "comuna" as const,
-      nombre: c.name,
-      texto: c.impact,
+      kind: "commune" as const,
+      name: c.name,
+      text: c.impact,
       t: c.t,
       x: c.x,
       y: c.y,
-      cauce: c.cauce,
+      course: c.course,
     })),
   ].sort((a, b) => a.t - b.t);
 
-  const corta = (n: number, decimales: number) => Number(n.toFixed(decimales));
-  const posicion = (p: P) => ({ x: corta(p.x, 2), y: corta(p.y, 2) });
-  const canales =
+  const round = (n: number, decimals: number) => Number(n.toFixed(decimals));
+  const position = (p: P) => ({ x: round(p.x, 2), y: round(p.y, 2) });
+  const canals =
     base.courses.find((course) => course.lines.length === 0) ?? null;
 
   return {
-    puntos: camino
-      .map((p, i) => [corta(p.x, 2), corta(p.y, 2), corta(ts[i], 4)].join(","))
+    points: path
+      .map((p, i) => [round(p.x, 2), round(p.y, 2), round(ts[i], 4)].join(","))
       .join(" "),
-    contexto,
-    tramos: tramos.map(({ role, desde, hasta, ...tramo }) => tramo),
-    comunas: comunas.map(({ impact, cauce, ...comuna }) => ({
-      ...comuna,
-      t: corta(comuna.t, 4),
-      ...posicion(comuna),
+    context,
+    reaches: reaches.map(({ role, start, end, ...reach }) => reach),
+    communes: communes.map(({ impact, course, ...commune }) => ({
+      ...commune,
+      t: round(commune.t, 4),
+      ...position(commune),
     })),
-    pasos: pasos.map(({ x, y, ...paso }) => ({ ...paso, t: corta(paso.t, 4) })),
-    canales: canales && { name: canales.name, role: canales.role },
-    estaciones: base.stations.map((station) => ({
+    steps: steps.map(({ x, y, ...step }) => ({ ...step, t: round(step.t, 4) })),
+    canals: canals && { name: canals.name, role: canals.role },
+    stations: base.stations.map((station) => ({
       ...station,
-      ...posicion(station),
+      ...position(station),
     })),
-    origen: { corto, ...posicion(o) },
-    santiago: posicion(at(SANTIAGO)),
+    origin: { shortName, ...position(o) },
+    santiago: position(at(SANTIAGO)),
     ratio,
   };
 }

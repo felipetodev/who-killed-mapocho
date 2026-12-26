@@ -7,13 +7,13 @@ import {
   hostFromUrl,
 } from "../lib/format";
 import pressFeed from "../data/press_feed.json";
-import { latestTimelineEvent } from "../lib/cronologia";
+import { latestTimelineEvent } from "../lib/timeline";
 import { recommendationsFromFeed } from "../lib/feed";
-import { construirLugares } from "../lib/mapa";
-import EstadoDia from "./EstadoDia.astro";
-import Icono, { type NombreIcono } from "./Icono.astro";
-import RioPortada from "./RioPortada.astro";
-import UltimasNoticias from "./UltimasNoticias.astro";
+import { buildPlaces } from "../lib/map";
+import DailyStatus from "./DailyStatus.astro";
+import Icon, { type IconName } from "./Icon.astro";
+import RiverHero from "./RiverHero.astro";
+import LatestNews from "./LatestNews.astro";
 
 interface Props {
   data: EmergencyData;
@@ -32,7 +32,7 @@ const { drinking_water, agriculture, coastal_ecosystem, river_water_quality } =
 const sentence = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 const [first] = metadata.status.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/);
 const state = sentence(first.replace(/\.$/, ""));
-const activa = /^activa\b/i.test(metadata.status);
+const active = /^activa\b/i.test(metadata.status);
 
 function latest(facts: Fact[]): Entry[] {
   const day = (fact: Fact) => fact.as_of?.slice(0, 10) ?? "";
@@ -60,13 +60,13 @@ const recommendations: Entry[] = recommendationsFromFeed(pressFeed.items).map(
 
 const allTopics: {
   title: string;
-  icon: NombreIcono;
+  icon: IconName;
   entries: Entry[];
   more?: { href: string; label: string };
 }[] = [
   {
     title: "Agua de la llave",
-    icon: "gota",
+    icon: "drop",
     entries: [{ text: drinking_water.status }],
     more: {
       href: "/impacto#agua",
@@ -75,19 +75,19 @@ const allTopics: {
   },
   {
     title: "Recomendaciones",
-    icon: "aviso",
+    icon: "warning",
     entries: recommendations,
     more: { href: "/prensa", label: "Ver notas de prensa" },
   },
   {
     title: "Descargas de la mina",
-    icon: "descarga",
+    icon: "discharge",
     entries: [{ text: river_water_quality.discrepancy }],
     more: { href: "/cronologia", label: "Ver la cronología y sus fuentes" },
   },
   {
     title: "Riego y agricultura",
-    icon: "brote",
+    icon: "sprout",
     entries: latest(agriculture.facts),
     more: {
       href: "/impacto#agricultura",
@@ -96,7 +96,7 @@ const allTopics: {
   },
   {
     title: "Costa y mar",
-    icon: "ola",
+    icon: "wave",
     entries: latest(coastal_ecosystem.facts),
     more: {
       href: "/impacto#costa",
@@ -105,7 +105,7 @@ const allTopics: {
   },
   {
     title: "Medidas declaradas",
-    icon: "documento",
+    icon: "document",
     entries: affected_areas.administrative_declarations.map((item) => ({
       text: item.measure,
       date: formatAsOf(item.date),
@@ -114,7 +114,7 @@ const allTopics: {
   },
   {
     title: "Último hecho registrado",
-    icon: "reloj",
+    icon: "clock",
     entries: lastEvent
       ? [
           {
@@ -133,37 +133,37 @@ const allTopics: {
 const topics = allTopics.filter((topic) => topic.entries.length > 0);
 ---
 
-<section id="estado" class="marco portada">
-  <div class="portada-texto">
-    <p class:list={["estado", { activa }]}>
+<section id="estado" class="page-width hero">
+  <div class="hero-text">
+    <p class:list={["status", { active }]}>
       <i aria-hidden="true"></i>
       {state}
     </p>
-    <h1 class="titular">Emergencia del río Mapocho</h1>
+    <h1 class="headline">Emergencia del río Mapocho</h1>
     <p class="meta mt-4">
       Actualizado: {formatDateTimeCL(metadata.last_updated)}
     </p>
   </div>
-  <div class="portada-rio">
-    <RioPortada lugares={construirLugares(data)} />
-    <div class="leyenda">
+  <div class="hero-river">
+    <RiverHero places={buildPlaces(data)} />
+    <div class="legend">
       <p class="meta">
-        <i class="descarga"></i>Recorrido del agua desde la descarga. No es una
+        <i class="discharge"></i>Recorrido del agua desde la descarga. No es una
         medición.
       </p>
-      <a class="ir" href="/mapa">
+      <a class="arrow-link" href="/mapa">
         Ver el mapa de la contaminación
       </a>
     </div>
   </div>
 </section>
 
-<UltimasNoticias />
+<LatestNews />
 
-<EstadoDia />
+<DailyStatus />
 
-<section class="marco mt-20 md:mt-28">
-  <h2 class="titular titular-2 max-w-2xl">Qué se sabe</h2>
+<section class="page-width mt-20 md:mt-28">
+  <h2 class="headline headline-2 max-w-2xl">Qué se sabe</h2>
   <details class="more mt-3">
     <summary class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium">
       Resumen de la emergencia
@@ -182,28 +182,28 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
         />
       </svg>
     </summary>
-    <p class="bajada pb-2" style="margin-top: 0.5rem">
+    <p class="lede pb-2" style="margin-top: 0.5rem">
       {metadata.summary}
     </p>
   </details>
 
   <ul class="mt-8">
     {topics.map((topic) => (
-      <li class="fila">
-        <h3 class="fila-nombre flex items-center gap-3 text-lg font-semibold">
-          <Icono nombre={topic.icon} />
+      <li class="row">
+        <h3 class="row-label flex items-center gap-3 text-lg font-semibold">
+          <Icon name={topic.icon} />
           {topic.title}
         </h3>
         <div class="min-w-0">
-          <ul class="hechos">
+          <ul class="facts">
             {topic.entries.map((entry) => (
               <li>
-                <p class="hecho">{entry.text}</p>
+                <p class="fact">{entry.text}</p>
                 {(entry.date || entry.sources) && (
                   <p class="meta flex flex-wrap gap-x-4">
                     {entry.date && <span>{entry.date}</span>}
                     {entry.sources?.map((url) => (
-                      <a class="enlace" href={url} rel="noreferrer">
+                      <a class="link" href={url} rel="noreferrer">
                         {hostFromUrl(url)}
                       </a>
                     ))}
@@ -213,7 +213,7 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
             ))}
           </ul>
           {topic.more && (
-            <a class="ir mt-2" href={topic.more.href}>
+            <a class="arrow-link mt-2" href={topic.more.href}>
               {topic.more.label}
             </a>
           )}
@@ -224,15 +224,15 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
 </section>
 
 <style>
-  .portada {
+  .hero {
     padding-top: clamp(2rem, 4vw, 3.5rem);
   }
-  .portada h1 {
+  .hero h1 {
     font-size: clamp(3rem, 1.6rem + 6vw, 5.5rem);
     line-height: 0.96;
     letter-spacing: -0.05em;
   }
-  .estado {
+  .status {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -241,7 +241,7 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     font-weight: 600;
     line-height: 1.4;
   }
-  .estado i {
+  .status i {
     position: relative;
     flex: none;
     width: 0.5rem;
@@ -249,17 +249,17 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     border-radius: 999px;
     background: var(--color-ink-soft);
   }
-  .activa {
+  .active {
     padding: 0.25rem 0.75rem 0.25rem 0.7rem;
     color: var(--color-alert);
     background: color-mix(in srgb, var(--color-spill) 11%, var(--color-paper));
     border-radius: 999px;
   }
-  .activa i {
+  .active i {
     background: var(--color-spill);
   }
-  .activa i::before,
-  .activa i::after {
+  .active i::before,
+  .active i::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -268,16 +268,16 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     opacity: 0.22;
     transform: scale(2);
   }
-  .activa i::after {
+  .active i::after {
     opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .activa i::before,
-    .activa i::after {
+    .active i::before,
+    .active i::after {
       opacity: 0;
       animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
-    .activa i::after {
+    .active i::after {
       animation-delay: 350ms;
     }
   }
@@ -292,10 +292,10 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
       transform: scale(3.2);
     }
   }
-  .portada-rio {
+  .hero-river {
     margin-top: 2rem;
   }
-  .leyenda {
+  .legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -303,7 +303,7 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     gap: 0 2rem;
     margin-top: 1rem;
   }
-  .leyenda .descarga {
+  .legend .discharge {
     display: inline-block;
     width: 1.25rem;
     height: 4px;
@@ -312,16 +312,16 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
     border-radius: 2px;
     background: var(--color-spill);
   }
-  /* El cauce deja libre la esquina superior izquierda: ahí va el texto. El relleno inferior reserva
-     el tramo bajo del río, así que un texto más largo lo empuja en vez de quedar encima. */
+  /* The river leaves the top left corner free: the text goes there. The bottom padding reserves
+     the lower reach of the river, so a longer text pushes it down instead of overlapping it. */
   @media (min-width: 64rem) {
-    .portada {
+    .hero {
       display: grid;
     }
-    .portada > * {
+    .hero > * {
       grid-area: 1 / 1;
     }
-    .portada-texto {
+    .hero-text {
       position: relative;
       z-index: 1;
       max-width: 40rem;
@@ -329,13 +329,13 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
       justify-self: start;
       align-self: start;
     }
-    .portada-rio {
+    .hero-river {
       margin-top: 2.5rem;
       align-self: end;
     }
   }
 
-  .hecho {
+  .fact {
     font-size: 1.125rem;
   }
 

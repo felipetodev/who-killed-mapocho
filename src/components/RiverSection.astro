@@ -1,34 +1,34 @@
 ---
-import RioExplorer from "./RioExplorer";
+import RiverExplorer from "./RiverExplorer";
 import type { EmergencyData } from "../lib/types";
-import { buildRuta } from "../lib/river";
+import { buildRoute } from "../lib/river";
 import geometry from "../data/river_geometry.json";
-import "../styles/rio.css";
+import "../styles/river.css";
 
 interface Props {
   data: EmergencyData;
 }
 const { data } = Astro.props;
-const ruta = buildRuta(data);
+const route = buildRoute(data);
 ---
 
-<section id="rio" class="marco mt-20 scroll-mt-20 md:mt-28">
-  <h2 class="titular titular-2">El río y las comunas</h2>
-  <p class="bajada mb-10">
+<section id="rio" class="page-width mt-20 scroll-mt-20 md:mt-28">
+  <h2 class="headline headline-2">El río y las comunas</h2>
+  <p class="lede mb-10">
     Las descargas de la mina caen al río San Francisco y el agua las lleva río
     abajo, hasta el mar. Sigue ese camino parada por parada. También puedes ver{" "}
-    <a class="enlace" href="/mapa">
+    <a class="link" href="/mapa">
       el mapa satelital de la contaminación
     </a>
     .
   </p>
-  <RioExplorer client:visible ruta={ruta} />
+  <RiverExplorer client:visible route={route} />
   <noscript>
-    <ol class="hechos mt-8">
-      {ruta.pasos.map((paso) => (
+    <ol class="facts mt-8">
+      {route.steps.map((step) => (
         <li>
           <p>
-            <strong>{paso.nombre}.</strong> {paso.texto}
+            <strong>{step.name}.</strong> {step.text}
           </p>
         </li>
       ))}
@@ -36,7 +36,7 @@ const ruta = buildRuta(data);
   </noscript>
   <p class="meta mt-8">
     Trazado de los ríos:{" "}
-    <a class="enlace" href={geometry.source} rel="noreferrer">
+    <a class="link" href={geometry.source} rel="noreferrer">
       {geometry.attribution}
     </a>
   </p>

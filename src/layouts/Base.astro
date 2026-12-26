@@ -5,25 +5,25 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
-  canonica?: string;
-  indexar?: boolean;
+  canonicalPath?: string;
+  indexable?: boolean;
 }
 
 const {
   title,
   description,
-  canonica = Astro.url.pathname,
-  indexar = true,
+  canonicalPath = Astro.url.pathname,
+  indexable = true,
 } = Astro.props;
-const url = new URL(canonica, Astro.site);
-const inicio = new URL("/", Astro.site).href;
-const datosEstructurados = {
+const url = new URL(canonicalPath, Astro.site);
+const homeUrl = new URL("/", Astro.site).href;
+const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${inicio}#sitio`,
-      url: inicio,
+      "@id": `${homeUrl}#sitio`,
+      url: homeUrl,
       name: "Observatorio Mapocho",
       inLanguage: "es-CL",
     },
@@ -34,11 +34,11 @@ const datosEstructurados = {
       name: title,
       description,
       inLanguage: "es-CL",
-      isPartOf: { "@id": `${inicio}#sitio` },
+      isPartOf: { "@id": `${homeUrl}#sitio` },
     },
   ],
 };
-const imagen = new URL("/og.png", Astro.site);
+const image = new URL("/og.png", Astro.site);
 ---
 
 <!doctype html>
@@ -53,34 +53,35 @@ const imagen = new URL("/og.png", Astro.site);
     <meta name="theme-color" content="#ffffff" />
     <script is:inline>
       (() => {
-        const oscuro = matchMedia("(prefers-color-scheme: dark)");
-        const guardado = () => {
+        const prefersDark = matchMedia("(prefers-color-scheme: dark)");
+        const saved = () => {
           try {
             return localStorage.getItem("tema");
           } catch {
             return null;
           }
         };
-        const aplicar = () => {
-          const tema = guardado() ?? (oscuro.matches ? "oscuro" : "claro");
-          document.documentElement.dataset.tema = tema;
+        const apply = () => {
+          const theme = saved() ?? (prefersDark.matches ? "oscuro" : "claro");
+          document.documentElement.dataset.theme =
+            theme === "oscuro" ? "dark" : "light";
           document.querySelector('meta[name="theme-color"]').content =
-            tema === "oscuro" ? "#0c0f10" : "#ffffff";
+            theme === "oscuro" ? "#0c0f10" : "#ffffff";
         };
-        aplicar();
-        oscuro.addEventListener("change", aplicar);
-        addEventListener("storage", aplicar);
-        addEventListener("tema", aplicar);
+        apply();
+        prefersDark.addEventListener("change", apply);
+        addEventListener("storage", apply);
+        addEventListener("themechange", apply);
       })();
     </script>
-    <Font cssVariable="--fuente-serif" preload />
-    <Font cssVariable="--fuente-sans" preload />
+    <Font cssVariable="--webfont-serif" preload />
+    <Font cssVariable="--webfont-sans" preload />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
-    {indexar ? (
+    {indexable ? (
       <link rel="canonical" href={url} />
     ) : (
       <meta name="robots" content="noindex" />
@@ -91,7 +92,7 @@ const imagen = new URL("/og.png", Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={imagen} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -102,11 +103,11 @@ const imagen = new URL("/og.png", Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@fe_ossandon" />
     <meta name="twitter:creator" content="@fe_ossandon" />
-    {indexar && (
+    {indexable && (
       <script
         is:inline
         type="application/ld+json"
-        set:html={JSON.stringify(datosEstructurados).replaceAll("<", "\\u003c")}
+        set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
       />
     )}
     {import.meta.env.PROD && (

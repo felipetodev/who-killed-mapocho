@@ -14,7 +14,7 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "estado": "node --experimental-strip-types --no-warnings scripts/estado-dia.mjs",
+    "estado": "node --experimental-strip-types --no-warnings scripts/daily-status.mjs",
     "og": "node scripts/og.mjs",
     "snapshot": "node scripts/snapshot-data.mjs"
   },

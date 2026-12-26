@@ -1,46 +1,46 @@
-/* Estilos de RioExplorer.tsx. */
-.rec-mapa {
+/* Styles for RiverExplorer.tsx. */
+.river-map {
   position: relative;
   overflow: hidden;
   background: var(--color-paper-2);
   border-radius: 0.875rem;
 }
-.rec-mapa svg {
+.river-map svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.rec-mapa polyline {
+.river-map polyline {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.rec-contexto {
+.river-context {
   stroke: light-dark(#dde8ec, #1e2b31);
   stroke-width: 3;
 }
-.rec-cauce {
+.river-course {
   stroke: light-dark(#a9cfde, #2f5a6b);
   stroke-width: 4;
 }
-.rec-avance {
+.river-progress {
   stroke: var(--color-river);
   stroke-width: 7;
 }
-.rec-flujo {
+.river-flow {
   stroke: light-dark(#cdeaf5, #0c0f10);
   stroke-width: 1.5;
   stroke-dasharray: 8 24;
-  animation: rec-flujo 2.4s linear infinite;
+  animation: river-flow 2.4s linear infinite;
 }
-@keyframes rec-flujo {
+@keyframes river-flow {
   to {
     stroke-dashoffset: -32;
   }
 }
-.rec-ref {
+.river-landmark {
   position: absolute;
   font-size: 0.6875rem;
   font-weight: 500;
@@ -50,10 +50,10 @@
   color: var(--color-ink-soft);
   pointer-events: none;
 }
-.rec-ref-ciudad {
+.river-landmark-city {
   transform: translate(0.5rem, -50%);
 }
-.rec-punto {
+.river-stop {
   position: absolute;
   width: 0.75rem;
   height: 0.75rem;
@@ -66,7 +66,7 @@
     background-color 150ms ease-out,
     border-color 150ms ease-out;
 }
-.rec-estacion {
+.river-station {
   position: absolute;
   width: 0.4375rem;
   height: 0.4375rem;
@@ -79,18 +79,18 @@
     background-color 150ms ease-out,
     border-color 150ms ease-out;
 }
-.rec-estacion::after {
+.river-station::after {
   content: "";
   position: absolute;
   inset: -0.5rem;
 }
-.rec-estacion[data-activa] {
+.river-station[data-active] {
   z-index: 1;
   background: var(--color-ink);
   border-color: var(--color-ink);
   box-shadow: 0 0 0 1.5px var(--color-paper-2);
 }
-.rec-tip {
+.river-tip {
   width: max-content;
   max-width: 14rem;
   margin: 0;
@@ -105,57 +105,57 @@
   transform-origin: var(--transform-origin);
   transition:
     opacity 150ms ease-out,
-    scale 150ms var(--ease-salida);
+    scale 150ms var(--ease-out-quint);
 }
-.rec-tip:is([data-starting-style], [data-ending-style]) {
+.river-tip:is([data-starting-style], [data-ending-style]) {
   opacity: 0;
   scale: 0.94;
 }
-.rec-tip[data-instant] {
+.river-tip[data-instant] {
   transition: none;
 }
-.rec-leyenda {
+.river-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin-top: 0.25rem;
 }
-.rec-leyenda li {
+.river-legend li {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.rec-clave {
+.river-key {
   position: static;
   flex: none;
   transform: none;
   cursor: default;
 }
-.rec-clave::after {
+.river-key::after {
   display: none;
 }
-.rec-larga {
+.river-long {
   display: none;
 }
 @media (min-width: 640px) {
-  .rec-larga {
+  .river-long {
     display: inline;
   }
-  .rec-corta {
+  .river-short {
     display: none;
   }
 }
-.rec-punto::after,
-.rec-origen::after {
+.river-stop::after,
+.river-origin::after {
   content: "";
   position: absolute;
   inset: -0.75rem;
 }
-.rec-punto[data-pasado] {
+.river-stop[data-passed] {
   background: var(--color-river);
   border-color: var(--color-paper);
 }
-.rec-origen {
+.river-origin {
   position: absolute;
   width: 0.875rem;
   height: 0.875rem;
@@ -164,7 +164,7 @@
   background: var(--color-spill);
   cursor: pointer;
 }
-.rec-origen-nombre {
+.river-origin-name {
   position: absolute;
   transform: translate(calc(-100% - 0.875rem), -50%);
   width: max-content;
@@ -173,7 +173,7 @@
   line-height: 1.2;
   pointer-events: none;
 }
-.rec-marcador {
+.river-marker {
   position: absolute;
   z-index: 2;
   width: 1.125rem;
@@ -185,15 +185,15 @@
   border: 3px solid var(--color-paper);
   box-shadow: 0 0 0 2px var(--color-river);
 }
-.rec-marcador::after {
+.river-marker::after {
   content: "";
   position: absolute;
   inset: -5px;
   border-radius: inherit;
   border: 2px solid var(--color-river);
-  animation: rec-pulso 2s ease-out infinite;
+  animation: river-pulse 2s ease-out infinite;
 }
-@keyframes rec-pulso {
+@keyframes river-pulse {
   from {
     opacity: 0.7;
     transform: scale(1);
@@ -203,7 +203,7 @@
     transform: scale(2.2);
   }
 }
-.rec-etiqueta {
+.river-label {
   position: absolute;
   z-index: 3;
   width: max-content;
@@ -218,21 +218,21 @@
   border-radius: 0.5rem;
   transform: translate(1.125rem, -50%);
 }
-.rec-etiqueta[data-lado="izquierda"] {
+.river-label[data-side="left"] {
   transform: translate(calc(-100% - 1.125rem), -50%);
 }
 
-.rec-pista {
+.river-slider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
-.rec-carril {
+.river-track {
   flex: 1;
   min-width: 0;
 }
-.rec-carril [data-slot="slider-control"] {
+.river-track [data-slot="slider-control"] {
   display: flex;
   align-items: center;
   height: 2.75rem;
@@ -240,22 +240,22 @@
   cursor: grab;
   touch-action: pan-y;
 }
-.rec-carril [data-slot="slider-control"][data-dragging] {
+.river-track [data-slot="slider-control"][data-dragging] {
   cursor: grabbing;
 }
-.rec-carril [data-slot="slider-track"] {
+.river-track [data-slot="slider-track"] {
   position: relative;
   flex: 1;
   height: 6px;
   border-radius: 3px;
   background: var(--color-rule-strong);
 }
-.rec-carril [data-slot="slider-indicator"] {
+.river-track [data-slot="slider-indicator"] {
   height: 100%;
   border-radius: 3px;
   background: var(--color-river);
 }
-.rec-carril [data-slot="slider-thumb"] {
+.river-track [data-slot="slider-thumb"] {
   width: 22px;
   height: 22px;
   border-radius: 999px;
@@ -265,15 +265,15 @@
     0 0 0 1.5px var(--color-river),
     0 2px 6px rgb(12 15 16 / 0.2);
 }
-.rec-carril [data-slot="slider-thumb"]:has(:focus-visible) {
+.river-track [data-slot="slider-thumb"]:has(:focus-visible) {
   outline: 2px solid var(--color-river);
   outline-offset: 3px;
 }
-.rec-marcas {
+.river-ticks {
   position: absolute;
   inset: 0;
 }
-.rec-marcas i {
+.river-ticks i {
   position: absolute;
   top: 50%;
   width: 2px;
@@ -282,40 +282,40 @@
   transform: translate(50%, -50%);
   background: var(--color-rule-strong);
 }
-.rec-marcas i[data-tipo="cauce"] {
+.river-ticks i[data-kind="course"] {
   height: 22px;
 }
-.rec-marcas i[data-pasado] {
+.river-ticks i[data-passed] {
   background: var(--color-river);
 }
 
-.rec-origen[data-actual]::before {
+.river-origin[data-current]::before {
   content: "";
   position: absolute;
   inset: -5px;
   border-radius: 3px;
   border: 2px solid var(--color-spill);
-  animation: rec-pulso 2s ease-out infinite;
+  animation: river-pulse 2s ease-out infinite;
 }
-.rec {
+.river {
   display: grid;
   gap: 1.25rem 3rem;
 }
-.rec-pie {
+.river-footer {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
-.rec-mandos {
+.river-controls {
   order: -1;
 }
 @media (min-width: 1024px) {
-  .rec {
+  .river {
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     align-items: start;
   }
 }
-.rec-mandos .boton {
+.river-controls .button {
   display: inline-flex;
   flex: 1;
   align-items: center;
@@ -324,25 +324,25 @@
   padding: 0 0.875rem;
   white-space: nowrap;
 }
-.rec-mandos .boton svg {
+.river-controls .button svg {
   flex: none;
   width: 1rem;
   height: 1rem;
 }
-.rec-volver {
+.river-back {
   color: var(--color-ink);
   background: var(--color-paper-2);
 }
-.rec-mandos .boton[data-disabled] {
+.river-controls .button[data-disabled] {
   opacity: 0.4;
   cursor: default;
   transform: none;
 }
 
-.desp {
+.disclosure {
   margin-top: 0.25rem;
 }
-.desp-boton {
+.disclosure-trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -354,28 +354,28 @@
   cursor: pointer;
   transition: color 150ms ease-out;
 }
-.desp-flecha {
+.disclosure-chevron {
   flex: none;
   width: 1rem;
   height: 1rem;
-  transition: transform 200ms var(--ease-salida);
+  transition: transform 200ms var(--ease-out-quint);
 }
-.desp-boton[data-open] .desp-flecha {
+.disclosure-trigger[data-open] .disclosure-chevron {
   transform: rotate(180deg);
 }
-.desp-cuerpo {
+.disclosure-panel {
   height: var(--collapsible-panel-height);
   overflow: hidden;
   transition:
-    height 220ms var(--ease-salida),
+    height 220ms var(--ease-out-quint),
     opacity 180ms ease-out;
 }
-.desp-cuerpo:is([data-starting-style], [data-ending-style]) {
+.disclosure-panel:is([data-starting-style], [data-ending-style]) {
   height: 0;
   opacity: 0;
 }
 
-.comuna-input {
+.commune-input {
   width: 100%;
   height: 3.25rem;
   padding: 0 6rem 0 1rem;
@@ -386,27 +386,27 @@
   border-radius: 0.75rem;
   transition: background-color 150ms ease-out;
 }
-.comuna-input::placeholder {
+.commune-input::placeholder {
   color: var(--color-ink-soft);
   opacity: 1;
 }
-.comuna-input:focus {
+.commune-input:focus {
   outline: 2px solid var(--color-river);
   outline-offset: 0;
   border-radius: 0.75rem;
   background: var(--color-paper);
 }
-.comuna-btn {
+.commune-button {
   display: grid;
   place-items: center;
   width: 2.75rem;
   cursor: pointer;
   color: var(--color-ink-soft);
 }
-.comuna-btn[hidden] {
+.commune-button[hidden] {
   display: none;
 }
-.comuna-popup {
+.commune-popup {
   width: var(--anchor-width);
   margin: 0;
   padding: 0;
@@ -423,18 +423,18 @@
     transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
   --list-height: var(--available-height);
 }
-.comuna-popup[data-starting-style],
-.comuna-popup[data-ending-style] {
+.commune-popup[data-starting-style],
+.commune-popup[data-ending-style] {
   opacity: 0;
   transform: translateY(-4px);
 }
-.comuna-list {
+.commune-list {
   max-height: min(20rem, var(--list-height));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.375rem;
 }
-.comuna-item {
+.commune-item {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
@@ -442,93 +442,93 @@
   border-radius: 0.5rem;
   cursor: pointer;
 }
-.comuna-item[hidden] {
+.commune-item[hidden] {
   display: none;
 }
-.comuna-item[data-selected] {
+.commune-item[data-selected] {
   font-weight: 600;
 }
-.comuna-item[data-highlighted] {
+.commune-item[data-highlighted] {
   background: light-dark(#eef1f2, #2a3236);
 }
 
 @media (max-width: 639px) {
-  .rec-ref {
+  .river-landmark {
     font-size: 0.5625rem;
     letter-spacing: 0.06em;
   }
-  .rec-leyenda {
+  .river-legend {
     column-gap: 0.75rem;
     font-size: 0.8125rem;
   }
-  .rec-leyenda li {
+  .river-legend li {
     gap: 0.375rem;
   }
-  .rec-mapa .rec-punto {
+  .river-map .river-stop {
     width: 0.5625rem;
     height: 0.5625rem;
     border-width: 1.5px;
   }
-  .rec-mapa .rec-estacion {
+  .river-map .river-station {
     width: 0.3125rem;
     height: 0.3125rem;
     border-width: 1px;
   }
-  .rec-estacion[data-activa] {
+  .river-station[data-active] {
     box-shadow: 0 0 0 1px var(--color-paper-2);
   }
-  .rec-origen-nombre {
+  .river-origin-name {
     font-size: 0.75rem;
   }
-  .rec-avance {
+  .river-progress {
     stroke-width: 5;
   }
-  .rec-cauce {
+  .river-course {
     stroke-width: 3;
   }
-  .rec-contexto {
+  .river-context {
     stroke-width: 2;
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .desp-boton:hover {
+  .disclosure-trigger:hover {
     color: var(--color-alert);
   }
-  .rec-punto:hover {
+  .river-stop:hover {
     border-color: var(--color-river);
   }
-  .comuna-item:hover {
+  .commune-item:hover {
     background: light-dark(#eef1f2, #2a3236);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .desp-cuerpo {
+  .disclosure-panel {
     transition: opacity 180ms ease-out;
   }
-  .comuna-popup {
+  .commune-popup {
     transition: opacity 150ms ease-out;
   }
-  .comuna-popup[data-starting-style],
-  .comuna-popup[data-ending-style] {
+  .commune-popup[data-starting-style],
+  .commune-popup[data-ending-style] {
     transform: none;
   }
-  .desp-flecha,
-  .rec-punto,
-  .rec-estacion {
+  .disclosure-chevron,
+  .river-stop,
+  .river-station {
     transition: none;
   }
-  .rec-tip {
+  .river-tip {
     transition: opacity 150ms ease-out;
   }
-  .rec-tip:is([data-starting-style], [data-ending-style]) {
+  .river-tip:is([data-starting-style], [data-ending-style]) {
     scale: 1;
   }
-  .rec-flujo,
-  .rec-marcador::after,
-  .rec-origen[data-actual]::before {
+  .river-flow,
+  .river-marker::after,
+  .river-origin[data-current]::before {
     animation: none;
   }
-  .rec-flujo {
+  .river-flow {
     opacity: 0;
   }
 }

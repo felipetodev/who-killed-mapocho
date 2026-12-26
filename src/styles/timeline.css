@@ -1,5 +1,5 @@
-/* Estilos de CronologiaExplorer.tsx y CronologiaDia.tsx. */
-.crono-boton {
+/* Styles for TimelineExplorer.tsx and TimelineDayEvents.tsx. */
+.timeline-button {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -10,51 +10,51 @@
   border-radius: 0.625rem;
   cursor: pointer;
   transition:
-    transform 160ms var(--ease-salida),
+    transform 160ms var(--ease-out-quint),
     color 150ms ease-out;
 }
-.crono-boton:active:not(:disabled, [data-disabled]) {
+.timeline-button:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
 }
-.crono-boton:is(:disabled, [data-disabled]) {
+.timeline-button:is(:disabled, [data-disabled]) {
   color: var(--color-ink-soft);
   opacity: 0.55;
   cursor: default;
 }
 @media (hover: hover) and (pointer: fine) {
-  .crono-boton:hover:not(:disabled, [data-disabled]) {
+  .timeline-button:hover:not(:disabled, [data-disabled]) {
     color: var(--color-alert);
   }
 }
 
-.crono {
+.timeline {
   margin-top: 2rem;
   overflow-anchor: none;
 }
-.crono-marco {
+.timeline-frame {
   overflow-x: auto;
   scrollbar-width: none;
 }
-.crono-marco::-webkit-scrollbar {
+.timeline-frame::-webkit-scrollbar {
   display: none;
 }
-.crono-mapa {
+.timeline-chart {
   display: grid;
-  grid-template-columns: repeat(var(--dias), minmax(24px, 1fr));
+  grid-template-columns: repeat(var(--days), minmax(24px, 1fr));
   cursor: pointer;
 }
-.crono-dia {
+.timeline-day {
   min-width: 0;
 }
-.crono-puntos {
+.timeline-dots {
   display: flex;
   flex-wrap: wrap-reverse;
   align-content: flex-start;
   width: 21px;
-  height: calc(var(--alto) * 7px + 6px);
+  height: calc(var(--rows) * 7px + 6px);
   padding-bottom: 4px;
 }
-.crono-punto {
+.timeline-dot {
   position: relative;
   display: grid;
   place-items: center;
@@ -63,7 +63,7 @@
   border-radius: 999px;
   pointer-events: none;
 }
-.crono-punto::before {
+.timeline-dot::before {
   content: "";
   width: 5px;
   height: 5px;
@@ -71,27 +71,27 @@
   background: var(--color-rule-strong);
   transition:
     background-color 150ms ease-out,
-    scale 180ms var(--ease-salida);
+    scale 180ms var(--ease-out-quint);
 }
-.crono-punto[data-leido]::before {
+.timeline-dot[data-read]::before {
   background: var(--color-river-2);
 }
-.crono-punto[aria-pressed="true"] {
+.timeline-dot[aria-pressed="true"] {
   z-index: 1;
 }
-.crono-punto[aria-pressed="true"]::before {
+.timeline-dot[aria-pressed="true"]::before {
   background: var(--color-spill);
   scale: 2.2;
   box-shadow: 0 0 0 1px var(--color-paper);
 }
-.crono-punto:focus-visible {
+.timeline-dot:focus-visible {
   outline-offset: 4px;
   border-radius: 999px;
 }
-.crono-punto[data-del-dia]::before {
+.timeline-dot[data-in-day]::before {
   background: var(--color-spill);
 }
-.crono-num {
+.timeline-number {
   position: relative;
   height: 3.75rem;
   border-top: 1px solid var(--color-rule-strong);
@@ -99,7 +99,7 @@
   line-height: 1.2;
   color: var(--color-ink-soft);
 }
-.crono-num button {
+.timeline-number button {
   display: block;
   width: 24px;
   height: 2.25rem;
@@ -108,30 +108,30 @@
   cursor: pointer;
   transition: color 150ms ease-out;
 }
-.crono-num button[data-actual] {
+.timeline-number button[data-current] {
   font-weight: 700;
   color: var(--color-ink);
 }
-.crono-num button[aria-pressed="true"] {
+.timeline-number button[aria-pressed="true"] {
   color: var(--color-alert);
 }
-.crono-num button:focus-visible {
+.timeline-number button:focus-visible {
   outline-offset: -2px;
 }
-.crono-num span {
+.timeline-number span {
   position: absolute;
   left: 0;
   top: 2.1rem;
   white-space: nowrap;
 }
 @media (hover: hover) and (pointer: fine) {
-  .crono-num button:hover {
+  .timeline-number button:hover {
     color: var(--color-alert);
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
 }
-.crono-mando {
+.timeline-controls {
   position: sticky;
   top: 4rem;
   z-index: 5;
@@ -143,16 +143,16 @@
   background: var(--color-paper);
   border-bottom: 1px solid var(--color-rule);
 }
-.crono-pasos {
+.timeline-steps {
   display: flex;
   gap: 0.5rem;
 }
-.crono-pasos .crono-boton {
+.timeline-steps .timeline-button {
   gap: 0.4rem;
   justify-content: center;
   min-width: 2.75rem;
 }
-.crono-vista {
+.timeline-view {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -161,7 +161,7 @@
   background: var(--color-paper-2);
   border-radius: 0.75rem;
 }
-.crono-vista [data-slot="segmented-control-item"] {
+.timeline-view [data-slot="segmented-control-item"] {
   min-height: 2.5rem;
   padding: 0 0.875rem;
   font-size: 0.9375rem;
@@ -172,14 +172,14 @@
   cursor: pointer;
   transition: color 150ms ease-out;
 }
-.crono-vista [data-slot="segmented-control-item"][data-checked] {
+.timeline-view [data-slot="segmented-control-item"][data-checked] {
   color: var(--color-ink);
 }
-.crono-vista [data-slot="segmented-control-item"]:focus-visible {
+.timeline-view [data-slot="segmented-control-item"]:focus-visible {
   outline-offset: -2px;
   border-radius: 0.5625rem;
 }
-.crono-vista [data-slot="segmented-control-indicator"] {
+.timeline-view [data-slot="segmented-control-indicator"] {
   position: absolute;
   z-index: -1;
   left: var(--segmented-control-indicator-left);
@@ -192,110 +192,110 @@
     0 0 0 1px var(--color-rule),
     0 1px 2px rgb(12 15 16 / 0.08);
   transition:
-    left 200ms var(--ease-salida),
-    width 200ms var(--ease-salida);
+    left 200ms var(--ease-out-quint),
+    width 200ms var(--ease-out-quint);
 }
-.crono-vista
+.timeline-view
   [data-slot="segmented-control-indicator"]:is(
     :not([data-visible]),
     [data-activation-direction="none"]
   ) {
   transition: none;
 }
-/* Antes de cargar el script no hay indicador: la opción marcada lleva el fondo. */
-.crono-vista:not(:has([data-visible])) [data-checked] {
+/* Before the script loads there is no indicator: the checked option carries the background. */
+.timeline-view:not(:has([data-visible])) [data-checked] {
   background: var(--color-raise);
   box-shadow: 0 0 0 1px var(--color-rule);
 }
 @media (max-width: 39.99rem) {
-  .crono-pasos span {
+  .timeline-steps span {
     display: none;
   }
-  .crono-pasos .crono-boton {
+  .timeline-steps .timeline-button {
     padding: 0;
   }
 }
 
-.crono-hecho {
+.timeline-event {
   display: grid;
   gap: 1.25rem 3rem;
   min-height: 26rem;
   align-content: start;
   padding-top: 2rem;
 }
-.crono-entrada {
+.timeline-lead {
   max-width: 46rem;
   font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
   line-height: 1.22;
   letter-spacing: -0.022em;
   text-wrap: pretty;
 }
-.crono-entrada[data-largo] {
+.timeline-lead[data-long] {
   font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
-.crono-resto {
+.timeline-rest {
   max-width: 44rem;
   margin-top: 1.25rem;
   text-wrap: pretty;
 }
-.crono-texto {
-  animation: crono-entra 180ms var(--ease-salida);
+.timeline-text {
+  animation: timeline-enter 180ms var(--ease-out-quint);
 }
-@keyframes crono-entra {
+@keyframes timeline-enter {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--sentido) * 8px));
+    transform: translateX(calc(var(--direction) * 8px));
   }
 }
 @media (min-width: 52rem) {
-  .crono-hecho {
+  .timeline-event {
     grid-template-columns: 15rem minmax(0, 1fr);
   }
-  .crono-fecha {
+  .timeline-date {
     position: sticky;
     top: 10rem;
     align-self: start;
   }
 }
 
-.crono-fuentes {
+.timeline-sources {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
 }
 
-/* Todo el día */
-.crono-frase {
+/* Whole day */
+.timeline-sentence {
   max-width: 44rem;
   font-weight: 500;
   text-wrap: pretty;
 }
-.crono-resto-dia {
+.timeline-day-rest {
   max-width: 44rem;
   padding-top: 0.6rem;
   text-wrap: pretty;
 }
-.crono-panel {
+.timeline-panel {
   height: var(--collapsible-panel-height);
   overflow: hidden;
   transition:
-    height 220ms var(--ease-salida),
+    height 220ms var(--ease-out-quint),
     opacity 160ms ease-out;
 }
-.crono-panel:is([data-starting-style], [data-ending-style]) {
+.timeline-panel:is([data-starting-style], [data-ending-style]) {
   height: 0;
   opacity: 0;
 }
-.crono-pie-dia {
+.timeline-day-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 1rem;
   min-height: 2.75rem;
 }
-.crono-mas {
+.timeline-more {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -305,55 +305,55 @@
   cursor: pointer;
   transition: color 150ms ease-out;
 }
-.crono-mas svg {
+.timeline-more svg {
   width: 1rem;
   height: 1rem;
-  transition: transform 200ms var(--ease-salida);
+  transition: transform 200ms var(--ease-out-quint);
 }
-.crono-mas[aria-expanded="true"] svg {
+.timeline-more[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
-.crono-sin {
+.timeline-untimed {
   margin: 1rem 0 1.25rem;
   padding-bottom: 0.5rem;
   font-weight: 600;
   border-bottom: 1px solid var(--color-rule-strong);
 }
 @media (hover: hover) and (pointer: fine) {
-  .crono-mas:hover {
+  .timeline-more:hover {
     color: var(--color-alert);
   }
 }
-.crono-todos {
+.timeline-toggle-all {
   margin-bottom: 1.5rem;
 }
-.crono-item {
+.timeline-item {
   position: relative;
   display: grid;
   grid-template-columns: 3.25rem 1.75rem minmax(0, 1fr);
   padding-bottom: 1rem;
 }
-.crono-item > * {
+.timeline-item > * {
   grid-row: 1;
 }
-.crono-lista[data-plano] .crono-item {
+.timeline-list[data-flat] .timeline-item {
   grid-template-columns: 1.75rem minmax(0, 1fr);
 }
-.crono-hora {
+.timeline-time {
   font-size: 0.9375rem;
   line-height: 1.65rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-ink-soft);
 }
-.crono-marca,
-.crono-hilo {
+.timeline-marker,
+.timeline-connector {
   grid-column: -3;
 }
-.crono-cuerpo {
+.timeline-body {
   grid-column: -2;
   min-width: 0;
 }
-.crono-marca {
+.timeline-marker {
   position: relative;
   z-index: 1;
   width: 0.5625rem;
@@ -362,36 +362,36 @@
   border-radius: 999px;
   background: var(--color-spill);
 }
-.crono-hilo {
+.timeline-connector {
   width: 1px;
   margin: 1.5rem 0 -0.8rem 0.25rem;
   background: var(--color-rule-strong);
 }
-.crono-item:last-child .crono-hilo {
+.timeline-item:last-child .timeline-connector {
   display: none;
 }
-.crono-item:focus-visible {
+.timeline-item:focus-visible {
   outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crono-panel {
+  .timeline-panel {
     transition: opacity 160ms ease-out;
   }
-  .crono-mas svg,
-  .crono-boton,
-  .crono-punto::before,
-  .crono-vista [data-slot="segmented-control-indicator"] {
+  .timeline-more svg,
+  .timeline-button,
+  .timeline-dot::before,
+  .timeline-view [data-slot="segmented-control-indicator"] {
     transition: none;
   }
-  .crono-texto {
-    --sentido: 0 !important;
+  .timeline-text {
+    --direction: 0 !important;
   }
 }
 
-/* Sin JavaScript se ve la lista completa de la página. */
+/* Without JavaScript the page's full list is shown. */
 @media (scripting: none) {
-  .crono {
+  .timeline {
     display: none;
   }
 }
