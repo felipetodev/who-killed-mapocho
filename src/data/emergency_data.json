@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T00:22:00-03:00",
+    "last_updated": "2026-12-26T05:15:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1245,6 +1245,22 @@
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/25/mundaca-rebate-a-ministro-mas-por-contaminacion-del-rio-maipo-y-acusa-impericia-del-gobierno.shtml",
         "https://x.com/biobio/status/2136656898741182968"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "18:36",
+      "event": "El arzobispo de Santiago, cardenal Fernando Chomali, pide 'máxima diligencia' a Anglo American y a todas las autoridades responsables por la contaminación del río Mapocho, y critica el modelo extractivo señalando que la crisis obliga a revisarlo.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/religiones/iglesia-catolica/cardenal-chomali-pidio-maxima-diligencia-a-anglo-american-y-critico-el/2026-12-25/175013.html"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "00:00",
+      "event": "Organizaciones sociales convocan nuevas movilizaciones contra Anglo American y en rechazo a la reapertura de las bocatomas de riego del río Mapocho anunciada por el Gobierno: No Más Zonas de Sacrificio llama a una manifestación este sábado 26 de diciembre en la tarde frente a La Moneda y a un cacerolazo nocturno, mientras Modatima (con respaldo de la Coordinadora Feminista 8M) convoca a movilizarse el lunes 28 de diciembre a las 18:00 en plazas de todo Chile.",
+      "sources": [
+        "https://elpais.com/chile/2026-12-26/la-contaminacion-del-rio-mapocho-enciende-la-indignacion-en-chile.html"
       ]
     }
   ],
