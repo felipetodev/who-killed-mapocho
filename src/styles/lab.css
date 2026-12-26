@@ -16,7 +16,9 @@
 .lab-opciones [data-slot="segmented-control"] {
   position: relative;
   isolation: isolate;
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
   min-width: max-content;
   gap: 2px;
   padding: 3px;
@@ -48,7 +50,7 @@
   transition: none;
 }
 .lab-opciones [data-slot="segmented-control-item"] {
-  flex: 1 0 6.25rem;
+  min-width: 6.25rem;
   display: grid;
   gap: 0.1rem;
   padding: 0.7rem 0.875rem;
