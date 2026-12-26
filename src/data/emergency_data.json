@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-25T15:54:00-03:00",
+    "last_updated": "2026-12-25T16:15:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1089,6 +1089,23 @@
       "event": "En conversación con Meganoticias, el subsecretario de Agricultura, Francesco Venezian, dijo que la muestra de lechuga que motivó las medidas preventivas se tomó el 14-dic, cinco días antes del derrame del 19-dic, y que de 15 muestras solo una lechuga, en un solo predio, registró el hallazgo. Indicó que hay 36 agricultores que plantan lechugas y que eso corresponde a 14 hectáreas regadas por el río Mapocho, cifra distinta de las 18 hectáreas informadas antes. Reiteró que en las ferias no hay trazabilidad porque no se les puede exigir informar desde qué comuna o región vienen las hortalizas, y dijo que a través de Indap pueden seguir a dónde se comercializa esa producción. Señaló que todavía no llegaban los resultados de las últimas muestras, que se toman cada semana y demoran entre cinco y siete días.",
       "sources": [
         "https://www.meganoticias.cl/nacional/539478-subsecretario-agricultura-identificacion-hortalizas-regadas-agua-contaminada-derrame-rio-mapocho-25-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "15:10",
+      "event": "La Dirección General de Aguas (DGA) del MOP emitió un comunicado formal sobre las mediciones preliminares de la PUCV y la UPLA en el río Maipo (provincia de San Antonio): confirmó que las muestras del 20 de diciembre superan la norma NCh 1333 para agua de riego en cobre y manganeso (hasta 5,4 veces el límite), pero sostuvo que se mantienen dentro de rangos históricos documentados en la cuenca Maipo-Mapocho. Cuestionó que los análisis correspondan a una sola jornada y presenten diferencias entre laboratorios, concluyendo que no permiten acreditar relación causal con los derrames de Los Bronces ni daños agrícolas o riesgos sanitarios.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/25/dga-por-mediciones-en-rio-maipo-estan-dentro-de-rango-historico-y-no-prueban-relacion-con-los-bronces.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "15:56",
+      "event": "Reporte en terreno (Agencia EFE / Cooperativa) y cobertura de ADN Radio registran alerta en el cinturón agrícola rural de la Región Metropolitana (El Monte, Talagante, Padre Hurtado, Peñaflor, María Pinto y Curacaví), donde pequeños agricultores cumplen entre cinco y seis días sin riego tras el cierre preventivo de compuertas del 19 de diciembre y temen perder cosechas de hortalizas en una región que concentra cerca de un tercio de la superficie nacional; municipios rurales comenzaron a exigir que Anglo American asuma los costos de la emergencia.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/incertidumbre-y-miedo-en-cinturon-agricola-de-santiago-tras-derrame-en/2026-12-25/154433.html",
+        "https://www.adnradio.cl/2026/12/25/las-tierras-se-vuelven-un-desierto-agricultores-de-maria-pinto-y-curacavi-llevan-cinco-dias-sin-riego-por-derrame-en-los-bronces-y-temen-perdidas/"
       ]
     }
   ],
