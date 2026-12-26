@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-26T21:00:16.230Z",
+  "consultado": "2026-12-26T22:22:47.163Z",
   "actualizado": "sábado 26 de diciembre de 2026",
   "estados": [
     {
@@ -33,10 +33,10 @@
       "fuente": "Ministerio de Minería"
     },
     {
-      "titulo": "Paralización",
-      "valor": "La paralización lleva 6 días vigente.",
-      "detalle": "A esto se suma la orden del SERNAGEOMIN, con quien coordinaremos la fiscalización de la detención de las actividades.",
-      "fuente": "Gobierno de Chile · 25 de diciembre"
+      "titulo": "Estado de la faena",
+      "valor": "Piscina N°2 baja a 39%",
+      "detalle": "Piscinas: N°2 en 39% (ayer 46-53%); N°3 sigue en 95,5%. Promedio 67%. Pérez Caldera: sin ingresos. La piscina de emergencia (Copihue) está al 19% y se vaciaría desde el 28 de diciembre. Deshielo: Sigue bajando, 4.262 m³/h (5.100 el 19 de diciembre). Bombas Romana: de 8, hay 5 disponibles y 2 operando (200 L/s), las otras 3 quedan de reserva. Además, 1 en reparación en faena y 2 en taller.",
+      "fuente": "Sernageomin · 26 de diciembre"
     }
   ]
 }
