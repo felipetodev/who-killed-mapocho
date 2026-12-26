@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T10:12:00-03:00",
+    "last_updated": "2026-12-26T12:00:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1294,6 +1294,33 @@
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/emergencia-por-los-bronces-ministro-mas-confirma-que-se-levanta-prohibicion-de-venta-de-lechugas.shtml",
         "https://x.com/GobiernodeChile/status/2136806656184860872"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "10:32",
+      "event": "CIPER revela que el proceso sancionatorio por daño ambiental contra Los Bronces pone en riesgo el acuerdo por US$ 5.000 millones firmado en junio de 2026 entre Anglo American y Codelco para explotar conjuntamente División Andina y Los Bronces por 21 años, en caso de revocarse la RCA o cerrarse faenas; en paralelo, Ex-Ante/T13 (citando a Álvaro Merino, director ejecutivo de Núcleo Minero) estima que un mes de paralización de Los Bronces haría perder a Codelco unas 3.000 toneladas de cobre (~US$ 36 millones al precio de US$ 11.946/t, por su 20% en Anglo American Sur).",
+      "sources": [
+        "https://www.ciperchile.cl/2026/12/26/acuerdo-por-us-5-mil-millones-entre-anglo-american-y-codelco-queda-en-riesgo-ante-posible-sancion-a-minera-los-bronces/",
+        "https://www.t13.cl/noticia/ex-ante/codelco-perderia-cerca-us-36-millones-ingresos-por-paralizacion-bronces-por-mes-25-12-2026"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "10:35",
+      "event": "La ministra de Salud, May Chomali, precisa que el levantamiento de la prohibición de comercializar lechugas se basa en análisis de inocuidad de Achipia (riesgo estimado inferior al 1% para efectos agudos y crónicos), pero mantiene la restricción vigente en el predio específico donde se detectó una lechuga contaminada —en rastreo por Agricultura y a la espera de una contramuestra—, mientras el Gobierno anuncia un plan de vigilancia sanitaria para monitorear la cuenca del río Mapocho.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/minsal-autoriza-reanudar-venta-de-lechugas-tras-contaminacion-del-rio-mapocho-y-mantiene-restriccion-en-un-predio/",
+        "https://x.com/T13/status/2136820488571957533"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "11:30",
+      "event": "Se conoce la querella criminal de 46 páginas presentada por los alcaldes Felipe Alessandri (Lo Barnechea), Catalina San Martín (Las Condes) y Camila Merino (Vitacura) ante el 4° Juzgado de Garantía de Santiago contra Anglo American y quienes resulten responsables. Acusa tres delitos: afectación grave de las aguas de los ríos San Francisco y Mapocho, presentación maliciosa de información incompleta ante la SMA e introducción de agentes contaminantes con daño a recursos hidrobiológicos, invocando el artículo 308 del Código Penal (penas de hasta 10 años de cárcel) y solicitando diligencias como declaraciones de ejecutivos e interceptación de comunicaciones.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/lo-barnechea-las-condes-y-vitacura-se-querellan-contra-anglo-american-acusan-a-la-minera-de-presentacion-maliciosa-de-informacion-incompleta/",
+        "https://x.com/biobio/status/2136837707322281994"
       ]
     }
   ],
