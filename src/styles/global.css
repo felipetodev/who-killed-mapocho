@@ -1,10 +1,10 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 
-/* light-dark() sigue a color-scheme, que Base.astro fija con data-tema. */
+/* light-dark() follows color-scheme, which Base.astro sets through data-theme. */
 @theme {
-  --font-sans: var(--fuente-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--fuente-serif), Georgia, serif;
+  --font-sans: var(--webfont-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--webfont-serif), Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --color-paper: light-dark(#ffffff, #0c0f10);
   --color-paper-2: light-dark(#f5f6f6, #151a1c);
@@ -19,16 +19,16 @@
   --color-spill: light-dark(#e2512b, #f4683f);
   --color-ok: light-dark(#1f7a48, #6fcf97);
   --color-pending: light-dark(#8a5a00, #e8b04b);
-  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root {
   color-scheme: light dark;
 }
-[data-tema="claro"] {
+[data-theme="light"] {
   color-scheme: light;
 }
-[data-tema="oscuro"] {
+[data-theme="dark"] {
   color-scheme: dark;
 }
 
@@ -81,46 +81,44 @@ h3 {
   top: 1rem;
 }
 
-/* Ancho común de página. */
-.marco {
+.page-width {
   width: min(100% - 2.5rem, 70rem);
   margin-inline: auto;
 }
 @media (min-width: 48rem) {
-  .marco {
+  .page-width {
     width: min(100% - 5rem, 70rem);
   }
 }
 
-/* Titulares: la serif del sitio, ajustada para tamaños grandes. */
-.titular {
+.headline {
   font-family: var(--font-serif);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.titular-1 {
+.headline-1 {
   font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4rem);
   letter-spacing: -0.038em;
   line-height: 1.03;
 }
-.titular-2 {
+.headline-2 {
   font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.375rem);
 }
-.titular-3 {
+.headline-3 {
   font-size: 1.5rem;
   letter-spacing: -0.022em;
   line-height: 1.2;
 }
 
-.pagina {
+.page {
   padding-top: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
 }
-.antetitulo {
+.eyebrow {
   margin-bottom: 0.75rem;
   color: var(--color-ink-soft);
 }
-.bajada {
+.lede {
   margin-top: 1.25rem;
   max-width: 42rem;
   font-family: var(--font-serif);
@@ -134,39 +132,37 @@ h3 {
   font-size: 0.9375rem;
 }
 
-/* Bloque de dos columnas: nombre a la izquierda, contenido a la derecha. */
-.fila {
+.row {
   display: grid;
   gap: 0.75rem 3rem;
   padding-block: 2rem;
   border-top: 1px solid var(--color-rule);
 }
 @media (min-width: 52rem) {
-  .fila {
+  .row {
     grid-template-columns: 15rem minmax(0, 1fr);
     padding-block: 2.5rem;
   }
-  .fila-nombre {
+  .row-label {
     position: sticky;
     top: 6rem;
     align-self: start;
   }
 }
-.hechos > li + li {
+.facts > li + li {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-rule);
 }
-.hechos p:first-child {
+.facts p:first-child {
   max-width: 44rem;
   text-wrap: pretty;
 }
-.hechos .meta {
+.facts .meta {
   margin-top: 0.25rem;
 }
 
-/* Enlaces */
-.enlace {
+.link {
   text-decoration: underline;
   text-decoration-color: var(--color-rule-strong);
   text-decoration-thickness: 1px;
@@ -175,7 +171,7 @@ h3 {
     color 150ms ease-out,
     text-decoration-color 150ms ease-out;
 }
-.enlace[rel~="noreferrer"]::after {
+.link[rel~="noreferrer"]::after {
   content: "";
   display: inline-block;
   width: 0.55em;
@@ -187,8 +183,7 @@ h3 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 8.8 8.6 1.4M2.6 1.2h6.2v6.2'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-/* Enlace que lleva a otra página del sitio. */
-.ir {
+.arrow-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -196,7 +191,7 @@ h3 {
   font-weight: 500;
   transition: color 150ms ease-out;
 }
-.ir::after {
+.arrow-link::after {
   content: "";
   width: 0.95rem;
   height: 0.95rem;
@@ -204,33 +199,32 @@ h3 {
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E")
     center / contain no-repeat;
-  transition: transform 200ms var(--ease-salida);
+  transition: transform 200ms var(--ease-out-quint);
 }
 @media (hover: hover) and (pointer: fine) {
-  .enlace:hover,
-  .ir:hover {
+  .link:hover,
+  .arrow-link:hover {
     color: var(--color-alert);
   }
-  .enlace:hover {
+  .link:hover {
     text-decoration-color: currentColor;
   }
-  .ir:hover::after {
+  .arrow-link:hover::after {
     transform: translateX(3px);
   }
 }
 
-/* Pestañas con número, para secciones de una página. */
-.pestanas {
+.tab-nav {
   display: flex;
   gap: clamp(1.1rem, 3vw, 2rem);
   overflow-x: auto;
   scrollbar-width: none;
   border-bottom: 1px solid var(--color-rule);
 }
-.pestanas::-webkit-scrollbar {
+.tab-nav::-webkit-scrollbar {
   display: none;
 }
-.pestanas a {
+.tab-nav a {
   display: flex;
   flex: none;
   align-items: center;
@@ -241,19 +235,19 @@ h3 {
   border-bottom: 2px solid transparent;
   transition: color 150ms ease-out;
 }
-.pestanas a[aria-current] {
+.tab-nav a[aria-current] {
   color: var(--color-ink);
   border-color: currentColor;
 }
-.pestanas a:focus-visible {
+.tab-nav a:focus-visible {
   outline-offset: -3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .pestanas a:hover {
+  .tab-nav a:hover {
     color: var(--color-ink);
   }
 }
-.cuenta {
+.count {
   padding: 0.05rem 0.4rem;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
@@ -262,21 +256,20 @@ h3 {
   border-radius: 0.375rem;
 }
 
-/* Lo que los datos no dicen. */
-.vacios {
+.data-gaps {
   margin-top: 1.75rem;
   padding: 1.1rem 1.25rem 1.25rem;
   background: var(--color-paper-2);
   border-radius: 0.75rem;
 }
-.vacios h3 {
+.data-gaps h3 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
   color: var(--color-pending);
 }
-.vacios li {
+.data-gaps li {
   margin-top: 0.5rem;
   max-width: 44rem;
 }
@@ -287,8 +280,7 @@ h3 {
   border-radius: 0.875rem;
 }
 
-/* Formularios */
-.campo {
+.field {
   display: block;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -337,7 +329,7 @@ select:focus-visible {
     border-color: var(--color-rule-strong);
   }
 }
-.boton {
+.button {
   min-height: 2.875rem;
   padding: 0 1.15rem;
   font-weight: 500;
@@ -346,19 +338,18 @@ select:focus-visible {
   border-radius: 0.625rem;
   cursor: pointer;
   transition:
-    transform 160ms var(--ease-salida),
+    transform 160ms var(--ease-out-quint),
     opacity 150ms ease-out;
 }
-.boton:active {
+.button:active {
   transform: scale(0.97);
 }
 @media (hover: hover) and (pointer: fine) {
-  .boton:hover {
+  .button:hover {
     opacity: 0.86;
   }
 }
 
-/* Tablas */
 .table-wrap {
   overflow: auto;
   max-height: 38rem;
@@ -421,7 +412,6 @@ select:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Cambio de página: un fundido corto; el encabezado no se mueve. */
 @view-transition {
   navigation: auto;
 }
@@ -436,8 +426,8 @@ select:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .ir::after,
-  .boton {
+  .arrow-link::after,
+  .button {
     transition: none;
   }
 }

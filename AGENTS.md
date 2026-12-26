@@ -8,7 +8,8 @@ Guía para trabajar en este repositorio: cómo correrlo, cómo está armado y c�
 - **Los componentes interactivos se construyen con [UI SDK](https://ui-sdk.dev)**, la base del sistema de diseño: nada de controles nativos sueltos cuando la librería tiene el componente. Antes de usarla, sigue el skill `ui-sdk` (`.claude/skills/ui-sdk`) y lee `node_modules/@ui-sdk/react/docs/llms.txt`.
 - **El contenido se tiene que poder leer sin JavaScript.** Cada página es HTML estático; solo `/api/en-vivo.json` se ejecuta en el servidor.
 - **Los estilos usan los tokens** de `src/styles/global.css`, no colores sueltos.
-- El sitio está escrito en español (`es-CL`).
+- **El código va en inglés; el contenido, en español (`es-CL`).** En inglés: variables, funciones, tipos, componentes, archivos de código, clases CSS y comentarios. En español: los textos del sitio, los mensajes de los scripts, las URL y sus anclas. Los nombres siguen el tema: bocatoma es `intake`; compuerta, `gate`; muestra, `sample`; lectura, `reading`; tramo del río, `reach`.
+- **No se traducen los nombres ya publicados o guardados**: los archivos de `src/data/` y sus campos (`estados`, `valor`, `fuente`…), los campos de `/api/en-vivo.json`, los de la DGA, las secciones de `press_feed.json` (`oficial`, `extranjera`, `calle`), los comandos `bun run`, las opciones de `og.mjs` y el tema guardado en `localStorage`. Cambiarlos rompe datos, enlaces o preferencias.
 
 ## Requisitos
 
@@ -34,10 +35,10 @@ bun run build
 
 ## Diseño
 
-- Los colores, la tipografía y las piezas comunes (`.titular`, `.fila`, `.enlace`, `.pestanas`…) están en `src/styles/global.css`. Cada color define su versión clara y oscura con `light-dark()`; los componentes usan los tokens, no colores sueltos.
+- Los colores, la tipografía y las piezas comunes (`.headline`, `.row`, `.link`, `.tab-nav`…) están en `src/styles/global.css`. Cada color define su versión clara y oscura con `light-dark()`; los componentes usan los tokens, no colores sueltos.
 - El tema sigue al sistema hasta que la persona lo cambia con el botón del encabezado. La elección se guarda en `localStorage` (`tema`).
 - Las fuentes (Newsreader y Geist) se configuran en `astro.config.mjs`: se descargan en el build y se sirven desde el propio sitio.
-- El río de la portada (`src/components/RioPortada.astro`) se dibuja en el build con `src/data/map_geometry.json`.
+- El río de la portada (`src/components/RiverHero.astro`) se dibuja en el build con `src/data/map_geometry.json`.
 
 ## Cómo actualizar los datos
 
@@ -65,12 +66,12 @@ bun run build
 
 Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora: al 23 de diciembre de 2026 X respondía 403 a la API que usa. Las publicaciones nuevas no aparecen solas; hay que agregarlas a la lista.
 
-- `src/components/PrensaEdicion.tsx` muestra un día a la vez: las tres notas con resumen más recientes y el resto por mañana, tarde y noche. Las notas sin `published_at` ni `date` quedan en "Sin fecha", y las que marcan las 00:00 en punto, en "Sin hora registrada".
-- `src/components/PrensaRrss.tsx` muestra las publicaciones con su widget (`PrensaWidget.tsx`). Si no carga, quedan el texto y el enlace.
+- `src/components/PressEdition.tsx` muestra un día a la vez: las tres notas con resumen más recientes y el resto por mañana, tarde y noche. Las notas sin `published_at` ni `date` quedan en "Sin fecha", y las que marcan las 00:00 en punto, en "Sin hora registrada".
+- `src/components/PressSocial.tsx` muestra las publicaciones con su widget (`PressWidget.tsx`). Si no carga, quedan el texto y el enlace.
 - `/prensa#id` y `/prensa/rrss#id` abren esa nota o publicación.
 - Sin JavaScript se ve la lista completa, que está en el `<noscript>` de la página.
 
-"Últimas noticias", en la portada (`src/components/UltimasNoticias.astro`), muestra las cuatro entradas más recientes de la sección Oficial y enlaza a cada una en `/prensa`, o en `/prensa/rrss` si es una publicación. Una nota entra si tiene `title`, `published_at` y al menos uno de `category`, `country`, `summary` o `highlights`.
+"Últimas noticias", en la portada (`src/components/LatestNews.astro`), muestra las cuatro entradas más recientes de la sección Oficial y enlaza a cada una en `/prensa`, o en `/prensa/rrss` si es una publicación. Una nota entra si tiene `title`, `published_at` y al menos uno de `category`, `country`, `summary` o `highlights`.
 
 ### Mapa de la contaminación (`/mapa`)
 
@@ -85,24 +86,24 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 - `bun run estado` copia el "Estado del día" del Reporte Mapocho en `src/data/estado_dia.json`. Hay que correrlo desde un computador y subir el cambio: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación). Si la lectura falla, no toca el archivo.
 - En la portada, la tarjeta de riego dibuja una barra por bocatoma: se cierran si el reporte dice "N de M bocatomas cerradas" y se abren si dice "N de M bocatomas abiertas" o "Se abren todas las bocatomas". En este último caso el total sale del último "N de M bocatomas" de `agriculture.facts`, en `emergency_data.json`.
 - `bun run estado` también agrega la lectura de manganeso en San Enrique a `src/data/manganeso_san_enrique.json`. Hay que subir los dos archivos juntos: si falta el segundo, la portada muestra el último dato, pero pierde los intermedios.
-- La tarjeta del manganeso (`ManganesoTrayectoria.astro`) dibuja esas lecturas. El umbral sale del detalle del reporte, si viene en mg/L junto a "límite", "línea de captación" o "captar" (`UMBRAL`, en `EstadoDia.astro`). El máximo, que va fuera de la escala, sale del último texto de `other_reported_measurements` que diga "manganeso" y "máximo del 19 de diciembre (47,7 mg/L)", con ese formato. Si el reporte informa otro lugar, la tarjeta muestra solo la cifra y el umbral.
+- La tarjeta del manganeso (`ManganeseTrend.astro`) dibuja esas lecturas. El umbral sale del detalle del reporte, si viene en mg/L junto a "límite", "línea de captación" o "captar" (`THRESHOLD`, en `DailyStatus.astro`). El máximo, que va fuera de la escala, sale del último texto de `other_reported_measurements` que diga "manganeso" y "máximo del 19 de diciembre (47,7 mg/L)", con ese formato. Si el reporte informa otro lugar, la tarjeta muestra solo la cifra y el umbral.
 - `/api/en-vivo.json` lee el laboratorio de la DGA. Si falla o cambia de formato, devuelve `null`, deja el motivo en `error` y el mapa usa las muestras de `emergency_data.json`.
-- `src/lib/mapa.ts` tiene los límites de riego (NCh1333), los lugares y la ubicación de cada muestra. Una muestra solo va al mapa si su código o su nombre calzan con un lugar conocido; el resto se lista sin punto.
-- Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `mapa.ts`.
-- `src/data/map_geometry.json` se regenera con `node scripts/geometria-mapa.mjs`.
+- `src/lib/map.ts` tiene los límites de riego (NCh1333), los lugares y la ubicación de cada muestra. Una muestra solo va al mapa si su código o su nombre calzan con un lugar conocido; el resto se lista sin punto.
+- Los textos de los lugares se buscan en `emergency_data.json`. Si un texto ya no está, el build falla: hay que actualizar el fragmento en `map.ts`.
+- `src/data/map_geometry.json` se regenera con `node scripts/map-geometry.mjs`.
 
 ### Cronología (`/cronologia`)
 
-- `src/components/CronologiaExplorer.tsx` muestra un punto por hecho y, abajo, un hecho o un día completo. `/cronologia#dia-YYYY-MM-DD` abre ese día.
-- La entrada de cada hecho es su primera frase, sin cambiar una palabra (`construirDias`, en `src/lib/cronologia.ts`). Conviene que la primera frase de `event` diga lo principal y sea corta.
+- `src/components/TimelineExplorer.tsx` muestra un punto por hecho y, abajo, un hecho o un día completo. `/cronologia#dia-YYYY-MM-DD` abre ese día.
+- La entrada de cada hecho es su primera frase, sin cambiar una palabra (`buildDays`, en `src/lib/timeline.ts`). Conviene que la primera frase de `event` diga lo principal y sea corta.
 - Sin JavaScript se ve la lista completa, que está en el `<noscript>` de la página.
 
 ### Gráfico del laboratorio (`/laboratorio`)
 
-- `src/lib/lab-chart.ts` compara cada muestra de `emergency_data.json` con el límite para riego. Los límites son los de `mapa.ts`, más los del zinc, el arsénico, el cadmio y el selenio (NCh1333, Tabla 1).
+- `src/lib/lab-chart.ts` compara cada muestra de `emergency_data.json` con el límite para riego. Los límites son los de `map.ts`, más los del zinc, el arsénico, el cadmio y el selenio (NCh1333, Tabla 1).
 - Si dos informes repiten una muestra (mismo lugar, día y hora), se usa el que trae más valores. La tabla sí muestra todos.
 - El arsénico puede venir en dos filas del informe, una por método. Se copia el valor medido, no la marca (`**` o `***`) que remite a la otra fila. En el 407/26, `**` significa que sigue en análisis.
-- La línea une solo muestras del mismo lugar. Un lugar escrito de otra forma se reconoce igual si `ubicar` (`mapa.ts`) lo calza.
+- La línea une solo muestras del mismo lugar. Un lugar escrito de otra forma se reconoce igual si `locate` (`map.ts`) lo calza.
 
 ### Mapa del río
 
@@ -114,7 +115,7 @@ Campos principales del JSON:
 
 - `metadata`: título, `last_updated` (America/Santiago), estado de contención y resumen.
 - `metadata.status`: el estado de este momento, en una a tres frases. La portada muestra solo la primera, que es el estado de contención. **Se reemplaza en cada actualización; no se le agregan frases.** Lo nuevo va en `timeline` y en `src/data/press_feed.json`.
-- `timeline`: hechos con fecha y fuentes. `time` (`HH:MM`, hora de Chile) es opcional. Se pueden agregar al final: `src/lib/cronologia.ts` los ordena por fecha y hora, y los que no tienen hora van al final de su día.
+- `timeline`: hechos con fecha y fuentes. `time` (`HH:MM`, hora de Chile) es opcional. Se pueden agregar al final: `src/lib/timeline.ts` los ordena por fecha y hora, y los que no tienen hora van al final de su día.
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.
 - `open_data_sources`: catálogo de fuentes oficiales.

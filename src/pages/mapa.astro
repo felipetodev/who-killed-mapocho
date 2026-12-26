@@ -1,22 +1,17 @@
 ---
 import Page from "../layouts/Page.astro";
-import MapaVivo from "../components/MapaVivo";
+import LiveMap from "../components/LiveMap";
 import raw from "../data/emergency_data.json";
 import geometry from "../data/map_geometry.json";
 import type { EmergencyData } from "../lib/types";
-import reporte from "../data/estado_dia.json";
-import {
-  NORMA_URL,
-  TEMAS,
-  construirComunas,
-  construirLugares,
-} from "../lib/mapa";
-import "../styles/mapa.css";
+import report from "../data/estado_dia.json";
+import { STANDARD_URL, TOPICS, buildCommunes, buildPlaces } from "../lib/map";
+import "../styles/map.css";
 
 const data = raw as EmergencyData;
 const m = data.measurements_and_impacts;
-const lugares = construirLugares(data);
-const comunas = construirComunas(data);
+const places = buildPlaces(data);
+const communes = buildCommunes(data);
 ---
 
 <Page
@@ -24,20 +19,20 @@ const comunas = construirComunas(data);
   description="Mapa satelital de la contaminación del río Mapocho: muestras de laboratorio, lugares y comunas afectadas, con datos oficiales y su fecha."
 >
   <div class="mx-auto max-w-[100rem] px-5 pt-8 md:px-8 md:pt-10">
-    <h1 class="titular text-[clamp(2.25rem,1.6rem+2vw,3rem)]">
+    <h1 class="headline text-[clamp(2.25rem,1.6rem+2vw,3rem)]">
       Mapa de la contaminación
     </h1>
-    <p class="bajada mb-6" style="margin-top: 0.5rem; max-width: none">
+    <p class="lede mb-6" style="margin-top: 0.5rem; max-width: none">
       Qué se ha medido y qué está afectado, desde la mina Los Bronces hasta la
       desembocadura del Maipo.
     </p>
-    <MapaVivo
+    <LiveMap
       client:load
-      muestras={m.river_water_quality.samples}
-      estaciones={data.affected_areas.dga_monitoring_stations}
-      lugares={lugares}
-      comunas={comunas}
-      reporte={reporte}
+      samples={m.river_water_quality.samples}
+      stations={data.affected_areas.dga_monitoring_stations}
+      places={places}
+      communes={communes}
+      report={report}
     />
     <noscript>
       <p class="mt-4 text-lg">
@@ -47,15 +42,15 @@ const comunas = construirComunas(data);
     </noscript>
   </div>
 
-  <section class="marco mt-20 md:mt-28">
-    <h2 class="titular titular-2">Qué tan en vivo es este mapa</h2>
+  <section class="page-width mt-20 md:mt-28">
+    <h2 class="headline headline-2">Qué tan en vivo es este mapa</h2>
     <dl class="mt-8 grid gap-x-12 md:grid-cols-2">
       <div class="border-t border-rule py-5">
         <dt class="font-semibold">Estado del día</dt>
         <dd class="mt-1">
           Es una copia del{" "}
           <a
-            class="enlace"
+            class="link"
             href="https://www.gob.cl/reportemapocho/"
             rel="noreferrer"
           >
@@ -71,7 +66,7 @@ const comunas = construirComunas(data);
         <dd class="mt-1">
           Se leen del{" "}
           <a
-            class="enlace"
+            class="link"
             href="https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/"
             rel="noreferrer"
           >
@@ -96,7 +91,7 @@ const comunas = construirComunas(data);
         </dd>
       </div>
     </dl>
-    <p class="bajada" style="max-width: 48rem">
+    <p class="lede" style="max-width: 48rem">
       <strong>Los metales disueltos no se ven desde el espacio.</strong> El
       color de cada punto viene del laboratorio, no del satélite. La línea
       amarilla marca el recorrido del agua desde la descarga; no es una
@@ -105,25 +100,25 @@ const comunas = construirComunas(data);
     </p>
     <p class="mt-3 max-w-3xl">
       Los límites son los de la norma chilena de agua para riego (
-      <a class="enlace" href={NORMA_URL} rel="noreferrer">
+      <a class="link" href={STANDARD_URL} rel="noreferrer">
         NCh1333
       </a>
       ). No son los del agua potable.
     </p>
   </section>
 
-  <section class="marco mt-20 md:mt-28">
-    <h2 class="titular titular-2">Lugares del mapa</h2>
+  <section class="page-width mt-20 md:mt-28">
+    <h2 class="headline headline-2">Lugares del mapa</h2>
     <div class="mt-8 grid gap-x-12 md:grid-cols-2">
-      {lugares.map((lugar) => (
+      {places.map((place) => (
         <article class="border-t border-rule py-5">
-          <h3 class="font-semibold">{lugar.nombre}</h3>
-          <p class="meta">{TEMAS[lugar.tema]}</p>
-          {lugar.hechos.map((hecho) => (
+          <h3 class="font-semibold">{place.name}</h3>
+          <p class="meta">{TOPICS[place.topic]}</p>
+          {place.facts.map((fact) => (
             <p class="mt-2">
-              {hecho.texto}{" "}
-              <a class="enlace" href={hecho.fuente} rel="noreferrer">
-                {hecho.host}
+              {fact.text}{" "}
+              <a class="link" href={fact.source} rel="noreferrer">
+                {fact.host}
               </a>
             </p>
           ))}
@@ -131,11 +126,11 @@ const comunas = construirComunas(data);
       ))}
     </div>
     <p class="mt-6">
-      <a class="enlace" href="/laboratorio">
+      <a class="link" href="/laboratorio">
         Todas las muestras en tabla
       </a>{" "}
       ·{" "}
-      <a class="enlace" href="/impacto">
+      <a class="link" href="/impacto">
         Impacto por comuna
       </a>
     </p>
@@ -144,7 +139,7 @@ const comunas = construirComunas(data);
       {geometry.sources.map((source, i) => (
         <>
           {i > 0 && ", "}
-          <a class="enlace" href={source.url} rel="noreferrer">
+          <a class="link" href={source.url} rel="noreferrer">
             {source.name}
           </a>
         </>

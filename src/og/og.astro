@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import Marca from "../components/Marca.astro";
-import RioPortada from "../components/RioPortada.astro";
+import Logo from "../components/Logo.astro";
+import RiverHero from "../components/RiverHero.astro";
 import raw from "../data/emergency_data.json";
-import { construirLugares } from "../lib/mapa";
+import { buildPlaces } from "../lib/map";
 import type { EmergencyData } from "../lib/types";
 
-const lugares = construirLugares(raw as EmergencyData);
+const places = buildPlaces(raw as EmergencyData);
 ---
 
 <Base
@@ -14,19 +14,19 @@ const lugares = construirLugares(raw as EmergencyData);
   description="Plantilla de la imagen para compartir."
 >
   <div id="contenido" class="og">
-    <div class="rio">
-      <RioPortada lugares={lugares} />
+    <div class="river">
+      <RiverHero places={places} />
     </div>
-    <p class="marca">
-      <Marca class="emblema" />
+    <p class="brand">
+      <Logo class="emblem" />
       Observatorio Mapocho
     </p>
-    <h1 class="titular">
+    <h1 class="headline">
       Emergencia del
       <br />
       río Mapocho
     </h1>
-    <p class="bajada-og">Datos abiertos, con sus fuentes</p>
+    <p class="og-lede">Datos abiertos, con sus fuentes</p>
   </div>
 </Base>
 
@@ -41,28 +41,28 @@ const lugares = construirLugares(raw as EmergencyData);
     overflow: hidden;
     background: var(--color-paper);
   }
-  .rio {
+  .river {
     position: absolute;
     left: 70px;
     top: -6px;
     width: 1070px;
   }
-  .rio :global([data-id="confluencia"]) {
+  .river :global([data-id="confluence"]) {
     display: none;
   }
-  .rio :global([data-id="humedal"] span) {
+  .river :global([data-id="wetland"] span) {
     max-width: none;
     width: 11.5rem;
     text-wrap: wrap;
     transform: translateY(-85%);
   }
-  .marca,
-  .titular,
-  .bajada-og {
+  .brand,
+  .headline,
+  .og-lede {
     position: absolute;
     left: 64px;
   }
-  .marca {
+  .brand {
     top: 48px;
     display: flex;
     align-items: center;
@@ -73,17 +73,17 @@ const lugares = construirLugares(raw as EmergencyData);
     letter-spacing: -0.035em;
     line-height: 1;
   }
-  .marca :global(.emblema) {
+  .brand :global(.emblem) {
     width: 42px;
     height: 42px;
   }
-  .titular {
+  .headline {
     top: 122px;
     font-size: 104px;
     letter-spacing: -0.042em;
     line-height: 0.98;
   }
-  .bajada-og {
+  .og-lede {
     top: 350px;
     color: var(--color-ink-soft);
     font-size: 28px;

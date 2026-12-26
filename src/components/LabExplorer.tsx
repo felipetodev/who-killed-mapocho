@@ -19,124 +19,125 @@ import {
   SegmentedControlItem,
 } from "@ui-sdk/react/segmented-control";
 import {
-  cifra,
-  comparar,
-  ejeFechas,
-  escala,
-  fechaCorta,
-  mesCorto,
-  numero,
+  formatRatio,
+  compare,
+  dateAxis,
+  scale,
+  shortDate,
+  shortMonth,
+  formatNumber,
   param,
   PARAMS,
-  peor,
-  type Clave,
-  type Muestra,
+  worst,
+  type ParamKey,
+  type Sample,
 } from "../lib/lab-chart";
-import { PH_MAX, PH_MIN } from "../lib/mapa";
+import { PH_MAX, PH_MIN } from "../lib/map";
 
-const ALTO = 360;
-const RADIO_TOQUE = 32;
+const PLOT_HEIGHT = 360;
+const TOUCH_RADIUS = 32;
 
 export default function LabExplorer({
-  muestras,
-  vertimiento,
+  samples,
+  spillDate,
 }: {
-  muestras: Muestra[];
-  vertimiento: string | null;
+  samples: Sample[];
+  spillDate: string | null;
 }) {
-  const [clave, setClave] = useState<Clave>("manganese_mg_l");
-  const [fijada, setFijada] = useState<string | null>(null);
-  const [cerca, setCerca] = useState<string | null>(null);
-  const [tip] = useState(() => createTooltipController<Muestra>());
-  const puntos = useRef(new Map<string, HTMLElement>());
+  const [paramKey, setParamKey] = useState<ParamKey>("manganese_mg_l");
+  const [pinned, setPinned] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [tip] = useState(() => createTooltipController<Sample>());
+  const points = useRef(new Map<string, HTMLElement>());
 
-  const eje = useMemo(
-    () => ejeFechas(muestras, vertimiento),
-    [muestras, vertimiento],
+  const axis = useMemo(
+    () => dateAxis(samples, spillDate),
+    [samples, spillDate],
   );
-  const { y, marcas } = useMemo(
-    () => escala(muestras, clave),
-    [muestras, clave],
+  const { y, ticks } = useMemo(
+    () => scale(samples, paramKey),
+    [samples, paramKey],
   );
-  const alto = useCallback((n: number) => (1 - y(n)) * ALTO, [y]);
+  const yPx = useCallback((n: number) => (1 - y(n)) * PLOT_HEIGHT, [y]);
 
-  const desvio = useMemo(() => {
-    const salida = new Map<string, number>();
-    for (const fecha of eje.dias) {
-      const puestos: { y: number; paso: number }[] = [];
-      const delDia = muestras
-        .filter((m) => m.fecha === fecha && m.valores[clave])
-        .sort((a, b) => b.valores[clave]!.num - a.valores[clave]!.num);
-      for (const m of delDia) {
-        const py = alto(m.valores[clave]!.num);
-        const paso =
+  const offsets = useMemo(() => {
+    const result = new Map<string, number>();
+    for (const date of axis.days) {
+      const placed: { y: number; slot: number }[] = [];
+      const sameDay = samples
+        .filter((m) => m.date === date && m.values[paramKey])
+        .sort((a, b) => b.values[paramKey]!.num - a.values[paramKey]!.num);
+      for (const m of sameDay) {
+        const py = yPx(m.values[paramKey]!.num);
+        const slot =
           [0, 1, -1, 2, -2, 3, -3].find(
-            (p) =>
-              !puestos.some((q) => q.paso === p && Math.abs(q.y - py) < 12),
+            (p) => !placed.some((q) => q.slot === p && Math.abs(q.y - py) < 12),
           ) ?? 0;
-        puestos.push({ y: py, paso });
-        salida.set(m.id, paso);
+        placed.push({ y: py, slot });
+        result.set(m.id, slot);
       }
     }
-    return salida;
-  }, [muestras, clave, eje, alto]);
+    return result;
+  }, [samples, paramKey, axis, yPx]);
 
-  const conValor = muestras.filter((m) => m.valores[clave]);
-  const fuera = conValor.filter((m) => m.valores[clave]!.fuera).length;
-  const actual =
-    conValor.find((m) => m.id === fijada) ?? peor(muestras, clave)!;
-  const valor = actual.valores[clave]!;
-  const mismoLugar = conValor.filter((m) => m.lugar === actual.lugar);
-  const p = param(clave);
-  const lineaAlta = alto(clave === "ph" ? PH_MAX : p.limite!);
+  const withValue = samples.filter((m) => m.values[paramKey]);
+  const exceedCount = withValue.filter(
+    (m) => m.values[paramKey]!.exceeds,
+  ).length;
+  const current =
+    withValue.find((m) => m.id === pinned) ?? worst(samples, paramKey)!;
+  const value = current.values[paramKey]!;
+  const samePlace = withValue.filter((m) => m.place === current.place);
+  const p = param(paramKey);
+  const topLine = yPx(paramKey === "ph" ? PH_MAX : p.limit!);
 
-  function buscar(event: MouseEvent) {
-    let mejor: { id: string; d: number } | null = null;
-    for (const m of conValor) {
-      const caja = puntos.current.get(m.id)?.getBoundingClientRect();
-      if (!caja) continue;
+  function nearestSample(event: MouseEvent) {
+    let best: { id: string; d: number } | null = null;
+    for (const m of withValue) {
+      const box = points.current.get(m.id)?.getBoundingClientRect();
+      if (!box) continue;
       const d = Math.hypot(
-        caja.x + caja.width / 2 - event.clientX,
-        caja.y + caja.height / 2 - event.clientY,
+        box.x + box.width / 2 - event.clientX,
+        box.y + box.height / 2 - event.clientY,
       );
-      if (d < RADIO_TOQUE && (!mejor || d < mejor.d)) mejor = { id: m.id, d };
+      if (d < TOUCH_RADIUS && (!best || d < best.d)) best = { id: m.id, d };
     }
-    return mejor?.id ?? null;
+    return best?.id ?? null;
   }
-  function mostrar(id: string | null) {
-    if (id === cerca) return;
-    setCerca(id);
-    const m = conValor.find((item) => item.id === id);
-    if (m) void tip.open({ payload: m, anchor: puntos.current.get(m.id)! });
+  function showTip(id: string | null) {
+    if (id === hovered) return;
+    setHovered(id);
+    const m = withValue.find((item) => item.id === id);
+    if (m) void tip.open({ payload: m, anchor: points.current.get(m.id)! });
     else tip.close();
   }
 
   return (
     <div className="lab">
-      <div className="lab-opciones mt-7">
+      <div className="lab-options mt-7">
         <SegmentedControl
           aria-label="Parámetro"
-          value={clave}
+          value={paramKey}
           onValueChange={(k) => {
             if (k) {
-              mostrar(null);
-              setClave(k as Clave);
+              showTip(null);
+              setParamKey(k as ParamKey);
             }
           }}
         >
           <SegmentedControlIndicator />
           {PARAMS.map((item) => {
-            const v = peor(muestras, item.key)?.valores[item.key];
+            const v = worst(samples, item.key)?.values[item.key];
             return (
               v && (
                 <SegmentedControlItem key={item.key} value={item.key}>
                   <span>{item.label}</span>
                   <strong>
                     {item.key === "ph"
-                      ? v.texto
-                      : v.bajoDeteccion
-                        ? v.texto.replace(" mg/L", "")
-                        : `${cifra(v.veces!)}×`}
+                      ? v.text
+                      : v.belowDetection
+                        ? v.text.replace(" mg/L", "")
+                        : `${formatRatio(v.ratio!)}×`}
                   </strong>
                 </SegmentedControlItem>
               )
@@ -150,147 +151,147 @@ export default function LabExplorer({
         laboratorio puede detectar.
       </p>
 
-      <p className="titular titular-3 mt-9" role="status">
-        {fuera === 0
-          ? `Ninguna de las ${conValor.length} muestras`
-          : `${fuera} de ${conValor.length} muestras`}{" "}
-        {clave === "ph"
-          ? `${fuera === 0 ? "está" : "están"} fuera del rango de pH`
-          : `${fuera === 0 ? "supera" : "superan"} el límite de ${p.frase}`}{" "}
+      <p className="headline headline-3 mt-9" role="status">
+        {exceedCount === 0
+          ? `Ninguna de las ${withValue.length} muestras`
+          : `${exceedCount} de ${withValue.length} muestras`}{" "}
+        {paramKey === "ph"
+          ? `${exceedCount === 0 ? "está" : "están"} fuera del rango de pH`
+          : `${exceedCount === 0 ? "supera" : "superan"} el límite de ${p.phrase}`}{" "}
         para riego.
       </p>
 
-      <div className="lab-umbral">
+      <div className="lab-layout">
         <div>
-          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- atajo para el mouse; con teclado se usa la barra de puntos */}
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut; the toolbar of dots covers keyboard use */}
           <div
-            className="lab-plano"
-            style={{ height: ALTO }}
+            className="lab-plot"
+            style={{ height: PLOT_HEIGHT }}
             onPointerMove={(e) => {
-              if (e.pointerType === "mouse") mostrar(buscar(e));
+              if (e.pointerType === "mouse") showTip(nearestSample(e));
             }}
             onPointerLeave={(e) => {
-              if (e.pointerType === "mouse") mostrar(null);
+              if (e.pointerType === "mouse") showTip(null);
             }}
             onClick={(e) => {
-              const id = buscar(e);
-              if (id) setFijada(id);
-              mostrar(id);
+              const id = nearestSample(e);
+              if (id) setPinned(id);
+              showTip(id);
             }}
           >
-            {marcas.map((n) => (
-              <div key={n} className="lab-marca" style={{ top: alto(n) }}>
-                <span>{numero(n)}</span>
+            {ticks.map((n) => (
+              <div key={n} className="lab-tick" style={{ top: yPx(n) }}>
+                <span>{formatNumber(n)}</span>
               </div>
             ))}
             <div className="lab-area">
-              {mismoLugar.length > 1 && (
+              {samePlace.length > 1 && (
                 <svg
-                  key={`${clave}${actual.lugar}`}
-                  className="lab-hilo"
-                  viewBox={`0 0 100 ${ALTO}`}
+                  key={`${paramKey}${current.place}`}
+                  className="lab-trace"
+                  viewBox={`0 0 100 ${PLOT_HEIGHT}`}
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
                   <polyline
-                    points={mismoLugar
+                    points={samePlace
                       .map(
                         (m) =>
-                          `${eje.x(m.fecha)},${alto(m.valores[clave]!.num)}`,
+                          `${axis.x(m.date)},${yPx(m.values[paramKey]!.num)}`,
                       )
                       .join(" ")}
                   />
                 </svg>
               )}
-              {clave === "ph" ? (
+              {paramKey === "ph" ? (
                 <>
                   <div
-                    className="lab-zona"
-                    style={{ top: alto(PH_MIN), bottom: 0 }}
+                    className="lab-zone"
+                    style={{ top: yPx(PH_MIN), bottom: 0 }}
                   />
                   <div
-                    className="lab-limite"
-                    style={{ transform: `translateY(${alto(PH_MAX)}px)` }}
+                    className="lab-limit"
+                    style={{ transform: `translateY(${yPx(PH_MAX)}px)` }}
                   >
                     <span>Máximo para riego: 9,0</span>
                   </div>
                   <div
-                    className="lab-limite"
-                    style={{ transform: `translateY(${alto(PH_MIN)}px)` }}
+                    className="lab-limit"
+                    style={{ transform: `translateY(${yPx(PH_MIN)}px)` }}
                   >
-                    <span data-debajo="">Mínimo para riego: 5,5</span>
+                    <span data-below="">Mínimo para riego: 5,5</span>
                   </div>
                 </>
               ) : (
                 <>
                   <div
-                    className="lab-zona"
-                    style={{ top: 0, height: alto(p.limite!) }}
+                    className="lab-zone"
+                    style={{ top: 0, height: yPx(p.limit!) }}
                   />
                   <div
-                    className="lab-limite"
-                    style={{ transform: `translateY(${alto(p.limite!)}px)` }}
+                    className="lab-limit"
+                    style={{ transform: `translateY(${yPx(p.limit!)}px)` }}
                   >
-                    <span data-debajo="">
-                      Límite para riego: {numero(p.limite!)} mg/L
+                    <span data-below="">
+                      Límite para riego: {formatNumber(p.limit!)} mg/L
                     </span>
                   </div>
                 </>
               )}
-              {vertimiento && (
+              {spillDate && (
                 <div
-                  className="lab-derrame"
-                  style={{ left: `${eje.x(vertimiento)}%` }}
+                  className="lab-spill"
+                  style={{ left: `${axis.x(spillDate)}%` }}
                 >
-                  <span style={{ top: lineaAlta < 96 ? lineaAlta + 8 : 8 }}>
-                    {fechaCorta(vertimiento)}: quinto vertimiento. Sin informes
+                  <span style={{ top: topLine < 96 ? topLine + 8 : 8 }}>
+                    {shortDate(spillDate)}: quinto vertimiento. Sin informes
                     posteriores.
                   </span>
                 </div>
               )}
-              <Toolbar aria-label={`Muestras de ${p.frase}, por fecha`}>
-                {muestras.map((m) => {
-                  const v = m.valores[clave];
-                  const enLinea =
-                    m.lugar === actual.lugar && mismoLugar.length > 1;
+              <Toolbar aria-label={`Muestras de ${p.phrase}, por fecha`}>
+                {samples.map((m) => {
+                  const v = m.values[paramKey];
+                  const onLine =
+                    m.place === current.place && samePlace.length > 1;
                   return (
                     <ToolbarButton
                       key={m.id}
-                      className="lab-punto"
+                      className="lab-dot"
                       disabled={!v}
                       focusableWhenDisabled={false}
                       ref={(el: HTMLElement | null) => {
-                        if (el) puntos.current.set(m.id, el);
-                        else puntos.current.delete(m.id);
+                        if (el) points.current.set(m.id, el);
+                        else points.current.delete(m.id);
                       }}
                       aria-label={
                         v
-                          ? `${fechaCorta(m.fecha)}, ${m.nombre}: ${v.texto}. ${comparar(clave, v)}`
-                          : `${m.nombre}: sin dato`
+                          ? `${shortDate(m.date)}, ${m.name}: ${v.text}. ${compare(paramKey, v)}`
+                          : `${m.name}: sin dato`
                       }
-                      aria-pressed={m.id === actual.id}
-                      data-fuera={v?.fuera ? "" : undefined}
-                      data-hueco={v?.bajoDeteccion ? "" : undefined}
-                      data-sin={v ? undefined : ""}
-                      data-actual={m.id === actual.id ? "" : undefined}
-                      data-lugar={enLinea ? "" : undefined}
-                      data-cerca={m.id === cerca ? "" : undefined}
+                      aria-pressed={m.id === current.id}
+                      data-exceeds={v?.exceeds ? "" : undefined}
+                      data-hollow={v?.belowDetection ? "" : undefined}
+                      data-missing={v ? undefined : ""}
+                      data-current={m.id === current.id ? "" : undefined}
+                      data-same-place={onLine ? "" : undefined}
+                      data-hovered={m.id === hovered ? "" : undefined}
                       style={
                         {
-                          left: `${eje.x(m.fecha)}%`,
-                          "--y": `${v ? alto(v.num) : ALTO}px`,
-                          "--paso": enLinea ? 0 : (desvio.get(m.id) ?? 0),
+                          left: `${axis.x(m.date)}%`,
+                          "--y": `${v ? yPx(v.num) : PLOT_HEIGHT}px`,
+                          "--slot": onLine ? 0 : (offsets.get(m.id) ?? 0),
                         } as CSSProperties
                       }
                       onFocus={(e) => {
                         if (e.currentTarget.matches(":focus-visible"))
-                          mostrar(m.id);
+                          showTip(m.id);
                       }}
-                      onBlur={() => mostrar(null)}
+                      onBlur={() => showTip(null)}
                       onClick={(e) => {
                         if (e.detail === 0) {
                           e.stopPropagation();
-                          setFijada(m.id);
+                          setPinned(m.id);
                         }
                       }}
                     />
@@ -299,72 +300,72 @@ export default function LabExplorer({
               </Toolbar>
             </div>
           </div>
-          <div className="lab-dias" aria-hidden="true">
-            {eje.dias.map((d, i) => (
-              <span key={d} style={{ left: `${eje.x(d)}%` }}>
+          <div className="lab-days" aria-hidden="true">
+            {axis.days.map((d, i) => (
+              <span key={d} style={{ left: `${axis.x(d)}%` }}>
                 {Number(d.slice(8))}
-                {mesCorto(d) !== (i > 0 && mesCorto(eje.dias[i - 1])) && (
-                  <b>{mesCorto(d)}</b>
+                {shortMonth(d) !== (i > 0 && shortMonth(axis.days[i - 1])) && (
+                  <b>{shortMonth(d)}</b>
                 )}
               </span>
             ))}
           </div>
-          <ul className="lab-leyenda meta">
+          <ul className="lab-legend meta">
             <li>
-              <i data-fuera="" />
-              {clave === "ph" ? "Fuera del rango" : "Sobre el límite"}
+              <i data-exceeds="" />
+              {paramKey === "ph" ? "Fuera del rango" : "Sobre el límite"}
             </li>
             <li>
               <i />
-              {clave === "ph" ? "Dentro del rango" : "Dentro del límite"}
+              {paramKey === "ph" ? "Dentro del rango" : "Dentro del límite"}
             </li>
-            {conValor.some((m) => m.valores[clave]!.bajoDeteccion) && (
+            {withValue.some((m) => m.values[paramKey]!.belowDetection) && (
               <li>
-                <i data-hueco="" />
+                <i data-hollow="" />
                 Bajo el límite de detección
               </li>
             )}
-            {clave !== "ph" && (
+            {paramKey !== "ph" && (
               <li>En mg/L. Cada línea de la escala es 10 veces la anterior.</li>
             )}
           </ul>
         </div>
 
-        <aside className="lab-ficha" aria-live="polite">
+        <aside className="lab-card" aria-live="polite">
           <p className="meta">
-            {fechaCorta(actual.fecha)}, {actual.hora} h
+            {shortDate(current.date)}, {current.time} h
           </p>
-          <h3 className="titular titular-3 mt-1">{actual.nombre}</h3>
-          <p className="lab-cifra">
-            {clave === "ph" ? (
-              valor.texto
-            ) : valor.fuera ? (
+          <h3 className="headline headline-3 mt-1">{current.name}</h3>
+          <p className="lab-figure">
+            {paramKey === "ph" ? (
+              value.text
+            ) : value.exceeds ? (
               <>
-                {cifra(valor.veces!)} <small>veces el límite</small>
+                {formatRatio(value.ratio!)} <small>veces el límite</small>
               </>
             ) : (
-              <>{valor.texto}</>
+              <>{value.text}</>
             )}
           </p>
           <p className="mt-1">
-            {clave === "ph"
-              ? comparar(clave, valor)
-              : valor.fuera
-                ? `${valor.texto} de ${p.frase}`
-                : comparar(clave, valor)}
+            {paramKey === "ph"
+              ? compare(paramKey, value)
+              : value.exceeds
+                ? `${value.text} de ${p.phrase}`
+                : compare(paramKey, value)}
           </p>
-          {mismoLugar.length > 1 ? (
+          {samePlace.length > 1 ? (
             <div className="mt-5">
               <p className="meta">El mismo lugar en el tiempo</p>
-              <div className="lab-historial">
-                {mismoLugar.map((m) => (
+              <div className="lab-history">
+                {samePlace.map((m) => (
                   <Button
                     key={m.id}
-                    aria-pressed={m.id === actual.id}
-                    onClick={() => setFijada(m.id)}
+                    aria-pressed={m.id === current.id}
+                    onClick={() => setPinned(m.id)}
                   >
-                    <span>{fechaCorta(m.fecha)}</span>
-                    <span>{m.valores[clave]!.texto}</span>
+                    <span>{shortDate(m.date)}</span>
+                    <span>{m.values[paramKey]!.text}</span>
                   </Button>
                 ))}
               </div>
@@ -375,34 +376,34 @@ export default function LabExplorer({
               mejora o empeora.
             </p>
           )}
-          <p className="meta mt-4">Nombre en el informe: {actual.literal}</p>
+          <p className="meta mt-4">Nombre en el informe: {current.literal}</p>
           <a
-            className="enlace inline-flex min-h-11 items-center"
-            href={actual.pdf}
+            className="link inline-flex min-h-11 items-center"
+            href={current.pdf}
             rel="noreferrer"
           >
-            Informe {actual.informe} (PDF)
+            Informe {current.report} (PDF)
           </a>
         </aside>
       </div>
 
       <Tooltip
         controller={tip}
-        onOpenChange={(abierto) => {
-          if (!abierto) setCerca(null);
+        onOpenChange={(open) => {
+          if (!open) setHovered(null);
         }}
       >
-        <TooltipContent<Muestra> className="lab-tip" sideOffset={6}>
+        <TooltipContent<Sample> className="lab-tip" sideOffset={6}>
           {({ payload: m }) => {
-            const v = m?.valores[clave];
+            const v = m?.values[paramKey];
             return m && v ? (
               <>
                 <strong>
-                  {p.label} {v.texto}
+                  {p.label} {v.text}
                 </strong>
-                <span>{comparar(clave, v)}</span>
+                <span>{compare(paramKey, v)}</span>
                 <span>
-                  {m.nombre}, {fechaCorta(m.fecha)}
+                  {m.name}, {shortDate(m.date)}
                 </span>
               </>
             ) : null;

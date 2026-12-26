@@ -26,34 +26,34 @@ export function latestTimelineEvent(
   return day?.timed.at(-1) ?? day?.untimed.at(-1);
 }
 
-export interface Hecho {
+export interface DayEvent {
   id: string;
   date: string;
   time?: string;
-  entrada: string;
-  resto: string;
-  frases: number;
+  lead: string;
+  rest: string;
+  moreSentences: number;
   sources: string[];
 }
-export interface Dia {
+export interface Day {
   date: string;
-  hechos: Hecho[];
+  events: DayEvent[];
 }
 
-const CORTE = /(?<=[a-záéíóúñ0-9%)”"']{2}\.)\s+(?=[A-ZÁÉÍÓÚÑ“¿])/;
+const SENTENCE_BREAK = /(?<=[a-záéíóúñ0-9%)”"']{2}\.)\s+(?=[A-ZÁÉÍÓÚÑ“¿])/;
 
-export function construirDias(days: TimelineDay[]): Dia[] {
+export function buildDays(days: TimelineDay[]): Day[] {
   return days.map(({ date, timed, untimed }) => ({
     date,
-    hechos: [...timed, ...untimed].map((item, i) => {
-      const [entrada, ...otras] = item.event.split(CORTE);
+    events: [...timed, ...untimed].map((item, i) => {
+      const [lead, ...others] = item.event.split(SENTENCE_BREAK);
       return {
         id: `${date}-${i}`,
         date,
         time: item.time || undefined,
-        entrada,
-        resto: otras.join(" "),
-        frases: otras.length,
+        lead,
+        rest: others.join(" "),
+        moreSentences: others.length,
         sources: item.sources,
       };
     }),

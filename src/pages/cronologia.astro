@@ -1,15 +1,15 @@
 ---
 import Page from "../layouts/Page.astro";
-import CronologiaExplorer from "../components/CronologiaExplorer";
+import TimelineExplorer from "../components/TimelineExplorer";
 import raw from "../data/emergency_data.json";
 import type { EmergencyData } from "../lib/types";
 import {
-  construirDias,
+  buildDays,
   groupTimelineByDay,
   type TimelineDay,
-} from "../lib/cronologia";
+} from "../lib/timeline";
 import { formatDateCL, hostFromUrl } from "../lib/format";
-import "../styles/cronologia.css";
+import "../styles/timeline.css";
 
 const days = groupTimelineByDay((raw as EmergencyData).timeline);
 
@@ -27,33 +27,35 @@ const groups = (day: TimelineDay) =>
   title="Cronología · Emergencia Mapocho"
   description="Hechos de la emergencia Los Bronces–río Mapocho en orden de fecha, con sus fuentes."
 >
-  <section class="marco pagina">
-    <p class="antetitulo">Cronología de la emergencia</p>
-    <h1 class="titular titular-1">Hechos verificados, en orden</h1>
-    <CronologiaExplorer client:load dias={construirDias(days)} />
+  <section class="page-width page">
+    <p class="eyebrow">Cronología de la emergencia</p>
+    <h1 class="headline headline-1">Hechos verificados, en orden</h1>
+    <TimelineExplorer client:load days={buildDays(days)} />
     <noscript>
       <ol class="mt-10">
         {days.map((day) => (
-          <li class="fila" id={`dia-${day.date}`}>
-            <h2 class="fila-nombre titular titular-3">
+          <li class="row" id={`dia-${day.date}`}>
+            <h2 class="row-label headline headline-3">
               <time datetime={day.date}>{formatDateCL(day.date)}</time>
             </h2>
             <div class="min-w-0">
               {groups(day).map((group) => (
                 <>
-                  {group.label && <h3 class="meta crono-sin">{group.label}</h3>}
-                  <ul class="hechos">
+                  {group.label && (
+                    <h3 class="meta timeline-untimed">{group.label}</h3>
+                  )}
+                  <ul class="facts">
                     {group.items.map((item) => (
                       <li>
                         <p>{item.event}</p>
-                        <p class="meta crono-fuentes">
+                        <p class="meta timeline-sources">
                           {item.time && (
                             <time datetime={`${day.date}T${item.time}`}>
                               {item.time}
                             </time>
                           )}
                           {item.sources.map((source) => (
-                            <a class="enlace" href={source} rel="noreferrer">
+                            <a class="link" href={source} rel="noreferrer">
                               {hostFromUrl(source)}
                             </a>
                           ))}

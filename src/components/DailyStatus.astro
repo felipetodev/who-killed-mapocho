@@ -1,0 +1,501 @@
+---
+import type { DailyReport } from "../lib/live-data";
+import type { EmergencyData } from "../lib/types";
+import { formatAsOf, formatDateTimeCL } from "../lib/format";
+import {
+  withReading,
+  parseSpanishDate,
+  timestamp,
+  readingFromReport,
+  parseDecimal,
+} from "../lib/manganese";
+import raw from "../data/emergency_data.json";
+import statusData from "../data/estado_dia.json";
+import savedReadings from "../data/manganeso_san_enrique.json";
+import ManganeseTrend from "./ManganeseTrend.astro";
+import Icon, { type IconName } from "./Icon.astro";
+
+const report: DailyReport = statusData;
+const ICONS: [RegExp, IconName][] = [
+  [/potable/i, "drop"],
+  [/descarga/i, "discharge"],
+  [/manganeso|calidad/i, "flask"],
+  [/riego/i, "sprout"],
+  [/faena|clausura/i, "lock"],
+];
+const THRESHOLD =
+  /(límite|línea de captaci[oó]n|captar)[^.]*?(\d+(?:,\d+)?)\s*mg\/L/i;
+const { agriculture, river_water_quality } = (raw as EmergencyData)
+  .measurements_and_impacts;
+const reportedPeak = river_water_quality.other_reported_measurements
+  .map(({ fact, as_of }) => {
+    const match = fact.match(
+      /manganeso.*máximo del (\d+ de [a-z]+) \((\d+(?:,\d+)?)\s*mg\/L\)/i,
+    );
+    return (
+      match && {
+        day: match[1].replace(/ de ([a-z]{3})[a-z]*$/i, " $1."),
+        date: parseSpanishDate(match[1], report.consultado),
+        value: match[2],
+        as_of,
+      }
+    );
+  })
+  .findLast(Boolean);
+const currentReading = readingFromReport(report);
+const readings = withReading(savedReadings, currentReading);
+const peak =
+  reportedPeak?.date &&
+  timestamp(reportedPeak.date) < timestamp(readings[0].fecha) &&
+  readings.every(
+    ({ valor }) => parseDecimal(valor) < parseDecimal(reportedPeak.value),
+  )
+    ? reportedPeak
+    : null;
+const totalIntakes = Number(
+  agriculture.facts
+    .map(({ fact }) => fact.match(/\b\d+ de (\d+) bocatomas\b/)?.[1])
+    .findLast(Boolean) ?? 0,
+);
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+
+const statuses = report.estados.map((status) => {
+  const value = status.valor.replace(/\.$/, "");
+  const fraction = value.match(/^(\d+) de (\d+)\s+(.+)$/);
+  const measurement = value.match(/^(\d+(?:,\d+)?)\s*(mg\/L)\s+(.+)$/);
+  const threshold = measurement && status.detalle.match(THRESHOLD);
+  const limit = threshold?.[2];
+  const allOpen =
+    /^se abren todas las? bocatomas(?: para (?:el )?riego)?$/i.test(value);
+  const open = allOpen || /^bocatomas abiertas\b/i.test(fraction?.[3] ?? "");
+  const segments = fraction
+    ? { filled: Number(fraction[1]), total: Number(fraction[2]) }
+    : allOpen && totalIntakes > 0
+      ? { filled: totalIntakes, total: totalIntakes }
+      : null;
+  const isManganese = /manganeso/i.test(status.titulo);
+  const inTrend =
+    isManganese &&
+    currentReading?.valor === measurement?.[1] &&
+    readings.length > 1 &&
+    readings.at(-1)!.valor === measurement?.[1];
+  const scale =
+    measurement && limit
+      ? Math.max(parseDecimal(measurement[1]), parseDecimal(limit)) * 1.2
+      : 0;
+  return {
+    title: status.titulo.charAt(0) + status.titulo.slice(1).toLowerCase(),
+    icon:
+      ICONS.find(([pattern]) => pattern.test(status.titulo))?.[1] ??
+      ("document" as IconName),
+    value,
+    figure: fraction ? `${fraction[1]} de ${fraction[2]}` : measurement?.[1],
+    unit: measurement?.[2],
+    caption: fraction?.[3] ?? measurement?.[3],
+    segments: segments && segments.total <= 40 ? segments : null,
+    open,
+    isManganese,
+    inTrend,
+    gauge:
+      measurement && limit && scale > 0
+        ? {
+            limit,
+            name: /límite/i.test(threshold?.[1] ?? "")
+              ? "Límite del reporte"
+              : "Línea de captación",
+            over: parseDecimal(measurement[1]) > parseDecimal(limit),
+            style: `--limit:${pct(parseDecimal(limit) / scale)};--value:${pct(parseDecimal(measurement[1]) / scale)}`,
+          }
+        : null,
+    detail: status.detalle,
+    source: status.fuente.replace(/\.$/, ""),
+    isLong: value.length > 70,
+  };
+});
+
+const featured = statuses.find((status) => status.inTrend || status.gauge);
+const others = statuses.filter((status) => status !== featured);
+const beside = featured && others.length >= 2 ? 2 : 0;
+function columnSpan(status: (typeof statuses)[number]): number {
+  if (status === featured) return beside ? 7 : 12;
+  const i = others.indexOf(status) - beside;
+  if (i < 0) return 5;
+  const neighbor = others[beside + (i % 2 ? i - 1 : i + 1)];
+  if (!neighbor) return 12;
+  return neighbor.isLong === status.isLong ? 6 : status.isLong ? 7 : 5;
+}
+---
+
+<section class="page-width mt-16 md:mt-24">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+    <h2 class="headline headline-2">Estado del día</h2>
+    <p class="meta">
+      Copia del {formatDateTimeCL(report.consultado)} ·{" "}
+      <a
+        class="link"
+        href="https://www.gob.cl/reportemapocho/"
+        rel="noreferrer"
+      >
+        Reporte Mapocho, gob.cl
+      </a>
+    </p>
+  </div>
+  <ul class="board">
+    {statuses.map((status) => (
+      <li
+        class:list={[
+          "tile",
+          {
+            featured: status === featured,
+            tall: status === featured && beside,
+            trend: status.inTrend,
+          },
+        ]}
+        style={`--column-span:${columnSpan(status)};--length:${status.figure?.length ?? 1}`}
+      >
+        <h3 class="name">
+          <Icon name={status.icon} />
+          {status.title}
+        </h3>
+        {status.figure ? (
+          <p class="headline value">
+            <span class="figure">
+              {status.figure}
+              {status.unit && <small> {status.unit}</small>}
+            </span>{" "}
+            <span class="caption">{status.caption}</span>
+          </p>
+        ) : (
+          <p class="headline statement">{status.value}</p>
+        )}
+        {status.inTrend && (
+          <ManganeseTrend
+            readings={readings}
+            peak={peak}
+            limit={
+              status.gauge && {
+                name: status.gauge.name,
+                value: status.gauge.limit,
+              }
+            }
+          />
+        )}
+        {!status.inTrend && status.gauge && (
+          <div
+            class="gauge"
+            data-drawing
+            aria-hidden="true"
+            style={status.gauge.style}
+          >
+            <div class="track">
+              <i class="within"></i>
+              {status.gauge.over && <i class="over"></i>}
+            </div>
+            <span class="gauge-label">
+              {status.gauge.name}: {status.gauge.limit} mg/L
+            </span>
+          </div>
+        )}
+        {status.segments && (
+          <div
+            class:list={[
+              "segments",
+              {
+                water: status.icon === "drop",
+                gates: status.open,
+              },
+            ]}
+            data-drawing
+            aria-hidden="true"
+          >
+            {Array.from({ length: status.segments.total }, (_, i) => (
+              <i
+                class:list={{ filled: i < status.segments!.filled }}
+                style={`--i:${i}`}
+              ></i>
+            ))}
+          </div>
+        )}
+        {status.detail && <p class="detail">{status.detail}</p>}
+        {status.isManganese && (
+          <a class="arrow-link mt-2 self-start" href="/laboratorio">
+            Ver otros puntos del río
+          </a>
+        )}
+        <p class="meta">
+          {status.source}
+          {status.inTrend &&
+            peak?.as_of &&
+            ` · Máximo según el reporte del ${formatAsOf(peak.as_of.slice(0, 10))}`}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  const drawings = document.querySelectorAll<HTMLElement>("[data-drawing]");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        (target as HTMLElement).dataset.drawing = "seen";
+        observer.unobserve(target);
+      }
+    },
+    { threshold: 0.5 },
+  );
+  for (const drawing of drawings) {
+    drawing.dataset.drawing = "waiting";
+    observer.observe(drawing);
+  }
+</script>
+
+<style>
+  .board {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--color-paper-2);
+    border-radius: 0.875rem;
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+  }
+  .value {
+    margin-top: 1.75rem;
+  }
+  .figure {
+    display: block;
+    font-size: clamp(3rem, 2.4rem + 2vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+  .figure small {
+    margin-left: 0.12em;
+    font-size: 0.36em;
+    letter-spacing: -0.03em;
+  }
+  .caption {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .statement {
+    margin-top: 1.25rem;
+    font-size: 1.875rem;
+    text-wrap: balance;
+  }
+  .detail {
+    margin-top: 1.25rem;
+    max-width: 44rem;
+    text-wrap: pretty;
+  }
+  .tile .meta {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .featured {
+    container-type: inline-size;
+  }
+  .featured .figure {
+    font-size: min(28cqi, 140cqi / var(--length), 10.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+  }
+  .featured .caption {
+    margin-top: 0.75rem;
+    font-size: 1.625rem;
+  }
+
+  .trend .value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .trend .figure {
+    font-size: min(24cqi, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+  .trend .caption {
+    margin-top: 0;
+    font-size: 1.375rem;
+  }
+
+  .gauge {
+    position: relative;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+  .track {
+    position: relative;
+    height: 2.5rem;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+    border-radius: 0.5rem;
+  }
+  .track i {
+    position: absolute;
+    inset-block: 0;
+  }
+  .within {
+    left: 0;
+    width: min(var(--limit), var(--value));
+    background: var(--color-ink);
+  }
+  .over {
+    left: var(--limit);
+    width: calc(var(--value) - var(--limit));
+    background: var(--color-spill);
+  }
+  .gauge::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    bottom: -0.4rem;
+    left: var(--limit);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 2px var(--color-paper-2);
+  }
+  /* Shifted in proportion to its position, so it never leaves the tile. */
+  .gauge-label {
+    position: absolute;
+    top: 0;
+    left: var(--limit);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    transform: translateX(calc(var(--limit) * -1));
+  }
+
+  .segments {
+    display: flex;
+    gap: 4px;
+    margin-top: 1.5rem;
+  }
+  .segments i {
+    flex: 1;
+    height: 2.5rem;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1.5px var(--color-rule-strong);
+  }
+  .segments .filled {
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+  .water i {
+    border-radius: 0.5rem;
+  }
+  .water .filled {
+    background: var(--color-river);
+  }
+  .gates i {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+  .gates .filled {
+    background: var(--color-river);
+  }
+  .gates .filled::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    transform: translateY(-80%);
+  }
+
+  @media (min-width: 60rem) {
+    .board {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .tile {
+      grid-column: span var(--column-span);
+      padding: 1.75rem;
+    }
+    .tall {
+      grid-column: 1 / span var(--column-span);
+      grid-row: 1 / span 2;
+    }
+    .featured .track {
+      height: 7.5rem;
+    }
+    .featured:not(.trend) .detail {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .tall .gauge {
+      margin-block: auto;
+    }
+    .tall:not(.trend) .detail,
+    .tall .meta {
+      margin-top: 0;
+    }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-drawing="waiting"]:not(.gates) .filled {
+      opacity: 0;
+    }
+    [data-drawing="waiting"].gates .filled::before {
+      transform: none;
+    }
+    [data-drawing="waiting"] .track {
+      clip-path: inset(0 100% 0 0);
+    }
+    [data-drawing="seen"]:not(.gates) .filled {
+      transform-origin: top;
+      animation: segment-fill 240ms var(--ease-out-quint) calc(var(--i) * 14ms)
+        backwards;
+    }
+    [data-drawing="seen"].gates .filled::before {
+      animation: gate-open 480ms var(--ease-out-quint) calc(var(--i) * 24ms)
+        backwards;
+    }
+    [data-drawing="seen"] .track {
+      animation: gauge-fill 280ms var(--ease-out-quint) backwards;
+    }
+  }
+  @keyframes segment-fill {
+    from {
+      opacity: 0;
+      transform: scaleY(0.2);
+    }
+  }
+  @keyframes gate-open {
+    from {
+      transform: none;
+    }
+  }
+  @keyframes gauge-fill {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>

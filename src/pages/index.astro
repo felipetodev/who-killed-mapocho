@@ -1,7 +1,7 @@
 ---
 import Page from "../layouts/Page.astro";
-import Respuestas from "../components/Respuestas.astro";
-import RioSection from "../components/RioSection.astro";
+import HomeOverview from "../components/HomeOverview.astro";
+import RiverSection from "../components/RiverSection.astro";
 import raw from "../data/emergency_data.json";
 import type { EmergencyData } from "../lib/types";
 
@@ -12,8 +12,8 @@ const data = raw as EmergencyData;
   title="Emergencia Mapocho · Observatorio de datos abiertos"
   description="Estado de la emergencia ambiental Los Bronces–río Mapocho, con datos y fuentes: agua de la llave, recomendaciones, medidas y buscador por comuna."
 >
-  <Respuestas data={data} />
-  <RioSection data={data} />
+  <HomeOverview data={data} />
+  <RiverSection data={data} />
 </Page>
 
 <script>

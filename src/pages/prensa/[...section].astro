@@ -1,0 +1,108 @@
+---
+import Page from "../../layouts/Page.astro";
+import PressEdition from "../../components/PressEdition";
+import PressLinks from "../../components/PressLinks";
+import PressSocial from "../../components/PressSocial";
+import pressFeed from "../../data/press_feed.json";
+import { SECTIONS } from "../../lib/feed";
+import {
+  dayName,
+  notesByTab,
+  TABS,
+  groupByDay,
+  type Tab,
+} from "../../lib/press";
+import "../../styles/press.css";
+
+export function getStaticPaths() {
+  const page = (section: string | undefined, tab: Tab) => ({
+    params: { section },
+    props: { tab },
+  });
+  return [
+    page(undefined, "oficial"),
+    page("oficial", "oficial"),
+    page("extranjera", "extranjera"),
+    page("rrss", "social"),
+  ];
+}
+
+const { tab } = Astro.props as { tab: Tab };
+const { label, about, href } = TABS[tab];
+const allNotes = notesByTab(pressFeed.items);
+const notes = allNotes[tab];
+const tabs = Object.entries(TABS) as [Tab, (typeof TABS)[Tab]][];
+---
+
+<Page
+  title={`Prensa: ${label} · Emergencia Mapocho`}
+  description={`${about} Emergencia Los Bronces–río Mapocho, de lo más reciente a lo más antiguo.`}
+  canonicalPath={href}
+>
+  <section class="page-width page press">
+    <h1 class="headline headline-1">Prensa</h1>
+    <div class="press-ledes">
+      {tabs.map(([key, item]) => (
+        <p class="lede" data-inactive={key === tab ? undefined : ""}>
+          {item.about}
+        </p>
+      ))}
+    </div>
+    <nav aria-label="Secciones de prensa" class="tab-nav mt-10">
+      {tabs.map(([key, item]) => (
+        <a href={item.href} aria-current={key === tab ? "page" : undefined}>
+          {item.label}
+          <span class="count">{allNotes[key].length}</span>
+        </a>
+      ))}
+    </nav>
+
+    {notes.length === 0 ? (
+      <p class="lede">Aún no hay publicaciones en esta sección.</p>
+    ) : tab === "social" ? (
+      <PressSocial client:load notes={notes} />
+    ) : (
+      <PressEdition client:load notes={notes} />
+    )}
+    <noscript>
+      <ol class="mt-10">
+        {groupByDay(notes).map((group) => (
+          <li class="row">
+            <h2 class="row-label headline headline-3">{dayName(group.day)}</h2>
+            <ul class="facts min-w-0">
+              {group.notes.map((note) => (
+                <li>
+                  <p class="font-semibold">{note.title}</p>
+                  <p class="meta">
+                    {[
+                      tab === "social" && SECTIONS[note.section].label,
+                      note.source,
+                      note.time,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                  {note.summary && <p class="mt-2">{note.summary}</p>}
+                  {note.highlights.length > 0 && (
+                    <ul class="mt-2 list-disc pl-5">
+                      {note.highlights.map((highlight) => (
+                        <li>{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <PressLinks note={note} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      {tab === "social" && (
+        <p class="meta">
+          La Calle es lo que publican las personas. Este sitio no verifica su
+          contenido.
+        </p>
+      )}
+    </noscript>
+  </section>
+</Page>
