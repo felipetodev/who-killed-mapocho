@@ -2,6 +2,8 @@
 
 Tablero cívico de datos abiertos sobre la emergencia ambiental de la mina Los Bronces (Anglo American) y el río Mapocho, en la Región Metropolitana de Chile. Cada cifra, fecha y enlace sale de fuentes oficiales y de prensa; si un dato está pendiente, el tablero lo muestra como vacío.
 
+<img width="1200" height="630" alt="og" src="https://github.com/user-attachments/assets/40a8850d-836d-4384-94a4-f346af0945f4" />
+
 Es un proyecto independiente: **no** es un sitio oficial del Gobierno de Chile ni de ninguna empresa.
 
 ## Qué incluye
