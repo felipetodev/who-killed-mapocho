@@ -1,0 +1,253 @@
+---
+import { formatAsOf, formatDayShortCL } from "../lib/format";
+import { instante, numero, type Lectura } from "../lib/manganeso";
+
+interface Props {
+  lecturas: Lectura[];
+  limite?: { nombre: string; valor: string } | null;
+  pico?: { dia: string; valor: string } | null;
+}
+
+const { lecturas, limite, pico } = Astro.props;
+const INICIO = pico ? 17 : 4;
+const FIN = 96;
+const SEPARACION = 17;
+
+const momentos = lecturas.reduce<number[]>(
+  (previos, { fecha }) => [
+    ...previos,
+    Math.max(instante(fecha), previos.at(-1) ?? 0),
+  ],
+  [],
+);
+const duracion = momentos.at(-1)! - momentos[0] || 1;
+const techo =
+  Math.max(
+    ...lecturas.map(({ valor }) => numero(valor)),
+    limite ? numero(limite.valor) : 0,
+  ) * 1.3;
+const y = (valor: string) => 100 - (numero(valor) / techo) * 100;
+
+const puntos = lecturas.map((lectura, i) => ({
+  ...lectura,
+  x: INICIO + ((momentos[i] - momentos[0]) / duracion) * (FIN - INICIO),
+  y: y(lectura.valor),
+  bajo: limite ? numero(lectura.valor) < numero(limite.valor) : false,
+}));
+type Punto = (typeof puntos)[number];
+const primero = puntos[0];
+const ultimo = puntos.at(-1)!;
+
+const separados = (fijos: Punto[], candidatos: Punto[]) =>
+  candidatos.reduceRight(
+    (elegidos, punto) =>
+      elegidos.every(({ x }) => Math.abs(x - punto.x) >= SEPARACION)
+        ? [...elegidos, punto]
+        : elegidos,
+    fijos,
+  );
+const rotulados = separados([ultimo, primero], puntos);
+const dias = separados(
+  [],
+  puntos.filter(
+    ({ fecha }, i) => fecha.slice(0, 10) !== puntos[i - 1]?.fecha.slice(0, 10),
+  ),
+);
+---
+
+<div class="trayectoria" data-dibujo>
+  <div class="grafico">
+    <div aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        {limite && (
+          <line
+            class="linea"
+            x1="0"
+            x2="100"
+            y1={y(limite.valor)}
+            y2={y(limite.valor)}
+          ></line>
+        )}
+        <g class="trazo">
+          {pico && (
+            <line
+              class="fuera"
+              x1="4"
+              y1="0"
+              x2={primero.x}
+              y2={primero.y}
+            ></line>
+          )}
+          <polyline
+            points={puntos.map((p) => `${p.x},${p.y}`).join(" ")}
+          ></polyline>
+        </g>
+      </svg>
+      {puntos.map((p) => (
+        <i
+          class:list={["punto", { ultimo: p === ultimo }]}
+          style={`left:${p.x}%;top:${p.y}%`}
+        ></i>
+      ))}
+      {rotulados.map((p) => (
+        <span
+          class:list={["rotulo", { fin: p === ultimo, bajo: p.bajo }]}
+          style={`left:${p.x}%;top:${p.y}%`}
+        >
+          {p.valor}
+        </span>
+      ))}
+    </div>
+    {pico && (
+      <p class="pico">
+        <strong>{pico.valor} mg/L</strong> el {pico.dia}, fuera de la escala
+      </p>
+    )}
+    {limite && (
+      <p class="limite" style={`top:${y(limite.valor)}%`}>
+        {limite.nombre}: {limite.valor} mg/L
+      </p>
+    )}
+  </div>
+  <div class="dias" aria-hidden="true">
+    {dias.map((p) => (
+      <span class:list={{ fin: p.x > 90 }} style={`left:${p.x}%`}>
+        {formatDayShortCL(new Date(instante(p.fecha)).toISOString())}
+      </span>
+    ))}
+  </div>
+  <ul class="sr-only">
+    {lecturas.map(({ fecha, valor }) => (
+      <li>
+        {formatAsOf(fecha)}: {valor} mg/L
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .trayectoria {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: 1.75rem;
+  }
+  .grafico {
+    position: relative;
+    flex: 1;
+    min-height: 15rem;
+    border-bottom: 1px solid var(--color-rule-strong);
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  svg * {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  polyline {
+    stroke: var(--color-ink);
+  }
+  /* Punteado: entre el máximo y la primera lectura no hay datos. */
+  .fuera {
+    stroke: var(--color-spill);
+    stroke-dasharray: 5 5;
+  }
+  .linea {
+    stroke: var(--color-river);
+    stroke-width: 1.5;
+  }
+  .punto {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem;
+    border-radius: 50%;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 2px var(--color-paper-2);
+  }
+  .ultimo {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: -0.4375rem;
+    background: var(--color-spill);
+  }
+  .rotulo {
+    --x: -10%;
+    --y: -1.7rem;
+    position: absolute;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    transform: translate(var(--x), var(--y));
+  }
+  .rotulo.fin {
+    --x: -75%;
+  }
+  .rotulo.bajo {
+    --y: 0.8rem;
+  }
+  .pico,
+  .limite {
+    position: absolute;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .pico {
+    top: -0.35rem;
+    left: 10%;
+  }
+  .pico strong {
+    font-weight: 600;
+    color: var(--color-alert);
+  }
+  .limite {
+    left: 0;
+    padding-top: 0.4rem;
+    color: var(--color-river);
+  }
+  .dias {
+    position: relative;
+    height: 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+  .dias span {
+    position: absolute;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .dias .fin {
+    transform: translateX(-78%);
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-dibujo="espera"] :is(.trazo, .punto, .rotulo) {
+      opacity: 0;
+    }
+    [data-dibujo="visto"] .trazo {
+      animation: trazar 700ms var(--ease-salida) backwards;
+    }
+    [data-dibujo="visto"] :is(.punto, .rotulo) {
+      animation: asomar 200ms ease-out 260ms backwards;
+    }
+  }
+  @keyframes trazar {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes asomar {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,7 +1,18 @@
 ---
 import type { Reporte } from "../lib/envivo";
-import { formatDateTimeCL } from "../lib/format";
+import type { EmergencyData } from "../lib/types";
+import { formatAsOf, formatDateTimeCL } from "../lib/format";
+import {
+  conLectura,
+  fechaDe,
+  instante,
+  lecturaDelReporte,
+  numero,
+} from "../lib/manganeso";
+import raw from "../data/emergency_data.json";
 import estadoDia from "../data/estado_dia.json";
+import historico from "../data/manganeso_san_enrique.json";
+import ManganesoTrayectoria from "./ManganesoTrayectoria.astro";
 import Icono, { type NombreIcono } from "./Icono.astro";
 
 const reporte: Reporte = estadoDia;
@@ -12,19 +23,61 @@ const ICONOS: [RegExp, NombreIcono][] = [
   [/riego/i, "brote"],
   [/faena|clausura/i, "candado"],
 ];
-const numero = (texto: string) => Number(texto.replace(",", "."));
+const UMBRAL =
+  /(límite|línea de captaci[oó]n|captar)[^.]*?(\d+(?:,\d+)?)\s*mg\/L/i;
+const { agriculture, river_water_quality } = (raw as EmergencyData)
+  .measurements_and_impacts;
+const maximo = river_water_quality.other_reported_measurements
+  .map(({ fact, as_of }) => {
+    const partes = fact.match(
+      /manganeso.*máximo del (\d+ de [a-z]+) \((\d+(?:,\d+)?)\s*mg\/L\)/i,
+    );
+    return (
+      partes && {
+        dia: partes[1].replace(/ de ([a-z]{3})[a-z]*$/i, " $1."),
+        fecha: fechaDe(partes[1], reporte.consultado),
+        valor: partes[2],
+        as_of,
+      }
+    );
+  })
+  .findLast(Boolean);
+const lecturaActual = lecturaDelReporte(reporte);
+const lecturas = conLectura(historico, lecturaActual);
+const pico =
+  maximo?.fecha &&
+  instante(maximo.fecha) < instante(lecturas[0].fecha) &&
+  lecturas.every(({ valor }) => numero(valor) < numero(maximo.valor))
+    ? maximo
+    : null;
+const totalBocatomas = Number(
+  agriculture.facts
+    .map(({ fact }) => fact.match(/\b\d+ de (\d+) bocatomas\b/)?.[1])
+    .findLast(Boolean) ?? 0,
+);
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
 const estados = reporte.estados.map((estado) => {
   const valor = estado.valor.replace(/\.$/, "");
   const fraccion = valor.match(/^(\d+) de (\d+)\s+(.+)$/);
   const medicion = valor.match(/^(\d+(?:,\d+)?)\s*(mg\/L)\s+(.+)$/);
-  const limite =
-    medicion && estado.detalle.match(/límite \((\d+(?:,\d+)?)\s*mg\/L\)/)?.[1];
-  const partes = fraccion && {
-    hechas: Number(fraccion[1]),
-    total: Number(fraccion[2]),
-  };
+  const umbral = medicion && estado.detalle.match(UMBRAL);
+  const limite = umbral?.[2];
+  const todasAbiertas =
+    /^se abren todas las? bocatomas(?: para (?:el )?riego)?$/i.test(valor);
+  const abiertas =
+    todasAbiertas || /^bocatomas abiertas\b/i.test(fraccion?.[3] ?? "");
+  const partes = fraccion
+    ? { hechas: Number(fraccion[1]), total: Number(fraccion[2]) }
+    : todasAbiertas && totalBocatomas > 0
+      ? { hechas: totalBocatomas, total: totalBocatomas }
+      : null;
+  const manganeso = /manganeso/i.test(estado.titulo);
+  const enSerie =
+    manganeso &&
+    lecturaActual?.valor === medicion?.[1] &&
+    lecturas.length > 1 &&
+    lecturas.at(-1)!.valor === medicion?.[1];
   const escala =
     medicion && limite
       ? Math.max(numero(medicion[1]), numero(limite)) * 1.2
@@ -39,10 +92,16 @@ const estados = reporte.estados.map((estado) => {
     unidad: medicion?.[2],
     resto: fraccion?.[3] ?? medicion?.[3],
     partes: partes && partes.total <= 40 ? partes : null,
+    abiertas,
+    manganeso,
+    enSerie,
     medida:
       medicion && limite && escala > 0
         ? {
             limite,
+            nombre: /límite/i.test(umbral?.[1] ?? "")
+              ? "Límite del reporte"
+              : "Línea de captación",
             sobre: numero(medicion[1]) > numero(limite),
             estilo: `--limite:${pct(numero(limite) / escala)};--valor:${pct(numero(medicion[1]) / escala)}`,
           }
@@ -53,7 +112,7 @@ const estados = reporte.estados.map((estado) => {
   };
 });
 
-const principal = estados.find((estado) => estado.medida);
+const principal = estados.find((estado) => estado.enSerie || estado.medida);
 const demas = estados.filter((estado) => estado !== principal);
 const alLado = principal && demas.length >= 2 ? 2 : 0;
 function columnas(estado: (typeof estados)[number]): number {
@@ -88,6 +147,7 @@ function columnas(estado: (typeof estados)[number]): number {
           {
             principal: estado === principal,
             alta: estado === principal && alLado,
+            serie: estado.enSerie,
           },
         ]}
         style={`--columnas:${columnas(estado)};--largo:${estado.cifra?.length ?? 1}`}
@@ -107,7 +167,19 @@ function columnas(estado: (typeof estados)[number]): number {
         ) : (
           <p class="titular frase">{estado.valor}</p>
         )}
-        {estado.medida && (
+        {estado.enSerie && (
+          <ManganesoTrayectoria
+            lecturas={lecturas}
+            pico={pico}
+            limite={
+              estado.medida && {
+                nombre: estado.medida.nombre,
+                valor: estado.medida.limite,
+              }
+            }
+          />
+        )}
+        {!estado.enSerie && estado.medida && (
           <div
             class="medidor"
             data-dibujo
@@ -119,13 +191,19 @@ function columnas(estado: (typeof estados)[number]): number {
               {estado.medida.sobre && <i class="sobre"></i>}
             </div>
             <span class="marca">
-              Límite del reporte: {estado.medida.limite} mg/L
+              {estado.medida.nombre}: {estado.medida.limite} mg/L
             </span>
           </div>
         )}
         {estado.partes && (
           <div
-            class:list={["partes", { agua: estado.icono === "gota" }]}
+            class:list={[
+              "partes",
+              {
+                agua: estado.icono === "gota",
+                compuertas: estado.abiertas,
+              },
+            ]}
             data-dibujo
             aria-hidden="true"
           >
@@ -138,7 +216,17 @@ function columnas(estado: (typeof estados)[number]): number {
           </div>
         )}
         {estado.detalle && <p class="detalle">{estado.detalle}</p>}
-        <p class="meta">{estado.fuente}</p>
+        {estado.manganeso && (
+          <a class="ir mt-2 self-start" href="/laboratorio">
+            Ver otros puntos del río
+          </a>
+        )}
+        <p class="meta">
+          {estado.fuente}
+          {estado.enSerie &&
+            pico?.as_of &&
+            ` · Máximo según el reporte del ${formatAsOf(pico.as_of.slice(0, 10))}`}
+        </p>
       </li>
     ))}
   </ul>
@@ -234,6 +322,23 @@ function columnas(estado: (typeof estados)[number]): number {
     font-size: 1.625rem;
   }
 
+  .serie .valor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .serie .cifra {
+    font-size: min(24cqi, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+  .serie .resto {
+    margin-top: 0;
+    font-size: 1.375rem;
+  }
+
   .medidor {
     position: relative;
     margin-top: 2.5rem;
@@ -304,6 +409,23 @@ function columnas(estado: (typeof estados)[number]): number {
   .agua .hecha {
     background: var(--color-river);
   }
+  /* Cada barra es una compuerta: abierta, queda arriba y deja ver el agua. */
+  .compuertas i {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+  .compuertas .hecha {
+    background: var(--color-river);
+  }
+  .compuertas .hecha::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    transform: translateY(-80%);
+  }
 
   @media (min-width: 60rem) {
     .tablero {
@@ -320,7 +442,7 @@ function columnas(estado: (typeof estados)[number]): number {
     .principal .carril {
       height: 7.5rem;
     }
-    .principal .detalle {
+    .principal:not(.serie) .detalle {
       font-family: var(--font-serif);
       font-size: 1.5rem;
       line-height: 1.3;
@@ -330,22 +452,29 @@ function columnas(estado: (typeof estados)[number]): number {
     .alta .medidor {
       margin-block: auto;
     }
-    .alta .detalle,
+    .alta:not(.serie) .detalle,
     .alta .meta {
       margin-top: 0;
     }
   }
 
   @media screen and (prefers-reduced-motion: no-preference) {
-    [data-dibujo="espera"] .hecha {
+    [data-dibujo="espera"]:not(.compuertas) .hecha {
       opacity: 0;
+    }
+    [data-dibujo="espera"].compuertas .hecha::before {
+      transform: none;
     }
     [data-dibujo="espera"] .carril {
       clip-path: inset(0 100% 0 0);
     }
-    [data-dibujo="visto"] .hecha {
+    [data-dibujo="visto"]:not(.compuertas) .hecha {
       transform-origin: top;
       animation: estado-cerrar 240ms var(--ease-salida) calc(var(--i) * 14ms)
+        backwards;
+    }
+    [data-dibujo="visto"].compuertas .hecha::before {
+      animation: estado-abrir 480ms var(--ease-salida) calc(var(--i) * 24ms)
         backwards;
     }
     [data-dibujo="visto"] .carril {
@@ -356,6 +485,11 @@ function columnas(estado: (typeof estados)[number]): number {
     from {
       opacity: 0;
       transform: scaleY(0.2);
+    }
+  }
+  @keyframes estado-abrir {
+    from {
+      transform: none;
     }
   }
   @keyframes estado-avanzar {

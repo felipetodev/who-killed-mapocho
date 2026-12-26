@@ -1,0 +1,42 @@
+[
+  {
+    "fecha": "2026-12-23T07:00-03:00",
+    "valor": "0,95",
+    "fuente": "https://www.tvn.cl/programas/buenos-dias-a-todos/actualidad/los-bronces-gobierno-descarga-en-cero-emergencia-no-esta-contenida"
+  },
+  {
+    "fecha": "2026-12-23T19:00-03:00",
+    "valor": "0,921",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2026-12-24T07:00-03:00",
+    "valor": "0,828",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2026-12-24T09:00-03:00",
+    "valor": "0,8222",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2026-12-24T12:00-03:00",
+    "valor": "0,795",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2026-12-25T07:00-03:00",
+    "valor": "0,693",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2026-12-25T19:00-03:00",
+    "valor": "0,601",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2026-12-26T07:00-03:00",
+    "valor": "0,601",
+    "fuente": "https://www.gob.cl/reportemapocho/"
+  }
+]

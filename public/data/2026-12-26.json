@@ -2721,6 +2721,11 @@
           "fact": "Reporte Mapocho (ANAM, datos preliminares de canales de riego vs. NCh 1333, muestras del 23-dic): Canal Las Mercedes (17:25) Mn 0,35 mg/L (1,7x) y Cu 0,32 mg/L (1,6x), Fe 0,66 y Al 1,17 bajo límite; Canal Esperanza Bajo seco el 23-dic (última muestra 22-dic 17:40: Mn 3,26 mg/L, 16,3x); Canal Mallarauco (18:20) todos bajo límite (Mn 0,07, Cu 0,01, Fe 0,03, Al <0,06 mg/L); Canal Lo Aguirre (19:40) Mn 0,39 mg/L (2,0x) y Cu 0,34 mg/L (1,7x).",
           "as_of": "2026-12-23T19:40-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte Mapocho (SISS, dato del 25-dic 07:00, bocatoma San Enrique): \"El manganeso sigue bajando: 98% menos que el máximo del 19 de diciembre (47,7 mg/L).\"",
+          "as_of": "2026-12-25T07:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
