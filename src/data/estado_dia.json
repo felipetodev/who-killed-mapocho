@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-26T12:10:06.596Z",
+  "consultado": "2026-12-26T13:13:21.437Z",
   "actualizado": "sábado 26 de diciembre de 2026",
   "estados": [
     {
@@ -17,8 +17,8 @@
     {
       "titulo": "Manganeso en el río",
       "valor": "0,601 mg/L en la bocatoma San Enrique.",
-      "detalle": "Para captar agua del río debe mantenerse bajo ese nivel de forma sostenida (0,6 mg/L). Es agua del río, no de la llave.",
-      "fuente": "SISS · Dato del 26 de diciembre a las 07:00."
+      "detalle": "Para captar agua del río debe mantenerse bajo 0,6 mg/L de forma sostenida. Es agua del río, no de la llave.",
+      "fuente": "SISS · Dato del 26 de diciembre."
     },
     {
       "titulo": "Riego",
