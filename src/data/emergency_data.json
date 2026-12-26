@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T05:15:00-03:00",
+    "last_updated": "2026-12-26T09:16:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1261,6 +1261,30 @@
       "event": "Organizaciones sociales convocan nuevas movilizaciones contra Anglo American y en rechazo a la reapertura de las bocatomas de riego del río Mapocho anunciada por el Gobierno: No Más Zonas de Sacrificio llama a una manifestación este sábado 26 de diciembre en la tarde frente a La Moneda y a un cacerolazo nocturno, mientras Modatima (con respaldo de la Coordinadora Feminista 8M) convoca a movilizarse el lunes 28 de diciembre a las 18:00 en plazas de todo Chile.",
       "sources": [
         "https://elpais.com/chile/2026-12-26/la-contaminacion-del-rio-mapocho-enciende-la-indignacion-en-chile.html"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "07:50",
+      "event": "Feriantes de la Región Metropolitana reportan fuerte caída en ventas y rematan lechugas (hasta 3 unidades por $1.000 en Conchalí) ante la desconfianza de los consumidores tras la alerta por verduras regadas con aguas del río Mapocho.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/feriantes-rematan-lechugas-crisis-los-bronces"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "08:43",
+      "event": "La Superintendencia del Medio Ambiente (SMA) informa que solicitó al Segundo Tribunal Ambiental renovar por hasta 30 días la paralización de la faena Los Bronces de Anglo American (vigente hasta el lunes 28 de diciembre). El superintendente Ibarra advirtió que el incumplimiento de esta medida provisional por parte de la empresa constituiría un delito.",
+      "sources": [
+        "https://x.com/SMA_CL/status/2136789943586562261"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "08:48",
+      "event": "Un equipo de la Fiscalía Metropolitana Oriente y de la PDI llega nuevamente hasta las instalaciones de la minera Los Bronces para realizar nuevas diligencias en el marco de la investigación penal por los vertimientos de sustancias químicas y metales pesados al estero San Francisco y río Mapocho.",
+      "sources": [
+        "https://x.com/meganoticiascl/status/2136798226988580976"
       ]
     }
   ],
