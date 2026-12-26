@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-26",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T09:16:00-03:00",
+    "last_updated": "2026-12-26T10:12:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1286,6 +1286,15 @@
       "event": "Un equipo de la Fiscalía Metropolitana Oriente y de la PDI llega nuevamente hasta las instalaciones de la minera Los Bronces para realizar nuevas diligencias en el marco de la investigación penal por los vertimientos de sustancias químicas y metales pesados al estero San Francisco y río Mapocho.",
       "sources": [
         "https://x.com/meganoticiascl/status/2136798226988580976"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "10:05",
+      "event": "En la Vocería de Emergencia realizada en La Moneda (encabezada por el ministro de Minería Daniel Mas junto a la ministra de Salud May Chomali, el ministro de Obras Públicas y Transportes Louis de Grange y los subsecretarios Francesco Venezian de Agricultura y José Ignacio Vial de Medio Ambiente), el Gobierno confirma que se levanta la prohibición de venta de lechugas tras la reapertura de las 19 bocatomas de riego, aunque puntualiza que la emergencia agrícola continúa vigente y reitera que Anglo American es la causante de la crisis y deberá solucionar sus consecuencias.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/emergencia-por-los-bronces-ministro-mas-confirma-que-se-levanta-prohibicion-de-venta-de-lechugas.shtml",
+        "https://x.com/GobiernodeChile/status/2136806656184860872"
       ]
     }
   ],
