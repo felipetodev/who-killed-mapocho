@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T17:32:00-03:00",
+    "last_updated": "2026-12-26T18:10:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1316,11 +1316,35 @@
     },
     {
       "date": "2026-12-26",
+      "time": "11:01",
+      "event": "ADN Radio informó que, en la vocería de emergencia, el ministro de Minería Daniel Mas señaló que, según estimaciones de Sernageomin obtenidas con drones, el tranque Pérez Caldera está aproximadamente al 87% de su capacidad y no recibe nuevas soluciones ácidas desde las 23:59 del 22 de diciembre. Mas explicó que el depósito estaba en desuso y no tenía autorización para recibir soluciones ácidas. Sernageomin pidió vaciarlo, y para este sábado estaban previstas las primeras pruebas de un sistema provisional de bombeo hacia las piscinas de la planta de cátodos.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/26/al-87-de-su-capacidad-y-con-soluciones-acidas-acumuladas-que-esta-pasando-con-el-tranque-perez-caldera/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "11:27",
+      "event": "24 Horas recogió que el ministro de Minería Daniel Mas afirmó que Anglo American podrá seguir operando si cumple toda la normativa chilena, pero que hoy Los Bronces \"está lejos\" de eso, y que la reanudación depende de que la empresa cumpla las exigencias de Sernageomin y de la SMA.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/economia/anglo-american-continuidad-operaciones-chile-ministro-mas"
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "time": "11:30",
       "event": "Se conoce la querella criminal de 46 páginas presentada por los alcaldes Felipe Alessandri (Lo Barnechea), Catalina San Martín (Las Condes) y Camila Merino (Vitacura) ante el 4° Juzgado de Garantía de Santiago contra Anglo American y quienes resulten responsables. Acusa tres delitos: afectación grave de las aguas de los ríos San Francisco y Mapocho, presentación maliciosa de información incompleta ante la SMA e introducción de agentes contaminantes con daño a recursos hidrobiológicos, invocando el artículo 308 del Código Penal (penas de hasta 10 años de cárcel) y solicitando diligencias como declaraciones de ejecutivos e interceptación de comunicaciones.",
       "sources": [
         "https://www.latercera.com/nacional/noticia/lo-barnechea-las-condes-y-vitacura-se-querellan-contra-anglo-american-acusan-a-la-minera-de-presentacion-maliciosa-de-informacion-incompleta/",
         "https://x.com/biobio/status/2136837707322281994"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "11:57",
+      "event": "ADN Radio informó que el ministro de Minería Daniel Mas se reuniría a las 17:00 de este sábado, en el Ministerio de Minería, con la presidenta ejecutiva interina de Anglo American en Chile, Tzveta Tchorbadjieva, para abordar las compensaciones a los agricultores afectados y el plan de reparación de la cuenca del Mapocho.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/26/abordara-compensaciones-a-agricultores-ministro-mas-se-reunira-con-ceo-de-anglo-american-en-chile-tras-contaminacion-del-mapocho/"
       ]
     },
     {
@@ -1331,6 +1355,14 @@
         "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/26/anglo-american-afirma-que-tranque-perez-caldera-esta-estable-y-que-cumple-los-criterios-de-seguridad.shtml",
         "https://www.emol.com/noticias/Nacional/2026/12/26/1221021/anglo-american-bronces-perez-caldera.html",
         "https://www.latercera.com/nacional/noticia/anglo-american-asegura-que-tranque-perez-caldera-de-los-bronces-mantiene-su-estabilidad-pese-a-acumulacion-de-liquido/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:02",
+      "event": "Tras fiscalizar Los Bronces, el ministro de Minería Daniel Mas anunció que se instalará un puesto de mando del Estado dentro de la mina. Confirmó que ya funciona una clarificadora, que amplía de 10 a 30 horas el margen de respuesta de la planta de cátodos ante fallas, y que la prueba de bombeo en el tranque Pérez Caldera comenzaría a operar de forma continua desde el domingo. Advirtió que \"no podemos cerrar las probabilidades de nuevas descargas\". Según el ministro, de los 17 proyectos exigidos a la compañía ya se entregaron seis.",
+      "sources": [
+        "https://www.pauta.cl/actualidad/2026/12/26/puesto-de-mando-y-nuevas-medidas-en-los-bronces-ministro-mas-informa-avances-tras-fiscalizacion-a-la-faena.html"
       ]
     },
     {
