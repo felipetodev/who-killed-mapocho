@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-25T23:13:27.946Z",
+  "consultado": "2026-12-26T01:16:40.764Z",
   "actualizado": "viernes 25 de diciembre de 2026",
   "estados": [
     {
@@ -22,9 +22,9 @@
     },
     {
       "titulo": "Riego",
-      "valor": "18 de 19 bocatomas cerradas. Se abre bocatoma del Canal de Mallarauco.",
-      "detalle": "El resto permanece cerrado. Medida preventiva para proteger los cultivos. La DGA lleva 14 campañas de muestreo, con resultados públicos.",
-      "fuente": "DGA · Dato del 24 de diciembre, 12:00"
+      "valor": "Se abren todas la bocatomas para riego.",
+      "detalle": "La DGA lleva 14 campañas de muestreo, con resultados públicos.",
+      "fuente": "Gobierno de Chile · Dato del 25 de diciembre."
     },
     {
       "titulo": "FAENA CLAUSURADA",
