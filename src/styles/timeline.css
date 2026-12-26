@@ -1,4 +1,3 @@
-/* Styles for TimelineExplorer.tsx and TimelineDayEvents.tsx. */
 .timeline-button {
   display: inline-flex;
   align-items: center;
@@ -266,7 +265,6 @@
   gap: 0 1rem;
 }
 
-/* Whole day */
 .timeline-sentence {
   max-width: 44rem;
   font-weight: 500;
@@ -389,7 +387,6 @@
   }
 }
 
-/* Without JavaScript the page's full list is shown. */
 @media (scripting: none) {
   .timeline {
     display: none;

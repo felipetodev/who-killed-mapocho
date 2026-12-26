@@ -180,14 +180,12 @@ const marks = Astro.props.places
     text-align: right;
   }
 
-  /* On a phone it does not fit without covering the river. */
   @media (max-width: 40rem) {
     [data-id="confluence"] {
       display: none;
     }
   }
 
-  /* Enters once, following the water: from the mountains to the sea. */
   @media (prefers-reduced-motion: no-preference) {
     .main-course,
     .tributaries {

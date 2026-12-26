@@ -81,7 +81,6 @@ h3 {
   top: 1rem;
 }
 
-/* Shared page width. */
 .page-width {
   width: min(100% - 2.5rem, 70rem);
   margin-inline: auto;
@@ -92,7 +91,6 @@ h3 {
   }
 }
 
-/* Headlines: the site's serif, tuned for large sizes. */
 .headline {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -134,7 +132,6 @@ h3 {
   font-size: 0.9375rem;
 }
 
-/* Two-column block: label on the left, content on the right. */
 .row {
   display: grid;
   gap: 0.75rem 3rem;
@@ -165,7 +162,6 @@ h3 {
   margin-top: 0.25rem;
 }
 
-/* Links */
 .link {
   text-decoration: underline;
   text-decoration-color: var(--color-rule-strong);
@@ -187,7 +183,6 @@ h3 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 8.8 8.6 1.4M2.6 1.2h6.2v6.2'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-/* Link to another page of the site. */
 .arrow-link {
   display: inline-flex;
   align-items: center;
@@ -219,7 +214,6 @@ h3 {
   }
 }
 
-/* Tabs with a count, for the sections of a page. */
 .tab-nav {
   display: flex;
   gap: clamp(1.1rem, 3vw, 2rem);
@@ -262,7 +256,6 @@ h3 {
   border-radius: 0.375rem;
 }
 
-/* What the data does not say. */
 .data-gaps {
   margin-top: 1.75rem;
   padding: 1.1rem 1.25rem 1.25rem;
@@ -287,7 +280,6 @@ h3 {
   border-radius: 0.875rem;
 }
 
-/* Forms */
 .field {
   display: block;
   font-size: 0.9375rem;
@@ -358,7 +350,6 @@ select:focus-visible {
   }
 }
 
-/* Tables */
 .table-wrap {
   overflow: auto;
   max-height: 38rem;
@@ -421,7 +412,6 @@ select:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Page change: a short fade; the header stays still. */
 @view-transition {
   navigation: auto;
 }
