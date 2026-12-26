@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-25T22:22:00-03:00",
+    "last_updated": "2026-12-26T00:22:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1227,6 +1227,24 @@
         "https://www.emol.com/noticias/Nacional/2026/12/25/1220993/gobierno-anuncia-apertura-bocatomas-riego.html",
         "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
         "https://x.com/MinagriCL/status/2136632672327995434"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "08:10",
+      "event": "Ex-Ante revela que el 26 de noviembre de 2026 a las 09:33 —un día después del primer derrame de Los Bronces al estero San Francisco— la ministra del Medio Ambiente, Francisca Toledo, firmó la Resolución Exenta N° 6.789 dando curso a una solicitud de Anglo American Sur para reclasificar el Santuario de la Naturaleza Los Nogales (predio de 11.025 hectáreas en Lo Barnechea, propiedad de la minera, donde mantiene infraestructura operacional) a área de conservación de múltiples usos. Desde el Ministerio señalaron que aún no se ha adoptado una decisión definitiva.",
+      "sources": [
+        "https://www.ex-ante.cl/nacional/toledo-solicitud-de-anglo-american-derrame/",
+        "https://x.com/exantecl/status/2136658509190299939"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "time": "23:53",
+      "event": "El gobernador de Valparaíso, Rodrigo Mundaca, rebate al ministro de Minería, Daniel Mas, luego de que este sostuviera que las concentraciones de manganeso detectadas en la cuenca baja del río Maipo están dentro de rangos históricos y sin línea base. Mundaca cita el visor de calidad de agua del río Maipo de la DGA (registros 1995-2019), señalando que el 90% de los datos históricos está por debajo de los niveles recientemente medidos por PUCV y laboratorios independientes, acusa 'impericia' del Gobierno y exige monitoreo continuo, análisis de aguas subterráneas y transparencia sobre la emergencia.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/25/mundaca-rebate-a-ministro-mas-por-contaminacion-del-rio-maipo-y-acusa-impericia-del-gobierno.shtml",
+        "https://x.com/biobio/status/2136656898741182968"
       ]
     }
   ],
