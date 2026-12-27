@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-26T18:10:00-03:00",
+    "last_updated": "2026-12-27T00:10:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
     "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
@@ -1367,10 +1367,77 @@
     },
     {
       "date": "2026-12-26",
+      "time": "17:00",
+      "event": "En una nueva visita a Los Bronces, el ministro de Minería Daniel Mas informó que se cumplieron dos hitos: la puesta en marcha de la clarificadora que ayuda a neutralizar la solución ácida (PLS) y la prueba de bombeo en el tranque Pérez Caldera, adelantada al día anterior y ya operativa. Advirtió que no se pueden cerrar las probabilidades de nuevas descargas ante los deshielos y dijo que el Gobierno \"dejamos de creerle a la empresa\" por falta de previsión y entrega tardía de información.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/los-bronces-gobierno-reporta-avances-en-medidas-de-mitigacion-pero-advierte-que-dejamos-de-creerle-a-la-empresa/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "time": "17:27",
       "event": "Tele13 Radio informó que el expresidente Gabriel Boric se comunicó telefónicamente esta tarde con el Presidente José Antonio Kast para ofrecer su colaboración frente a la crisis ambiental del río Mapocho y le hizo llegar un documento con propuestas divididas en tres ejes, elaborado junto a diez de sus exministros.",
       "sources": [
         "https://x.com/Tele13_Radio/status/2136921928099119441"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "18:48",
+      "event": "La SMA informó que el Segundo Tribunal Ambiental autorizó renovar la paralización de Los Bronces y ordenó extenderla hasta el 15 de enero de 2027. La medida inicial de diez días vencía el lunes 28 de diciembre. El superintendente Emanuel Ibarra dijo que \"la empresa no ha dado las garantías suficientes\" y que incumplir la medida constituiría un delito.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/26/tribunal-ambiental-autoriza-extender-paralizacion-de-los-bronces-hasta-el-15-de-enero/",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/26/sma-extiende-paralizacion-de-los-bronces-hasta-el-15-de-enero-la-empresa-no-ha-dado-las-garantias.shtml",
+        "https://www.latercera.com/nacional/noticia/extienden-hasta-el-15-de-enero-la-paralizacion-de-la-faena-los-bronces-tras-contaminacion-en-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "19:03",
+      "event": "BioBioChile detalló el documento que el expresidente Gabriel Boric entregó al Presidente José Antonio Kast tras llamarlo por teléfono: junto a diez exministros propuso convocar al Cogrid, evaluar un estado de catástrofe, evitar recortes a organismos fiscalizadores, crear un fondo de mitigación y compensación, instalar un centro de mando en la faena y diseñar un plan de recuperación y monitoreo de largo plazo.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/26/boric-ofrece-colaboracion-a-kast-por-crisis-del-mapocho-y-plantea-nuevas-exigencias-a-anglo-american.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "19:53",
+      "event": "Una manifestación pacífica convocada por No Más Zonas de Sacrificio se realizó frente a La Moneda contra la contaminación del Mapocho por Los Bronces. Los manifestantes exigieron el cierre de las bocatomas del río.",
+      "sources": [
+        "https://www.adnradio.cl/2026/12/26/protesta-frente-a-la-moneda-por-contaminacion-del-rio-mapocho-manifestantes-exigen-cierre-de-bocatomas/",
+        "https://www.radioagricultura.cl/noticias/nacional/manifestacion-en-la-moneda-contaminacion-mapocho_20261226/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:15",
+      "event": "Tras reunirse en el Ministerio de Minería con la CEO local de Anglo American, Tzveta Tchorbadjieva, y su equipo, el ministro Daniel Mas afirmó que el Gobierno exigió que las compensaciones a los agricultores afectados lleguen \"en las próximas semanas\" y que se arma un calendario para identificar a los afectados.",
+      "sources": [
+        "https://www.emol.com/noticias/Nacional/2026/12/26/1221041/compensaciones-agricultores-proximas-semanas.html"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "22:18",
+      "event": "La Seremi de Salud de Valparaíso informó que análisis preliminares del río Maipo arrojaron manganeso sobre 0,20 mg/L, límite de la norma de riego. La DGA advirtió que esos resultados aún no permiten atribuir las concentraciones al derrame de Los Bronces. La autoridad sanitaria anunció un plan de vigilancia de frutas, hortalizas y productos del mar.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/26/seremi-de-salud-de-valparaiso-informa-que-nivel-de-manganeso-en-rio-maipo-esta-sobre-la-norma-de-riego.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "22:58",
+      "event": "El embajador de Rusia en Chile, Vladimir Belinsky, anunció que su país puso a disposición del Gobierno su experiencia y tecnología ante la crisis del Mapocho y que gestiona la donación de un lote de Polisorb. No se informó la cantidad ni la fecha de llegada.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/rusia-ofrece-ayuda-a-chile-por-crisis-del-mapocho-y-gestiona-donacion-de-insumos-medicos.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "23:35",
+      "event": "El Gobierno respondió a la propuesta de Gabriel Boric: Presidencia dijo que contiene medidas ya implementadas y otras en desarrollo, y cuestionó que no incluyera un reconocimiento de responsabilidades por la falta de fiscalización y sanciones durante la administración anterior.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/gobierno-responde-a-propuesta-de-boric-por-crisis-del-mapocho-y-cuestiona-actuar-de-su-administracion.shtml"
       ]
     }
   ],
