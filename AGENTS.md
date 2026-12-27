@@ -113,8 +113,8 @@ El endpoint público se genera en el build a partir de ese mismo archivo (`src/p
 
 Campos principales del JSON:
 
-- `metadata`: título, `last_updated` (America/Santiago), estado de contención y resumen.
-- `metadata.status`: el estado de este momento, en una a tres frases. La portada muestra solo la primera, que es el estado de contención. **Se reemplaza en cada actualización; no se le agregan frases.** Lo nuevo va en `timeline` y en `src/data/press_feed.json`.
+- `metadata`: título, `last_updated` (America/Santiago), estado de la emergencia y resumen.
+- `metadata.status`: el estado de este momento, en una a tres frases. La portada muestra solo la primera, que es el estado de la emergencia ("Emergencia activa."); si empieza así, la etiqueta va en rojo. **Se reemplaza en cada actualización; no se le agregan frases.** Lo nuevo va en `timeline` y en `src/data/press_feed.json`.
 - `timeline`: hechos con fecha y fuentes. `time` (`HH:MM`, hora de Chile) es opcional. Se pueden agregar al final: `src/lib/timeline.ts` los ordena por fecha y hora, y los que no tienen hora van al final de su día.
 - `affected_areas`: origen, cauces, comunas, declaraciones y estaciones DGA.
 - `measurements_and_impacts`: agua potable, laboratorio DGA, agricultura, costa y economía.

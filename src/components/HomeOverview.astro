@@ -32,7 +32,7 @@ const { drinking_water, agriculture, coastal_ecosystem, river_water_quality } =
 const sentence = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 const [first] = metadata.status.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/);
 const state = sentence(first.replace(/\.$/, ""));
-const active = /^activa\b/i.test(metadata.status);
+const active = /^emergencia activa\b/i.test(metadata.status);
 
 function latest(facts: Fact[]): Entry[] {
   const day = (fact: Fact) => fact.as_of?.slice(0, 10) ?? "";

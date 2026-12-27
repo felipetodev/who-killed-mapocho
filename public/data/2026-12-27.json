@@ -2,10 +2,10 @@
   "snapshot_date": "2026-12-27",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-27T00:10:00-03:00",
+    "last_updated": "2026-12-27T19:37:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "ACTIVA - NO CONTENIDA. Los Bronces sigue paralizada y con clausura temporal de Sernageomin; según el Gobierno (25-dic) no hay nuevas descargas principales al estero San Francisco, aunque persiste un pequeño flujo remanente. El agua potable se mantiene sin incumplimientos, 18 de 19 bocatomas de riego están cerradas y el manganeso en la bocatoma San Enrique marcó 0,693 mg/L el 25-dic a las 07:00, sobre el límite de 0,6 mg/L (Reporte Mapocho / SISS).",
-    "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego, se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
+    "status": "Emergencia activa. Los Bronces está paralizada hasta el 15 de enero y el Gobierno no informa nuevas descargas; el 27-dic comenzó el bombeo para vaciar el tranque Pérez Caldera, que está al 87%. El agua potable se mantiene sin incumplimientos, las 19 bocatomas de riego están abiertas y el manganeso en la bocatoma San Enrique bajó a 0,470 mg/L el 27-dic a las 07:00, bajo el límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
+    "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
       "sma_cargos": "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/",
@@ -1440,6 +1440,131 @@
       "sources": [
         "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/gobierno-responde-a-propuesta-de-boric-por-crisis-del-mapocho-y-cuestiona-actuar-de-su-administracion.shtml"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "time": "22:07",
+      "event": "Anglo American y el Gobierno acordaron formar un equipo de trabajo para definir las compensaciones a los afectados. El acuerdo salió de la reunión del sábado entre la presidenta ejecutiva interina de la empresa en Chile, Tzveta Tchorbadjieva, y el ministro de Minería, Daniel Mas. Sus integrantes y alcances se informarán en los próximos días.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/los-bronces-anglo-american-inicia-conversaciones-con-el-gobierno-para-establecer-compensaciones-a-afectados-por-emergencia/",
+        "https://radio.uchile.cl/2026/12/27/los-bronces-anglo-american-y-gobierno-acuerdan-equipo-de-trabajo-para-abordar-compensaciones/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "07:00",
+      "event": "El manganeso en la bocatoma San Enrique bajó a 0,470 mg/L, bajo el límite de 0,6 mg/L para volver a captar agua del río. El sábado marcaba 0,601 mg/L. El ministro Daniel Mas dijo que el agua \"tendría norma para ser procesada\" y que eso \"baja muchísimo más la probabilidad de un racionamiento\". El Reporte Mapocho precisa que el nivel debe mantenerse bajo ese límite \"de forma sostenida\".",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/",
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml",
+        "https://www.t13.cl/noticia/nacional/gobierno-anuncia-disminucion-niveles-manganeso-mapocho-tendria-norma-para-ser-p-27-12-2026"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "10:49",
+      "event": "El Gobierno informó que no hubo nuevas descargas en Los Bronces en las últimas 24 horas. El deshielo promedio del sábado fue de 3.819 m³ por hora, frente a 4.262 del día anterior, y las piscinas están al 60%, con unos 34.000 m³ disponibles. Según el ministro Mas, un deshielo como el del 19 de diciembre (5.100 m³ por hora) ya no provocaría derrames.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml",
+        "https://www.latercera.com/nacional/noticia/los-bronces-niveles-del-agua-permitiria-procesarla-y-gobierno-presiona-a-minera-por-remediacion-a-corto-plazo/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "10:49",
+      "event": "El Gobierno empezó a vigilar los sistemas de agua potable rural cercanos a los ríos. De los 138 de la Región Metropolitana, 16 están a menos de un kilómetro de los cauces. En el pozo de Cuncumén, en la provincia de San Antonio, el ministro de Obras Públicas informó un valor de manganeso de 1,32, sin precisar la unidad, menor que los de 2017 (1,49) y 2018 (1,48). Según un análisis de registros de la DGA, el promedio de ese pozo entre 2015 y 2024 fue de 1,155 mg/L.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml",
+        "https://www.adnradio.cl/2026/12/27/crisis-del-mapocho-gobierno-informa-nueva-caida-en-niveles-de-manganeso-y-asegura-que-disminuye-riesgo-de-racionamiento/",
+        "https://www.latercera.com/nacional/noticia/los-bronces-niveles-del-agua-permitiria-procesarla-y-gobierno-presiona-a-minera-por-remediacion-a-corto-plazo/",
+        "https://www.tuopinas.cl/2026/12/26/manganeso-en-el-rio-maipo-registros-historicos-revelan-concentraciones-superiores-a-las-reportadas-recientemente/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "11:00",
+      "event": "Unas 4.000 personas marcharon en Santiago contra Anglo American, según Carabineros. La marcha fue de Plaza Baquedano al puente Patronato, y antes hubo una ciclomarcha. Al terminar se registraron incidentes en Alameda con Ahumada. Para el lunes 28 de diciembre, Modatima convocó a nuevas manifestaciones en todo el país.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/27/marcha-autorizada-contra-anglo-american-reune-a-cerca-de-4-000-personas-en-la-capital.shtml",
+        "https://www.cooperativa.cl/noticias/pais/manifestaciones/ciclistas-y-familias-marchan-en-santiago-contra-la-contaminacion-del-rio/2026-12-27/121812.html",
+        "https://www.elmostrador.cl/noticias/pais/2026/12/27/manifestantes-exigen-el-cierre-de-los-bronces-en-nueva-jornada-de-protestas-por-el-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "11:17",
+      "event": "La ministra de Salud, May Chomali, dijo que el río Mapocho no cumple la norma de riego hace al menos diez años. Sostuvo que hoy cada bocatoma tiene niveles de cobre y manganeso iguales o inferiores a los históricos, y que por eso se levantó la restricción a las lechugas. También afirmó que el derrame \"fue tremendamente dañino para las aguas del río Mapocho\".",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539560-ministra-de-salud-may-chomali-giro-lechugas-bocatomas-muestran-niveles-iguales-o-inferiores-a-registros-historicos-27-12-2026.html",
+        "https://www.latercera.com/nacional/noticia/ministra-chomali-por-venta-lechugas-el-agua-no-tiene-mas-cobre-ni-manganeso-que-lo-que-ha-tenido-historicamente/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "11:31",
+      "event": "El puesto de mando del Ejército ya opera dentro de Los Bronces. Lo pidió el Gobierno y se instaló el sábado 26. Servirá para coordinar en terreno a Sernageomin, la SMA y el Ministerio de Salud.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/ejercito-instala-puesto-de-mando-en-los-bronces-base-ya-esta-operativa",
+        "https://www.adnradio.cl/2026/12/27/ejercito-instala-puesto-de-mando-al-interior-de-los-bronces-por-derrames-de-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "11:53",
+      "event": "Aguas Andinas respondió a denuncias en redes sociales sobre turbiedad y cambios de color en el agua potable. Afirmó que el servicio opera \"sin impacto\" en Lo Barnechea, Las Condes, Vitacura y el resto de la Región Metropolitana, y pidió a quienes tengan problemas en su hogar que contacten a la empresa.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539564-aguas-andinas-servicio-opera-con-normalidad-denuncias-en-redes-sociales-27-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "12:13",
+      "event": "El ministro Mas dijo que habrá que revisar el acuerdo entre Codelco y Anglo American para explotar en conjunto Andina y Los Bronces. Aclaró que ahora la prioridad es la emergencia y que el acuerdo se abordará después.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/mas-evalua-revisar-acuerdo-entre-codelco-y-anglo-american-ante-posibles-sanciones-a-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "15:49",
+      "event": "El Gobierno pidió a Anglo American que las primeras reparaciones a los agricultores lleguen \"ojalá\" en un mes. Lo plantearon los subsecretarios de Minería y de Agricultura en una reunión con equipos técnicos de la empresa. BioBioChile precisó que ese plazo es una expectativa del Gobierno, no un compromiso de la compañía.",
+      "sources": [
+        "https://www.24horas.cl/actualidad/nacional/ojala-un-mes-gobierno-solicita-anglo-american-primeras-reparaciones-agricultores-afectados",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/27/gobierno-exige-a-anglo-american-acelerar-reparacion-a-agricultores-afectados-por-crisis-del-mapocho.shtml",
+        "https://www.t13.cl/noticia/nacional/gobierno-da-fecha-tentativa-para-las-primeras-compensaciones-anglo-american-agr-27-12-2026"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "17:22",
+      "event": "Tras sobrevolar Los Bronces, el ministro Mas afirmó que el rajo está sin actividad y que no se vierte solución ácida al estero San Francisco. También constató que en San Enrique todavía no se capta agua del río para potabilizar. Lo acompañó el ministro de Obras Públicas, Louis de Grange.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539581-ministro-mas-tras-sobrevolar-mina-los-bronces-verificamos-que-esta-sin-actividad-27-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "17:48",
+      "event": "Quedó en prisión preventiva el conductor imputado por atropellar a cuatro manifestantes el 23 de diciembre en Providencia. El tribunal fijó 120 días para la investigación.",
+      "sources": [
+        "https://www.chilevision.cl/noticias/nacional/decretan-prision-preventiva-para-conductor-imputado-por-el-atropello-de-4-personas-en-protesta-contra-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "18:19",
+      "event": "La ministra del Medio Ambiente, Francisca Toledo, no descartó pedir otra prórroga de la paralización de Los Bronces. La vigente termina el 15 de enero. Dijo que la medida se usará hasta tener \"las garantías técnicas de que esta situación va a estar contenida\".",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/los-bronces-inicia-el-bombeo-en-el-tranque-perez-caldera-y-mas-estima-que-el-proceso-podria-tardar-70-dias/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "18:19",
+      "event": "Comenzó el bombeo permanente para vaciar el tranque Pérez Caldera, a 36 litros por segundo. El ministro Mas estimó que el proceso podría tardar unos 70 días y dijo que buscan acortarlo con otro equipo. Además, se agrega soda cáustica al agua que recircula, para llevar el pH cerca de 7 en unos 30 días. El tranque está al 87% de su capacidad.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/los-bronces-inicia-el-bombeo-en-el-tranque-perez-caldera-y-mas-estima-que-el-proceso-podria-tardar-70-dias/"
+      ]
     }
   ],
   "affected_areas": {
@@ -1468,7 +1593,7 @@
       },
       {
         "name": "Canales de regadío derivados del Mapocho",
-        "role": "19 bocatomas cerradas preventivamente"
+        "role": "19 bocatomas, cerradas preventivamente y reabiertas el 25-dic"
       }
     ],
     "communes": [
@@ -1530,11 +1655,26 @@
         ]
       },
       {
-        "measure": "Apertura de la bocatoma del Canal de Mallarauco; 18 de 19 bocatomas siguen cerradas (Reporte Mapocho, DGA)",
+        "measure": "Apertura de la bocatoma del Canal de Mallarauco; las otras 18 seguían cerradas ese día (Reporte Mapocho, DGA)",
         "date": "2026-12-24",
         "sources": [
           "https://www.gob.cl/reportemapocho/",
           "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/24/ministro-mas-anuncia-apertura-gradual-de-bocatomas-de-riego-del-mapocho-tras-crisis-en-los-bronces.shtml"
+        ]
+      },
+      {
+        "measure": "Reapertura de las 19 bocatomas de riego del Mapocho (Ministerio de Salud)",
+        "date": "2026-12-25",
+        "sources": [
+          "https://www.gob.cl/reportemapocho/",
+          "https://www.emol.com/noticias/Nacional/2026/12/25/1220993/gobierno-anuncia-apertura-bocatomas-riego.html"
+        ]
+      },
+      {
+        "measure": "Paralización de Los Bronces extendida hasta el 15 de enero de 2027 (SMA, con autorización del Segundo Tribunal Ambiental)",
+        "date": "2026-12-26",
+        "sources": [
+          "https://www.adnradio.cl/2026/12/26/tribunal-ambiental-autoriza-extender-paralizacion-de-los-bronces-hasta-el-15-de-enero/"
         ]
       }
     ],
@@ -1883,6 +2023,16 @@
           "fact": "Reporte oficial (Navidad): manganeso en el agua del río en la bocatoma San Enrique bajó a 0,693 mg/L (25-dic 07:00), desde 0,795 mg/L (24-dic 12:00), aún sobre el límite de 0,6 mg/L. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
           "as_of": "2026-12-25T07:00-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,470 mg/L (27-dic 07:00), bajo el límite de 0,6 mg/L, que debe cumplirse de forma sostenida para volver a captar. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-27T07:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Tras un sobrevuelo, el ministro Mas constató que en San Enrique todavía no se capta agua del río para potabilizar.",
+          "as_of": "2026-12-27T17:22-03:00",
+          "source": "https://www.meganoticias.cl/nacional/539581-ministro-mas-tras-sobrevolar-mina-los-bronces-verificamos-que-esta-sin-actividad-27-12-2026.html"
         }
       ],
       "gaps": [
@@ -2845,7 +2995,7 @@
           "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
-      "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'."
+      "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'. El 27-dic, el Gobierno informó que no hubo nuevas descargas en las últimas 24 horas."
     },
     "agriculture": {
       "facts": [
@@ -2958,6 +3108,21 @@
           "fact": "Autoridades evalúan en tiempo real abrir otras bocatomas durante el fin de semana del 26-27 dic y reforzaron a 200 muestras semanales el monitoreo agrícola; agricultores de Peñaflor expresaron preocupación y denunciaron falta de mediciones en canales, sedimentos y napas/norias tras la reapertura de Mallarauco.",
           "as_of": "2026-12-25T11:33-03:00",
           "source": "https://www.meganoticias.cl/nacional/539470-agricultores-de-penaflor-denuncian-falta-monitoreo-contaminacion-rio-video-25-12-2026.html"
+        },
+        {
+          "fact": "19 de 19 bocatomas abiertas. Se mantiene la emergencia agrícola.",
+          "as_of": "2026-12-27T10:49-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml"
+        },
+        {
+          "fact": "El Ministerio de Agricultura identificó a ocho pequeños agricultores con cultivos dañados por los cinco días sin riego. Sigue reuniendo información.",
+          "as_of": "2026-12-27T10:49-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml"
+        },
+        {
+          "fact": "El Gobierno espera que las primeras reparaciones de Anglo American a los agricultores lleguen \"ojalá\" en un mes. La empresa no se ha comprometido a ese plazo.",
+          "as_of": "2026-12-27T18:08-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/27/gobierno-exige-a-anglo-american-acelerar-reparacion-a-agricultores-afectados-por-crisis-del-mapocho.shtml"
         }
       ],
       "gaps": [
@@ -3016,6 +3181,11 @@
           "fact": "Análisis preliminares de laboratorios de la PUCV (LSA-PUCV) y UPLA (CEAM-UPLA), difundidos el 24-dic en la noche por el gobernador de Valparaíso Rodrigo Mundaca (8 muestras en 4 estaciones de la cuenca baja del río Maipo entre Cuncumén y Santo Domingo; informe técnico del Dr. Ariel Muñoz, PUCV), confirman concentraciones de manganeso sobre el límite de 0,20 mg/L de la NCh 1333 para riego en los 4 puntos: entre 0,403 mg/L (UPLA en P2/M2, agua subterránea de un pozo APR de Cuncumén) y 1,080 mg/L (UPLA en M3, >5 veces la norma), además de altas concentraciones de cobre (hasta 0,541 mg/L en P1/M1 y 0,378 mg/L en P4/M4), aluminio y hierro.",
           "as_of": "2026-12-25T00:05-03:00",
           "source": "https://soychile.cl/valparaiso/sociedad/2026/12/25/977423/los-bronces-rio-mapocho-maipo.html"
+        },
+        {
+          "fact": "La Seremi de Salud de Valparaíso informó que análisis preliminares del río Maipo arrojaron manganeso sobre 0,20 mg/L, límite de la norma de riego. La DGA advirtió que esos resultados aún no permiten atribuirlo al derrame de Los Bronces.",
+          "as_of": "2026-12-26T22:18-03:00",
+          "source": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/26/seremi-de-salud-de-valparaiso-informa-que-nivel-de-manganeso-en-rio-maipo-esta-sobre-la-norma-de-riego.shtml"
         }
       ],
       "gaps": [
@@ -3067,6 +3237,11 @@
           "fact": "Bolsa de Londres (cierre semanal acortado por Nochebuena, 24-dic): acciones de Anglo American cerraron en 3.194 peniques, acumulando una caída semanal de 5,8% respecto del viernes previo al freno de Los Bronces (pese a un alza de ~1,2% el jueves).",
           "as_of": "2026-12-24",
           "source": "https://www.emol.com/noticias/Economia/2026/12/24/1220902/anglo-american-mapocho-caida-bursatil.html"
+        },
+        {
+          "fact": "El ministro Mas dijo que habrá que revisar el acuerdo entre Codelco y Anglo American para explotar en conjunto Andina y Los Bronces, una vez superada la urgencia.",
+          "as_of": "2026-12-27T12:13-03:00",
+          "source": "https://www.latercera.com/pulso/noticia/mas-evalua-revisar-acuerdo-entre-codelco-y-anglo-american-ante-posibles-sanciones-a-los-bronces/"
         }
       ],
       "gaps": [
