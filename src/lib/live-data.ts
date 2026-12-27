@@ -64,7 +64,10 @@ export function parseReport(
         /(\d)(mg\/L)/,
         "$1 $2",
       ),
-      detalle: pick(block, /<p>([\s\S]*?)<\/p>/),
+      detalle: pick(
+        block,
+        /class=['"]eh['"]>[\s\S]*?<\/div>\s*(?:<p>)?([\s\S]*?)<\/p>/,
+      ),
       fuente: pick(block, /<small>([\s\S]*?)<\/small>/).replace(
         /^Fuente:\s*/,
         "",

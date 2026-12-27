@@ -314,7 +314,10 @@ export function buildPlaces(data: EmergencyData): Place[] {
       topic: "origin",
       point: [-70.3428, -33.2128],
       zoom: 13.2,
-      facts: findFacts("deterioro en el Tranque Pérez Caldera"),
+      facts: findFacts(
+        "bombeo permanente para vaciar el tranque Pérez Caldera",
+        "deterioro en el Tranque Pérez Caldera",
+      ),
     },
     {
       id: "nilhue",
@@ -333,7 +336,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       approximate:
         "Punto aproximado: la ubicación exacta de la bocatoma no está en las fuentes.",
       facts: findFacts(
-        "Manganeso en la bocatoma San Enrique: 0,95",
+        "bocatoma San Enrique: 0,470 mg/L (27-dic 07:00)",
         "6 de 8 plantas del sector oriente",
       ),
     },
