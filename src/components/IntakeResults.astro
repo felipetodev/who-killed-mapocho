@@ -36,7 +36,7 @@ const aboveLimit = ({
         <tr>
           <th scope="col">Parámetro</th>
           <th scope="col">Muestras sobre el límite</th>
-          <th scope="col">Mediana (mg/L)</th>
+          <th scope="col">Mediana de la red (mg/L)</th>
           <th scope="col">Límite para riego (mg/L)</th>
         </tr>
       </thead>
@@ -54,7 +54,11 @@ const aboveLimit = ({
       </tbody>
     </table>
   </div>
-  <p class="meta mt-4 max-w-3xl">{monitoring.note}</p>
+  <ul class="meta mt-4 grid max-w-3xl gap-2">
+    {monitoring.notes.map((note) => (
+      <li>{note}</li>
+    ))}
+  </ul>
 </section>
 
 <style>

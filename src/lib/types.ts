@@ -53,7 +53,7 @@ export interface IrrigationMonitoring {
   intakes_measured: number;
   intakes_total: number;
   results: IrrigationResult[];
-  note: string;
+  notes: string[];
 }
 
 export interface OpenDataSource {

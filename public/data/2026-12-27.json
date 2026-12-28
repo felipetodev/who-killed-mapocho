@@ -2987,7 +2987,12 @@
             "limit_mg_l": "0,1"
           }
         ],
-        "note": "Incluye muestras tomadas con las bocatomas cerradas (23 y 24 de diciembre) y abiertas (25 y 26). El aluminio, el zinc y el plomo también cumplieron en todas. La conductividad superó el límite en 76 de 81 muestras y el sulfato en 8 de 81; ACHIPIA no lo atribuye a la emergencia, porque la salinidad ya estaba sobre la norma antes del derrame."
+        "notes": [
+          "Los totales incluyen solo los valores que el laboratorio pudo cuantificar. ACHIPIA no detalla con qué muestras calculó la mediana de la red.",
+          "Según ACHIPIA, las 19 bocatomas estaban cerradas el 23 y el 24 de diciembre, y abiertas el 25 y el 26. El Gobierno, en cambio, informó que la de Mallarauco se abrió el 24.",
+          "El aluminio, el zinc y el plomo también cumplieron en todas las muestras.",
+          "La conductividad superó el límite en 76 de 81 muestras y el sulfato en 8 de 81. ACHIPIA no lo atribuye a la emergencia, porque la salinidad ya estaba sobre la norma antes del derrame. También advierte que algunas mediciones de conductividad son incoherentes y que hay que consultarlas con el laboratorio."
+        ]
       },
       "other_reported_measurements": [
         {
