@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-27T23:03:00-03:00",
+    "last_updated": "2026-12-28T10:08:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. Los Bronces está paralizada hasta el 15 de enero y el Gobierno no informa nuevas descargas; el 27-dic comenzó el bombeo para vaciar el tranque Pérez Caldera, que está al 87%. El agua potable se mantiene sin incumplimientos, las 19 bocatomas de riego están abiertas, aunque el manganeso y el cobre siguen sobre la norma de riego según ACHIPIA, y el manganeso en la bocatoma San Enrique bajó a 0,470 mg/L el 27-dic a las 07:00, bajo el límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
+    "status": "Emergencia activa. Los Bronces está paralizada hasta el 15 de enero y el Gobierno no informa nuevas descargas; el 27-dic comenzó el bombeo para vaciar el tranque Pérez Caldera, que está al 87%. El agua potable se mantiene sin incumplimientos, las 19 bocatomas de riego están abiertas, aunque el manganeso y el cobre siguen sobre la norma de riego según ACHIPIA, y el manganeso en la bocatoma San Enrique bajó a 0,391 mg/L el 28-dic, bajo el límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -1581,6 +1581,37 @@
       "sources": [
         "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "22:15",
+      "event": "El Presidente Kast responsabilizó a Anglo American por la crisis y defendió la gestión del Gobierno. Tras encabezar el comité de emergencia en La Moneda, dijo que su gobierno la ha enfrentado \"desde el primer día\" y que lo seguirá haciendo \"hasta que el riesgo de los deshielos a fines de enero quede atrás\". Anunció que esta semana los equipos ministeriales seguirán fiscalizando en terreno y monitoreando las aguas.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/27/kast-por-crisis-del-mapocho-desde-el-primer-dia-nuestro-gobierno-ha-enfrentado-esta-crisis.shtml",
+        "https://www.eldinamo.cl/pais/2026/12/28/kast-defiende-gestion-del-gobierno-ante-crisis-del-mapocho-y-culpa-a-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "time": "09:53",
+      "event": "Sernageomin no ha detectado nuevas descargas superficiales, pero no descarta filtraciones subterráneas. Su director, Mauricio Lorca, dijo que \"nunca es factible descartar aportes subterráneos\". Vaciar el tranque Pérez Caldera, con unos 600.000 metros cúbicos de solución ácida, podría tomar entre 1 y 2 meses.",
+      "sources": [
+        "https://www.maray.cl/pais/28/12/2026/sernageomin-asegura-que-ya-no-llegan-contaminantes-al-rio-mapocho-en-la-region-metropolitana/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "event": "El manganeso en la bocatoma San Enrique bajó a 0,391 mg/L. El domingo marcaba 0,470 mg/L. Está bajo los 0,6 mg/L que deben mantenerse de forma sostenida para volver a captar agua del río, pero sobre el límite para riego, de 0,2 mg/L. El Reporte Mapocho también informa que las 19 bocatomas de riego siguen abiertas y que no hubo derrames al estero entre el 24 y el 27 de diciembre.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "event": "La DGA publicó sus muestras del 19 de diciembre, el día del quinto vertimiento. En la confluencia La Disputada midió 214 mg/L de manganeso y 452 mg/L de cobre, los valores más altos de sus informes sobre esta emergencia, con pH 3,7. En el Mapocho, en Los Almendros, hubo 32,4 mg/L de manganeso y 61,8 mg/L de cobre. El límite para riego es 0,2 mg/L en ambos metales. El informe 429/26 es preliminar y tiene fecha 24 de diciembre.",
+      "sources": [
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
+      ]
     }
   ],
   "affected_areas": {
@@ -2049,6 +2080,11 @@
           "fact": "Tras un sobrevuelo, el ministro Mas constató que en San Enrique todavía no se capta agua del río para potabilizar.",
           "as_of": "2026-12-27T17:22-03:00",
           "source": "https://www.meganoticias.cl/nacional/539581-ministro-mas-tras-sobrevolar-mina-los-bronces-verificamos-que-esta-sin-actividad-27-12-2026.html"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,391 mg/L (28-dic), bajo el límite de 0,6 mg/L, que debe cumplirse de forma sostenida para volver a captar. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-28",
+          "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
       "gaps": [
@@ -2058,7 +2094,7 @@
     },
     "river_water_quality": {
       "official_source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
-      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 17-dic-2026; no hay aún informes DGA publicados de después del vertimiento del 19-dic.",
+      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 19-dic-2026, el día del quinto vertimiento; no hay aún informes DGA publicados con muestras posteriores. El informe del 19-dic (429/26) es preliminar.",
       "samples": [
         {
           "report": "391/26",
@@ -2939,6 +2975,116 @@
           "selenium_mg_l": "< 0,001",
           "report_issued": "2026-12-22",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
+        },
+        {
+          "report": "429/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-19",
+          "sample_time": "14:11",
+          "station": "MP-2.1 Mapocho en Las Hualtatas",
+          "station_code": null,
+          "ph": "4,60",
+          "conductivity_uS_cm": "1494,0",
+          "sulfate_mg_l": "1281,2",
+          "manganese_mg_l": "22,300",
+          "copper_mg_l": "49,400",
+          "iron_mg_l": "3,780",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "0,033",
+          "zinc_mg_l": "6,840",
+          "aluminum_mg_l": "61,700",
+          "selenium_mg_l": "****",
+          "report_issued": "2026-12-24",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
+        },
+        {
+          "report": "429/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-19",
+          "sample_time": "14:50",
+          "station": "MP-1 Mapocho en Los Almendros",
+          "station_code": null,
+          "ph": "4,60",
+          "conductivity_uS_cm": "1664,0",
+          "sulfate_mg_l": "1489,2",
+          "manganese_mg_l": "32,400",
+          "copper_mg_l": "61,800",
+          "iron_mg_l": "3,800",
+          "arsenic_mg_l": "0,006",
+          "cadmium_mg_l": "0,037",
+          "zinc_mg_l": "7,590",
+          "aluminum_mg_l": "73,100",
+          "selenium_mg_l": "****",
+          "report_issued": "2026-12-24",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
+        },
+        {
+          "report": "429/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-19",
+          "sample_time": "15:29",
+          "station": "FRA NSCA OBS",
+          "station_code": null,
+          "ph": "4,10",
+          "conductivity_uS_cm": "5423,0",
+          "sulfate_mg_l": "7706,1",
+          "manganese_mg_l": "145,000",
+          "copper_mg_l": "279,000",
+          "iron_mg_l": "13,600",
+          "arsenic_mg_l": "0,019",
+          "cadmium_mg_l": "0,152",
+          "zinc_mg_l": "42,700",
+          "aluminum_mg_l": "367,000",
+          "selenium_mg_l": "****",
+          "report_issued": "2026-12-24",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
+        },
+        {
+          "report": "429/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-19",
+          "sample_time": "16:31",
+          "station": "Estero Plomito",
+          "station_code": null,
+          "ph": "6,40",
+          "conductivity_uS_cm": "154,3",
+          "sulfate_mg_l": "57,0",
+          "manganese_mg_l": "0,147",
+          "copper_mg_l": "0,026",
+          "iron_mg_l": "0,113",
+          "arsenic_mg_l": "< 0,001",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,082",
+          "aluminum_mg_l": "0,217",
+          "selenium_mg_l": "****",
+          "report_issued": "2026-12-24",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
+        },
+        {
+          "report": "429/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-19",
+          "sample_time": "17:21",
+          "station": "Confluencia / La Disputada",
+          "station_code": null,
+          "ph": "3,70",
+          "conductivity_uS_cm": "7191,0",
+          "sulfate_mg_l": "11122,4",
+          "manganese_mg_l": "214,000",
+          "copper_mg_l": "452,000",
+          "iron_mg_l": "22,600",
+          "arsenic_mg_l": "0,038",
+          "cadmium_mg_l": "0,217",
+          "zinc_mg_l": "61,700",
+          "aluminum_mg_l": "567,000",
+          "selenium_mg_l": "****",
+          "report_issued": "2026-12-24",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
         }
       ],
       "irrigation_monitoring": {
@@ -3078,7 +3224,7 @@
           "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
         }
       ],
-      "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'. El 27-dic, el Gobierno informó que no hubo nuevas descargas en las últimas 24 horas."
+      "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'. El 28-dic, el Reporte Mapocho informó que no hubo derrames al estero entre el 24 y el 27 de diciembre."
     },
     "agriculture": {
       "facts": [

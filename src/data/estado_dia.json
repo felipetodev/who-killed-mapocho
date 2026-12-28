@@ -1,6 +1,6 @@
 {
-  "consultado": "2026-12-27T22:37:53.803Z",
-  "actualizado": "domingo 27 de diciembre de 2026",
+  "consultado": "2026-12-28T13:07:29.193Z",
+  "actualizado": "lunes 28 de diciembre de 2026",
   "estados": [
     {
       "titulo": "Agua potable",
@@ -10,21 +10,21 @@
     },
     {
       "titulo": "Descarga al estero",
-      "valor": "Sin derrames al estero el 24 y el 25 de diciembre.",
-      "detalle": "Hoy partiría el primer retiro de solución desde el tranque Pérez Caldera, que no tiene nuevos ingresos.",
+      "valor": "Sin derrames al estero entre el 24 y el 27 de diciembre.",
+      "detalle": "Ya comenzó el retiro de las soluciones acumuladas en el tranque Pérez Caldera, que se mantiene sin nuevos ingresos.",
       "fuente": "Sernageomin"
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,470 mg/L en la bocatoma San Enrique.",
+      "valor": "0,391 mg/L en la bocatoma San Enrique. Bajo la norma.",
       "detalle": "Para captar agua del río debe mantenerse bajo 0,6 mg/L de forma sostenida. Es agua del río, no de la llave.",
-      "fuente": "SISS · Dato del 27 de diciembre."
+      "fuente": "SISS · Dato del 28 de diciembre."
     },
     {
       "titulo": "Riego",
-      "valor": "Se abren todas las bocatomas para el riego.",
+      "valor": "19 de 19 bocatomas de riego se mantienen abiertas.",
       "detalle": "La DGA lleva 14 campañas de muestreo, con resultados públicos.",
-      "fuente": "Gobierno de Chile - 26 de diciembre"
+      "fuente": "Gobierno de Chile - 28 de diciembre"
     },
     {
       "titulo": "FAENA CLAUSURADA",

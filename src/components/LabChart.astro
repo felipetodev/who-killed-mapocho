@@ -18,6 +18,10 @@ const pendingArsenic =
   data.measurements_and_impacts.river_water_quality.samples.filter(
     (s) => s.report === "407/26" && s.arsenic_mg_l === "**",
   ).length;
+const pendingSelenium =
+  data.measurements_and_impacts.river_water_quality.samples.filter(
+    (s) => s.report === "429/26" && s.selenium_mg_l === "****",
+  ).length;
 ---
 
 <h2 class="headline headline-2">pH y metales en las muestras DGA</h2>
@@ -55,6 +59,13 @@ const pendingArsenic =
       <li>
         <strong>Arsénico:</strong> el informe 407/26 lo marca “en proceso de
         análisis” en sus {pendingArsenic} muestras. No están en el gráfico.
+      </li>
+    )}
+    {pendingSelenium > 0 && (
+      <li>
+        <strong>Selenio:</strong> el informe 429/26, del 19 de diciembre, es
+        preliminar y lo marca “análisis pendiente” en sus {pendingSelenium}{" "}
+        muestras. No están en el gráfico.
       </li>
     )}
   </ul>

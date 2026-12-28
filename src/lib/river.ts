@@ -1,6 +1,7 @@
 import type { EmergencyData, LabSample } from "./types";
 import { formatDateCL } from "./format";
 import { parseLabValue, sampleSortKey } from "./lab";
+import { locate } from "./map";
 import geometry from "../data/river_geometry.json";
 
 export interface Station {
@@ -81,6 +82,10 @@ function buildRiver(data: EmergencyData) {
     ...data.measurements_and_impacts.river_water_quality.samples,
   ].sort((a, b) => sampleSortKey(b).localeCompare(sampleSortKey(a)));
 
+  const sampleRiver = (sample: LabSample) =>
+    riverIn(sample.station) ??
+    riverIn(locate(sample, dga_monitoring_stations)?.name ?? "");
+
   const byCode = Map.groupBy(
     dga_monitoring_stations,
     (station) => station.cod_bna,
@@ -120,7 +125,7 @@ function buildRiver(data: EmergencyData) {
 
   const courses: Course[] = watercourses.map((course, i) => {
     const own = keys[i]
-      ? samples.filter((sample) => riverIn(sample.station) === keys[i])
+      ? samples.filter((sample) => sampleRiver(sample) === keys[i])
       : [];
     return {
       id: String(i),

@@ -71,12 +71,12 @@
       "id": "estaciones-y-comunas-por-cauce",
       "path": "affected_areas.watercourses",
       "missing": "Las estaciones, las muestras y las comunas no indican a qué cauce pertenecen.",
-      "on_site": "Estaciones y muestras se asignan al primer cauce que aparece en su nombre. Si no coincide con uno de la lista, no se asignan. Las comunas no se asignan a ningún cauce."
+      "on_site": "Estaciones y muestras se asignan al primer cauce que aparece en su nombre. Si el nombre de la muestra no lo dice, se usa el de la estación DGA que le corresponde. Si no coincide con uno de la lista, no se asignan. Las comunas no se asignan a ningún cauce."
     },
     {
       "id": "codigo-de-estacion-en-muestras",
       "path": "measurements_and_impacts.river_water_quality.samples[].station_code",
-      "missing": "32 de las 40 muestras no tienen código de estación, así que no se pueden ubicar en el mapa.",
+      "missing": "37 de las 45 muestras no tienen código de estación, así que no se pueden ubicar en el mapa.",
       "on_site": "Se muestran por nombre, sin ubicación."
     },
     {
@@ -90,6 +90,12 @@
       "path": "measurements_and_impacts.river_water_quality.samples[].arsenic_mg_l",
       "missing": "El informe 407/26 marca el arsénico de sus 5 muestras con \"**\": parámetro en proceso de análisis.",
       "on_site": "La tabla muestra \"**\" y el gráfico de arsénico no incluye esas muestras."
+    },
+    {
+      "id": "informe-429-preliminar",
+      "path": "measurements_and_impacts.river_water_quality.samples[]",
+      "missing": "El informe 429/26, con las muestras del 19 de diciembre, es preliminar: el selenio de sus 5 muestras está pendiente (\"****\"). No hay informes DGA con muestras posteriores.",
+      "on_site": "El laboratorio avisa que es preliminar. La tabla muestra \"****\" y el gráfico de selenio no incluye esas muestras."
     },
     {
       "id": "hechos-sin-fecha",
