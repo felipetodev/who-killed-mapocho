@@ -76,8 +76,8 @@
     {
       "id": "codigo-de-estacion-en-muestras",
       "path": "measurements_and_impacts.river_water_quality.samples[].station_code",
-      "missing": "37 de las 45 muestras no tienen código de estación, así que no se pueden ubicar en el mapa.",
-      "on_site": "Se muestran por nombre, sin ubicación."
+      "missing": "39 de las 47 muestras no tienen código de estación.",
+      "on_site": "Se ubican en el mapa solo si su nombre calza con una estación o un canal conocido. El resto se lista por nombre, sin ubicación."
     },
     {
       "id": "fluoruro",
@@ -94,8 +94,14 @@
     {
       "id": "informe-429-preliminar",
       "path": "measurements_and_impacts.river_water_quality.samples[]",
-      "missing": "El informe 429/26, con las muestras del 19 de diciembre, es preliminar: el selenio de sus 5 muestras está pendiente (\"****\"). No hay informes DGA con muestras posteriores.",
+      "missing": "El informe 429/26, con las muestras del 19 de diciembre, es preliminar: el selenio de sus 5 muestras está pendiente (\"****\").",
       "on_site": "El laboratorio avisa que es preliminar. La tabla muestra \"****\" y el gráfico de selenio no incluye esas muestras."
+    },
+    {
+      "id": "informe-430-preliminar",
+      "path": "measurements_and_impacts.river_water_quality.samples[]",
+      "missing": "El informe 430/26, con dos muestras del río Maipo del 20 de diciembre, es preliminar: el arsénico, el selenio y los sulfatos están en análisis (\"*\"). No hay informes DGA con muestras posteriores.",
+      "on_site": "El laboratorio avisa que es preliminar. La tabla muestra \"*\" y los gráficos de esos tres parámetros no incluyen las muestras."
     },
     {
       "id": "hechos-sin-fecha",

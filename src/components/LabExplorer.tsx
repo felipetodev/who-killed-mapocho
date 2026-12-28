@@ -22,6 +22,7 @@ import {
   formatRatio,
   compare,
   dateAxis,
+  isNextDay,
   scale,
   shortDate,
   shortMonth,
@@ -302,7 +303,17 @@ export default function LabExplorer({
           </div>
           <div className="lab-days" aria-hidden="true">
             {axis.days.map((d, i) => (
-              <span key={d} style={{ left: `${axis.x(d)}%` }}>
+              <span
+                key={d}
+                data-near={
+                  isNextDay(d, axis.days[i + 1])
+                    ? "next"
+                    : isNextDay(axis.days[i - 1], d)
+                      ? "previous"
+                      : undefined
+                }
+                style={{ left: `${axis.x(d)}%` }}
+              >
                 {Number(d.slice(8))}
                 {shortMonth(d) !== (i > 0 && shortMonth(axis.days[i - 1])) && (
                   <b>{shortMonth(d)}</b>

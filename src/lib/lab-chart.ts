@@ -1,6 +1,6 @@
 import type { EmergencyData, LabNumericField, LabSample } from "./types";
 import { parseLabValue, sampleSortKey } from "./lab";
-import { PARAMETERS, PH_MAX, PH_MIN, locate } from "./map";
+import { PARAMETERS, PH_MAX, PH_MIN, addDays, locate } from "./map";
 
 export type ParamKey = Extract<
   LabNumericField,
@@ -95,6 +95,8 @@ const PLACE_NAMES: Record<string, string> = {
   "05722001": "Estero Arrayán en La Montosa",
   "05735002": "Colina en Compuerta Vargas",
   "05721018": "Estero Manzanito",
+  "05748001": "Maipo en Cabimbao",
+  "05748002": "Maipo en la desembocadura",
 };
 
 function readValue(sample: LabSample, key: ParamKey): LabValue | undefined {
@@ -207,6 +209,9 @@ export const shortMonth = (date: string) =>
   MONTHS[Number(date.slice(5, 7)) - 1];
 export const shortDate = (date: string) =>
   `${Number(date.slice(8, 10))} ${shortMonth(date)}`;
+
+export const isNextDay = (from?: string, to?: string) =>
+  !!from && !!to && addDays(from, 1) === to;
 
 export function worst(samples: Sample[], key: ParamKey): Sample | undefined {
   const severity = (m: Sample) => (key === "ph" ? -1 : 1) * m.values[key]!.num;
