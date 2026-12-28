@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-27",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-27T19:37:00-03:00",
+    "last_updated": "2026-12-27T23:03:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. Los Bronces está paralizada hasta el 15 de enero y el Gobierno no informa nuevas descargas; el 27-dic comenzó el bombeo para vaciar el tranque Pérez Caldera, que está al 87%. El agua potable se mantiene sin incumplimientos, las 19 bocatomas de riego están abiertas y el manganeso en la bocatoma San Enrique bajó a 0,470 mg/L el 27-dic a las 07:00, bajo el límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
+    "status": "Emergencia activa. Los Bronces está paralizada hasta el 15 de enero y el Gobierno no informa nuevas descargas; el 27-dic comenzó el bombeo para vaciar el tranque Pérez Caldera, que está al 87%. El agua potable se mantiene sin incumplimientos, las 19 bocatomas de riego están abiertas, aunque el manganeso y el cobre siguen sobre la norma de riego según ACHIPIA, y el manganeso en la bocatoma San Enrique bajó a 0,470 mg/L el 27-dic a las 07:00, bajo el límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -1565,6 +1565,23 @@
       "sources": [
         "https://www.latercera.com/nacional/noticia/los-bronces-inicia-el-bombeo-en-el-tranque-perez-caldera-y-mas-estima-que-el-proceso-podria-tardar-70-dias/"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "18:30",
+      "event": "OLCA pidió a la Corte de Apelaciones de Santiago dejar sin efecto la reapertura de las 19 bocatomas de riego. El recurso de protección, contra el Ministerio de Salud y la DGA, sostiene que se autorizó sin publicar los antecedentes técnicos. También pide suspender la medida mientras se tramita la causa.",
+      "sources": [
+        "https://auroranoticias.cl/actualidad/olca-presenta-recurso-contra-el-minsal-y-la-dga-por-apertura-de-bocatomas-del-rio-mapocho/",
+        "https://cronicadigital.cl/olca-presenta-recurso-de-proteccion-contra-el-minsal-y-la-dga-por-reabrir-las-bocatomas-del-mapocho-sin-demostrar-que-el-agua-esta-libre-de-contaminacion/"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "time": "21:20",
+      "event": "ACHIPIA informó que el manganeso y el cobre siguen sobre la norma de riego en la red de bocatomas del Mapocho. Su Minuta N°15 reúne muestras del 23 al 26 de diciembre, con las primeras mediciones en bocatomas posteriores a la reapertura. El cadmio, el hierro, el aluminio, el zinc, el arsénico y el plomo cumplieron en todas. También aclara que las muestras tomadas en los canales con las bocatomas cerradas, del 19 al 24 de diciembre, eran de agua retenida.",
+      "sources": [
+        "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
+      ]
     }
   ],
   "affected_areas": {
@@ -2925,6 +2942,53 @@
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf"
         }
       ],
+      "irrigation_monitoring": {
+        "report": "ACHIPIA, Minuta N°15",
+        "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf",
+        "sampled_from": "2026-12-23",
+        "sampled_to": "2026-12-26",
+        "points": 17,
+        "intakes_measured": 12,
+        "intakes_total": 19,
+        "results": [
+          {
+            "parameter": "Manganeso",
+            "above_limit": 68,
+            "samples": 80,
+            "median_mg_l": "0,26",
+            "limit_mg_l": "0,2"
+          },
+          {
+            "parameter": "Cobre",
+            "above_limit": 58,
+            "samples": 81,
+            "median_mg_l": "0,23",
+            "limit_mg_l": "0,2"
+          },
+          {
+            "parameter": "Cadmio",
+            "above_limit": 0,
+            "samples": 78,
+            "median_mg_l": null,
+            "limit_mg_l": "0,01"
+          },
+          {
+            "parameter": "Hierro",
+            "above_limit": 0,
+            "samples": null,
+            "median_mg_l": null,
+            "limit_mg_l": "5"
+          },
+          {
+            "parameter": "Arsénico",
+            "above_limit": 0,
+            "samples": null,
+            "median_mg_l": null,
+            "limit_mg_l": "0,1"
+          }
+        ],
+        "note": "Incluye muestras tomadas con las bocatomas cerradas (23 y 24 de diciembre) y abiertas (25 y 26). El aluminio, el zinc y el plomo también cumplieron en todas. La conductividad superó el límite en 76 de 81 muestras y el sulfato en 8 de 81; ACHIPIA no lo atribuye a la emergencia, porque la salinidad ya estaba sobre la norma antes del derrame."
+      },
       "other_reported_measurements": [
         {
           "fact": "Muestra del Gobierno de Santiago del 04-dic en El Arrayán: 18,772 mg/L de manganeso (~94 veces el límite de riego NCh1333 de 0,2 mg/L), según el Colegio de Químicos Farmacéuticos.",
@@ -2985,7 +3049,7 @@
           "source": "https://www.gob.cl/reportemapocho/"
         },
         {
-          "fact": "Reporte Mapocho (ANAM, datos preliminares de canales de riego vs. NCh 1333, muestras del 23-dic): Canal Las Mercedes (17:25) Mn 0,35 mg/L (1,7x) y Cu 0,32 mg/L (1,6x), Fe 0,66 y Al 1,17 bajo límite; Canal Esperanza Bajo seco el 23-dic (última muestra 22-dic 17:40: Mn 3,26 mg/L, 16,3x); Canal Mallarauco (18:20) todos bajo límite (Mn 0,07, Cu 0,01, Fe 0,03, Al <0,06 mg/L); Canal Lo Aguirre (19:40) Mn 0,39 mg/L (2,0x) y Cu 0,34 mg/L (1,7x).",
+          "fact": "Reporte Mapocho (ANAM, datos preliminares de canales de riego vs. NCh 1333, muestras del 23-dic): Canal Las Mercedes (17:25) Mn 0,35 mg/L (1,7x) y Cu 0,32 mg/L (1,6x), Fe 0,66 y Al 1,17 bajo límite; Canal Esperanza Bajo seco el 23-dic (última muestra 22-dic 17:40: Mn 3,26 mg/L, 16,3x); Canal Mallarauco (18:20) todos bajo límite (Mn 0,07, Cu 0,01, Fe 0,03, Al <0,06 mg/L); Canal Lo Aguirre (19:40) Mn 0,39 mg/L (2,0x) y Cu 0,34 mg/L (1,7x). Aclaración: las bocatomas estaban cerradas ese día. Según la Minuta N°15 de ACHIPIA, en esas condiciones las muestras de los canales son de agua retenida, no de agua en tránsito; por eso Mallarauco mostraba menos metales.",
           "as_of": "2026-12-23T19:40-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
         },
@@ -2993,6 +3057,21 @@
           "fact": "Reporte Mapocho (SISS, dato del 25-dic 07:00, bocatoma San Enrique): \"El manganeso sigue bajando: 98% menos que el máximo del 19 de diciembre (47,7 mg/L).\"",
           "as_of": "2026-12-25T07:00-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "ACHIPIA (Minuta N°15), bocatoma de Las Mercedes, 26-dic 17:00, con las compuertas abiertas: manganeso 0,21 mg/L y cobre 0,254 mg/L, ambos sobre el límite de riego de 0,2 mg/L; cadmio 0,0002 mg/L, el 2% de su límite.",
+          "as_of": "2026-12-26T17:00-03:00",
+          "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
+        },
+        {
+          "fact": "ACHIPIA (Minuta N°15), muestras del 25 y 26 de diciembre sobre la norma de riego, en manganeso y cobre: Las Mercedes, 100% y 75%; Esperanza, 90% y 90%; Castillo, Santa Cruz y Romero (medido en la bocatoma Romero), 33% y 33%; Lo Aguirre y tramo final, 84% y 69%; Mallarauco, 100% y 88%.",
+          "as_of": "2026-12-26",
+          "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
+        },
+        {
+          "fact": "ACHIPIA (Minuta N°15), rango en 11 de las 12 bocatomas medidas el 25 y 26 de diciembre: manganeso entre 0,18 y 0,30 mg/L y cobre entre 0,06 y 0,33 mg/L (percentiles 5 y 95). La excepción es la bocatoma Romero, que toma otra agua: manganeso entre 0,022 y 0,12 mg/L y cobre entre 0,007 y 0,026 mg/L.",
+          "as_of": "2026-12-26",
+          "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
         }
       ],
       "discrepancy": "SMA y Anglo American discrepan sobre si las descargas terminaron: la empresa dice domingo 20-dic 23:51; el superintendente dijo que el lunes seguían a 10 L/s. gob.cl (23-dic) indica 'sin descarga visible... según la empresa. La verificación de la SMA está pendiente'. El 27-dic, el Gobierno informó que no hubo nuevas descargas en las últimas 24 horas."
@@ -3110,6 +3189,16 @@
           "source": "https://www.meganoticias.cl/nacional/539470-agricultores-de-penaflor-denuncian-falta-monitoreo-contaminacion-rio-video-25-12-2026.html"
         },
         {
+          "fact": "El agua de riego sigue sobre la norma en manganeso y cobre, según ACHIPIA. Entre el 23 y el 26 de diciembre, 68 de 80 muestras de bocatomas y canales superaron el límite de manganeso, y 58 de 81, el de cobre. El cadmio, el hierro, el arsénico, el aluminio, el zinc y el plomo cumplieron en todas.",
+          "as_of": "2026-12-27",
+          "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
+        },
+        {
+          "fact": "ACHIPIA mantiene en \"insignificante\" el riesgo para la salud por el cadmio de hortalizas regadas con esta agua, y en \"muy bajo\" el riesgo agronómico. El cadmio es el único metal cuyo riesgo para la salud evaluó con cifras.",
+          "as_of": "2026-12-27",
+          "source": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf"
+        },
+        {
           "fact": "19 de 19 bocatomas abiertas. Se mantiene la emergencia agrícola.",
           "as_of": "2026-12-27T10:49-03:00",
           "source": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml"
@@ -3127,7 +3216,8 @@
       ],
       "gaps": [
         "No hay un dataset oficial público con hectáreas, predios o pérdidas por comuna.",
-        "No hay resultados públicos de análisis de suelo o de productos agrícolas (Achipia/SAG) en formato de datos."
+        "No hay resultados públicos de análisis de suelo o de productos agrícolas (Achipia/SAG) en formato de datos.",
+        "ACHIPIA midió 12 de las 19 bocatomas. Su Minuta N°15 no publica todos los valores de cada una: entrega totales, rangos y algunos puntos."
       ]
     },
     "coastal_ecosystem": {

@@ -36,6 +36,26 @@ export interface Fact {
   source: SourceUrl;
 }
 
+export interface IrrigationResult {
+  parameter: string;
+  above_limit: number;
+  samples: number | null;
+  median_mg_l: string | null;
+  limit_mg_l: string;
+}
+
+export interface IrrigationMonitoring {
+  report: string;
+  source: SourceUrl;
+  sampled_from: string;
+  sampled_to: string;
+  points: number;
+  intakes_measured: number;
+  intakes_total: number;
+  results: IrrigationResult[];
+  note: string;
+}
+
 export interface OpenDataSource {
   name: string;
   institution: string;
@@ -88,6 +108,7 @@ export interface EmergencyData {
       official_source: string;
       note: string;
       samples: LabSample[];
+      irrigation_monitoring: IrrigationMonitoring;
       other_reported_measurements: Fact[];
       discrepancy: string;
     };

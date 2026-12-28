@@ -1,0 +1,73 @@
+---
+import type { IrrigationMonitoring } from "../lib/types";
+import { formatDayMonthCL } from "../lib/format";
+
+interface Props {
+  monitoring: IrrigationMonitoring;
+}
+const { monitoring } = Astro.props;
+
+const aboveLimit = ({
+  above_limit,
+  samples,
+}: IrrigationMonitoring["results"][number]) => {
+  const count = above_limit === 0 ? "Ninguna" : String(above_limit);
+  return samples === null ? count : `${count} de ${samples}`;
+};
+---
+
+<section id="bocatomas" class="mt-20" aria-labelledby="intakes-heading">
+  <h2 id="intakes-heading" class="headline headline-2">
+    Agua en las bocatomas y canales de riego
+  </h2>
+  <p class="meta mt-3 max-w-2xl">
+    Muestras del {formatDayMonthCL(monitoring.sampled_from)} al{" "}
+    {formatDayMonthCL(monitoring.sampled_to)}, en {monitoring.points} puntos.
+    Incluyen {monitoring.intakes_measured} de las {monitoring.intakes_total}{" "}
+    bocatomas. Fuente:{" "}
+    <a class="link" href={monitoring.source} rel="noreferrer">
+      {monitoring.report}
+    </a>
+    . No son informes de la DGA.
+  </p>
+  <div class="table-wrap mt-6 max-w-3xl">
+    <table class="data-table wrap-all">
+      <thead>
+        <tr>
+          <th scope="col">Parámetro</th>
+          <th scope="col">Muestras sobre el límite</th>
+          <th scope="col">Mediana (mg/L)</th>
+          <th scope="col">Límite para riego (mg/L)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {monitoring.results.map((result) => (
+          <tr>
+            <th scope="row">{result.parameter}</th>
+            <td class:list={[result.above_limit > 0 && "exceeds"]}>
+              {aboveLimit(result)}
+            </td>
+            <td>{result.median_mg_l ?? "No informada"}</td>
+            <td>{result.limit_mg_l}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta mt-4 max-w-3xl">{monitoring.note}</p>
+</section>
+
+<style>
+  .data-table tbody th {
+    position: static;
+    font-size: inherit;
+    color: var(--color-ink);
+  }
+  .data-table tbody tr:last-child th {
+    border-bottom: 0;
+  }
+  .exceeds {
+    font-weight: 600;
+    color: var(--color-spill);
+  }
+</style>
