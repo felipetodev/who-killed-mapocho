@@ -9,6 +9,7 @@ import {
   readingFromReport,
   parseDecimal,
 } from "../lib/manganese";
+import { PARAMETERS, STANDARD_URL } from "../lib/map";
 import raw from "../data/emergency_data.json";
 import statusData from "../data/estado_dia.json";
 import savedReadings from "../data/manganeso_san_enrique.json";
@@ -57,6 +58,9 @@ const totalIntakes = Number(
     .map(({ fact }) => fact.match(/\b\d+ de (\d+) bocatomas\b/)?.[1])
     .findLast(Boolean) ?? 0,
 );
+const irrigationLimit = PARAMETERS.find(
+  ({ key }) => key === "manganese_mg_l",
+)!.limit!;
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
 const statuses = report.estados.map((status) => {
@@ -95,6 +99,10 @@ const statuses = report.estados.map((status) => {
     segments: segments && segments.total <= 40 ? segments : null,
     open,
     isManganese,
+    overIrrigation:
+      isManganese &&
+      measurement !== null &&
+      parseDecimal(measurement[1]) > irrigationLimit,
     inTrend,
     gauge:
       measurement && limit && scale > 0
@@ -167,6 +175,19 @@ function columnSpan(status: (typeof statuses)[number]): number {
           </p>
         ) : (
           <p class="headline statement">{status.value}</p>
+        )}
+        {status.overIrrigation && (
+          <p class="irrigation">
+            <strong>
+              Sobre el límite para riego:{" "}
+              {irrigationLimit.toLocaleString("es-CL")} mg/L
+            </strong>{" "}
+            (
+            <a class="link" href={STANDARD_URL} rel="noreferrer">
+              NCh1333
+            </a>
+            )
+          </p>
         )}
         {status.inTrend && (
           <ManganeseTrend
@@ -293,6 +314,13 @@ function columnSpan(status: (typeof statuses)[number]): number {
     font-size: 1.375rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
+  }
+  .irrigation {
+    margin-top: 0.75rem;
+  }
+  .irrigation strong {
+    font-weight: 600;
+    color: var(--color-spill);
   }
   .statement {
     margin-top: 1.25rem;
