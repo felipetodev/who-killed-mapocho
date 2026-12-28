@@ -18,6 +18,10 @@ const pendingArsenic =
   data.measurements_and_impacts.river_water_quality.samples.filter(
     (s) => s.report === "407/26" && s.arsenic_mg_l === "**",
   ).length;
+const pendingMaipo =
+  data.measurements_and_impacts.river_water_quality.samples.filter(
+    (s) => s.report === "430/26" && s.arsenic_mg_l === "*",
+  ).length;
 const pendingSelenium =
   data.measurements_and_impacts.river_water_quality.samples.filter(
     (s) => s.report === "429/26" && s.selenium_mg_l === "****",
@@ -66,6 +70,13 @@ const pendingSelenium =
         <strong>Selenio:</strong> el informe 429/26, del 19 de diciembre, es
         preliminar y lo marca “análisis pendiente” en sus {pendingSelenium}{" "}
         muestras. No están en el gráfico.
+      </li>
+    )}
+    {pendingMaipo > 0 && (
+      <li>
+        <strong>Arsénico, selenio y sulfatos:</strong> el informe 430/26, del 20
+        de diciembre, es preliminar y los marca “en proceso de análisis” en sus{" "}
+        {pendingMaipo} muestras del río Maipo. No están en el gráfico.
       </li>
     )}
   </ul>

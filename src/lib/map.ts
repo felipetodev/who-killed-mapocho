@@ -119,6 +119,8 @@ const BY_NAME: [RegExp, string][] = [
   [/^rio molina antes (de )?junta (rio )?san francisco$/, "05720001"],
   [/^(rio|mp-1) mapocho en los almendros$/, "05722002"],
   [/^mp-2\.1 mapocho en las hualtatas$/, "05730060"],
+  [/^p cabimbao\b/, "05748001"],
+  [/^p desemboca\b/, "05748002"],
 ];
 const CANALS: [RegExp, SampleLocation][] = [
   [
@@ -374,6 +376,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       point: [-71.6262, -33.621],
       zoom: 13.2,
       facts: findFacts(
+        "0,438 mg/L en la desembocadura (límite para riego",
         "muestrearon agua y sedimentos del estuario",
         "no habían confirmado que la contaminación llegara al océano",
         "GORE Valparaíso muestreó",

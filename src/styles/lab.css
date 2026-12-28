@@ -416,6 +416,13 @@
   .lab-tick span {
     padding-right: 0.4rem;
   }
+  /* Labels of consecutive days would touch on a narrow chart. */
+  .lab-days [data-near="next"] {
+    margin-left: -0.25rem;
+  }
+  .lab-days [data-near="previous"] {
+    margin-left: 0.25rem;
+  }
   .lab-dot {
     --offset: 6px;
   }
