@@ -2912,6 +2912,54 @@
       "text": "🚨 Actualización contingencia Los Bronces, 27 de diciembre. Desliza para conocer los avances y las medidas adoptadas ante la emergencia. 👉",
       "summary": "Resumen oficial de avances y medidas del 27 de diciembre.",
       "published_at": "2026-12-27T10:32:04-03:00"
+    },
+    {
+      "id": "elmostrador-chomali-norma-riego-2026-12-27",
+      "url": "https://www.elmostrador.cl/noticias/pais/2026/12/27/crisis-del-mapocho-chomali-reconoce-decadas-de-exceso-de-cobre-en-aguas-de-riego-y-plantea-cambios/",
+      "section": "oficial",
+      "source": "El Mostrador",
+      "country": "Chile",
+      "category": "Riego / Minsal",
+      "title": "Crisis del Mapocho: Chomali reconoce décadas de exceso de cobre en aguas de riego y plantea cambios",
+      "text": "La ministra de Salud defendió la reapertura de las bocatomas, aseguró que los productos agrícolas disponibles en el comercio son seguros para el consumo y reconoció dificultades comunicacionales del Gobierno al comienzo de la emergencia.",
+      "summary": "La ministra de Salud defendió reanudar el riego con agua del Mapocho, aunque el cobre supera la norma desde hace años, y planteó revisar esa norma.",
+      "published_at": "2026-12-27T16:36:49-03:00"
+    },
+    {
+      "id": "aurora-olca-recurso-bocatomas-2026-12-27",
+      "url": "https://auroranoticias.cl/actualidad/olca-presenta-recurso-contra-el-minsal-y-la-dga-por-apertura-de-bocatomas-del-rio-mapocho/",
+      "section": "oficial",
+      "source": "Aurora Noticias",
+      "country": "Chile",
+      "category": "Judicial",
+      "title": "OLCA presenta recurso contra el Minsal y la DGA por apertura de bocatomas del río Mapocho",
+      "text": "El Observatorio Latinoamericano de Conflictos Ambientales acusa falta de información técnica y advierte posibles riesgos para la salud, los cultivos y los suelos agrícolas.",
+      "summary": "OLCA pidió a la Corte de Apelaciones de Santiago dejar sin efecto la reapertura de las 19 bocatomas de riego.",
+      "published_at": "2026-12-27T18:30:13-03:00"
+    },
+    {
+      "id": "latercera-cadem-los-bronces-2026-12-27",
+      "url": "https://www.latercera.com/nacional/noticia/cadem-92-evalua-mal-la-gestion-de-anglo-american-por-crisis-del-mapocho-y-76-acusa-tardanza-del-gobierno/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Reacciones",
+      "title": "Cadem: 92% evalúa mal la gestión de Anglo American por crisis del Mapocho y 76% acusa tardanza del gobierno",
+      "text": "Según consigna la última encuesta Plaza Pública de Cadem, correspondiente a la cuarta semana de diciembre, el 92% de los consultados califica negativamente la gestión de Anglo American frente a la crisis, mientras que un 81% considera que la situación todavía no está controlada.",
+      "summary": "Encuesta de opinión: el 92% evalúa mal la gestión de Anglo American, el 76% cree que el Gobierno reaccionó tarde y el 90% apoya la clausura temporal de la faena.",
+      "published_at": "2026-12-27T20:34:37-03:00"
+    },
+    {
+      "id": "achipia-minuta-15-2026-12-27",
+      "url": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf",
+      "section": "oficial",
+      "source": "ACHIPIA",
+      "country": "Chile",
+      "category": "Riego",
+      "title": "Minuta Técnica N°15: seguimiento de los riesgos agronómicos y de inocuidad (cadmio), evento Los Bronces",
+      "text": "El riesgo para la salud por exposición dietaria a cadmio asociado al evento se mantiene en el nivel Insignificante, y el riesgo agronómico del agua de riego se mantiene en Muy bajo.",
+      "summary": "El manganeso y el cobre siguen sobre la norma de riego en la red de bocatomas. El cadmio, el hierro y el arsénico cumplen en todas las muestras del 23 al 26 de diciembre.",
+      "published_at": "2026-12-27T21:20:22-03:00"
     }
   ]
 }

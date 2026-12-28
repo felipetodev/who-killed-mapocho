@@ -114,6 +114,12 @@
       "path": "press_feed.json · items",
       "missing": "Falta el titular de las notas de reuters.com y mdzol.com: esos sitios no permitieron leerlo automáticamente.",
       "on_site": "Se muestra el medio y el enlace, sin titular."
+    },
+    {
+      "id": "mediciones-por-bocatoma",
+      "path": "measurements_and_impacts.river_water_quality.irrigation_monitoring",
+      "missing": "La Minuta N°15 de ACHIPIA no publica todos los valores de cada bocatoma ni las muestras totales de hierro y arsénico. Midió 12 de las 19 bocatomas.",
+      "on_site": "En Laboratorio se muestran los totales de la red. Las bocatomas no aparecen en el mapa ni en el gráfico."
     }
   ]
 }

@@ -1,6 +1,7 @@
 ---
 import Page from "../layouts/Page.astro";
 import Icon from "../components/Icon.astro";
+import IntakeResults from "../components/IntakeResults.astro";
 import LabChart from "../components/LabChart.astro";
 import raw from "../data/emergency_data.json";
 import type { EmergencyData } from "../lib/types";
@@ -55,8 +56,14 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
       <LabChart data={data} />
     </div>
 
+    <IntakeResults
+      monitoring={
+        data.measurements_and_impacts.river_water_quality.irrigation_monitoring
+      }
+    />
+
     <div id="muestras" class="mt-20" data-lab-table>
-      <h2 class="headline headline-2 mb-6">Todas las muestras</h2>
+      <h2 class="headline headline-2 mb-6">Todas las muestras de la DGA</h2>
       <div class="grid gap-4 md:grid-cols-4">
         <label class="field md:col-span-2">
           Buscar estación, informe u origen

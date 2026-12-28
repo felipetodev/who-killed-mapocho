@@ -104,6 +104,7 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 - Si dos informes repiten una muestra (mismo lugar, día y hora), se usa el que trae más valores. La tabla sí muestra todos.
 - El arsénico puede venir en dos filas del informe, una por método. Se copia el valor medido, no la marca (`**` o `***`) que remite a la otra fila. En el 407/26, `**` significa que sigue en análisis.
 - La línea une solo muestras del mismo lugar. Un lugar escrito de otra forma se reconoce igual si `locate` (`map.ts`) lo calza.
+- "Agua en las bocatomas y canales de riego" (`IntakeResults.astro`) muestra `irrigation_monitoring`, de `emergency_data.json`: los totales de la última minuta de ACHIPIA. **Se reemplaza completo con cada minuta nueva.** Va aparte del gráfico y de la tabla, que son solo de la DGA. Lo que la minuta no informa va como `null`.
 
 ### Mapa del río
 
