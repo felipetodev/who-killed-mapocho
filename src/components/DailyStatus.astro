@@ -61,6 +61,8 @@ const totalIntakes = Number(
 const irrigationLimit = PARAMETERS.find(
   ({ key }) => key === "manganese_mg_l",
 )!.limit!;
+const DISPUTED_NO_SPILL =
+  /sin derrames al estero entre el 24 y el 27 de diciembre/i;
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
 const statuses = report.estados.map((status) => {
@@ -103,6 +105,7 @@ const statuses = report.estados.map((status) => {
       isManganese &&
       measurement !== null &&
       parseDecimal(measurement[1]) > irrigationLimit,
+    disputed: DISPUTED_NO_SPILL.test(value),
     inTrend,
     gauge:
       measurement && limit && scale > 0
@@ -176,8 +179,17 @@ function columnSpan(status: (typeof statuses)[number]): number {
         ) : (
           <p class="headline statement">{status.value}</p>
         )}
+        {status.disputed && (
+          <p class="site-note">
+            <strong>Anglo American sí informó filtraciones en esos días</strong>
+            , y el ministro de Minería confirmó que siguen.{" "}
+            <a class="link" href="#descargas">
+              Ver detalle
+            </a>
+          </p>
+        )}
         {status.overIrrigation && (
-          <p class="irrigation">
+          <p class="site-note">
             <strong>
               Sobre el límite para riego:{" "}
               {irrigationLimit.toLocaleString("es-CL")} mg/L
@@ -315,10 +327,10 @@ function columnSpan(status: (typeof statuses)[number]): number {
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
-  .irrigation {
+  .site-note {
     margin-top: 0.75rem;
   }
-  .irrigation strong {
+  .site-note strong {
     font-weight: 600;
     color: var(--color-spill);
   }
