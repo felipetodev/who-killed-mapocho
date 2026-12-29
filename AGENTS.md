@@ -107,6 +107,13 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 - La línea une solo muestras del mismo lugar. Un lugar escrito de otra forma se reconoce igual si `locate` (`map.ts`) lo calza.
 - "Agua en las bocatomas y canales de riego" (`IntakeResults.astro`) muestra `irrigation_monitoring`, de `emergency_data.json`: los totales de la última minuta de ACHIPIA. **Se reemplaza completo con cada minuta nueva.** Va aparte del gráfico y de la tabla, que son solo de la DGA. Lo que la minuta no informa va como `null`.
 
+### Muestras canal por canal (`/laboratorio#canales`)
+
+- `bun run canales` copia las muestras de canales de riego de la [plataforma del Ministerio de Salud](https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html) en `src/data/canal_samples.json`. El archivo no se edita a mano. Si la lectura falla o la página cambia, no lo toca. La página pesa unos 7 MB.
+- Solo se copian los puntos de las Seremi de Salud cuyo nombre empieza con "Canal" o "Bocatoma, Canal". El río, los esteros y el agua potable quedan fuera.
+- `src/lib/canal-samples.ts` elige el metal total; si no viene, el que no precisa la fracción, y si no, el disuelto. La tabla marca los dos últimos con "n" y "d". Los límites son los de `lab-chart.ts`.
+- La nota sobre la falta de muestras desde la reapertura desaparece sola cuando haya una de la Región Metropolitana del 25 de diciembre o posterior.
+
 ### Mapa del río
 
 El trazado de los ríos está en `src/data/river_geometry.json` y viene de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Las estaciones y la faena vienen de `emergency_data.json`.

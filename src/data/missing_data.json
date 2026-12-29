@@ -153,9 +153,9 @@
     },
     {
       "id": "seremi-canales-sin-muestras-recientes",
-      "path": "measurements_and_impacts.river_water_quality.other_reported_measurements",
+      "path": "canal_samples.json · samples",
       "missing": "La plataforma del Ministerio de Salud no trae muestras de los canales de la Región Metropolitana posteriores al 23 de diciembre: no hay ninguna desde que se reabrieron las bocatomas, el 25.",
-      "on_site": "En Laboratorio se citan los resultados principales del 11, 19 y 21 de diciembre. La tabla y el gráfico siguen siendo solo de la DGA."
+      "on_site": "La tabla \"Muestras canal por canal\", en Laboratorio, lo dice. Los canales no aparecen en el mapa ni en el gráfico."
     }
   ]
 }

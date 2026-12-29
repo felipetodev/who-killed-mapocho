@@ -1,0 +1,168 @@
+---
+import {
+  CANAL_KEYS,
+  canals,
+  canalSummary,
+  countExceeding,
+  readCanalValue,
+} from "../lib/canal-samples";
+import {
+  formatDateCL,
+  formatDayMonthCL,
+  formatDayShortCL,
+} from "../lib/format";
+import { param } from "../lib/lab-chart";
+import { STANDARD_URL } from "../lib/map";
+
+const manganese = countExceeding("manganese_mg_l");
+const copper = countExceeding("copper_mg_l");
+const MARKS = { total: "", dissolved: "d", unspecified: "n" };
+const limitText = (key: (typeof CANAL_KEYS)[number]) =>
+  key === "ph"
+    ? "Límite: 5,5 a 9"
+    : `Límite: ${param(key).limit?.toLocaleString("es-CL")} mg/L`;
+---
+
+<section id="canales" class="mt-20" aria-labelledby="canals-heading">
+  <h2 id="canals-heading" class="headline headline-2">
+    Muestras canal por canal
+  </h2>
+  <p class="meta mt-3 max-w-2xl">
+    {canalSummary.total} muestras de las Seremi de Salud, del{" "}
+    {formatDayMonthCL(canalSummary.from)} al {formatDayMonthCL(canalSummary.to)}
+    . Son datos preliminares. Fuente:{" "}
+    <a class="link" href={canalSummary.source} rel="noreferrer">
+      Ministerio de Salud
+    </a>
+    , actualizada el {formatDateCL(canalSummary.updated)}. No son informes de la
+    DGA.
+  </p>
+  <p class="mt-6 max-w-2xl text-lg">
+    El manganeso superó el límite para riego en {manganese.exceeding} de las{" "}
+    {manganese.measured} muestras en que se midió, y el cobre, en{" "}
+    {copper.exceeding} de {copper.measured}.
+  </p>
+  <p class="scroll-hint meta mt-4">
+    Desliza la tabla hacia el lado para ver todos los parámetros.
+  </p>
+  <div class="table-wrap mt-6">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Punto de muestreo</th>
+          {CANAL_KEYS.map((key) => (
+            <th scope="col">
+              {param(key).label}
+              <span class="limit">{limitText(key)}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      {canals.map((canal) => (
+        <tbody>
+          <tr class="group">
+            <th scope="rowgroup" colspan={CANAL_KEYS.length + 2}>
+              {canal.name}
+            </th>
+          </tr>
+          {canal.samples.map((sample) => (
+            <tr>
+              <td>{formatDayShortCL(`${sample.date}T12:00:00Z`)}</td>
+              <td class="wrap">
+                {sample.point === canal.name ? (
+                  sample.commune
+                ) : (
+                  <>
+                    {sample.point}
+                    <span class="block text-[0.8125rem] text-ink-soft">
+                      {sample.commune}
+                    </span>
+                  </>
+                )}
+              </td>
+              {CANAL_KEYS.map((key) => {
+                const value = readCanalValue(sample, key);
+                return (
+                  <td class:list={[value?.exceeds && "exceeds"]}>
+                    {value?.text ?? "—"}
+                    {value && MARKS[value.fraction] && (
+                      <sup>{MARKS[value.fraction]}</sup>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+  <ul class="meta mt-4 grid max-w-3xl gap-2">
+    <li>
+      Los canales van ordenados según su manganeso más alto, y las muestras, de
+      la más reciente a la más antigua.
+    </li>
+    <li>
+      En rojo, los valores fuera del límite para riego (
+      <a class="link" href={STANDARD_URL} rel="noreferrer">
+        NCh1333
+      </a>
+      ). “&lt;” significa que hay menos de lo que el laboratorio puede medir, y
+      “—”, que la plataforma no informa ese valor.
+    </li>
+    <li>
+      Se muestra el metal total. La “d” indica que solo se informó la parte
+      disuelta: el total puede ser mayor. La “n” indica que la fuente no precisa
+      cuál de los dos es.
+    </li>
+    <li>
+      Las bocatomas del Mapocho estuvieron cerradas desde el 19 de diciembre y
+      reabrieron el 25. Según ACHIPIA, en esas condiciones las muestras de los
+      canales son de agua retenida, no de agua en tránsito.
+    </li>
+    {canalSummary.missingSinceReopening && (
+      <li>
+        La última muestra de un canal de la Región Metropolitana es del{" "}
+        {formatDayMonthCL(canalSummary.latestMetropolitan)}: no hay ninguna
+        desde la reapertura.
+      </li>
+    )}
+    <li>
+      La fuente no dice cuánto de estos metales viene de los derrames. Según
+      ACHIPIA, la salinidad del agua, que incluye el sulfato, ya estaba sobre la
+      norma antes.
+    </li>
+  </ul>
+</section>
+
+<style>
+  .limit {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  .group th {
+    position: static;
+    padding-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .data-table tbody:not(:last-child) tr:last-child td {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (max-width: 767px) {
+    .data-table td.wrap {
+      min-width: 9rem;
+    }
+  }
+  .exceeds {
+    font-weight: 600;
+    color: var(--color-spill);
+  }
+  sup {
+    margin-left: 0.15em;
+    font-weight: 400;
+  }
+</style>
