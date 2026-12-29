@@ -64,7 +64,7 @@ export function readingFromReport(
   )?.[1];
   const day = status && parseSpanishDate(status.fuente, report.consultado);
   if (!value || !day) return null;
-  const time = status.fuente.match(/a las (\d{1,2}:\d{2})/)?.[1];
+  const time = status.fuente.match(/(?:a las|,)\s*(\d{1,2}:\d{2})/)?.[1];
   return {
     fecha: time ? `${day}T${time.padStart(5, "0")}${utcOffset(day)}` : day,
     valor: value,

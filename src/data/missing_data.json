@@ -150,6 +150,12 @@
       "path": "measurements_and_impacts.river_water_quality.irrigation_monitoring",
       "missing": "La Minuta N°15 de ACHIPIA no publica todos los valores de cada bocatoma ni las muestras totales de hierro y arsénico. Midió 12 de las 19 bocatomas.",
       "on_site": "En Laboratorio se muestran los totales de la red. Las bocatomas no aparecen en el mapa ni en el gráfico."
+    },
+    {
+      "id": "seremi-canales-sin-muestras-recientes",
+      "path": "measurements_and_impacts.river_water_quality.other_reported_measurements",
+      "missing": "La plataforma del Ministerio de Salud no trae muestras de los canales de la Región Metropolitana posteriores al 23 de diciembre: no hay ninguna desde que se reabrieron las bocatomas, el 25.",
+      "on_site": "En Laboratorio se citan los resultados principales del 11, 19 y 21 de diciembre. La tabla y el gráfico siguen siendo solo de la DGA."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "consultado": "2026-12-29T12:34:10.714Z",
-  "actualizado": "martes 29 de diciembre de 2026",
+  "consultado": "2026-12-29T17:00:33.573Z",
+  "actualizado": "martes 29 de diciembre de 2026 a las 07:00 horas",
   "estados": [
     {
       "titulo": "Agua potable",
@@ -10,21 +10,21 @@
     },
     {
       "titulo": "Descarga al estero",
-      "valor": "Sin derrames al estero entre el 24 y el 27 de diciembre.",
-      "detalle": "Ya comenzó el retiro de las soluciones acumuladas en el tranque Pérez Caldera, que se mantiene sin nuevos ingresos.",
+      "valor": "No existen nuevas descargas.",
+      "detalle": "Existe contacto de caudal de agua no contactada con apozamientos en la trampa de piedras y filtraciones provenientes de los diques que generan aportes. La SMA ordenó medidas de control de estos remanentes: medir las filtraciones y vigilar las aguas superficiales y subterráneas, sedimentos y suelos.",
       "fuente": "Sernageomin"
     },
     {
       "titulo": "Manganeso en el río",
       "valor": "0,582 mg/L en la bocatoma San Enrique. Bajo la norma.",
       "detalle": "Para captar agua del río debe mantenerse bajo 0,6 mg/L de forma sostenida. Es agua del río, no de la llave.",
-      "fuente": "SISS · Dato del 28 de diciembre."
+      "fuente": "Aguas Andinas, 29 de diciembre, 07:00 hrs."
     },
     {
       "titulo": "Riego",
       "valor": "19 de 19 bocatomas de riego se mantienen abiertas.",
       "detalle": "La DGA lleva 14 campañas de muestreo, con resultados públicos.",
-      "fuente": "Gobierno de Chile - 28 de diciembre"
+      "fuente": "Gobierno de Chile - 29 de diciembre"
     },
     {
       "titulo": "FAENA CLAUSURADA",
@@ -35,8 +35,8 @@
     {
       "titulo": "Estado de la faena",
       "valor": "Paralización autorizada hasta el 15 de enero",
-      "detalle": "Piscinas de PLS N°2/N°3: en 41% / 63%. Tranque Pérez Caldera: sin ingresos. Bombas Romana: 6 de 8 disponibles.",
-      "fuente": "Ministerio de Minería · 28 de diciembre"
+      "detalle": "Piscinas de PLS N°2/N°3: en 60% / 55%. Tranque Pérez Caldera: sin ingresos. Bombas Romana: 4 disponibles, 2 en operación.",
+      "fuente": "Sernageomin, 28 de diciembre, 20:00"
     }
   ]
 }
