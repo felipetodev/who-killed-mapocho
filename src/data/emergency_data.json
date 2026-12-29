@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-28T21:33:00-03:00",
+    "last_updated": "2026-12-29T09:45:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. Sigue filtrándose solución ácida al estero San Francisco, cerca de 1 litro por segundo: Anglo American y el ministro de Minería lo reconocen, pero dicen que son remanentes del 19-dic y no un derrame nuevo. Los Bronces sigue paralizada hasta el 15 de enero, el agua potable se mantiene sin incumplimientos y las 19 bocatomas de riego están abiertas, aunque el manganeso y el cobre siguen sobre la norma de riego según ACHIPIA; en la bocatoma San Enrique el manganeso subió a 0,544 mg/L (28-dic), bajo el límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
-    "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó en cinco episodios soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
+    "status": "Emergencia activa. La SMA contó al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25-nov y advierte que la solución ácida se sigue filtrando; ordenó retirar en cinco días los líquidos acumulados, y Los Bronces sigue paralizada hasta el 15 de enero. El agua potable se mantiene sin incumplimientos y las 19 bocatomas de riego están abiertas, aunque el manganeso y el cobre siguen sobre la norma de riego según ACHIPIA; en la bocatoma San Enrique el manganeso subió a 0,582 mg/L (dato del 28-dic), cerca del límite de 0,6 mg/L para volver a captar (Reporte Mapocho / SISS).",
+    "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. La SMA cuenta al menos 17 episodios de derrames o aportes hasta el 28-dic; la cronología de ADN Radio contaba cinco derrames al 21-dic. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
       "sma_cargos": "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/",
@@ -1737,6 +1737,72 @@
       "sources": [
         "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20433-26.pdf"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "time": "14:53",
+      "event": "El Ministerio de Salud anunció el Plan Una Salud Cuenca Mapocho. Es un trabajo de mediano y largo plazo con Agricultura y Medio Ambiente para prevenir riesgos, vigilar y revisar las normas. La ministra May Chomali lo llamó \"una hoja de ruta\". El anuncio no incluye plazos.",
+      "sources": [
+        "https://www.minsal.cl/ministra-chomali-anuncia-plan-para-la-cuenca-del-mapocho-con-enfoque-intersectorial-para-proteger-la-salud-la-seguridad-de-los-alimentos-y-el-medio-ambiente/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "time": "21:30",
+      "event": "Una mujer de 31 años quedó grave tras recibir un proyectil en el cuello durante la protesta contra Anglo American en el centro de Santiago. Su madre dice que fue un perdigón disparado por Carabineros. La Fiscalía investiga la denuncia y todavía no establece qué ocurrió. Según el fiscal, la mujer está estable dentro de la gravedad, en cuidados intensivos.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/mujer-resulta-herida-tras-recibir-disparo-de-perdigon-en-su-cuello-en-manifestacion-contra-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "time": "22:50",
+      "event": "La PDI obtuvo correos y registros de cámaras en las oficinas gerenciales de Anglo American. La diligencia es parte de la investigación penal de la Fiscalía Metropolitana Oriente. Había una orden judicial, pero la empresa entregó los antecedentes de forma voluntaria. Lo informó Meganoticias, que no precisa de qué período ni de qué ejecutivos son los correos.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539697-pdi-oficinas-gerenciales-anglo-american-correos-electronicos-camaras-28-12-2026.html"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "time": "22:51",
+      "event": "La SMA ordenó nuevas medidas a Anglo American por 30 días. La empresa debe retirar en cinco días los líquidos acumulados en diques y piscinas, y después impermeabilizarlos por completo. También debe monitorear agua, sedimentos y suelos hasta la desembocadura del río Maipo. La misma resolución renueva la paralización de Los Bronces hasta el 15 de enero.",
+      "sources": [
+        "https://x.com/SMA_CL/status/2137728084619272226",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/sma-detecta-al-menos-17-derrames-en-los-bronces-y-ordena-ampliar-monitoreo-hasta-el-rio-maipo.shtml",
+        "https://www.latercera.com/nacional/noticia/los-bronces-sma-contabiliza-al-menos-17-episodios-de-descargas-y-ordena-a-anglo-american-monitoreo-hasta-la-desembocadura-del-maipo/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "00:59",
+      "event": "La SMA contó al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre. Lo dice su Resolución 3562, del 28 de diciembre, según La Tercera y Radio Bío Bío. También advierte que a esa fecha seguían los aportes de solución ácida, menores que la descarga del 19 de diciembre, y que hay un riesgo elevado de nuevos derrames.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/los-bronces-sma-contabiliza-al-menos-17-episodios-de-descargas-y-ordena-a-anglo-american-monitoreo-hasta-la-desembocadura-del-maipo/",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/sma-detecta-al-menos-17-derrames-en-los-bronces-y-ordena-ampliar-monitoreo-hasta-el-rio-maipo.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "08:24",
+      "event": "El Gobierno espera tener un fondo para compensar a los agricultores el próximo mes. El ministro Mas dijo que es \"una de las fórmulas que hemos explorado\" y que las primeras compensaciones llegarían durante el verano. Pidió \"tener cuidado con las expectativas\". No informó montos.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministro-mas-por-filtraciones-hacia-el-estero-san-francisco-no-ha-habido-modificacion-de-los-indices/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "08:24",
+      "event": "El ministro Mas dijo que la situación en Los Bronces \"está más estable, pero no está resuelta\". Según él, no hay derrames, sino filtraciones de cerca de un litro por segundo, una medición que llamó \"bastante poco formal\". Le preocupan los deshielos, que el lunes aumentaron en unos 1.000 litros por segundo en pocas horas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministro-mas-por-filtraciones-hacia-el-estero-san-francisco-no-ha-habido-modificacion-de-los-indices/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "event": "El manganeso en la bocatoma San Enrique subió a 0,582 mg/L. Es un dato del 28 de diciembre, el tercero de ese día: los anteriores fueron 0,391 y 0,544 mg/L. Está muy cerca de los 0,6 mg/L bajo los que debe mantenerse para volver a captar agua del río, y casi triplica el límite para riego, de 0,2 mg/L.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/"
+      ]
     }
   ],
   "affected_areas": {
@@ -1847,6 +1913,14 @@
         "date": "2026-12-26",
         "sources": [
           "https://www.adnradio.cl/2026/12/26/tribunal-ambiental-autoriza-extender-paralizacion-de-los-bronces-hasta-el-15-de-enero/"
+        ]
+      },
+      {
+        "measure": "Nuevas medidas para Los Bronces por 30 días: retirar los líquidos acumulados en cinco días, impermeabilizar diques y piscinas, y monitorear hasta la desembocadura del río Maipo (SMA, Resolución 3562)",
+        "date": "2026-12-28",
+        "sources": [
+          "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/sma-detecta-al-menos-17-derrames-en-los-bronces-y-ordena-ampliar-monitoreo-hasta-el-rio-maipo.shtml",
+          "https://www.latercera.com/nacional/noticia/los-bronces-sma-contabiliza-al-menos-17-episodios-de-descargas-y-ordena-a-anglo-american-monitoreo-hasta-la-desembocadura-del-maipo/"
         ]
       }
     ],
@@ -2214,6 +2288,11 @@
         {
           "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,544 mg/L (28-dic, reporte de las 20:00). Subió desde 0,391 mg/L del reporte anterior de ese día, pero sigue bajo el límite de 0,6 mg/L, que debe cumplirse de forma sostenida para volver a captar. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
           "as_of": "2026-12-28T20:00-03:00",
+          "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,582 mg/L (28-dic, publicado el 29-dic). Subió desde 0,391 y 0,544 mg/L en reportes anteriores del mismo día. Está bajo el límite de 0,6 mg/L, que debe cumplirse de forma sostenida para volver a captar. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
+          "as_of": "2026-12-29",
           "source": "https://www.gob.cl/reportemapocho/"
         }
       ],
@@ -3579,7 +3658,7 @@
           "source": "https://www.latercera.com/nacional/noticia/los-bronces-anglo-american-reporto-descarga-de-86-mil-litros-de-solucion-acida-al-estero-san-francisco-durante-navidad/"
         }
       ],
-      "discrepancy": "El Reporte Mapocho dice que no hubo derrames al estero San Francisco entre el 24 y el 27 de diciembre. Pero Anglo American informó a la autoridad una filtración de cerca de 1 litro por segundo, que seguía activa el 27-dic a las 14:00, y el ministro Mas confirmó el 28-dic que \"todavía filtra un poquito de material PLS\". Los dos hablan de remanentes del 19-dic, no de un derrame nuevo. También hubo diferencias sobre cuándo terminó la descarga del 19-dic: la empresa dijo que el domingo 20-dic a las 23:51; el superintendente de la SMA, que el lunes seguía a 10 L/s."
+      "discrepancy": "La SMA cuenta al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre, y dice que al 28-dic seguían. La cronología de ADN Radio contaba cinco derrames al 21-dic; por eso este sitio llama \"quinto vertimiento\" al del 19-dic. El Reporte Mapocho dice que no hubo derrames al estero San Francisco entre el 24 y el 27 de diciembre. Pero Anglo American informó a la autoridad una filtración de cerca de 1 litro por segundo, que seguía activa el 27-dic a las 14:00, y el ministro Mas confirmó el 28-dic que \"todavía filtra un poquito de material PLS\". Los dos hablan de remanentes del 19-dic, no de un derrame nuevo. También hubo diferencias sobre cuándo terminó la descarga del 19-dic: la empresa dijo que el domingo 20-dic a las 23:51; el superintendente de la SMA, que el lunes seguía a 10 L/s."
     },
     "agriculture": {
       "facts": [
@@ -3852,6 +3931,11 @@
           "fact": "Anglo American dijo que trabaja con el Ministerio de Minería en la entrega de \"fondos de ayuda urgente\" a personas afectadas, usuarios de agua, predios agrícolas y pequeñas empresas, y en acciones de remediación del río Mapocho. No informó montos ni fechas.",
           "as_of": "2026-12-28T11:19-03:00",
           "source": "https://www.chilevision.cl/noticias/nacional/anglo-american-confirma-entrega-de-fondos-de-ayuda-urgente-a-afectados-por-descargas-en-el-rio-mapocho/"
+        },
+        {
+          "fact": "El Gobierno evalúa un fondo para compensar a los agricultores y espera tenerlo \"en el próximo mes\", con los primeros pagos durante el verano, según el ministro Mas. No informó montos.",
+          "as_of": "2026-12-29T08:24-03:00",
+          "source": "https://www.latercera.com/nacional/noticia/ministro-mas-por-filtraciones-hacia-el-estero-san-francisco-no-ha-habido-modificacion-de-los-indices/"
         }
       ],
       "gaps": [

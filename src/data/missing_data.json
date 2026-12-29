@@ -116,6 +116,12 @@
       "on_site": "El laboratorio avisa que son preliminares. La tabla muestra \"*\" y los gráficos de esos tres parámetros no incluyen las muestras."
     },
     {
+      "id": "resolucion-sma-3562",
+      "path": "timeline[], affected_areas.administrative_declarations[]",
+      "missing": "La Resolución 3562 de la SMA, del 28 de diciembre, no aparecía en el expediente público (SNIFA) al 29 de diciembre. No se conoce la lista de los 17 episodios que cuenta.",
+      "on_site": "La cronología y las medidas citan lo que La Tercera y Radio Bío Bío publicaron de la resolución."
+    },
+    {
       "id": "hechos-sin-fecha",
       "path": "measurements_and_impacts.economy.facts, river_water_quality.other_reported_measurements",
       "missing": "Dos hechos de economía y dos mediciones reportadas por terceros no tienen as_of.",
