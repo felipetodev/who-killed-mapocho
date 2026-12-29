@@ -3335,6 +3335,114 @@
       "country": "Chile",
       "category": "Cuenta oficial",
       "text": "🔴 SMA renueva paralización del proyecto Los Bronces hasta el 15 de enero y ordena medidas adicionales para garantizar la nula descarga y retiro de remanentes de PLS, junto con el monitoreo de los efectos generados por las descargas.\n\nNuevas medidas se extienden por 30 días 🦺"
+    },
+    {
+      "id": "df-aguas-andinas-no-captara-2026-12-29",
+      "url": "https://www.df.cl/economia-y-politica/pais/suben-niveles-de-manganeso-en-estero-san-francisco-por-nuevas-filtraciones",
+      "section": "oficial",
+      "source": "Diario Financiero",
+      "country": "Chile",
+      "category": "Agua potable / Gobierno",
+      "title": "Gobierno confirma que Aguas Andinas evitará captar agua para consumo a la espera de un mayor tiempo de menor manganeso en afluente del Mapocho",
+      "text": "El ministro de Minería, Daniel Mas, señaló que se está catastrando a los agricultores afectados para determinar los daños y luego exigir a la empresa los montos para dichas compensaciones.",
+      "summary": "La sanitaria espera más estabilidad del manganeso antes de volver a captar agua del río.",
+      "published_at": "2026-12-29T11:16:46-03:00"
+    },
+    {
+      "id": "pagina7-sobres-titanium-2026-12-29",
+      "url": "https://www.pagina7.cl/actualidad/revelan-que-contenian-los-sobres-dirigidos-a-anglo-american-que-obligaron-a-evacuar-torre-titanium/",
+      "section": "oficial",
+      "source": "Página 7",
+      "country": "Chile",
+      "category": "Anglo American",
+      "title": "Revelan qué contenían los sobres dirigidos a Anglo American que obligaron a evacuar torre Titanium",
+      "text": "Carabineros reveló el contenido de los sobres sospechosos dirigidos a ejecutivos de Anglo American, cuyo hallazgo obligó a evacuar a cerca de 200 personas de la torre Titanium, en Las Condes.",
+      "summary": "Eran cartas de protesta. Carabineros descartó explosivos y sustancias químicas.",
+      "published_at": "2026-12-29T11:47:07-03:00"
+    },
+    {
+      "id": "mma-plan-monitoreo-cuenca-2026-12-29",
+      "url": "https://mma.gob.cl/ministra-toledo-anuncia-plan-de-monitoreo-y-recuperacion-ambiental-para-la-cuenca-mapocho-maipo-tras-derrames-de-los-bronces/",
+      "section": "oficial",
+      "source": "Ministerio del Medio Ambiente",
+      "country": "Chile",
+      "category": "Gestión ambiental",
+      "title": "Ministra Toledo anuncia Plan de Monitoreo y Recuperación Ambiental para la cuenca Mapocho-Maipo tras derrames de Los Bronces",
+      "text": "La iniciativa contempla medidas para evaluar la magnitud de los impactos ambientales, fortalecer la fiscalización y generar evidencia científica que permita determinar las medidas de reparación que correspondan. Entre sus principales acciones considera intensificar los monitoreos en nueve estaciones, habilitar un repositorio público y de acceso ciudadano sobre la calidad de las aguas y presentar una primera evaluación de impactos a fines de marzo de 2027.",
+      "summary": "Habrá monitoreo en nueve estaciones y una primera evaluación de impactos a fines de marzo.",
+      "published_at": "2026-12-29T11:51:23-03:00"
+    },
+    {
+      "id": "latercera-anglo-utilidades-2026-12-29",
+      "url": "https://www.latercera.com/pulso/noticia/anglo-american-reporta-sus-ultimos-resultados-en-chile-en-medio-de-la-crisis-gano-us-523-millones-a-septiembre/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Prensa nacional / Economía",
+      "title": "Anglo American reporta sus últimos resultados en Chile en medio de la crisis: ganó US$ 523 millones a septiembre",
+      "text": "Anglo American Sur, la matriz de Los Bronces, aumentó sus ganancias 379% a septiembre, desde los US$ 109 millones obtenidos en los primeros nueve meses del año anterior. Sus ventas crecieron hasta más de US$ 2.400 millones, un alza de 35%. La empresa dijo en sus estados financieros que se encuentra desarrollando investigaciones y estudios técnicos para determinar las causas de la crisis ambiental. Este año ha distribuido dividendos por US$ 200 millones.",
+      "summary": "Son los resultados de enero a septiembre, antes del primer derrame.",
+      "published_at": "2026-12-29T12:12:41-03:00"
+    },
+    {
+      "id": "elmostrador-manganeso-sube-49-2026-12-29",
+      "url": "https://www.elmostrador.cl/noticias/pais/2026/12/29/los-bronces-persisten-filtraciones-y-manganeso-sube-49-pero-mas-dice-que-aumenta-un-poquito/",
+      "section": "oficial",
+      "source": "El Mostrador",
+      "country": "Chile",
+      "category": "Gobierno / Filtraciones",
+      "title": "Los Bronces: persisten filtraciones y manganeso sube 49%, pero Mas dice que aumenta “un poquito”",
+      "text": "La concentración de manganeso en San Enrique pasó de 0,391 a 0,582 mg/L en un día. Pese a la persistencia de las filtraciones ácidas y las dificultades de las obras de contención, el ministro de Minería descartó nuevos derrames desde Los Bronces.",
+      "summary": "El Gobierno insiste en que no hay nuevos derrames, sino filtraciones.",
+      "published_at": "2026-12-29T12:33:03-03:00"
+    },
+    {
+      "id": "t13-anglo-pide-plazo-2026-12-29",
+      "url": "https://www.t13.cl/noticia/reportajes-teletrece/contaminacion-rio-mapocho-anglo-american-solicita-mas-plazo-para-cumplir-medida-29-12-2026",
+      "section": "oficial",
+      "source": "T13",
+      "country": "Chile",
+      "category": "Prensa nacional / Tribunal Ambiental",
+      "title": "Contaminación río Mapocho: Anglo American solicita más plazo para cumplir medidas y revela que todavía no puede desviar los deshielos",
+      "text": "En un escrito que ingresó ayer en la noche, Anglo American Sur –controladora de la mina Los Bronces– solicitó más plazo para cumplir con cuatro medidas dictaminadas por el tribunal ambiental, pues reconocieron que no llegan con las fechas establecidas.",
+      "summary": "La empresa pidió plazo hasta el 31 de enero para desviar la quebrada Los Machos.",
+      "published_at": "2026-12-29T13:13:00-03:00"
+    },
+    {
+      "id": "adn-falla-desvio-deshielos-2026-12-29",
+      "url": "https://www.adnradio.cl/2026/12/29/falla-en-sistema-para-desviar-deshielos-en-los-bronces-provoca-nueva-alza-de-manganeso-en-el-rio-mapocho/",
+      "section": "oficial",
+      "source": "ADN Radio",
+      "country": "Chile",
+      "category": "Gobierno / Filtraciones",
+      "title": "Falla en sistema para desviar deshielos en Los Bronces provoca nueva alza de manganeso en el río Mapocho",
+      "text": "El ministro de Minería, Daniel Mas, explicó que cerca del 5% del caudal de dos esteros pasó por un sector donde aún quedaban residuos del derrame del 19 de diciembre",
+      "summary": "El máximo de los deshielos sería en estos días y no en enero, según el ministro.",
+      "published_at": "2026-12-29T13:19:23-03:00"
+    },
+    {
+      "id": "eldesconcierto-catastro-agricultores-2026-12-29",
+      "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-mapocho-agricultores-siguen-fecha-indemnizacion-y-catastro-no-estara-antes-del-15-enero-n5465301",
+      "section": "oficial",
+      "source": "El Desconcierto",
+      "country": "Chile",
+      "category": "Prensa nacional / Agricultura",
+      "title": "Contaminación del Mapocho: agricultores siguen sin fecha de indemnización y catastro no estará antes del 15 de enero",
+      "text": "El Ministerio de Agricultura debe visitar predio por predio para determinar las pérdidas, mientras el Gobierno y Anglo American todavía no definen montos ni plazos para las compensaciones.",
+      "summary": "No hay montos ni criterios para definir quiénes recibirán pagos.",
+      "published_at": "2026-12-29T13:24:00-03:00"
+    },
+    {
+      "id": "latercera-plataforma-minsal-2026-12-29",
+      "url": "https://www.latercera.com/nacional/noticia/los-detalles-de-la-plataforma-anunciada-por-el-minsal-para-la-viligancia-de-la-calidad-del-agua-del-mapocho/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Calidad del agua",
+      "title": "Los detalles de la plataforma anunciada por el Minsal para la viligancia de la calidad del agua del Mapocho",
+      "text": "El sitio reunirá datos históricos estandarizados de cinco ministerios, asícomo los exámenes de los suelos y hortalizas, entregando información abierta a la comunidad.",
+      "summary": "Ya incluye datos de la DGA y de las Seremi de Salud.",
+      "published_at": "2026-12-29T13:37:56-03:00"
     }
   ]
 }
