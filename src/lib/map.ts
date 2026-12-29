@@ -108,6 +108,8 @@ const plain = (value: string) =>
 const REGISTRY_NOTE = "Coordenadas de la estación DGA.";
 const CANAL_NOTE =
   "Canal en OpenStreetMap; el informe no dice en qué punto del canal se tomó la muestra.";
+const BRIDGE_NOTE =
+  "Puente en OpenStreetMap; el informe no da la coordenada de la muestra.";
 const EXTRA_STATIONS: Record<string, Point> = {
   "05721018": [-70.32896, -33.3444],
   "05735002": [-70.66878, -33.17052],
@@ -119,10 +121,22 @@ const BY_NAME: [RegExp, string][] = [
   [/^rio molina antes (de )?junta (rio )?san francisco$/, "05720001"],
   [/^(rio|mp-1) mapocho en los almendros$/, "05722002"],
   [/^mp-2\.1 mapocho en las hualtatas$/, "05730060"],
+  [/^mp-2\.2\b.*\bdespues de junta estero colina$/, "05730058"],
+  [/^mp-2\.3\b.*\bdespues de junta zanjon de la aguada$/, "05737020"],
+  [/^mp-2\b(-rio mapocho en)? el monte$/, "05737005"],
   [/^p cabimbao\b/, "05748001"],
   [/^p desemboca\b/, "05748002"],
 ];
-const CANALS: [RegExp, SampleLocation][] = [
+const OSM_PLACES: [RegExp, SampleLocation][] = [
+  [
+    /^p puente ?\(puente lo gallardo\)$/,
+    {
+      id: "puente-lo-gallardo",
+      name: "Puente Lo Gallardo",
+      point: [-71.6081261, -33.6263615],
+      note: BRIDGE_NOTE,
+    },
+  ],
   [
     /^las mercedes$/,
     {
@@ -168,8 +182,8 @@ export function locate(
   stations: Stations,
 ): SampleLocation | null {
   const name = plain(sample.station);
-  const canal = CANALS.find(([pattern]) => pattern.test(name));
-  if (canal) return canal[1];
+  const place = OSM_PLACES.find(([pattern]) => pattern.test(name));
+  if (place) return place[1];
   const code =
     sample.station_code?.split("-")[0] ??
     BY_NAME.find(([pattern]) => pattern.test(name))?.[1];
@@ -339,7 +353,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       approximate:
         "Punto aproximado: la ubicación exacta de la bocatoma no está en las fuentes.",
       facts: findFacts(
-        "bocatoma San Enrique: 0,391 mg/L (28-dic)",
+        "bocatoma San Enrique: 0,544 mg/L (28-dic",
         "6 de 8 plantas del sector oriente",
       ),
     },

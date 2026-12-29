@@ -59,6 +59,7 @@ const recommendations: Entry[] = recommendationsFromFeed(pressFeed.items).map(
 );
 
 const allTopics: {
+  id?: string;
   title: string;
   icon: IconName;
   entries: Entry[];
@@ -80,6 +81,7 @@ const allTopics: {
     more: { href: "/prensa", label: "Ver notas de prensa" },
   },
   {
+    id: "descargas",
     title: "Descargas de la mina",
     icon: "discharge",
     entries: [{ text: river_water_quality.discrepancy }],
@@ -189,7 +191,7 @@ const topics = allTopics.filter((topic) => topic.entries.length > 0);
 
   <ul class="mt-8">
     {topics.map((topic) => (
-      <li class="row">
+      <li class="row" id={topic.id}>
         <h3 class="row-label flex items-center gap-3 text-lg font-semibold">
           <Icon name={topic.icon} />
           {topic.title}

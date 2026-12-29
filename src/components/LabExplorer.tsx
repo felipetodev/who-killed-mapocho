@@ -22,7 +22,7 @@ import {
   formatRatio,
   compare,
   dateAxis,
-  isNextDay,
+  labelSpacing,
   scale,
   shortDate,
   shortMonth,
@@ -90,6 +90,7 @@ export default function LabExplorer({
   const value = current.values[paramKey]!;
   const samePlace = withValue.filter((m) => m.place === current.place);
   const p = param(paramKey);
+  const spacing = labelSpacing(axis.days);
   const topLine = yPx(paramKey === "ph" ? PH_MAX : p.limit!);
 
   function nearestSample(event: MouseEvent) {
@@ -305,13 +306,7 @@ export default function LabExplorer({
             {axis.days.map((d, i) => (
               <span
                 key={d}
-                data-near={
-                  isNextDay(d, axis.days[i + 1])
-                    ? "next"
-                    : isNextDay(axis.days[i - 1], d)
-                      ? "previous"
-                      : undefined
-                }
+                data-near={spacing[i]}
                 style={{ left: `${axis.x(d)}%` }}
               >
                 {Number(d.slice(8))}

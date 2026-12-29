@@ -423,6 +423,12 @@
   .lab-days [data-near="previous"] {
     margin-left: 0.25rem;
   }
+  .lab-days [data-near="skip"] {
+    visibility: hidden;
+  }
+  .lab-days [data-near="skip"] b {
+    visibility: visible;
+  }
   .lab-dot {
     --offset: 6px;
   }
