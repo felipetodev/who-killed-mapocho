@@ -108,6 +108,8 @@ const plain = (value: string) =>
 const REGISTRY_NOTE = "Coordenadas de la estación DGA.";
 const CANAL_NOTE =
   "Canal en OpenStreetMap; el informe no dice en qué punto del canal se tomó la muestra.";
+const BRIDGE_NOTE =
+  "Puente en OpenStreetMap; el informe no da la coordenada de la muestra.";
 const EXTRA_STATIONS: Record<string, Point> = {
   "05721018": [-70.32896, -33.3444],
   "05735002": [-70.66878, -33.17052],
@@ -125,7 +127,16 @@ const BY_NAME: [RegExp, string][] = [
   [/^p cabimbao\b/, "05748001"],
   [/^p desemboca\b/, "05748002"],
 ];
-const CANALS: [RegExp, SampleLocation][] = [
+const OSM_PLACES: [RegExp, SampleLocation][] = [
+  [
+    /^p puente ?\(puente lo gallardo\)$/,
+    {
+      id: "puente-lo-gallardo",
+      name: "Puente Lo Gallardo",
+      point: [-71.6081261, -33.6263615],
+      note: BRIDGE_NOTE,
+    },
+  ],
   [
     /^las mercedes$/,
     {
@@ -171,8 +182,8 @@ export function locate(
   stations: Stations,
 ): SampleLocation | null {
   const name = plain(sample.station);
-  const canal = CANALS.find(([pattern]) => pattern.test(name));
-  if (canal) return canal[1];
+  const place = OSM_PLACES.find(([pattern]) => pattern.test(name));
+  if (place) return place[1];
   const code =
     sample.station_code?.split("-")[0] ??
     BY_NAME.find(([pattern]) => pattern.test(name))?.[1];

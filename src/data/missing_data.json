@@ -77,7 +77,7 @@
       "id": "codigo-de-estacion-en-muestras",
       "path": "measurements_and_impacts.river_water_quality.samples[].station_code",
       "missing": "47 de las 55 muestras no tienen código de estación.",
-      "on_site": "Se ubican en el mapa solo si su nombre calza con una estación o un canal conocido. El resto se lista por nombre, sin ubicación."
+      "on_site": "Se ubican en el mapa solo si su nombre calza con una estación, un canal o un puente conocido. El resto se lista por nombre, sin ubicación."
     },
     {
       "id": "fluoruro",
