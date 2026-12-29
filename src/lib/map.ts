@@ -321,6 +321,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       point: [coordinates.lon, coordinates.lat],
       zoom: 12.5,
       facts: findFacts(
+        "La SMA contó al menos 17 episodios",
         "quinto y más grave vertimiento",
         "Sernageomin clausura temporalmente",
       ),
@@ -353,7 +354,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       approximate:
         "Punto aproximado: la ubicación exacta de la bocatoma no está en las fuentes.",
       facts: findFacts(
-        "bocatoma San Enrique: 0,544 mg/L (28-dic",
+        "bocatoma San Enrique: 0,582 mg/L (28-dic",
         "6 de 8 plantas del sector oriente",
       ),
     },
