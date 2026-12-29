@@ -110,6 +110,8 @@ const CANAL_NOTE =
   "Canal en OpenStreetMap; el informe no dice en qué punto del canal se tomó la muestra.";
 const BRIDGE_NOTE =
   "Puente en OpenStreetMap; el informe no da la coordenada de la muestra.";
+const SMA_NOTE =
+  "Coordenadas del punto en la Resolución 3562 de la SMA; el informe no da la de la muestra.";
 const EXTRA_STATIONS: Record<string, Point> = {
   "05721018": [-70.32896, -33.3444],
   "05735002": [-70.66878, -33.17052],
@@ -121,13 +123,17 @@ const BY_NAME: [RegExp, string][] = [
   [/^rio molina antes (de )?junta (rio )?san francisco$/, "05720001"],
   [/^(rio|mp-1) mapocho en los almendros$/, "05722002"],
   [/^mp-2\.1 mapocho en las hualtatas$/, "05730060"],
-  [/^mp-2\.2\b.*\bdespues de junta estero colina$/, "05730058"],
+  [
+    /^(mp-2\.2\b.*|rio mapocho )\bdespues de junta (estero|e\.) colina$/,
+    "05730058",
+  ],
   [/^mp-2\.3\b.*\bdespues de junta zanjon de la aguada$/, "05737020"],
-  [/^mp-2\b(-rio mapocho en)? el monte$/, "05737005"],
+  [/^rio mapocho d\/junta con zanjon de la aguada$/, "05737020"],
+  [/^(mp-2\b(-rio mapocho en)?|rio mapocho en) el monte$/, "05737005"],
   [/^p cabimbao\b/, "05748001"],
   [/^p desemboca\b/, "05748002"],
 ];
-const OSM_PLACES: [RegExp, SampleLocation][] = [
+const NAMED_PLACES: [RegExp, SampleLocation][] = [
   [
     /^p puente ?\(puente lo gallardo\)$/,
     {
@@ -135,6 +141,24 @@ const OSM_PLACES: [RegExp, SampleLocation][] = [
       name: "Puente Lo Gallardo",
       point: [-71.6081261, -33.6263615],
       note: BRIDGE_NOTE,
+    },
+  ],
+  [
+    /^ma-0?6$/,
+    {
+      id: "ma-6",
+      name: "Desembocadura del río Maipo (MA-6)",
+      point: [-71.59984, -33.63095],
+      note: SMA_NOTE,
+    },
+  ],
+  [
+    /^rio maipo en naltahua$/,
+    {
+      id: "naltahua",
+      name: "Río Maipo en Naltahua",
+      point: [-70.91825, -33.72941],
+      note: SMA_NOTE,
     },
   ],
   [
@@ -182,7 +206,7 @@ export function locate(
   stations: Stations,
 ): SampleLocation | null {
   const name = plain(sample.station);
-  const place = OSM_PLACES.find(([pattern]) => pattern.test(name));
+  const place = NAMED_PLACES.find(([pattern]) => pattern.test(name));
   if (place) return place[1];
   const code =
     sample.station_code?.split("-")[0] ??
@@ -391,6 +415,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       point: [-71.6262, -33.621],
       zoom: 13.2,
       facts: findFacts(
+        "1,34 mg/L en la desembocadura",
         "0,438 mg/L en la desembocadura (límite para riego",
         "muestrearon agua y sedimentos del estuario",
         "no habían confirmado que la contaminación llegara al océano",

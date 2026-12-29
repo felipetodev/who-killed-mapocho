@@ -21,8 +21,9 @@ const pendingArsenic =
 const pendingRecent =
   data.measurements_and_impacts.river_water_quality.samples.filter(
     (s) =>
-      ["430/26", "431/26", "433/26"].includes(s.report) &&
-      s.arsenic_mg_l === "*",
+      ["430/26", "431/26", "432/26", "433/26", "439/26", "440/26"].includes(
+        s.report,
+      ) && s.arsenic_mg_l === "*",
   ).length;
 const pendingSelenium =
   data.measurements_and_impacts.river_water_quality.samples.filter(
@@ -79,8 +80,9 @@ const pendingSelenium =
     {pendingRecent > 0 && (
       <li>
         <strong>Arsénico, selenio y sulfatos:</strong> los informes 430/26,
-        431/26 y 433/26, del 20 al 22 de diciembre, son preliminares y los dejan
-        pendientes en sus {pendingRecent} muestras. No están en el gráfico.
+        431/26, 432/26, 433/26, 439/26 y 440/26, del 20 al 22 de diciembre, son
+        preliminares y los dejan pendientes en sus {pendingRecent} muestras. No
+        están en el gráfico.
       </li>
     )}
   </ul>

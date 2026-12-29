@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-29",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-29T14:00:00-03:00",
+    "last_updated": "2026-12-29T20:57:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. La solución ácida se sigue filtrando al estero San Francisco, y Anglo American reconoció que todavía no puede desviar los deshielos de la quebrada Los Machos: pidió plazo hasta el 31 de enero. El agua potable se mantiene sin incumplimientos y las 19 bocatomas de riego están abiertas, aunque el manganeso y el cobre siguen sobre la norma de riego según ACHIPIA; en la bocatoma San Enrique el manganeso subió a 0,582 mg/L (29-dic 07:00), cerca del límite de 0,6 mg/L para volver a captar, y Los Bronces sigue paralizada hasta el 15 de enero.",
+    "status": "Emergencia activa. El ministro de Minería dijo en la tarde del 29-dic que ya no hay filtraciones al estero San Francisco; ese mismo día la SMA había informado que seguían, y los deshielos superaron la tubería de desvío en un sector con restos de solución ácida. El agua potable se mantiene sin incumplimientos, pero Aguas Andinas todavía no reabrirá seis plantas: el manganeso en la bocatoma San Enrique está en 0,582 mg/L (29-dic 07:00), cerca del límite de 0,6 mg/L para volver a captar; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA, y Los Bronces sigue paralizada hasta el 15 de enero.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. La SMA cuenta al menos 17 episodios de derrames o aportes hasta el 28-dic; la cronología de ADN Radio contaba cinco derrames al 21-dic. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -1768,6 +1768,7 @@
       "time": "22:51",
       "event": "La SMA ordenó nuevas medidas a Anglo American por 30 días. La empresa debe retirar en cinco días los líquidos acumulados en diques y piscinas, y después impermeabilizarlos por completo. También debe monitorear agua, sedimentos y suelos hasta la desembocadura del río Maipo. La misma resolución renueva la paralización de Los Bronces hasta el 15 de enero.",
       "sources": [
+        "https://snifa.sma.gob.cl/General/Descargar/2070600009450",
         "https://x.com/SMA_CL/status/2137728084619272226",
         "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/sma-detecta-al-menos-17-derrames-en-los-bronces-y-ordena-ampliar-monitoreo-hasta-el-rio-maipo.shtml",
         "https://www.latercera.com/nacional/noticia/los-bronces-sma-contabiliza-al-menos-17-episodios-de-descargas-y-ordena-a-anglo-american-monitoreo-hasta-la-desembocadura-del-maipo/"
@@ -1776,8 +1777,9 @@
     {
       "date": "2026-12-29",
       "time": "00:59",
-      "event": "La SMA contó al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre. Lo dice su Resolución 3562, del 28 de diciembre, según La Tercera y Radio Bío Bío. También advierte que a esa fecha seguían los aportes de solución ácida, menores que la descarga del 19 de diciembre, y que hay un riesgo elevado de nuevos derrames.",
+      "event": "La SMA contó al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre. Su Resolución 3562, del 28 de diciembre, los enumera uno por uno: el mayor caudal fue el del 19 de diciembre, con hasta 349 litros por segundo. También advierte que a esa fecha seguían los aportes de solución ácida, menores que esa descarga, y que hay un riesgo elevado de nuevos derrames.",
       "sources": [
+        "https://snifa.sma.gob.cl/General/Descargar/2070600009450",
         "https://www.latercera.com/nacional/noticia/los-bronces-sma-contabiliza-al-menos-17-episodios-de-descargas-y-ordena-a-anglo-american-monitoreo-hasta-la-desembocadura-del-maipo/",
         "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/sma-detecta-al-menos-17-derrames-en-los-bronces-y-ordena-ampliar-monitoreo-hasta-el-rio-maipo.shtml"
       ]
@@ -1878,6 +1880,103 @@
       "event": "El manganeso superaba el límite para riego en los nueve puntos de canales que la Seremi midió el 11 de diciembre, ocho días antes de que cerraran las bocatomas. Hubo entre 0,28 y 1,51 mg/L; el límite es 0,2. El cobre lo superó en siete de los ocho puntos donde se midió. Los datos, publicados por el Ministerio de Salud, no dicen cuánto viene de los derrames.",
       "sources": [
         "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "11:20",
+      "event": "La ministra de Salud dijo que por décadas se han regado lechugas con más cobre del que permite la norma. May Chomali se basa en los registros históricos del río, que según ella nadie había comparado con la norma de riego. Dijo que falta estudiar si eso afectó a la población y qué límite debería tener el país. Si el agua no es apta, planteó, algunos agricultores \"tendrán que cambiar de rubro\".",
+      "sources": [
+        "https://www.centralnoticia.cl/nacional/2026/12/29/cobre-en-las-lechugas/442962/",
+        "https://www.t13.cl/noticia/politica/chomali-dice-deberan-hacer-estudios-para-definir-nivel-apto-cobre-agua-riego-ag-29-12-2026"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "14:18",
+      "event": "La SMA y Sernageomin dijeron a la Cámara que las filtraciones de solución ácida seguían llegando al estero San Francisco. El superintendente Emanuel Ibarra explicó que son restos del 19 de diciembre atrapados entre rocas, no una descarga nueva, y que sacarlos mal \"puede causar un daño peor\". Según Sernageomin, el líquido tiene entre 1 y 4 gramos de ácido sulfúrico por litro y un pH de entre 1,4 y 1,5.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/sernageomin-y-sma-afirman-que-continuan-filtraciones-de-acidos-desde-los-bronces-y-explican-medidas-para-detenerlas/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "14:27",
+      "event": "Aguas Andinas no reabrirá todavía las seis plantas detenidas desde el 25 de noviembre. Dice que el río evoluciona bien, pero que necesita \"una estabilidad sostenida\" del manganeso. Las Condes, Lo Barnechea y Vitacura siguen abastecidas desde el río Maipo y fuentes subterráneas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/pese-a-evolucion-positiva-del-rio-mapocho-aguas-andinas-no-pondra-en-marcha-seis-plantas-detenidas-desde-crisis-de-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "14:39",
+      "event": "La SMA formulará cargos por otra contaminación del Mapocho, ocurrida en 2025. El superintendente Ibarra no nombró al responsable, porque el expediente es reservado. CIPER informó que la SMA atribuye el origen a la mina Los Bronces, según funcionarios que conocen la investigación. La DGA la había detectado entre abril y junio de ese año, con arsénico, manganeso, cobre y aluminio sobre la norma.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/sma-formulara-cargos-por-contaminacion-del-rio-mapocho-ocurrido-en-2025/2026-12-29/142451.html",
+        "https://www.ciperchile.cl/2026/12/29/superintendencia-establece-que-episodio-de-contaminacion-del-rio-mapocho-en-2025-tambien-provino-de-anglo-american/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "17:00",
+      "event": "La Armada midió metales bajo el límite para riego en el tramo final del Maipo el 20 de diciembre. La excepción fue el zinc: una de seis muestras casi duplicó la referencia ambiental de la cuenca. Son resultados preliminares y difieren de los de la DGA, que ese mismo día midió en la desembocadura manganeso, hierro y aluminio sobre el límite.",
+      "sources": [
+        "https://www.elmostrador.cl/aqui-valparaiso/2026/12/29/armada-detecta-bajos-niveles-de-metales-en-desembocadura-del-maipo-salvo-excedencia-de-zinc/",
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20430-26.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "17:04",
+      "event": "El ministro de Minería aseguró que \"ya no hay filtraciones\" hacia el estero San Francisco. Daniel Mas lo dijo tras visitar el punto donde estaban; horas antes, él y la SMA habían informado que seguían. También reconoció que los deshielos superaron la tubería de desvío y que hay agua corriendo por lugares con restos de ácido. Según el ministro, 11 de las 17 soluciones comprometidas ya están listas.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/tras-fiscalizacion-diaria-en-los-bronces-mas-asegura-que-ya-no-hay-filtraciones-hacia-el-estero-san-francisco/",
+        "https://www.latercera.com/nacional/noticia/los-bronces-gobierno-constata-cese-de-filtraciones-pero-aumento-de-los-deshielos-abre-un-nuevo-frente-de-preocupacion/",
+        "https://elpais.com/chile/2026-12-29/el-gobierno-de-kast-asegura-que-terminaron-las-filtraciones-de-toxicos-de-la-mina-los-bronces-en-el-rio-mapocho.html"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "17:04",
+      "event": "El Gobierno vigilará de forma permanente el muro del tranque Pérez Caldera. Habrá un radar, vuelos con drones, tres estaciones sismológicas e imágenes satelitales, y Codelco medirá el fondo del depósito. Senapred dice que el riesgo es bajo, pero que preocupa la cantidad de agua que recibió durante la emergencia.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/tras-fiscalizacion-diaria-en-los-bronces-mas-asegura-que-ya-no-hay-filtraciones-hacia-el-estero-san-francisco/",
+        "https://www.pauta.cl/actualidad/2026/12/29/los-bronces-mas-reporta-fin-de-filtraciones-y-confirma-11-de-las-17-medidas-exigidas-a-la-minera.html"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "17:21",
+      "event": "La mujer herida en la protesta contra Anglo American está fuera de riesgo vital. Sigue grave, en cuidados intensivos. El director de la ex Posta Central informó que la operaron de una arteria y que tiene una esquirla de aspecto metálico en un pulmón, que se decidió no extraer. La Fiscalía investiga el origen del proyectil.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/director-de-ex-posta-central-entrega-detalles-de-cirugia-a-mujer-herida-en-protesta-contra-anglo-american-salio-de-riesgo-vital/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "18:32",
+      "event": "La DGA midió una fuerte baja de los metales en el Mapocho tres días después del derrame del 19 de diciembre, aunque siguen sobre el límite para riego. En Los Almendros, el manganeso pasó de 32,4 a 1,37 mg/L y el cobre, de 61,8 a 1,99. En la confluencia La Disputada, junto a la mina, el cobre bajó de 452 a 6,89 mg/L. El límite es 0,2 mg/L en ambos metales. El informe 439/26, con muestras del 22 de diciembre, es preliminar.",
+      "sources": [
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20439-26.pdf",
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "18:32",
+      "event": "La desembocadura del Maipo tuvo 1,34 mg/L de manganeso y 0,863 de cobre el 21 de diciembre, según la DGA. Un día antes, la DGA había medido en otro punto de la desembocadura 0,438 y 0,067 mg/L. El límite para riego es 0,2 mg/L en ambos metales. En Naltahua, en el Maipo antes de recibir al Mapocho, el 22 de diciembre el manganeso también superaba el límite, con 0,339 mg/L, pero el cobre no, con 0,020. Los informes son preliminares y no dicen de dónde vienen los metales.",
+      "sources": [
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20432-26.pdf",
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20430-26.pdf",
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20440-26.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "time": "19:31",
+      "event": "Un video grabado dentro de Los Bronces muestra líquido turbio, espuma y un chorro que sale de una tubería. Es de la mañana del 29 de diciembre, según El Mostrador, que tuvo acceso al registro. Quien lo relata habla de una posible rotura en un muro de contención y de escurrimientos de solución ácida hacia el estero San Francisco. Es anterior a la visita en que el ministro Mas dijo que ya no había filtraciones.",
+      "sources": [
+        "https://www.elmostrador.cl/noticias/pais/2026/12/29/registro-inedito-en-faena-los-bronces-confirma-que-emergencia-no-ha-sido-superada/"
       ]
     }
   ],
@@ -1988,6 +2087,7 @@
         "measure": "Paralización de Los Bronces extendida hasta el 15 de enero de 2027 (SMA, con autorización del Segundo Tribunal Ambiental)",
         "date": "2026-12-26",
         "sources": [
+          "https://snifa.sma.gob.cl/General/Descargar/2072600009435",
           "https://www.adnradio.cl/2026/12/26/tribunal-ambiental-autoriza-extender-paralizacion-de-los-bronces-hasta-el-15-de-enero/"
         ]
       },
@@ -1995,6 +2095,7 @@
         "measure": "Nuevas medidas para Los Bronces por 30 días: retirar los líquidos acumulados en cinco días, impermeabilizar diques y piscinas, y monitorear hasta la desembocadura del río Maipo (SMA, Resolución 3562)",
         "date": "2026-12-28",
         "sources": [
+          "https://snifa.sma.gob.cl/General/Descargar/2070600009450",
           "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/sma-detecta-al-menos-17-derrames-en-los-bronces-y-ordena-ampliar-monitoreo-hasta-el-rio-maipo.shtml",
           "https://www.latercera.com/nacional/noticia/los-bronces-sma-contabiliza-al-menos-17-episodios-de-descargas-y-ordena-a-anglo-american-monitoreo-hasta-la-desembocadura-del-maipo/"
         ]
@@ -2370,6 +2471,11 @@
           "fact": "Reporte oficial: manganeso en el agua del río en la bocatoma San Enrique: 0,582 mg/L (29-dic 07:00). Subió desde 0,391 y 0,544 mg/L informados el 28-dic. Está bajo el límite de 0,6 mg/L, que debe cumplirse de forma sostenida para volver a captar. 3 de 3 comunas con suministro normal; 2.402 análisis sin incumplimientos.",
           "as_of": "2026-12-29T07:00-03:00",
           "source": "https://www.gob.cl/reportemapocho/"
+        },
+        {
+          "fact": "Aguas Andinas no reabrirá todavía las seis plantas detenidas desde el 25-nov. Pide \"una estabilidad sostenida de los índices de manganeso en el cauce\". Dice que tiene holgura para abastecer a Las Condes, Lo Barnechea y Vitacura desde el río Maipo y fuentes subterráneas.",
+          "as_of": "2026-12-29T14:27-03:00",
+          "source": "https://www.latercera.com/nacional/noticia/pese-a-evolucion-positiva-del-rio-mapocho-aguas-andinas-no-pondra-en-marcha-seis-plantas-detenidas-desde-crisis-de-los-bronces/"
         }
       ],
       "gaps": [
@@ -2379,7 +2485,7 @@
     },
     "river_water_quality": {
       "official_source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
-      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 22-dic-2026, tres días después del quinto vertimiento; no hay aún informes DGA publicados con muestras posteriores. Los informes 428/26, 429/26, 430/26, 431/26 y 433/26, con muestras del 18 al 22-dic, son preliminares.",
+      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 22-dic-2026, tres días después del quinto vertimiento; no hay aún informes DGA publicados con muestras posteriores. Los informes 428/26, 429/26, 430/26, 431/26, 432/26, 433/26, 439/26 y 440/26, con muestras del 18 al 22-dic, son preliminares.",
       "samples": [
         {
           "report": "391/26",
@@ -3590,6 +3696,226 @@
           "selenium_mg_l": "*",
           "report_issued": "2026-12-28",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20433-26.pdf"
+        },
+        {
+          "report": "432/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-21",
+          "sample_time": "10:09",
+          "station": "MA-06",
+          "station_code": null,
+          "ph": "7,10",
+          "conductivity_uS_cm": "1069,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "1,340",
+          "copper_mg_l": "0,863",
+          "iron_mg_l": "9,610",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,218",
+          "aluminum_mg_l": "11,100",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20432-26.pdf"
+        },
+        {
+          "report": "439/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "12:14",
+          "station": "Estero Plomito",
+          "station_code": null,
+          "ph": "6,40",
+          "conductivity_uS_cm": "166,4",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,149",
+          "copper_mg_l": "0,015",
+          "iron_mg_l": "0,118",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,086",
+          "aluminum_mg_l": "0,211",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20439-26.pdf"
+        },
+        {
+          "report": "439/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "12:49",
+          "station": "Confluencia/La Disputada",
+          "station_code": null,
+          "ph": "5,10",
+          "conductivity_uS_cm": "449,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "4,150",
+          "copper_mg_l": "6,890",
+          "iron_mg_l": "0,612",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "1,270",
+          "aluminum_mg_l": "8,440",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20439-26.pdf"
+        },
+        {
+          "report": "439/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "13:52",
+          "station": "FRA NSCA OBS",
+          "station_code": null,
+          "ph": "4,90",
+          "conductivity_uS_cm": "825,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "6,610",
+          "copper_mg_l": "9,510",
+          "iron_mg_l": "1,460",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "0,011",
+          "zinc_mg_l": "2,300",
+          "aluminum_mg_l": "10,400",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20439-26.pdf"
+        },
+        {
+          "report": "439/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "14:28",
+          "station": "MP-1 Mapocho en Los Almendros",
+          "station_code": null,
+          "ph": "7,10",
+          "conductivity_uS_cm": "315,7",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "1,370",
+          "copper_mg_l": "1,990",
+          "iron_mg_l": "0,959",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,428",
+          "aluminum_mg_l": "2,850",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20439-26.pdf"
+        },
+        {
+          "report": "439/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "15:09",
+          "station": "MP-2.1 Mapocho en las Hualtatas",
+          "station_code": null,
+          "ph": "7,60",
+          "conductivity_uS_cm": "283,7",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "1,010",
+          "copper_mg_l": "1,320",
+          "iron_mg_l": "0,954",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,290",
+          "aluminum_mg_l": "2,280",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20439-26.pdf"
+        },
+        {
+          "report": "440/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "11:35",
+          "station": "RIO MAPOCHO DESPUES DE JUNTA E. COLINA",
+          "station_code": null,
+          "ph": "7,62",
+          "conductivity_uS_cm": "694,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,649",
+          "copper_mg_l": "0,519",
+          "iron_mg_l": "3,850",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,106",
+          "aluminum_mg_l": "4,470",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20440-26.pdf"
+        },
+        {
+          "report": "440/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "13:17",
+          "station": "RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA",
+          "station_code": null,
+          "ph": "7,53",
+          "conductivity_uS_cm": "1081,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,614",
+          "copper_mg_l": "0,482",
+          "iron_mg_l": "4,010",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,107",
+          "aluminum_mg_l": "4,560",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20440-26.pdf"
+        },
+        {
+          "report": "440/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "14:23",
+          "station": "RIO MAPOCHO EN EL MONTE",
+          "station_code": null,
+          "ph": "7,85",
+          "conductivity_uS_cm": "947,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,746",
+          "copper_mg_l": "0,599",
+          "iron_mg_l": "4,330",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,122",
+          "aluminum_mg_l": "5,060",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20440-26.pdf"
+        },
+        {
+          "report": "440/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-22",
+          "sample_time": "15:47",
+          "station": "RIO MAIPO EN NALTAHUA",
+          "station_code": null,
+          "ph": "8,17",
+          "conductivity_uS_cm": "962,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,339",
+          "copper_mg_l": "0,020",
+          "iron_mg_l": "6,700",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,030",
+          "aluminum_mg_l": "6,660",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-28",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20440-26.pdf"
         }
       ],
       "irrigation_monitoring": {
@@ -3749,7 +4075,7 @@
           "source": "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html"
         }
       ],
-      "discrepancy": "La SMA cuenta al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre, y dice que al 28-dic seguían. La cronología de ADN Radio contaba cinco derrames al 21-dic; por eso este sitio llama \"quinto vertimiento\" al del 19-dic. Hasta la mañana del 29-dic, el Reporte Mapocho decía que no hubo derrames al estero San Francisco entre el 24 y el 27 de diciembre; ahora dice que no existen nuevas descargas, pero reconoce filtraciones desde los diques. Anglo American ya había informado a la autoridad una filtración de cerca de 1 litro por segundo, que seguía activa el 27-dic a las 14:00, y el ministro Mas confirmó el 28-dic que \"todavía filtra un poquito de material PLS\". Los dos hablan de remanentes del 19-dic, no de un derrame nuevo. También hubo diferencias sobre cuándo terminó la descarga del 19-dic: la empresa dijo que el domingo 20-dic a las 23:51; el superintendente de la SMA, que el lunes seguía a 10 L/s."
+      "discrepancy": "La SMA cuenta al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre, y dice que al 28-dic seguían. La cronología de ADN Radio contaba cinco derrames al 21-dic; por eso este sitio llama \"quinto vertimiento\" al del 19-dic. Hasta la mañana del 29-dic, el Reporte Mapocho decía que no hubo derrames al estero San Francisco entre el 24 y el 27 de diciembre; ahora dice que no existen nuevas descargas, pero reconoce filtraciones desde los diques. Anglo American ya había informado a la autoridad una filtración de cerca de 1 litro por segundo, que seguía activa el 27-dic a las 14:00, y el ministro Mas confirmó el 28-dic que \"todavía filtra un poquito de material PLS\". Los dos hablan de remanentes del 19-dic, no de un derrame nuevo. El 29-dic, ante la Cámara, la SMA dijo que ese remanente seguía escurriendo; en la tarde, tras visitar la mina, el ministro Mas dijo que \"ya no hay filtraciones\". Esa noche el expediente público de la SMA no tenía un documento que lo confirmara. También hubo diferencias sobre cuándo terminó la descarga del 19-dic: la empresa dijo que el domingo 20-dic a las 23:51; el superintendente de la SMA, que el lunes seguía a 10 L/s."
     },
     "agriculture": {
       "facts": [
@@ -3961,10 +4287,25 @@
           "fact": "DGA, muestras del río Maipo del 22-dic: manganeso 0,864 mg/L y cobre 0,643 mg/L en Cabimbao; 0,855 mg/L y 0,671 mg/L en el puente Lo Gallardo (límite para riego: 0,2 mg/L en ambos). Dos días antes, el cobre cumplía en Cabimbao, con 0,078 mg/L. El hierro y el aluminio también superan su límite. El informe 433/26 es preliminar y no dice si los metales vienen del derrame.",
           "as_of": "2026-12-28",
           "source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20433-26.pdf"
+        },
+        {
+          "fact": "DGA, muestra del 21-dic en el río Maipo: manganeso 1,34 mg/L en la desembocadura (punto MA-06), casi siete veces el límite para riego, y cobre 0,863 mg/L, más de cuatro veces (límite: 0,2 mg/L en ambos). El hierro y el aluminio también superan su límite. El informe 432/26 es preliminar y no dice si los metales vienen del derrame.",
+          "as_of": "2026-12-29",
+          "source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20432-26.pdf"
+        },
+        {
+          "fact": "Armada, muestras del 20-dic en dos puntos del curso inferior y la desembocadura del Maipo: arsénico, cobre, cromo, hierro, manganeso, níquel y plomo bajo el límite para riego. Una de seis muestras tuvo 0,0585 mg/L de zinc, casi el doble de la referencia ambiental de la cuenca. Son resultados preliminares. Ese mismo día, la DGA midió en la desembocadura manganeso, hierro y aluminio sobre el límite.",
+          "as_of": "2026-12-29T17:00-03:00",
+          "source": "https://www.elmostrador.cl/aqui-valparaiso/2026/12/29/armada-detecta-bajos-niveles-de-metales-en-desembocadura-del-maipo-salvo-excedencia-de-zinc/"
+        },
+        {
+          "fact": "El Gobierno dice que cuatro monitoreos del SAG no detectaron daños en la flora y fauna: uno en el Mapocho, el 21-dic, y tres en el Maipo, el 26 y 27-dic. Los animales muertos en el Club de Golf Los Leones no se pudieron examinar porque ya estaban enterrados.",
+          "as_of": "2026-12-29T20:30-03:00",
+          "source": "https://www.elmostrador.cl/noticias/pais/2026/12/29/gobierno-afirma-que-monitoreos-no-detectan-danos-en-flora-y-fauna-del-mapocho-y-maipo/"
         }
       ],
       "gaps": [
-        "En la desembocadura del Maipo, la DGA ha publicado una sola muestra desde el inicio de la emergencia, del 20-dic y en un informe preliminar. No se encontraron resultados oficiales de metales en el humedal.",
+        "En la desembocadura del Maipo, la DGA ha publicado dos muestras desde el inicio de la emergencia, del 20 y el 21-dic, en informes preliminares. No se encontraron resultados oficiales de metales en el humedal.",
         "No se encontró un feed abierto de SERNAPESCA, DIRECTEMAR o IFOP sobre esta emergencia."
       ]
     },
@@ -4037,6 +4378,11 @@
           "fact": "Anglo American Sur, controladora de Los Bronces, ganó US$ 523 millones entre enero y septiembre de 2026, 379% más que en el mismo período de 2025. Son resultados anteriores al primer derrame.",
           "as_of": "2026-12-29T12:12-03:00",
           "source": "https://www.latercera.com/pulso/noticia/anglo-american-reporta-sus-ultimos-resultados-en-chile-en-medio-de-la-crisis-gano-us-523-millones-a-septiembre/"
+        },
+        {
+          "fact": "38 pequeños agricultores reportaron daños por la emergencia. El Ministerio de Agricultura visitó a 15 y confirmó algún grado de afectación en diez: problemas para vender, falta de agua para los cultivos y para los animales. El registro sigue abierto hasta el 15 de enero, con posible extensión.",
+          "as_of": "2026-12-29T20:30-03:00",
+          "source": "https://www.elmostrador.cl/noticias/pais/2026/12/29/gobierno-afirma-que-monitoreos-no-detectan-danos-en-flora-y-fauna-del-mapocho-y-maipo/"
         }
       ],
       "gaps": [
