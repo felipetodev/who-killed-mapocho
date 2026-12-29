@@ -1,6 +1,6 @@
 {
-  "consultado": "2026-12-28T16:43:58.212Z",
-  "actualizado": "lunes 28 de diciembre de 2026",
+  "consultado": "2026-12-29T00:30:02.211Z",
+  "actualizado": "lunes 28 de diciembre de 2026 a las 20:00 hrs",
   "estados": [
     {
       "titulo": "Agua potable",
@@ -16,7 +16,7 @@
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,391 mg/L en la bocatoma San Enrique. Bajo la norma.",
+      "valor": "0,544 mg/L en la bocatoma San Enrique. Bajo la norma.",
       "detalle": "Para captar agua del río debe mantenerse bajo 0,6 mg/L de forma sostenida. Es agua del río, no de la llave.",
       "fuente": "SISS · Dato del 28 de diciembre."
     },
@@ -35,7 +35,7 @@
     {
       "titulo": "Estado de la faena",
       "valor": "Paralización autorizada hasta el 15 de enero",
-      "detalle": "Piscinas de PLS: N°2/N°3 en 39%/95,5% (antes 46/95%, 25 de diciembre). Tranque Pérez Caldera: sin ingresos. Bombas Romana: 2 operando (200 L/s) de 5 disponibles; 3 de reserva.",
+      "detalle": "Piscinas de PLS N°2/N°3: en 41% / 63%. Tranque Pérez Caldera: sin ingresos. Bombas Romana: 6 de 8 disponibles.",
       "fuente": "Ministerio de Minería · 28 de diciembre"
     }
   ]

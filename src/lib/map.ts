@@ -119,6 +119,9 @@ const BY_NAME: [RegExp, string][] = [
   [/^rio molina antes (de )?junta (rio )?san francisco$/, "05720001"],
   [/^(rio|mp-1) mapocho en los almendros$/, "05722002"],
   [/^mp-2\.1 mapocho en las hualtatas$/, "05730060"],
+  [/^mp-2\.2\b.*\bdespues de junta estero colina$/, "05730058"],
+  [/^mp-2\.3\b.*\bdespues de junta zanjon de la aguada$/, "05737020"],
+  [/^mp-2\b(-rio mapocho en)? el monte$/, "05737005"],
   [/^p cabimbao\b/, "05748001"],
   [/^p desemboca\b/, "05748002"],
 ];
@@ -339,7 +342,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       approximate:
         "Punto aproximado: la ubicación exacta de la bocatoma no está en las fuentes.",
       facts: findFacts(
-        "bocatoma San Enrique: 0,391 mg/L (28-dic)",
+        "bocatoma San Enrique: 0,544 mg/L (28-dic",
         "6 de 8 plantas del sector oriente",
       ),
     },

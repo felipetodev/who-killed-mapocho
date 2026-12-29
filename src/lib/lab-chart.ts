@@ -95,6 +95,9 @@ const PLACE_NAMES: Record<string, string> = {
   "05722001": "Estero Arrayán en La Montosa",
   "05735002": "Colina en Compuerta Vargas",
   "05721018": "Estero Manzanito",
+  "05730058": "Mapocho tras estero Colina",
+  "05737020": "Mapocho tras Zanjón de la Aguada",
+  "05737005": "Mapocho en El Monte",
   "05748001": "Maipo en Cabimbao",
   "05748002": "Maipo en la desembocadura",
 };
@@ -210,8 +213,21 @@ export const shortMonth = (date: string) =>
 export const shortDate = (date: string) =>
   `${Number(date.slice(8, 10))} ${shortMonth(date)}`;
 
-export const isNextDay = (from?: string, to?: string) =>
-  !!from && !!to && addDays(from, 1) === to;
+export type LabelSpacing = "next" | "previous" | "skip" | undefined;
+
+export function labelSpacing(days: string[]): LabelSpacing[] {
+  const isRunStart = (i: number) =>
+    i === 0 || addDays(days[i - 1], 1) !== days[i];
+  return days.map((_, i) => {
+    let start = i;
+    while (!isRunStart(start)) start--;
+    let end = i;
+    while (end + 1 < days.length && !isRunStart(end + 1)) end++;
+    if (end === start) return undefined;
+    if (end - start === 1) return i === start ? "next" : "previous";
+    return (end - i) % 2 ? "skip" : undefined;
+  });
+}
 
 export function worst(samples: Sample[], key: ParamKey): Sample | undefined {
   const severity = (m: Sample) => (key === "ph" ? -1 : 1) * m.values[key]!.num;
