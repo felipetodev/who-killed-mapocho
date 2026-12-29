@@ -1,0 +1,741 @@
+{
+  "source": "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html",
+  "updated": "2026-12-29",
+  "samples": [
+    {
+      "id": "RM-M001",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo — Lo Barnechea (sector bocatoma)",
+      "commune": "Lo Barnechea",
+      "region": "Metropolitana",
+      "date": "2026-11-27",
+      "values": {
+        "ph": {
+          "total": "6,53"
+        },
+        "sulfate_mg_l": {
+          "total": "274"
+        }
+      }
+    },
+    {
+      "id": "RM-M002",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo — Las Condes",
+      "commune": "Las Condes",
+      "region": "Metropolitana",
+      "date": "2026-11-27",
+      "values": {
+        "ph": {
+          "total": "7,69"
+        },
+        "sulfate_mg_l": {
+          "total": "250"
+        }
+      }
+    },
+    {
+      "id": "RM-M003",
+      "canal": "Casas de Pudahuel",
+      "point": "Canal Casas de Pudahuel",
+      "commune": "Pudahuel",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,74"
+        },
+        "sulfate_mg_l": {
+          "total": "311"
+        }
+      }
+    },
+    {
+      "id": "RM-M005",
+      "canal": "Las Mercedes",
+      "point": "Bocatoma, Canal Las Mercedes",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,68"
+        },
+        "sulfate_mg_l": {
+          "total": "258"
+        }
+      }
+    },
+    {
+      "id": "RM-M006",
+      "canal": "Esperanza alto",
+      "point": "Canal Esperanza alto",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,67"
+        },
+        "sulfate_mg_l": {
+          "total": "241"
+        }
+      }
+    },
+    {
+      "id": "RM-M007",
+      "canal": "Santa Cruz",
+      "point": "Canal Santa Cruz",
+      "commune": "Peñaflor",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,75"
+        },
+        "sulfate_mg_l": {
+          "total": "245"
+        }
+      }
+    },
+    {
+      "id": "RM-M008",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza bajo",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,25"
+        },
+        "sulfate_mg_l": {
+          "total": "242"
+        }
+      }
+    },
+    {
+      "id": "RM-M009",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, El Buque",
+      "commune": "Curacaví",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,65"
+        },
+        "sulfate_mg_l": {
+          "total": "244"
+        }
+      }
+    },
+    {
+      "id": "RM-M010",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Santa Luisa",
+      "commune": "María Pinto",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,56"
+        },
+        "sulfate_mg_l": {
+          "total": "193"
+        }
+      }
+    },
+    {
+      "id": "RM-M011",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": "Melipilla",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,54"
+        },
+        "sulfate_mg_l": {
+          "total": "254"
+        }
+      }
+    },
+    {
+      "id": "RM-M012",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "ph": {
+          "total": "7,68"
+        },
+        "sulfate_mg_l": {
+          "total": "254"
+        }
+      }
+    },
+    {
+      "id": "RM-M013",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Bocatoma",
+      "commune": "Maipú",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "6,94"
+        },
+        "sulfate_mg_l": {
+          "total": "149"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,014"
+        },
+        "copper_mg_l": {
+          "total": "0,64",
+          "dissolved": "0,03"
+        },
+        "manganese_mg_l": {
+          "total": "1,31",
+          "dissolved": "0,47"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M014",
+      "canal": "Esperanza alto",
+      "point": "Canal Esperanza alto",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,72"
+        },
+        "sulfate_mg_l": {
+          "total": "184"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,006"
+        },
+        "copper_mg_l": {
+          "total": "0,3",
+          "dissolved": "0,05"
+        },
+        "iron_mg_l": {
+          "total": "9,31",
+          "dissolved": "0,02"
+        },
+        "manganese_mg_l": {
+          "total": "0,53",
+          "dissolved": "0,28"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M015",
+      "canal": "Santa Cruz",
+      "point": "Canal Santa Cruz",
+      "commune": "Peñaflor",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,87"
+        },
+        "sulfate_mg_l": {
+          "total": "147"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,011"
+        },
+        "copper_mg_l": {
+          "total": "0,52",
+          "dissolved": "0,02"
+        },
+        "manganese_mg_l": {
+          "total": "1,06",
+          "dissolved": "0,44"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M016",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,72"
+        },
+        "sulfate_mg_l": {
+          "total": "213"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,004"
+        },
+        "copper_mg_l": {
+          "total": "0,14",
+          "dissolved": "0,03"
+        },
+        "manganese_mg_l": {
+          "total": "0,43",
+          "dissolved": "0,28"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M017",
+      "canal": "El Castillo",
+      "point": "Canal El Castillo",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,91"
+        },
+        "sulfate_mg_l": {
+          "total": "211"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,006"
+        },
+        "manganese_mg_l": {
+          "total": "0,28",
+          "dissolved": "0,05"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M019",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Santa Luisa",
+      "commune": "María Pinto",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,76"
+        },
+        "sulfate_mg_l": {
+          "total": "143"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,015"
+        },
+        "copper_mg_l": {
+          "total": "0,77",
+          "dissolved": "0,03"
+        },
+        "manganese_mg_l": {
+          "total": "1,51",
+          "dissolved": "0,45"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M020",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, El Buque",
+      "commune": "Curacaví",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,86"
+        },
+        "sulfate_mg_l": {
+          "total": "143"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,012"
+        },
+        "copper_mg_l": {
+          "total": "0,62",
+          "dissolved": "0,03"
+        },
+        "manganese_mg_l": {
+          "total": "1,16",
+          "dissolved": "0,44"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M021",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza bajo",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,9"
+        },
+        "sulfate_mg_l": {
+          "total": "150"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,014"
+        },
+        "copper_mg_l": {
+          "total": "0,62",
+          "dissolved": "0,02"
+        },
+        "manganese_mg_l": {
+          "total": "1,31",
+          "dissolved": "0,43"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M022",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": "Melipilla",
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "ph": {
+          "total": "7,88"
+        },
+        "sulfate_mg_l": {
+          "total": "188"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,012"
+        },
+        "copper_mg_l": {
+          "total": "0,47",
+          "dissolved": "0,04"
+        },
+        "iron_mg_l": {
+          "total": "28,05",
+          "dissolved": "0,01"
+        },
+        "manganese_mg_l": {
+          "total": "1,06",
+          "dissolved": "0,32"
+        },
+        "cadmium_mg_l": {
+          "dissolved": "< 0,004"
+        }
+      }
+    },
+    {
+      "id": "RM-M028",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Bocatoma",
+      "commune": "Maipú",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "6,92"
+        },
+        "iron_mg_l": {
+          "total": "9,94",
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "total": "4,28",
+          "dissolved": "3,9"
+        }
+      }
+    },
+    {
+      "id": "RM-M029",
+      "canal": "Las Mercedes",
+      "point": "Bocatoma, Canal Las Mercedes",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,53"
+        },
+        "copper_mg_l": {
+          "total": "0,74",
+          "dissolved": "0,19"
+        },
+        "iron_mg_l": {
+          "total": "2,84",
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "total": "2,14",
+          "dissolved": "2,1"
+        }
+      }
+    },
+    {
+      "id": "RM-M030",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,67"
+        },
+        "copper_mg_l": {
+          "total": "< 0,15",
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "total": "0,37",
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "total": "0,12",
+          "dissolved": "0,12"
+        }
+      }
+    },
+    {
+      "id": "RM-M031",
+      "canal": "El Castillo",
+      "point": "Canal El Castillo",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,98"
+        },
+        "copper_mg_l": {
+          "total": "< 0,15",
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "total": "8,39",
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "total": "0,24",
+          "dissolved": "< 0,02"
+        }
+      }
+    },
+    {
+      "id": "RM-M032",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza bajo",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,63"
+        },
+        "copper_mg_l": {
+          "total": "0,85",
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "total": "0,59",
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "total": "2,88",
+          "dissolved": "2,86"
+        }
+      }
+    },
+    {
+      "id": "RM-M034",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Santa Luisa",
+      "commune": "María Pinto",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,49"
+        },
+        "copper_mg_l": {
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "dissolved": "0,18"
+        }
+      }
+    },
+    {
+      "id": "RM-M035",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, El Buque",
+      "commune": "Curacaví",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,42"
+        },
+        "copper_mg_l": {
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "dissolved": "4,69"
+        }
+      }
+    },
+    {
+      "id": "RM-M037",
+      "canal": "Casas de Pudahuel",
+      "point": "Canal Casas de Pudahuel",
+      "commune": "Pudahuel",
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "ph": {
+          "total": "7,68"
+        },
+        "copper_mg_l": {
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "dissolved": "1,59"
+        }
+      }
+    },
+    {
+      "id": "RM-M040",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Bocatoma",
+      "commune": "Maipú",
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "ph": {
+          "total": "7,86"
+        },
+        "copper_mg_l": {
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "dissolved": "0,28"
+        }
+      }
+    },
+    {
+      "id": "RM-M041",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo — Lo Barnechea (sector bocatoma)",
+      "commune": "Lo Barnechea",
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "ph": {
+          "total": "7,71"
+        },
+        "copper_mg_l": {
+          "dissolved": "< 0,15"
+        },
+        "iron_mg_l": {
+          "dissolved": "< 0,08"
+        },
+        "manganese_mg_l": {
+          "dissolved": "0,84"
+        }
+      }
+    },
+    {
+      "id": "VAL-M016",
+      "canal": "El Asilo",
+      "point": "Canal El Asilo — San Antonio (agua de riego)",
+      "commune": "San Antonio",
+      "region": "Valparaíso",
+      "date": "2026-12-23",
+      "values": {
+        "arsenic_mg_l": {
+          "unspecified": "0,008"
+        },
+        "copper_mg_l": {
+          "unspecified": "< 0,18"
+        },
+        "iron_mg_l": {
+          "unspecified": "4,3"
+        },
+        "manganese_mg_l": {
+          "unspecified": "0,33"
+        },
+        "ph": {
+          "total": "8,04"
+        },
+        "sulfate_mg_l": {
+          "total": "251"
+        }
+      }
+    },
+    {
+      "id": "VAL-M024",
+      "canal": "El Asilo",
+      "point": "Canal El Asilo — San Antonio (agua de riego)",
+      "commune": "San Antonio",
+      "region": "Valparaíso",
+      "date": "2026-12-25",
+      "values": {
+        "ph": {
+          "total": "7,83"
+        }
+      }
+    },
+    {
+      "id": "VAL-M030",
+      "canal": "El Asilo",
+      "point": "Canal El Asilo — San Antonio (agua de riego)",
+      "commune": "San Antonio",
+      "region": "Valparaíso",
+      "date": "2026-12-26",
+      "values": {
+        "ph": {
+          "total": "8"
+        }
+      }
+    }
+  ]
+}

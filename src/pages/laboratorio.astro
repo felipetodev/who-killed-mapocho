@@ -1,5 +1,6 @@
 ---
 import Page from "../layouts/Page.astro";
+import CanalSamples from "../components/CanalSamples.astro";
 import Icon from "../components/Icon.astro";
 import IntakeResults from "../components/IntakeResults.astro";
 import LabChart from "../components/LabChart.astro";
@@ -61,6 +62,8 @@ const sampleReports = uniqueSorted(samples.map((sample) => sample.report));
         data.measurements_and_impacts.river_water_quality.irrigation_monitoring
       }
     />
+
+    <CanalSamples />
 
     <div id="muestras" class="mt-20" data-lab-table>
       <h2 class="headline headline-2 mb-6">Todas las muestras de la DGA</h2>
