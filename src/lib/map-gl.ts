@@ -13,7 +13,6 @@ import type * as GeoJSON from "geojson";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MapCommune, Place, MappedSample, Point } from "./map";
-import { goesTiles, sentinelTiles, type SatellitePass } from "./satellite";
 
 type Collection = GeoJSON.FeatureCollection;
 export interface MapGeometry {
@@ -23,10 +22,6 @@ export interface MapGeometry {
   comunas: Collection;
 }
 export type Selection = { kind: "sample" | "place" | "commune"; id: string };
-export type MapImage =
-  | { mode: "detail" }
-  | { mode: "date"; pass: SatellitePass | null }
-  | { mode: "clouds"; time: string | null };
 
 const INK = "#1b1a16";
 const DOWNSTREAM_COLOR = "#ffd23f";
@@ -328,7 +323,6 @@ export type MapLayer = "places" | "communes" | "canals";
 export interface MapView {
   setSamples(items: MappedSample[]): void;
   setPlaces(labels: Record<string, string>): void;
-  setImage(image: MapImage): void;
   setLayerVisible(layer: MapLayer, visible: boolean): void;
   setTerrain(enabled: boolean): void;
   select(selection: Selection | null): void;
@@ -475,7 +469,6 @@ export function createMap(
       });
       map.on("mouseout", () => popup.remove());
 
-      let imageIds: string[] = [];
       let camera = { pitch: 0, bearing: 0 };
       let selected: { source: string; id: string } | null = null;
       const SOURCE_BY_KIND = {
@@ -508,59 +501,6 @@ export function createMap(
               }),
             ),
           });
-        },
-        setImage(next) {
-          for (const id of imageIds) {
-            map.removeLayer(id);
-            map.removeSource(id);
-          }
-          imageIds = [];
-          const addRaster = (
-            id: string,
-            source: Parameters<typeof map.addSource>[1],
-            paint: object = {},
-          ) => {
-            map.addSource(id, source);
-            map.addLayer(
-              {
-                id,
-                type: "raster",
-                source: id,
-                paint: {
-                  "raster-fade-duration": reducedMotion ? 0 : 300,
-                  "raster-brightness-max": 0.88,
-                  ...paint,
-                },
-              },
-              "communes-region",
-            );
-            imageIds.push(id);
-          };
-          if (next.mode === "date") {
-            for (const { id, bbox } of next.pass?.scenes ?? []) {
-              addRaster(id, {
-                type: "raster",
-                tiles: [sentinelTiles(id)],
-                tileSize: 256,
-                minzoom: 7,
-                maxzoom: 14,
-                bounds: bbox,
-                attribution: "Sentinel-2: Copernicus, vía Planetary Computer",
-              });
-            }
-          } else if (next.mode === "clouds" && next.time) {
-            addRaster(
-              "goes",
-              {
-                type: "raster",
-                tiles: [goesTiles(next.time)],
-                tileSize: 256,
-                maxzoom: 7,
-                attribution: "GOES-19: NOAA, vía NASA GIBS",
-              },
-              { "raster-opacity": 0.78 },
-            );
-          }
         },
         setLayerVisible(layer, visible) {
           const ids = {

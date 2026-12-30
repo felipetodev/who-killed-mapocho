@@ -79,8 +79,6 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 | --- | --- | --- |
 | Estado del día | `gob.cl/reportemapocho` (se lee el HTML) | Copia manual, con su hora (`bun run estado`) |
 | Muestras de agua | JSON del laboratorio de la DGA | Se consulta cada 5 minutos; los informes salen días después |
-| Satélite por fecha | Sentinel-2, vía Planetary Computer | Una pasada cada 2 a 5 días |
-| Nubes ahora | GOES-19, vía NASA GIBS | Cada 10 minutos |
 | Detalle | Esri World Imagery | Imagen de referencia, sin fecha |
 
 - `bun run estado` copia el "Estado del día" del Reporte Mapocho en `src/data/estado_dia.json`. Hay que correrlo desde un computador y subir el cambio: gob.cl no admite consultas desde Vercel (Cloudflare pide verificación). Si la lectura falla, no toca el archivo.
