@@ -57,7 +57,10 @@ export function parseReport(
 ): Omit<DailyReport, "consultado"> | null {
   const pick = (block: string, pattern: RegExp) =>
     text(block.match(pattern)?.[1] ?? "");
-  const statuses = [...html.matchAll(/<li class=['"]est['"]>([\s\S]*?)<\/li>/g)]
+  const visible = html.replace(/<!--[\s\S]*?-->/g, "");
+  const statuses = [
+    ...visible.matchAll(/<li class=['"]est['"]>([\s\S]*?)<\/li>/g),
+  ]
     .map(([, block]) => ({
       titulo: pick(block, /class=['"]et['"]>([\s\S]*?)<\/div>/),
       valor: pick(block, /class=['"]eh['"]>([\s\S]*?)<\/div>/).replace(
@@ -66,7 +69,7 @@ export function parseReport(
       ),
       detalle: pick(
         block,
-        /class=['"]eh['"]>[\s\S]*?<\/div>\s*(?:<p>)?([\s\S]*?)<\/p>/,
+        /class=['"]eh['"]>[\s\S]*?<\/div>([\s\S]*?)(?:<small>|$)/,
       ),
       fuente: pick(block, /<small>([\s\S]*?)<\/small>/).replace(
         /^Fuente:\s*/,

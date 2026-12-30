@@ -1,5 +1,5 @@
 {
-  "consultado": "2026-12-30T12:37:21.361Z",
+  "consultado": "2026-12-30T18:03:37.615Z",
   "actualizado": "miércoles 30 de diciembre de 2026 a las 07:00 horas",
   "estados": [
     {
@@ -11,12 +11,12 @@
     {
       "titulo": "Descarga al estero",
       "valor": "No existen nuevas descargas.",
-      "detalle": "Existe contacto de caudal de agua no contactada con apozamientos en la trampa de piedras y filtraciones provenientes de los diques que generan aportes. La SMA ordenó medidas de control de estos remanentes: medir las filtraciones y vigilar las aguas superficiales y subterráneas, sedimentos y suelos.",
+      "detalle": "Existe contacto de caudal de agua no contactada con apozamientos en la trampa de piedras. Filtraciones: no hay (ayer 1 L/s). La SMA ordenó medidas de control de estos remanentes: medir las filtraciones y vigilar las aguas superficiales y subterráneas, sedimentos y suelos.",
       "fuente": "Sernageomin"
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,485 mg/L en la bocatoma San Enrique. Bajo la norma.",
+      "valor": "0,485 mg/L en la bocatoma San Enrique. Baja 0,097 respecto de ayer (0,582). Bajo el límite de captación de 0,6 mg/L.",
       "detalle": "Para captar agua del río debe mantenerse bajo 0,6 mg/L de forma sostenida. Es agua del río, no de la llave.",
       "fuente": "Aguas Andinas, 30 de diciembre, 07:00 hrs."
     },
@@ -24,7 +24,7 @@
       "titulo": "Riego",
       "valor": "19 de 19 bocatomas de riego se mantienen abiertas.",
       "detalle": "La DGA lleva 14 campañas de muestreo, con resultados públicos.",
-      "fuente": "Gobierno de Chile - 29 de diciembre"
+      "fuente": "Gobierno de Chile - 30 de diciembre"
     },
     {
       "titulo": "FAENA CLAUSURADA",
@@ -35,7 +35,7 @@
     {
       "titulo": "Estado de la faena",
       "valor": "Paralización autorizada hasta el 15 de enero",
-      "detalle": "Piscinas de PLS N°2/N°3: en 60% / 55%. Tranque Pérez Caldera: sin ingresos. Bombas Romana: 4 disponibles, 2 en operación.",
+      "detalle": "Piscinas de PLS N°2/N°3: Capacidad libre: 48% (antes 43%). Tranque Pérez Caldera: retiro a 70 L/s (252 m³/h). Bombas Romana: 4 disponibles, 2 en operación. Deshielo: 4.660 m³/h (antes 4.492).",
       "fuente": "Sernageomin, 28 de diciembre, 20:00"
     }
   ]

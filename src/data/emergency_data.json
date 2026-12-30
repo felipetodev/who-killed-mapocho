@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-30T09:46:00-03:00",
+    "last_updated": "2026-12-30T15:05:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. El ministro de Minería dijo el 29-dic que ya no hay filtraciones al estero San Francisco, pero el Reporte Mapocho del 30-dic todavía describe filtraciones desde los diques, y el Gobierno espera para estos días el máximo de los deshielos. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,485 mg/L (30-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA, y Los Bronces sigue paralizada hasta el 15 de enero.",
+    "status": "Emergencia activa. El Reporte Mapocho del 30-dic dice que ya no hay filtraciones al estero San Francisco, pero esa misma mañana la ministra del Medio Ambiente dijo que todavía quedaba cerca de un litro por segundo, y el Gobierno espera para estos días el máximo de los deshielos. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,485 mg/L (30-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA, y Los Bronces sigue paralizada hasta el 15 de enero.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. La SMA cuenta al menos 17 episodios de derrames o aportes hasta el 28-dic; la cronología de ADN Radio contaba cinco derrames al 21-dic. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -2029,6 +2029,75 @@
       "event": "El ministro de Agricultura descartó riesgos por comer verduras regadas con agua del Mapocho. Jaime Campos citó a ACHIPIA, pero reconoció que nadie sabe todavía cuánto daño sufrió la cuenca. Dijo que Anglo American \"tendrá que pagar todos los daños\" que se acrediten, y que el 15 de enero no cierra el tema.",
       "sources": [
         "https://www.latercera.com/pulso/noticia/ministro-campos-descarta-riesgo-en-verduras-regadas-por-el-mapocho-y-dice-que-anglo-american-tendra-que-pagar-todos-los-danos/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "time": "11:40",
+      "event": "Un tribunal autorizó a la Fiscalía a incautar un año de correos de 15 cargos de Anglo American. Van desde el presidente ejecutivo hasta los jefes de turno de Los Bronces. Según el escrito del fiscal, al que accedió Radio Bío Bío, entre el 27 de noviembre y el 9 de diciembre hubo una fuga por cañerías corroídas, y la SMA recibió el reporte 45 horas después de su inicio; el plazo era de 24. La Fiscalía investiga tres posibles delitos.",
+      "sources": [
+        "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/30/45-horas-sin-avisar-de-la-fuga-las-pistas-de-la-fiscalia-que-apuntan-a-la-cupula-de-anglo-american.shtml",
+        "https://www.latercera.com/nacional/noticia/fiscalia-acorrala-a-la-cupula-de-anglo-american-e-incauta-correos-de-15-altos-ejecutivos-y-funcionarios-de-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "event": "La Corte de Apelaciones de San Miguel declaró inadmisible el recurso de parlamentarios y feriantes contra Anglo American. Pedía que la empresa pagara ayudas y análisis de alimentos, y no reabrir las bocatomas hasta acreditar que el agua cumplía las normas para riego. La Corte dijo que el asunto ya lo ve la SMA y que le corresponde al Tribunal Ambiental.",
+      "sources": [
+        "https://eldesconcierto.cl/medio-ambiente/corte-apelaciones-rechazo-tramitar-recurso-que-pedia-anglo-american-costear-ayudas-contaminacion-del-mapocho-n5465327"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "event": "Anglo American identificó 62.064 hectáreas de riego que podrían haber recibido agua del Mapocho durante la emergencia. No son hectáreas contaminadas: es un mapa preliminar, sin muestreo, que entregó al Segundo Tribunal Ambiental. También marca 889,3 hectáreas de ribera y advierte que los sedimentos podrían liberar contaminantes incluso después de que terminen las descargas.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/anglo-advierte-que-sedimentos-podrian-reactivar-contaminacion-en-el-mapocho-y-mapea-62-mil-hectareas.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:38",
+      "event": "La ministra del Medio Ambiente reconoció que todavía no se conoce la profundidad ni la extensión del daño. En Radio Infinita, Francisca Toledo dijo que quedan remanentes de cerca de un litro por segundo. También reconoció que \"sigue filtrando un líquido que es un líquido que no es natural al río\". No descartó el cierre definitivo de Los Bronces: dependerá del proceso sancionatorio de la SMA.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/ministra-toledo-y-situacion-del-mapocho-por-los-bronces-desconocemos-en-este-momento-la-profundidad-del-impacto/",
+        "https://www.cnnchile.com/pais/ministra-toledo-no-descarta-el-cierre-de-faenas-de-los-bronces-y-admite-desconocer-la-profundidad-del-impacto-en-el-mapocho/",
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/a-mas-de-un-mes-del-desastre-ambiental-los-bronces-ministra-toledo-admite-desconocemos-la-extension-del-dano.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "11:08",
+      "event": "El Gobierno informó que están listas 14 de las 22 obras exigidas a Anglo American. El deshielo subió a 4.660 metros cúbicos por hora, sobre los cerca de 4.500 del 25 de noviembre, el día del primer derrame, y las piscinas están al 52%. Según el ministro Mas, no hubo derrames ni filtraciones, y no hay racionamiento de agua. Descartó el estado de catástrofe, pero dijo que \"la emergencia aún no termina\".",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539817-contaminacion-rio-mapocho-ministro-mas-descarta-racionamiento-agua-manganeso-bajo-norma-30-12-2026.html",
+        "https://radio.uchile.cl/2026/12/30/ministro-mas-asegura-que-infraestructura-de-los-bronces-debiera-operar-de-buena-forma-frente-a-deshielos/",
+        "https://www.chilevision.cl/noticias/nacional/ministro-mas-descarta-estado-de-catastrofe-sostiene-que-la-situacion-en-los-bronces-esta-bajo-control/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "11:44",
+      "event": "Anglo American anunció un fondo inicial de US$100 millones para los afectados por Los Bronces. Es para agricultores, empresas y personas, y también pagará a expertos independientes que evalúen el daño. La empresa dice que entregarlo no implica reconocer responsabilidad legal, y no detalló plazos ni cómo se repartirá. El ministro Mas lo llamó \"el comienzo de lo mínimo\".",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/anglo-american-anuncia-fondo-de-us100-millones-para-los-afectados-por-el-derrame-de-los-bronces/",
+        "https://www.t13.cl/noticia/nacional/crisis-rio-mapocho-quienes-se-verian-beneficiados-fondo-ayuda-anglo-american-30-12-2026",
+        "https://www.minmineria.gob.cl/?noticia=tras-exigencias-del-gobierno-anglo-american-dispone-fondo-de-us100-millones-para-afectados-por-emergencia-de-los-bronces"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "13:30",
+      "event": "El programa de fiscalización de la SMA tendría 27,6% menos presupuesto en 2027 que en 2025. Pasaría de $1.256 millones a $909,6 millones, según un informe de investigadores de la Universidad Católica, sin ajustar por inflación. También calcula que las fiscalizaciones de oficio de la DGA cayeron 64%.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/276-menos-recursos-para-fiscalizar-y-7-mil-faenas-sin-inspeccion-la-radiografia-al-control-ambiental-del-estado/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "event": "El Reporte Mapocho pasó a informar que no hay filtraciones hacia el estero San Francisco. Ahora dice \"no hay (ayer 1 L/s)\"; en la mañana, el mismo reporte todavía describía filtraciones desde los diques. Ese mismo día, la ministra del Medio Ambiente dijo que aún quedaban remanentes de cerca de un litro por segundo.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/",
+        "https://www.cnnchile.com/pais/ministra-toledo-no-descarta-el-cierre-de-faenas-de-los-bronces-y-admite-desconocer-la-profundidad-del-impacto-en-el-mapocho/"
       ]
     }
   ],
@@ -4445,6 +4514,11 @@
           "fact": "Sondeo de PROPYME (23-dic): 274 empresas, 264 de ellas micro, pequeñas y medianas, dicen tener relación con la cadena productiva afectada. El 51% ve un riesgo alto o crítico para su negocio. Fue un cuestionario voluntario por correo, con 894 respuestas: no representa al total de las empresas.",
           "as_of": "2026-12-30T01:31-03:00",
           "source": "https://g5noticias.cl/2026/12/30/emergencia-en-los-bronces-alcanza-a-mas-de-270-empresas-y-la-mitad-ve-su-negocio-en-riesgo-alto-o-critico/"
+        },
+        {
+          "fact": "Anglo American anunció un fondo inicial de US$100 millones para agricultores, empresas y personas afectadas. No detalló plazos ni cómo se repartirá. Dice que entregarlo no implica reconocer responsabilidad legal.",
+          "as_of": "2026-12-30T11:44-03:00",
+          "source": "https://www.latercera.com/pulso/noticia/anglo-american-anuncia-fondo-de-us100-millones-para-los-afectados-por-el-derrame-de-los-bronces/"
         }
       ],
       "gaps": [
