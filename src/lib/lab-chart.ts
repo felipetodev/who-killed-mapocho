@@ -98,8 +98,10 @@ const PLACE_NAMES: Record<string, string> = {
   "05730058": "Mapocho tras estero Colina",
   "05737020": "Mapocho tras Zanjón de la Aguada",
   "05737005": "Mapocho en El Monte",
+  naltahua: "Maipo en Naltahua",
   "05748001": "Maipo en Cabimbao",
   "puente-lo-gallardo": "Maipo en puente Lo Gallardo",
+  "ma-6": "Maipo en la desembocadura (MA-6)",
   "05748002": "Maipo en la desembocadura",
 };
 
