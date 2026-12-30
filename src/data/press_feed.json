@@ -3899,6 +3899,218 @@
       "country": "Chile",
       "category": "Gobierno / Estado de Catástrofe",
       "text": "Alcalde Alessandri insiste en que se debe declarar zona de catástrofe en la cuenca del Mapocho por emergencia ambiental"
+    },
+    {
+      "id": "eldesconcierto-corte-inadmisible-2026-12-30",
+      "url": "https://eldesconcierto.cl/medio-ambiente/corte-apelaciones-rechazo-tramitar-recurso-que-pedia-anglo-american-costear-ayudas-contaminacion-del-mapocho-n5465327",
+      "section": "oficial",
+      "source": "El Desconcierto",
+      "country": "Chile",
+      "category": "Judicial",
+      "title": "Corte de Apelaciones rechazó tramitar recurso que pedía a Anglo American costear ayudas por contaminación del Mapocho",
+      "text": "La Corte de Apelaciones declaró inadmisible el recurso que buscaba garantizar la seguridad alimentaria y del riego tras la contaminación del Mapocho.",
+      "summary": "La Corte de San Miguel dijo que el asunto corresponde al Tribunal Ambiental.",
+      "published_at": "2026-12-30T09:43:00-03:00"
+    },
+    {
+      "id": "meganoticias-mas-racionamiento-2026-12-30",
+      "url": "https://www.meganoticias.cl/nacional/539817-contaminacion-rio-mapocho-ministro-mas-descarta-racionamiento-agua-manganeso-bajo-norma-30-12-2026.html",
+      "section": "oficial",
+      "source": "Meganoticias",
+      "country": "Chile",
+      "category": "Vocería de emergencia",
+      "title": "Gobierno descarta racionamiento de agua por emergencia en el río Mapocho: Manganeso se mantiene bajo la norma",
+      "text": "El ministro de Minería, Daniel Mas, aseguró, en una nueva vocería de emergencia, que por el momento no existe riesgo de racionamiento de agua potable en el contexto de la emergencia ambiental por la contaminación del río Mapocho tras las descargas de la faena minera Los Bronces de Anglo American.",
+      "summary": "La norma que menciona es el límite para captar agua potable (0,6 mg/L); el de riego es 0,2 mg/L.",
+      "published_at": "2026-12-30T11:08:00-03:00"
+    },
+    {
+      "id": "biobiochile-sedimentos-62-mil-hectareas-2026-12-30",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/anglo-advierte-que-sedimentos-podrian-reactivar-contaminacion-en-el-mapocho-y-mapea-62-mil-hectareas.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Agricultura",
+      "title": "Anglo advierte que sedimentos podrían reactivar contaminación en el Mapocho y mapea 62 mil hectáreas",
+      "text": "El catastro que la minera entregó al Tribunal Ambiental delimita seis zonas de riego y 889,3 hectáreas de ribera que podrían verse afectadas por las descargas. El documento advierte que los sedimentos podrían volver a movilizar contaminantes, aunque precisa que la conexión efectiva de los canales y la acumulación de sustancias deben verificarse en terreno.",
+      "summary": "Es un mapa preliminar: no mide si esas zonas están contaminadas.",
+      "published_at": "2026-12-30T11:33:44-03:00"
+    },
+    {
+      "id": "latercera-fondo-100-millones-2026-12-30",
+      "url": "https://www.latercera.com/pulso/noticia/anglo-american-anuncia-fondo-de-us100-millones-para-los-afectados-por-el-derrame-de-los-bronces/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Anglo American",
+      "title": "Anglo American anuncia fondo de US$100 millones para los afectados por el derrame de Los Bronces",
+      "text": "El fondo de la minera apunta a quienes se han visto directamente afectados por los vertidos, incluidos agricultores, empresas y particulares.",
+      "summary": "La empresa no detalló plazos ni cómo se repartirá el dinero.",
+      "published_at": "2026-12-30T11:44:19-03:00"
+    },
+    {
+      "id": "chilevision-mas-catastrofe-2026-12-30",
+      "url": "https://www.chilevision.cl/noticias/nacional/ministro-mas-descarta-estado-de-catastrofe-sostiene-que-la-situacion-en-los-bronces-esta-bajo-control/",
+      "section": "oficial",
+      "source": "Chilevisión",
+      "country": "Chile",
+      "category": "Gobierno / Estado de Catástrofe",
+      "title": "Ministro Mas descarta Estado de Catástrofe: sostiene que la situación en Los Bronces “está bajo control”",
+      "text": "El titular de Minería detalló los avances de las obras de Anglo American y destacó los bajos índices de metales pesados en el rio Mapocho están “bajo la norma”.",
+      "summary": "El Gobierno informa 14 de las 22 obras exigidas ya terminadas.",
+      "published_at": "2026-12-30T13:16:22-03:00"
+    },
+    {
+      "id": "biobiochile-45-horas-2026-12-30",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/30/45-horas-sin-avisar-de-la-fuga-las-pistas-de-la-fiscalia-que-apuntan-a-la-cupula-de-anglo-american.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Investigación penal",
+      "title": "45 horas sin avisar de la fuga: las pistas de la fiscalía que acorralan a la cúpula de Anglo American",
+      "text": "Durante 13 días, entre el 27 de noviembre y el 9 de diciembre, el líquido ácido de Los Bronces se fugó por cañerías corroídas. Pero la Superintendencia del Medio Ambiente (SMA) recibió el reporte “solo 45 horas después de su inicio”, pese a que Anglo American “se encontraba obligada a informar dentro de las 24 horas”.",
+      "summary": "Cuenta los tres delitos que investiga la Fiscalía y por qué pidió los correos de la empresa.",
+      "published_at": "2026-12-30T13:12:11-03:00"
+    },
+    {
+      "id": "latercera-valencia-investigacion-2026-12-30",
+      "url": "https://www.latercera.com/nacional/noticia/valencia-advierte-que-no-es-una-buena-idea-apresurarse-en-la-investigacion-por-los-bronces/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Investigación penal",
+      "title": "Valencia dice que “no es una buena idea apresurarse” en la investigación por descargas de Los Bronces al Mapocho",
+      "text": "El jefe del Ministerio Público recalcó que se trata de una causa “compleja” y que se debe determinar científicamente el efecto de las descargas de la minera.",
+      "summary": "El fiscal nacional explica que la pena depende del daño, que todavía se está midiendo.",
+      "published_at": "2026-12-30T13:17:18-03:00"
+    },
+    {
+      "id": "cooperativa-greenpeace-querella-2026-12-30",
+      "url": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/greenpeace-anglo-american-utilizo-el-tranque-perez-caldera-para/2026-12-30/132057.html",
+      "section": "oficial",
+      "source": "Cooperativa",
+      "country": "Chile",
+      "category": "Tranque Pérez Caldera",
+      "title": "Greenpeace: Anglo American utilizó el tranque Pérez Caldera para botadero sin permiso",
+      "text": "Matías Asún, director ejecutivo de Greenpeace, conversó con Cooperativa sobre la ampliación de la querella criminal por daño ambiental que impuso contra Anglo American por el vertimiento de contaminantes al estero San Francisco, que provocó la contaminación del Río Mapocho y una crisis ambiental.",
+      "summary": "Es una acusación de Greenpeace en su querella, basada en documentos filtrados.",
+      "published_at": "2026-12-30T13:23:00-03:00"
+    },
+    {
+      "id": "latercera-control-ambiental-uc-2026-12-30",
+      "url": "https://www.latercera.com/nacional/noticia/276-menos-recursos-para-fiscalizar-y-7-mil-faenas-sin-inspeccion-la-radiografia-al-control-ambiental-del-estado/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Descargas y fiscalización",
+      "title": "27,6% menos recursos para fiscalizar y 7 mil faenas sin inspección: la radiografía al control ambiental del Estado",
+      "text": "Un estudio de investigadores de la Universidad Católica revela una disminución de los procedimientos sancionatorios iniciados por la SMA y una caída del 64% en las fiscalizaciones de oficio de la DGA. A ello se suma un informe de Contraloría que detectó más de 7.000 faenas mineras sin fiscalizar por Sernageomin entre 2022 y 2024.",
+      "summary": "Compara los recursos para fiscalizar entre 2025 y 2027.",
+      "published_at": "2026-12-30T13:30:00-03:00"
+    },
+    {
+      "id": "biobiochile-toledo-extension-dano-2026-12-30",
+      "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/a-mas-de-un-mes-del-desastre-ambiental-los-bronces-ministra-toledo-admite-desconocemos-la-extension-del-dano.shtml",
+      "section": "oficial",
+      "source": "BioBioChile",
+      "country": "Chile",
+      "category": "Gobierno / Filtraciones",
+      "title": "A más de un mes del desastre ambiental, ministra Toledo admite: \"Desconocemos la extensión del daño\"",
+      "text": "A 35 días del primer derrame contaminante desde la minera Los Bronces, de Anglo American, la ministra del Medio Ambiente, Francisca Toledo, volvió a defender la actuación del Gobierno frente a la emergencia, pese a reconocer que todavía se desconoce la magnitud y extensión territorial del desastre ambiental.",
+      "summary": "La ministra reconoce que \"sigue filtrando\" líquido hacia el río.",
+      "published_at": "2026-12-30T13:44:23-03:00"
+    },
+    {
+      "id": "latercera-correos-15-ejecutivos-2026-12-30",
+      "url": "https://www.latercera.com/nacional/noticia/fiscalia-acorrala-a-la-cupula-de-anglo-american-e-incauta-correos-de-15-altos-ejecutivos-y-funcionarios-de-los-bronces/",
+      "section": "oficial",
+      "source": "La Tercera",
+      "country": "Chile",
+      "category": "Investigación penal",
+      "title": "Fiscalía acorrala a la cúpula de Anglo American e incauta correos de 15 altos ejecutivos y funcionarios de Los Bronces",
+      "text": "La jueza Ximena Rivera autorizó el acceso a estas comunicaciones acotando el plazo para el periodo entre el 28 de diciembre de 2025 y el 28 de diciembre de 2026.",
+      "summary": "Solo se pueden usar los correos que tengan relación con el hecho investigado.",
+      "published_at": "2026-12-30T13:57:55-03:00"
+    },
+    {
+      "id": "elmostrador-cuanto-vale-contaminar-2026-12-30",
+      "url": "https://www.elmostrador.cl/noticias/pais/2026/12/30/cuanto-vale-contaminar-el-mapocho-anglo-american-pone-sobre-la-mesa-us100-millones/",
+      "section": "oficial",
+      "source": "El Mostrador",
+      "country": "Chile",
+      "category": "Anglo American",
+      "title": "¿Cuánto vale contaminar el Mapocho? Anglo American pone sobre la mesa US$100 millones",
+      "text": "A más de un mes del inicio de la emergencia ambiental, la multinacional anunció un fondo inicial de US$100 millones para enfrentar las consecuencias de los derrames de Los Bronces, cuando todavía se desconoce la magnitud del daño provocado.",
+      "summary": "El fondo es para agricultores, empresas y personas afectadas.",
+      "published_at": "2026-12-30T14:32:20-03:00"
+    },
+    {
+      "id": "latintimes-food-traceability-2026-12-30",
+      "url": "https://www.latintimes.com/chile-food-traceability-mapochoriver-contamination-crisis-603679",
+      "section": "extranjera",
+      "source": "Latin Times",
+      "country": "Estados Unidos",
+      "category": "Prensa extranjera",
+      "title": "Chile cannot trace contaminated food from farm to store as Mapocho River crisis disrupts lettuce sales",
+      "text": "Chile's government says it cannot trace food from farms to retailers as a Mapocho River contamination crisis affects lettuce sales, irrigation, drinking water and farmers.",
+      "summary": "La ministra de Salud reconoció que Chile no tiene un sistema para rastrear alimentos.",
+      "published_at": "2026-12-30T11:37:00-03:00"
+    },
+    {
+      "id": "mining-100-million-relief-2026-12-30",
+      "url": "https://www.mining.com/anglo-american-commits-100-million-to-urgent-chile-relief/",
+      "section": "extranjera",
+      "source": "Mining.com",
+      "country": "Canadá",
+      "category": "Prensa extranjera",
+      "title": "Anglo American commits $100 million to urgent Chile relief",
+      "text": "The funding comes as spills from Anglo’s Los Bronces copper mine have impacted water supply in Chile.",
+      "summary": "Cubre el fondo anunciado por la empresa.",
+      "published_at": "2026-12-30T12:40:58-03:00"
+    },
+    {
+      "id": "eleconomista-100-millones-2026-12-30",
+      "url": "https://www.eleconomista.com.mx/empresas/anglo-american-destinara-100-millones-dolares-afectados-derrames-mineros-chile-20261230-851261.html",
+      "section": "extranjera",
+      "source": "El Economista",
+      "country": "México",
+      "category": "Prensa extranjera",
+      "title": "Anglo American destinará 100 millones de dólares para afectados por derrames mineros en Chile",
+      "text": "Las operaciones de la mina de cobre Los Bronces permanecerán suspendidas hasta el 15 de enero, mientras las autoridades chilenas investigan los derrames",
+      "summary": "Recoge la respuesta del Gobierno: el fondo es \"un primer paso\".",
+      "published_at": "2026-12-30T12:51:14-03:00"
+    },
+    {
+      "url": "https://x.com/biobio/status/2138282783881494744",
+      "section": "oficial",
+      "source": "BioBioChile (@biobio)",
+      "country": "Chile",
+      "category": "Agricultura",
+      "text": "Anglo advierte que sedimentos podrían reactivar contaminación en el Mapocho y mapea 62 mil hectáreas"
+    },
+    {
+      "url": "https://x.com/El_Ciudadano/status/2138308072061784255",
+      "section": "oficial",
+      "source": "El Ciudadano (@El_Ciudadano)",
+      "country": "Chile",
+      "category": "Ecosistema costero",
+      "text": "Más de 120 mil personas dependen del río Maipo, hoy en crisis por un derrame de agua contaminada de Los Bronces. Se exige una ley de costas para una gestión sostenible del litoral chileno. #AlertaMaipo #Contaminación"
+    },
+    {
+      "url": "https://x.com/biobio/status/2138309856494747789",
+      "section": "oficial",
+      "source": "BioBioChile (@biobio)",
+      "country": "Chile",
+      "category": "Investigación penal",
+      "text": "#BíoBíoInvestiga | 45 horas sin avisar de la fuga: las pistas de la fiscalía que apuntan a la cúpula de Anglo American"
+    },
+    {
+      "url": "https://x.com/elmostrador/status/2138330110499463169",
+      "section": "oficial",
+      "source": "El Mostrador (@elmostrador)",
+      "country": "Chile",
+      "category": "Anglo American",
+      "text": "⭕️ ¿Cuánto vale contaminar el Mapocho? Anglo American pone sobre la mesa US$100 millones\n\nRevisa los detalles ⬇️"
     }
   ]
 }
