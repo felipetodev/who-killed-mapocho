@@ -1,6 +1,6 @@
 {
-  "consultado": "2026-12-29T23:46:09.189Z",
-  "actualizado": "martes 29 de diciembre de 2026 a las 07:00 horas",
+  "consultado": "2026-12-30T12:37:21.361Z",
+  "actualizado": "miércoles 30 de diciembre de 2026 a las 07:00 horas",
   "estados": [
     {
       "titulo": "Agua potable",
@@ -16,9 +16,9 @@
     },
     {
       "titulo": "Manganeso en el río",
-      "valor": "0,582 mg/L en la bocatoma San Enrique. Bajo la norma.",
+      "valor": "0,485 mg/L en la bocatoma San Enrique. Bajo la norma.",
       "detalle": "Para captar agua del río debe mantenerse bajo 0,6 mg/L de forma sostenida. Es agua del río, no de la llave.",
-      "fuente": "Aguas Andinas, 29 de diciembre, 07:00 hrs."
+      "fuente": "Aguas Andinas, 30 de diciembre, 07:00 hrs."
     },
     {
       "titulo": "Riego",
