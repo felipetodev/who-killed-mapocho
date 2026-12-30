@@ -6,7 +6,7 @@ import type {
   Laboratory,
   DailyReport,
 } from "../lib/live-data";
-import type { MapImage, MapLayer, MapView, Selection } from "../lib/map-gl";
+import type { MapLayer, MapView, Selection } from "../lib/map-gl";
 import {
   LEVELS,
   PH_LEVELS,
@@ -21,12 +21,6 @@ import {
   type MappedSample,
   type Parameter,
 } from "../lib/map";
-import {
-  MAX_CLOUDS,
-  fetchPasses,
-  latestGoesTime,
-  type SatellitePass,
-} from "../lib/satellite";
 import { formatDateCL, formatDateShortCL } from "../lib/format";
 
 interface Props {
@@ -39,12 +33,6 @@ interface Props {
 
 const START_DATE = "2026-11-10";
 const MINUTE = 60_000;
-const IMAGE_MODES: { id: MapImage["mode"]; label: string }[] = [
-  { id: "detail", label: "Detalle" },
-  { id: "date", label: "Satélite por fecha" },
-  { id: "clouds", label: "Nubes ahora" },
-];
-
 const MAP_LAYERS: { id: MapLayer; label: string }[] = [
   { id: "places", label: "Lugares" },
   { id: "communes", label: "Comunas" },
@@ -194,10 +182,6 @@ export default function LiveMap({
     places: true,
   });
   const [terrain, setTerrain] = useState(false);
-  const [mode, setMode] = useState<MapImage["mode"]>("detail");
-  const [passes, setPasses] = useState<SatellitePass[] | "error" | null>(null);
-  const [selectedPass, setSelectedPass] = useState<string | null>(null);
-  const [goes, setGoes] = useState<string | "error" | null>(null);
   const [laboratory, setLaboratory] = useState<Laboratory | null>(null);
   const [now, setNow] = useState(0);
   const [selection, setSelection] = useState<Selection | null>(null);
@@ -218,16 +202,6 @@ export default function LiveMap({
           /^[\d,.]+ mg\/L.*San Enrique/.test(status.valor),
         )
       : undefined;
-
-  const passList = Array.isArray(passes) ? passes : [];
-  const pass =
-    passList.find((p) => p.date === selectedPass) ??
-    passList.findLast((p) => p.clouds <= MAX_CLOUDS) ??
-    passList.at(-1) ??
-    null;
-  const cloudyAfter = pass
-    ? passList.filter((p) => p.date > pass.date && p.clouds > MAX_CLOUDS).length
-    : 0;
 
   useEffect(() => {
     let active = true;
@@ -287,35 +261,6 @@ export default function LiveMap({
     };
   }, []);
 
-  useEffect(() => {
-    if (mode !== "date" || Array.isArray(passes)) return;
-    const control = new AbortController();
-    fetchPasses(control.signal).then(setPasses, (error) => {
-      if (control.signal.aborted) return;
-      console.error(error);
-      setPasses("error");
-    });
-    return () => control.abort();
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- with `passes` as a dependency, an error would retry forever
-  }, [mode]);
-
-  useEffect(() => {
-    if (mode !== "clouds") return;
-    const control = new AbortController();
-    const request = () =>
-      latestGoesTime(control.signal).then(setGoes, (error) => {
-        if (control.signal.aborted) return;
-        console.error(error);
-        setGoes((previous) => previous ?? "error");
-      });
-    request();
-    const timer = setInterval(() => !document.hidden && request(), 5 * MINUTE);
-    return () => {
-      control.abort();
-      clearInterval(timer);
-    };
-  }, [mode]);
-
   useEffect(() => gl?.setSamples(mapped), [gl, mapped]);
   useEffect(
     () =>
@@ -328,15 +273,6 @@ export default function LiveMap({
       ),
     [gl, manganese],
   );
-  useEffect(() => {
-    gl?.setImage(
-      mode === "date"
-        ? { mode, pass }
-        : mode === "clouds"
-          ? { mode, time: goes === "error" ? null : goes }
-          : { mode },
-    );
-  }, [gl, mode, pass, goes]);
   useEffect(() => {
     for (const [layer, visible] of Object.entries(layers))
       gl?.setLayerVisible(layer as keyof typeof layers, visible);
@@ -388,55 +324,9 @@ export default function LiveMap({
   const scale = parameter === "ph" ? PH_LEVELS : LEVELS;
   const parameterName = PARAMETERS.find((p) => p.key === parameter)!.label;
 
-  const imageCaption =
-    mode === "detail"
-      ? "Imagen de referencia en alta resolución. No muestra el estado actual."
-      : mode === "clouds"
-        ? goes === "error"
-          ? "La NASA no respondió. Se ve la imagen de referencia."
-          : goes
-            ? `GOES-19, ${timeCL(goes)} h (${timeAgo(goes, now)}). Se actualiza cada 10 minutos.`
-            : "Buscando la última imagen…"
-        : passes === "error"
-          ? "El catálogo de Sentinel-2 no respondió. Se ve la imagen de referencia."
-          : pass
-            ? `Sentinel-2, ${formatDateCL(pass.date)}, ${pass.clouds}% de nubes en la cordillera.${cloudyAfter ? ` Las ${cloudyAfter} pasadas siguientes salieron nubladas.` : ""}`
-            : "Buscando pasadas del satélite…";
-
   return (
     <div className="live-map">
       <div className="map-controls">
-        <fieldset className="map-modes">
-          <legend>Imagen</legend>
-          <div>
-            {IMAGE_MODES.map(({ id, label }) => (
-              <label key={id}>
-                <input
-                  type="radio"
-                  name="image"
-                  checked={mode === id}
-                  onChange={() => setMode(id)}
-                />
-                <span>{label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        {mode === "date" && passList.length > 0 && (
-          <label className="map-field">
-            Pasada
-            <select
-              value={pass?.date}
-              onChange={(event) => setSelectedPass(event.target.value)}
-            >
-              {passList.toReversed().map((p) => (
-                <option key={p.date} value={p.date}>
-                  {formatDateShortCL(p.date)}, {p.clouds}% nubes
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
         <label className="map-field">
           Medición
           <select
@@ -462,8 +352,9 @@ export default function LiveMap({
                 : "Cargando el mapa…"}
             </p>
           )}
-          <p className="map-caption" role="status">
-            {imageCaption}
+          <p className="map-caption">
+            Imagen de referencia en alta resolución. No muestra el estado
+            actual.
           </p>
           <div className="map-legend">
             <p>
