@@ -128,7 +128,10 @@ const BY_NAME: [RegExp, string][] = [
     "05730058",
   ],
   [/^mp-2\.3\b.*\bdespues de junta zanjon de la aguada$/, "05737020"],
-  [/^rio mapocho d\/junta con zanjon de la aguada$/, "05737020"],
+  [
+    /^rio mapocho (d\/junta con|despues de junta) zanjon de la aguada$/,
+    "05737020",
+  ],
   [/^(mp-2\b(-rio mapocho en)?|rio mapocho en) el monte$/, "05737005"],
   [/^p cabimbao\b/, "05748001"],
   [/^p desemboca\b/, "05748002"],
