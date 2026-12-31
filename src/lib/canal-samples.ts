@@ -42,6 +42,9 @@ export const CANAL_KEYS: CanalKey[] = [
   "ph",
 ];
 
+const METAL_KEYS = CANAL_KEYS.filter(
+  (key) => key !== "ph" && key !== "sulfate_mg_l",
+);
 const REOPENED = "2026-12-25";
 const samples = raw.samples as CanalSample[];
 
@@ -99,8 +102,11 @@ export const canals = [...new Set(samples.map(({ canal }) => canal))]
   .sort((a, b) => b.peak - a.peak || a.name.localeCompare(b.name, "es"));
 
 const dates = samples.map(({ date }) => date).toSorted();
-const latestMetropolitan = samples
-  .filter(({ region }) => region === "Metropolitana")
+const metropolitan = samples.filter(({ region }) => region === "Metropolitana");
+const hasMetals = (sample: CanalSample) =>
+  METAL_KEYS.some((key) => readCanalValue(sample, key) !== null);
+const latestWithMetals = metropolitan
+  .filter(hasMetals)
   .map(({ date }) => date)
   .toSorted()
   .at(-1)!;
@@ -111,6 +117,7 @@ export const canalSummary = {
   total: samples.length,
   from: dates[0],
   to: dates.at(-1)!,
-  latestMetropolitan,
-  missingSinceReopening: latestMetropolitan < REOPENED,
+  latestWithMetals,
+  sinceReopening: metropolitan.filter(({ date }) => date >= REOPENED).length,
+  missingMetalsSinceReopening: latestWithMetals < REOPENED,
 };
