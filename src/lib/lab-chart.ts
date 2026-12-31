@@ -127,12 +127,14 @@ function readValue(sample: LabSample, key: ParamKey): LabValue | undefined {
   };
 }
 
+export const isTapWater = (sample: LabSample) => /^apr\b/i.test(sample.station);
+
 export function buildSamples(data: EmergencyData): Sample[] {
   const stations = data.affected_areas.dga_monitoring_stations;
   const unique = new Map<string, Sample>();
-  const ordered = [
-    ...data.measurements_and_impacts.river_water_quality.samples,
-  ].sort((a, b) => sampleSortKey(a).localeCompare(sampleSortKey(b)));
+  const ordered = data.measurements_and_impacts.river_water_quality.samples
+    .filter((sample) => !isTapWater(sample))
+    .sort((a, b) => sampleSortKey(a).localeCompare(sampleSortKey(b)));
   for (const s of ordered) {
     const place = /^confluencia\W+(estero )?la disputada/i.test(s.station)
       ? "disputada"

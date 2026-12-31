@@ -2,7 +2,11 @@
 import Icon from "./Icon.astro";
 import LabExplorer from "./LabExplorer";
 import type { EmergencyData } from "../lib/types";
-import { buildSamples, spillWithoutReports } from "../lib/lab-chart";
+import {
+  buildSamples,
+  spillWithoutReports,
+  isTapWater,
+} from "../lib/lab-chart";
 import { STANDARD_URL } from "../lib/map";
 import "../styles/lab.css";
 
@@ -11,8 +15,13 @@ interface Props {
 }
 const { data } = Astro.props;
 const samples = buildSamples(data);
+const tapWater =
+  data.measurements_and_impacts.river_water_quality.samples.filter(
+    isTapWater,
+  ).length;
 const duplicates =
   data.measurements_and_impacts.river_water_quality.samples.length -
+  tapWater -
   samples.length;
 const pendingArsenic =
   data.measurements_and_impacts.river_water_quality.samples.filter(
@@ -21,9 +30,16 @@ const pendingArsenic =
 const pendingRecent =
   data.measurements_and_impacts.river_water_quality.samples.filter(
     (s) =>
-      ["430/26", "431/26", "432/26", "433/26", "439/26", "440/26"].includes(
-        s.report,
-      ) && s.arsenic_mg_l === "*",
+      [
+        "430/26",
+        "431/26",
+        "432/26",
+        "433/26",
+        "439/26",
+        "440/26",
+        "441/26",
+        "445/26",
+      ].includes(s.report) && s.arsenic_mg_l === "*",
   ).length;
 const pendingSelenium =
   data.measurements_and_impacts.river_water_quality.samples.filter(
@@ -54,6 +70,13 @@ const pendingSelenium =
     en dos informes y se {duplicates === 1 ? "usa" : "usan"} una sola vez.
   </p>
 )}
+{tapWater > 0 && (
+  <p class="meta mt-2">
+    {tapWater === 1 ? "Una muestra es" : `${tapWater} muestras son`} de agua
+    potable rural: no se {tapWater === 1 ? "compara" : "comparan"} con el límite
+    para riego y {tapWater === 1 ? "está" : "están"} solo en la tabla.
+  </p>
+)}
 <div class="data-gaps">
   <h3>
     <Icon name="pending" />
@@ -80,9 +103,9 @@ const pendingSelenium =
     {pendingRecent > 0 && (
       <li>
         <strong>Arsénico, selenio y sulfatos:</strong> los informes 430/26,
-        431/26, 432/26, 433/26, 439/26 y 440/26, del 20 al 22 de diciembre, son
-        preliminares y los dejan pendientes en sus {pendingRecent} muestras. No
-        están en el gráfico.
+        431/26, 432/26, 433/26, 439/26, 440/26, 441/26 y 445/26, del 20 al 24 de
+        diciembre, son preliminares y los dejan pendientes en sus{" "}
+        {pendingRecent} muestras. No están en el gráfico.
       </li>
     )}
   </ul>

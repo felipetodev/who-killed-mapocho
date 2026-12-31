@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-31T09:56:00-03:00",
+    "last_updated": "2026-12-31T16:12:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. El Reporte Mapocho y el ministro de Minería dijeron el 30-dic que ya no hay filtraciones al estero San Francisco, pero esa misma mañana la ministra del Medio Ambiente dijo que todavía quedaba cerca de un litro por segundo, y el Gobierno espera para estos días el máximo de los deshielos. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,400 mg/L (31-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA (muestras del 23 al 26-dic), y Los Bronces sigue paralizada hasta el 15 de enero.",
+    "status": "Emergencia activa. El ministro de Minería dijo el 31-dic que no hay derrames ni filtraciones, pero el Reporte Mapocho de ese día todavía menciona filtraciones de remanentes, que según la SMA no llegan al río; la DGA dice que el máximo de los deshielos ya pasó. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,400 mg/L (31-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA (muestras del 23 al 26-dic), y Los Bronces sigue paralizada hasta el 15 de enero.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. La SMA cuenta al menos 17 episodios de derrames o aportes hasta el 28-dic; la cronología de ADN Radio contaba cinco derrames al 21-dic. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -1834,9 +1834,10 @@
     {
       "date": "2026-12-29",
       "time": "13:13",
-      "event": "Anglo American reconoció que todavía no puede desviar los deshielos de la quebrada Los Machos. El Segundo Tribunal Ambiental le había dado tres días hábiles para despejar el canal, y la empresa pidió plazo hasta el 31 de enero. También pidió más tiempo para otras tres medidas, entre ellas el catastro de zonas contaminadas y los muestreos de agua, suelo y cultivos. Lo informó Teletrece, que revisó el escrito.",
+      "event": "Anglo American reconoció que todavía no puede desviar los deshielos de la quebrada Los Machos. El Segundo Tribunal Ambiental le había dado tres días hábiles para despejar el canal, y la empresa pidió plazo hasta el 31 de enero. También pidió más tiempo para otras tres medidas, entre ellas el catastro de zonas contaminadas y los muestreos de agua, suelo y cultivos. Lo informó Teletrece, que revisó el escrito. Según DOE, pide 15 días más para el catastro, 30 para estudiar los sedimentos y 10 para el sistema que debe alertar a las bocatomas.",
       "sources": [
-        "https://www.t13.cl/noticia/reportajes-teletrece/contaminacion-rio-mapocho-anglo-american-solicita-mas-plazo-para-cumplir-medida-29-12-2026"
+        "https://www.t13.cl/noticia/reportajes-teletrece/contaminacion-rio-mapocho-anglo-american-solicita-mas-plazo-para-cumplir-medida-29-12-2026",
+        "https://actualidadjuridica.doe.cl/anglo-american-solicita-ampliar-los-plazos-para-cumplir-cuatro-medidas-cautelares-por-emergencia-ambiental-en-los-bronces/"
       ]
     },
     {
@@ -2251,6 +2252,112 @@
       "event": "Aguas Andinas necesita que el río esté estable más de 24 horas seguidas para reabrir las seis plantas detenidas. Después vendrían al menos 48 horas de prueba, en que el agua se trata, se revisa y se devuelve al río antes de llegar a la red. Lo informó Diario Financiero. La empresa estaba a punto de empezar cuando el manganeso volvió a subir, y decidió esperar.",
       "sources": [
         "https://www.df.cl/df-mas/coffee-break/como-trabaja-y-se-prepara-aguas-andinas-el-actor-mejor-evaluado-de-la"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:27",
+      "event": "El Gobierno registra a 46 pequeños agricultores con daños por la falta de agua para riego. Son usuarios de INDAP. Pidió a Anglo American que los primeros pagos se hagan en enero, pero la empresa todavía debe definir cómo entregará el fondo de US$100 millones.",
+      "sources": [
+        "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/gobierno-pidio-a-anglo-american-que-primeros-pagos-a-agricultores-sean/2026-12-31/112258.html",
+        "https://www.induambiente.com/gobierno-descarta-nuevas-filtraciones-desde-los-bronces-y-destaca-avance-en-cumplimiento-de-exigencias"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:30",
+      "event": "El SAG encontró indicios de gripe aviar en las aves muertas del Club de Golf Los Leones, pero la causa todavía no se determina. Tres de los seis cisnes ya estaban enterrados y no se pudieron analizar. El subsecretario de Agricultura dijo que hasta ahora no hay animales afectados en el entorno del río. La Fiscalía investiga reportes de animales muertos en otros lugares.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/gobierno-descarta-nuevas-filtraciones-en-los-bronces-y-afirma-que-aun-no-se-determina-causa-de-muerte-de-aves-en-laguna-de-club-de-golf/",
+        "https://www.cnnchile.com/pais/los-bronces-gobierno-descarta-filtraciones-muerte-cisnes-club-golf-los-leones/",
+        "https://eldesconcierto.cl/medio-ambiente/gobierno-no-ve-hasta-el-momento-afectacion-fauna-el-mapocho-y-no-descarta-gripe-aviar-club-golf-n5465394"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:45",
+      "event": "El Gobierno estudia acciones legales por la fogata que muestran los videos de la protesta del 28 de diciembre. El ministro de Seguridad pidió que se disculpen quienes culparon a Carabineros por la mujer que quedó grave. El origen de su herida todavía no está establecido.",
+      "sources": [
+        "https://www.eldinamo.cl/pais/2026/12/31/gobierno-estudia-acciones-legales-en-caso-de-trombonista-herida-y-exige-disculpas-a-quienes-culparon-a-carabineros/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:00",
+      "event": "El INTA midió manganeso 12,6 veces sobre el límite de riego en un punto de Curacaví. Fueron 2,526 mg/L el 21 de diciembre, con las bocatomas cerradas; en María Pinto estuvo bajo el límite. Los suelos regados de Curacaví tenían cerca de siete veces más manganeso y cuatro veces más cobre que los suelos sin riego usados como referencia. Las 11 lechugas analizadas cumplen los límites de cobre y zinc. Son pocas muestras de un solo día: el INTA dice que no alcanzan para certificar que las hortalizas son inocuas y recomienda precaución, sobre todo a embarazadas y niños menores de cinco años.",
+      "sources": [
+        "https://inta.uchile.cl/noticias/249056/inta-entrega-primeros-resultados-de-analisis-de-agua-suelo-y-hortalizas",
+        "https://www.elmostrador.cl/noticias/pais/2026/12/31/mapocho-inta-detecta-126-veces-el-limite-de-manganeso-en-agua-de-riego-y-pide-cautela-con-lechugas/",
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/31/inta-detecta-exceso-de-manganeso-en-agua-de-riego-y-mayor-presencia-de-metales-en-suelos-de-curacavi.shtml",
+        "https://www.cnnchile.com/pais/tras-analisis-minsal-informa-que-hortalizas-regadas-con-aguas-del-mapocho-tienen-niveles-de-cobre-y-zinc-bajo-los-limites-permitidos/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:04",
+      "event": "El ministro de Minería dijo que la emergencia está controlada y que no hay derrames ni filtraciones. Van 16 de las 22 obras exigidas a Anglo American; la última vence el 15 de febrero. Siguen vigentes la alerta sanitaria, la emergencia agrícola y la paralización de la mina.",
+      "sources": [
+        "https://www.df.cl/economia-y-politica/pais/mas-insiste-en-que-la-emergencia-ambiental-por-los-bronces-esta-controlada",
+        "https://www.induambiente.com/gobierno-descarta-nuevas-filtraciones-desde-los-bronces-y-destaca-avance-en-cumplimiento-de-exigencias"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:38",
+      "event": "La DGA encontró más metales en el Mapocho el 23 de diciembre que el día anterior, después del estero Colina. El manganeso pasó de 0,649 a 0,819 mg/L y el cobre, de 0,519 a 0,839. Más abajo, tras el Zanjón de la Aguada y en El Monte, bajaron. En los tres puntos siguen sobre el límite de riego, de 0,2 mg/L en ambos metales. El informe 441/26 es preliminar.",
+      "sources": [
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20441-26.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:38",
+      "event": "La DGA no detectó manganeso, cobre, hierro ni otros ocho metales en el agua potable rural Labrador-Castillo. La muestra es del 24 de diciembre. El arsénico, el selenio y los sulfatos siguen en análisis, y el mercurio no se informa. El informe 445/26 es preliminar y no dice en qué comuna está el sistema.",
+      "sources": [
+        "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20445-26.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:44",
+      "event": "La Fiscalía firmó un convenio con la Universidad de Chile para tener apoyo científico en sus investigaciones. El fiscal nacional dijo que casos como el de Los Bronces necesitan \"las mejores capacidades científicas disponibles en el país\". La universidad hará estudios independientes.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/descargas-de-los-bronces-al-mapocho-fiscalia-suscribe-convenio-con-u-de-chile-para-apoyo-cientifico-en-investigaciones/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:24",
+      "event": "El jefe de la SMA representó a Collahuasi, minera de la que Anglo American es accionista, antes de asumir el cargo. Emanuel Ibarra participó el 18 de mayo en una reunión con el Servicio de Evaluación Ambiental, según Ex-Ante. La SMA descarta un conflicto de interés: dice que fue una asesoría puntual, sin relación con Los Bronces. El presidente del Partido Nacional Libertario, Johannes Kaiser, pidió su salida.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/31/superintendente-que-investiga-derrames-de-los-bronces-represento-a-minera-ligada-a-anglo-american.shtml",
+        "https://www.adnradio.cl/2026/12/31/no-da-garantias-libertarios-piden-salida-del-superintendente-del-medio-ambiente-por-crisis-de-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:31",
+      "event": "La DGA dice que el máximo de los deshielos en la cuenca del Mapocho ya pasó. Los caudales siguen altos, pero con tendencia a la baja. Las autoridades descartaron desbordes en Los Bronces por la ola de calor, que durará hasta el domingo. Son pronósticos y pueden cambiar, advirtió la directora de Senapred.",
+      "sources": [
+        "https://www.latercera.com/nacional/noticia/nueva-mesa-tecnica-autoridades-descartan-eventuales-desbordes-en-los-bronces-por-deshielos-tras-ola-de-calor/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:53",
+      "event": "El tranque Pérez Caldera se vacía más lento de lo que pide el Gobierno. El Reporte Mapocho informa que se retiran 24 litros por segundo; un día antes eran 70. El ministro Mas habló de 36, con una meta de 70, según Diario Financiero, y de 30, con una meta de 100, según Nueva Minería. Esta revista también dice que las obras exigidas subieron de 22 a 30, con 18 listas.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/",
+        "https://www.df.cl/economia-y-politica/pais/mas-insiste-en-que-la-emergencia-ambiental-por-los-bronces-esta-controlada",
+        "https://www.nuevamineria.com/revista/los-bronces-eleva-a-30-las-medidas-de-mitigacion-y-alcanza-un-60-de-avance-en-su-ejecucion/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "event": "El Reporte Mapocho volvió a mencionar filtraciones de remanentes en Los Bronces. En la mañana decía \"no hay (ayer 1 L/s)\"; en la tarde, que \"las filtraciones de remanentes no alcanzan el río\", según la fiscalización de la SMA. Ese mismo día, el ministro de Minería dijo que no hay filtraciones.",
+      "sources": [
+        "https://www.gob.cl/reportemapocho/",
+        "https://www.df.cl/economia-y-politica/pais/mas-insiste-en-que-la-emergencia-ambiental-por-los-bronces-esta-controlada"
       ]
     }
   ],
@@ -2765,6 +2872,11 @@
           "fact": "Para reabrir las seis plantas, Aguas Andinas necesita el río estable más de 24 horas seguidas y luego al menos 48 horas de prueba, sin enviar esa agua a la red. Al 31-dic produce 4.270 litros por segundo, 60% del Maipo y 40% de pozos; la demanda esperada para estos días era de cerca de 3.700.",
           "as_of": "2026-12-31T08:45-03:00",
           "source": "https://www.df.cl/df-mas/coffee-break/como-trabaja-y-se-prepara-aguas-andinas-el-actor-mejor-evaluado-de-la"
+        },
+        {
+          "fact": "DGA, agua potable rural Labrador-Castillo, 24-dic: manganeso, cobre, hierro y otros ocho metales bajo el límite de detección. El arsénico, el selenio y los sulfatos siguen en análisis. El informe 445/26 es preliminar.",
+          "as_of": "2026-12-24T08:30-03:00",
+          "source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20445-26.pdf"
         }
       ],
       "gaps": [
@@ -2774,7 +2886,7 @@
     },
     "river_water_quality": {
       "official_source": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
-      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 22-dic-2026, tres días después del quinto vertimiento; no hay aún informes DGA publicados con muestras posteriores. Los informes 428/26, 429/26, 430/26, 431/26, 432/26, 433/26, 439/26 y 440/26, con muestras del 18 al 22-dic, son preliminares.",
+      "note": "Informes de ensayo del Laboratorio Ambiental de la DGA. Valores tal como vienen (coma decimal; '< x' = bajo límite de detección). Muestras desde el 26-nov hasta el 24-dic-2026; no hay aún informes DGA publicados con muestras posteriores a la reapertura de las bocatomas. La del 24-dic es de un sistema de agua potable rural, no del río. Los informes 428/26, 429/26, 430/26, 431/26, 432/26, 433/26, 439/26, 440/26, 441/26 y 445/26, con muestras del 18 al 24-dic, son preliminares.",
       "samples": [
         {
           "report": "391/26",
@@ -4205,6 +4317,94 @@
           "selenium_mg_l": "*",
           "report_issued": "2026-12-28",
           "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20440-26.pdf"
+        },
+        {
+          "report": "441/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-23",
+          "sample_time": "09:45",
+          "station": "Río Mapocho después de junta estero Colina",
+          "station_code": null,
+          "ph": "7,65",
+          "conductivity_uS_cm": "690,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,819",
+          "copper_mg_l": "0,839",
+          "iron_mg_l": "7,910",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,165",
+          "aluminum_mg_l": "8,780",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-30",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20441-26.pdf"
+        },
+        {
+          "report": "441/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-23",
+          "sample_time": "12:40",
+          "station": "Río Mapocho después de junta Zanjón de la Aguada",
+          "station_code": null,
+          "ph": "7,29",
+          "conductivity_uS_cm": "1095,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,529",
+          "copper_mg_l": "0,403",
+          "iron_mg_l": "5,210",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,084",
+          "aluminum_mg_l": "5,320",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-30",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20441-26.pdf"
+        },
+        {
+          "report": "441/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "RM-DERRAME LOS BRONCES SEG.",
+          "sample_date": "2026-12-23",
+          "sample_time": "13:35",
+          "station": "Río Mapocho en el Monte",
+          "station_code": null,
+          "ph": "7,60",
+          "conductivity_uS_cm": "964,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "0,563",
+          "copper_mg_l": "0,419",
+          "iron_mg_l": "4,910",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "0,089",
+          "aluminum_mg_l": "5,020",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-30",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20441-26.pdf"
+        },
+        {
+          "report": "445/26",
+          "report_type": "INCIDENCIA AMBIENTAL",
+          "report_origin": "APR LABRADOR -CASTILLO",
+          "sample_date": "2026-12-24",
+          "sample_time": "08:30",
+          "station": "APR LABRADOR - CASTILLO",
+          "station_code": null,
+          "ph": "7,00",
+          "conductivity_uS_cm": "1417,0",
+          "sulfate_mg_l": "*",
+          "manganese_mg_l": "< 0,007",
+          "copper_mg_l": "< 0,007",
+          "iron_mg_l": "< 0,030",
+          "arsenic_mg_l": "*",
+          "cadmium_mg_l": "< 0,007",
+          "zinc_mg_l": "< 0,007",
+          "aluminum_mg_l": "< 0,030",
+          "selenium_mg_l": "*",
+          "report_issued": "2026-12-30",
+          "pdf_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20445-26.pdf"
         }
       ],
       "irrigation_monitoring": {
@@ -4362,9 +4562,14 @@
           "fact": "Seremi de Salud Metropolitana, 21-dic, ocho puntos de canales de riego, con las bocatomas cerradas (valores preliminares): el manganeso superaba el límite de 0,2 mg/L en seis. Lo más alto fue 4,69 mg/L de manganeso disuelto en el canal Las Mercedes, sector El Buque.",
           "as_of": "2026-12-21",
           "source": "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html"
+        },
+        {
+          "fact": "INTA de la Universidad de Chile y Seremi de Salud, 21-dic, con las bocatomas cerradas: el agua de riego tenía 2,526 mg/L de manganeso en un punto de Curacaví, 12,6 veces el límite de 0,2 mg/L, y 0,121 y 0,172 mg/L en dos de María Pinto. Cobre, hierro, zinc, níquel y cobalto estaban bajo el límite. Fueron nueve muestras de agua en un solo día.",
+          "as_of": "2026-12-21",
+          "source": "https://inta.uchile.cl/noticias/249056/inta-entrega-primeros-resultados-de-analisis-de-agua-suelo-y-hortalizas"
         }
       ],
-      "discrepancy": "La SMA cuenta al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre, y dice que al 28-dic seguían. La cronología de ADN Radio contaba cinco derrames al 21-dic; por eso este sitio llama \"quinto vertimiento\" al del 19-dic. Hasta la mañana del 29-dic, el Reporte Mapocho decía que no hubo derrames al estero San Francisco entre el 24 y el 27 de diciembre; ahora dice que no existen nuevas descargas, pero reconoce filtraciones desde los diques. Anglo American ya había informado a la autoridad una filtración de cerca de 1 litro por segundo, que seguía activa el 27-dic a las 14:00, y el ministro Mas confirmó el 28-dic que \"todavía filtra un poquito de material PLS\". Los dos hablan de remanentes del 19-dic, no de un derrame nuevo. El 29-dic, ante la Cámara, la SMA dijo que ese remanente seguía escurriendo; en la tarde, tras visitar la mina, el ministro Mas dijo que \"ya no hay filtraciones\". Esa noche el expediente público de la SMA no tenía un documento que lo confirmara. También hubo diferencias sobre cuándo terminó la descarga del 19-dic: la empresa dijo que el domingo 20-dic a las 23:51; el superintendente de la SMA, que el lunes seguía a 10 L/s."
+      "discrepancy": "La SMA cuenta al menos 17 episodios de derrames o aportes al estero San Francisco desde el 25 de noviembre, y dice que al 28-dic seguían. La cronología de ADN Radio contaba cinco derrames al 21-dic; por eso este sitio llama \"quinto vertimiento\" al del 19-dic. Hasta la mañana del 29-dic, el Reporte Mapocho decía que no hubo derrames al estero San Francisco entre el 24 y el 27 de diciembre; desde entonces dice que no existen nuevas descargas, pero reconoció filtraciones desde los diques. Anglo American ya había informado a la autoridad una filtración de cerca de 1 litro por segundo, que seguía activa el 27-dic a las 14:00, y el ministro Mas confirmó el 28-dic que \"todavía filtra un poquito de material PLS\". Los dos hablan de remanentes del 19-dic, no de un derrame nuevo. El 29-dic, ante la Cámara, la SMA dijo que ese remanente seguía escurriendo; en la tarde, tras visitar la mina, el ministro Mas dijo que \"ya no hay filtraciones\". Esa noche el expediente público de la SMA no tenía un documento que lo confirmara. El 31-dic el ministro repitió que no hay filtraciones; el Reporte Mapocho dice que las de remanentes \"no alcanzan el río\", según la SMA. También hubo diferencias sobre cuándo terminó la descarga del 19-dic: la empresa dijo que el domingo 20-dic a las 23:51; el superintendente de la SMA, que el lunes seguía a 10 L/s."
     },
     "agriculture": {
       "facts": [
@@ -4502,6 +4707,21 @@
           "fact": "El Gobierno espera que las primeras reparaciones de Anglo American a los agricultores lleguen \"ojalá\" en un mes. La empresa no se ha comprometido a ese plazo.",
           "as_of": "2026-12-27T18:08-03:00",
           "source": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/27/gobierno-exige-a-anglo-american-acelerar-reparacion-a-agricultores-afectados-por-crisis-del-mapocho.shtml"
+        },
+        {
+          "fact": "19 de 19 bocatomas abiertas. Se mantiene la emergencia agrícola.",
+          "as_of": "2026-12-31",
+          "source": "https://www.induambiente.com/gobierno-descarta-nuevas-filtraciones-desde-los-bronces-y-destaca-avance-en-cumplimiento-de-exigencias"
+        },
+        {
+          "fact": "El INTA midió en Curacaví manganeso 12,6 veces sobre el límite de riego: 2,526 mg/L el 21-dic, antes de reabrir las bocatomas. Las 11 lechugas analizadas cumplen los límites de cobre y zinc, pero son pocas muestras para certificar que las hortalizas son inocuas.",
+          "as_of": "2026-12-31",
+          "source": "https://inta.uchile.cl/noticias/249056/inta-entrega-primeros-resultados-de-analisis-de-agua-suelo-y-hortalizas"
+        },
+        {
+          "fact": "46 pequeños agricultores de INDAP registran daños por la falta de agua para riego. El Gobierno pidió que Anglo American haga los primeros pagos en enero; la empresa todavía debe definir cómo.",
+          "as_of": "2026-12-31T11:27-03:00",
+          "source": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/gobierno-pidio-a-anglo-american-que-primeros-pagos-a-agricultores-sean/2026-12-31/112258.html"
         }
       ],
       "gaps": [
@@ -4588,7 +4808,7 @@
           "source": "https://www.elmostrador.cl/aqui-valparaiso/2026/12/29/armada-detecta-bajos-niveles-de-metales-en-desembocadura-del-maipo-salvo-excedencia-de-zinc/"
         },
         {
-          "fact": "El Gobierno dice que cuatro monitoreos del SAG no detectaron daños en la flora y fauna: uno en el Mapocho, el 21-dic, y tres en el Maipo, el 26 y 27-dic. Los animales muertos en el Club de Golf Los Leones no se pudieron examinar porque ya estaban enterrados.",
+          "fact": "El Gobierno dice que cuatro monitoreos del SAG no detectaron daños en la flora y fauna: uno en el Mapocho, el 21-dic, y tres en el Maipo, el 26 y 27-dic.",
           "as_of": "2026-12-29T20:30-03:00",
           "source": "https://www.elmostrador.cl/noticias/pais/2026/12/29/gobierno-afirma-que-monitoreos-no-detectan-danos-en-flora-y-fauna-del-mapocho-y-maipo/"
         }

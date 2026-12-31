@@ -100,8 +100,8 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 ### Gráfico del laboratorio (`/laboratorio`)
 
 - `src/lib/lab-chart.ts` compara cada muestra de `emergency_data.json` con el límite para riego. Los límites son los de `map.ts`, más los del zinc, el arsénico, el cadmio y el selenio (NCh1333, Tabla 1).
-- Si dos informes repiten una muestra (mismo lugar, día y hora), se usa el que trae más valores. La tabla sí muestra todos.
-- El arsénico puede venir en dos filas del informe, una por método. Se copia el valor medido, no la marca (`**` o `***`) que remite a la otra fila. En el 407/26, `**` significa que sigue en análisis. En el 429/26, que es preliminar, el selenio viene como `****`: análisis pendiente. En el 428/26, preliminar, ese mismo caso es `**`. En el 430/26, el 431/26, el 432/26, el 433/26, el 439/26 y el 440/26, también preliminares, `*` es un análisis que aún no está listo.
+- Si dos informes repiten una muestra (mismo lugar, día y hora), se usa el que trae más valores. La tabla sí muestra todos. El agua potable rural (`isTapWater`: el nombre empieza con "APR") tampoco va al gráfico, porque no se compara con el límite para riego.
+- El arsénico puede venir en dos filas del informe, una por método. Se copia el valor medido, no la marca (`**` o `***`) que remite a la otra fila. En el 407/26, `**` significa que sigue en análisis. En el 429/26, que es preliminar, el selenio viene como `****`: análisis pendiente. En el 428/26, preliminar, ese mismo caso es `**`. En el 430/26, el 431/26, el 432/26, el 433/26, el 439/26, el 440/26, el 441/26 y el 445/26, también preliminares, `*` es un análisis que aún no está listo.
 - La línea une solo muestras del mismo lugar. Un lugar escrito de otra forma se reconoce igual si `locate` (`map.ts`) lo calza.
 - "Agua en las bocatomas y canales de riego" (`IntakeResults.astro`) muestra `irrigation_monitoring`, de `emergency_data.json`: los totales de la última minuta de ACHIPIA. **Se reemplaza completo con cada minuta nueva.** Va aparte del gráfico y de la tabla, que son solo de la DGA. Lo que la minuta no informa va como `null`.
 
