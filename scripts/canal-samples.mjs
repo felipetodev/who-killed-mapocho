@@ -2,7 +2,9 @@ import { writeFile } from "node:fs/promises";
 
 const SOURCE =
   "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html";
-const DATA_START = "event:cut}=";
+const DATA_PATTERN =
+  /<script type="application\/json" id="datos-json">([\s\S]*?)<\/script>/;
+const STATE_MARKS = "=~!@";
 const PARAMETERS = {
   pH: "ph",
   Manganeso: "manganese_mg_l",
@@ -29,12 +31,44 @@ function fail(reason) {
   process.exit(1);
 }
 
+function unpackResults(packed) {
+  const results = [];
+  let sampleIndex = -1;
+  for (const group of packed.slice(1).split("|")) {
+    const [, start, entries] = group.match(/^(?:(\d+):)?(.*)$/);
+    sampleIndex = start === undefined ? sampleIndex + 1 : Number(start);
+    for (const entry of entries.split(",")) {
+      const match = entry.match(/^([0-9a-z]+)([=~!@])([^/]*)(?:\/(.*))?$/);
+      if (!match) throw new Error(entry);
+      const [, series, mark, value, limit] = match;
+      results.push([
+        sampleIndex,
+        parseInt(series, 36),
+        STATE_MARKS.indexOf(mark),
+        value ? Number(value) : null,
+        limit ? Number(limit) : null,
+      ]);
+    }
+  }
+  return results;
+}
+
 function parsePage(html) {
-  const start = html.indexOf(DATA_START);
-  if (start < 0) fail("la página cambió y no se encontraron los datos");
-  const line = html.slice(start + DATA_START.length).split("\n", 1)[0];
+  const json = html.match(DATA_PATTERN)?.[1];
+  if (!json) fail("la página cambió y no se encontraron los datos");
   try {
-    return JSON.parse(line.replace(/;\s*$/, ""));
+    const { M, P, S, E, R, readme } = JSON.parse(json);
+    const samples = M.map(([place, id, date]) => {
+      const [institution, , region, commune, point] = P[place];
+      return { institution, id, region, commune, point, date };
+    });
+    return {
+      samples,
+      series: S,
+      states: E,
+      results: unpackResults(R),
+      readme,
+    };
   } catch {
     return fail("la página cambió y los datos no se pudieron leer");
   }
@@ -45,16 +79,13 @@ const response = await fetch(SOURCE, {
   signal: AbortSignal.timeout(90_000),
 }).catch((error) => fail(error.message));
 if (!response.ok) fail(`respondió ${response.status}`);
-const {
-  M: samples,
-  S: series,
-  E: states,
-  R: results,
-  readme,
-} = parsePage(await response.text());
+const { samples, series, states, results, readme } = parsePage(
+  await response.text(),
+);
 
 const canals = new Map();
-samples.forEach(([institution, id, , region, commune, point, date], index) => {
+samples.forEach((sample, index) => {
+  const { institution, id, region, commune, point, date } = sample;
   const canal = point?.match(/^(?:Bocatoma, )?Canal ([^,—]+)/)?.[1].trim();
   if (institution === "SEREMI" && canal)
     canals.set(index, { id, canal, point, commune, region, date, values: {} });

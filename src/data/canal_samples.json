@@ -1,6 +1,6 @@
 {
   "source": "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "samples": [
     {
       "id": "RM-M001",
@@ -193,6 +193,7 @@
           "total": "149"
         },
         "arsenic_mg_l": {
+          "total": "0,019",
           "dissolved": "0,014"
         },
         "copper_mg_l": {
@@ -204,6 +205,7 @@
           "dissolved": "0,47"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -223,6 +225,7 @@
           "total": "184"
         },
         "arsenic_mg_l": {
+          "total": "0,008",
           "dissolved": "0,006"
         },
         "copper_mg_l": {
@@ -238,6 +241,7 @@
           "dissolved": "0,28"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -257,6 +261,7 @@
           "total": "147"
         },
         "arsenic_mg_l": {
+          "total": "0,017",
           "dissolved": "0,011"
         },
         "copper_mg_l": {
@@ -268,6 +273,7 @@
           "dissolved": "0,44"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -287,6 +293,7 @@
           "total": "213"
         },
         "arsenic_mg_l": {
+          "total": "0,006",
           "dissolved": "0,004"
         },
         "copper_mg_l": {
@@ -298,6 +305,7 @@
           "dissolved": "0,28"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -317,6 +325,7 @@
           "total": "211"
         },
         "arsenic_mg_l": {
+          "total": "0,01",
           "dissolved": "0,006"
         },
         "manganese_mg_l": {
@@ -324,6 +333,7 @@
           "dissolved": "0,05"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -343,6 +353,7 @@
           "total": "143"
         },
         "arsenic_mg_l": {
+          "total": "0,021",
           "dissolved": "0,015"
         },
         "copper_mg_l": {
@@ -354,6 +365,7 @@
           "dissolved": "0,45"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -373,6 +385,7 @@
           "total": "143"
         },
         "arsenic_mg_l": {
+          "total": "0,017",
           "dissolved": "0,012"
         },
         "copper_mg_l": {
@@ -384,6 +397,7 @@
           "dissolved": "0,44"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -403,6 +417,7 @@
           "total": "150"
         },
         "arsenic_mg_l": {
+          "total": "0,02",
           "dissolved": "0,014"
         },
         "copper_mg_l": {
@@ -414,6 +429,7 @@
           "dissolved": "0,43"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -433,6 +449,7 @@
           "total": "188"
         },
         "arsenic_mg_l": {
+          "total": "0,017",
           "dissolved": "0,012"
         },
         "copper_mg_l": {
@@ -448,6 +465,7 @@
           "dissolved": "0,32"
         },
         "cadmium_mg_l": {
+          "total": "< 0,004",
           "dissolved": "< 0,004"
         }
       }
@@ -462,6 +480,12 @@
       "values": {
         "ph": {
           "total": "6,92"
+        },
+        "sulfate_mg_l": {
+          "total": "328"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
         },
         "iron_mg_l": {
           "total": "9,94",
@@ -483,6 +507,12 @@
       "values": {
         "ph": {
           "total": "7,53"
+        },
+        "sulfate_mg_l": {
+          "total": "298"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
         },
         "copper_mg_l": {
           "total": "0,74",
@@ -509,6 +539,12 @@
         "ph": {
           "total": "7,67"
         },
+        "sulfate_mg_l": {
+          "total": "323"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
+        },
         "copper_mg_l": {
           "total": "< 0,15",
           "dissolved": "< 0,15"
@@ -533,6 +569,12 @@
       "values": {
         "ph": {
           "total": "7,98"
+        },
+        "sulfate_mg_l": {
+          "total": "242"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
         },
         "copper_mg_l": {
           "total": "< 0,15",
@@ -559,6 +601,12 @@
         "ph": {
           "total": "7,63"
         },
+        "sulfate_mg_l": {
+          "total": "308"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
+        },
         "copper_mg_l": {
           "total": "0,85",
           "dissolved": "< 0,15"
@@ -584,6 +632,12 @@
         "ph": {
           "total": "7,49"
         },
+        "sulfate_mg_l": {
+          "total": "198"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "0,001"
+        },
         "copper_mg_l": {
           "dissolved": "< 0,15"
         },
@@ -605,6 +659,12 @@
       "values": {
         "ph": {
           "total": "7,42"
+        },
+        "sulfate_mg_l": {
+          "total": "415"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
         },
         "copper_mg_l": {
           "dissolved": "< 0,15"
@@ -628,6 +688,12 @@
         "ph": {
           "total": "7,68"
         },
+        "sulfate_mg_l": {
+          "total": "232"
+        },
+        "arsenic_mg_l": {
+          "dissolved": "< 0,001"
+        },
         "copper_mg_l": {
           "dissolved": "< 0,15"
         },
@@ -649,6 +715,9 @@
       "values": {
         "ph": {
           "total": "7,86"
+        },
+        "sulfate_mg_l": {
+          "total": "215"
         },
         "copper_mg_l": {
           "dissolved": "< 0,15"
@@ -672,6 +741,9 @@
         "ph": {
           "total": "7,71"
         },
+        "sulfate_mg_l": {
+          "total": "105"
+        },
         "copper_mg_l": {
           "dissolved": "< 0,15"
         },
@@ -680,6 +752,188 @@
         },
         "manganese_mg_l": {
           "dissolved": "0,84"
+        }
+      }
+    },
+    {
+      "id": "RM-M054",
+      "canal": "Santa Cruz",
+      "point": "Canal Santa Cruz",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "ph": {
+          "total": "7,98"
+        }
+      }
+    },
+    {
+      "id": "RM-M055",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza bajo",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "ph": {
+          "total": "7,99"
+        }
+      }
+    },
+    {
+      "id": "RM-M056",
+      "canal": "Los Patos",
+      "point": "Canal Los Patos",
+      "commune": "Melipilla",
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "ph": {
+          "total": "7,94"
+        }
+      }
+    },
+    {
+      "id": "RM-M057",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Santa Luisa",
+      "commune": "María Pinto",
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "ph": {
+          "total": "7,81"
+        }
+      }
+    },
+    {
+      "id": "RM-M058",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, El Buque",
+      "commune": "Curacaví",
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "ph": {
+          "total": "8,07"
+        }
+      }
+    },
+    {
+      "id": "RM-M059",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Bocatoma",
+      "commune": "Maipú",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,74"
+        }
+      }
+    },
+    {
+      "id": "RM-M060",
+      "canal": "Santa Cruz",
+      "point": "Canal Santa Cruz",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,63"
+        }
+      }
+    },
+    {
+      "id": "RM-M061",
+      "canal": "Santa Cruz",
+      "point": "Canal Santa Cruz",
+      "commune": "Peñaflor",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,9"
+        }
+      }
+    },
+    {
+      "id": "RM-M062",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,68"
+        }
+      }
+    },
+    {
+      "id": "RM-M063",
+      "canal": "El Castillo",
+      "point": "Canal El Castillo",
+      "commune": "Talagante",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,86"
+        }
+      }
+    },
+    {
+      "id": "RM-M064",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza bajo",
+      "commune": "Padre Hurtado",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,77"
+        }
+      }
+    },
+    {
+      "id": "RM-M065",
+      "canal": "Los Patos",
+      "point": "Canal Los Patos",
+      "commune": "Melipilla",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,99"
+        }
+      }
+    },
+    {
+      "id": "RM-M066",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, Santa Luisa",
+      "commune": "María Pinto",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,7"
+        }
+      }
+    },
+    {
+      "id": "RM-M067",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, La Canda",
+      "commune": "Curacaví",
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,86"
         }
       }
     },
@@ -719,6 +973,18 @@
       "region": "Valparaíso",
       "date": "2026-12-25",
       "values": {
+        "arsenic_mg_l": {
+          "unspecified": "0,007"
+        },
+        "copper_mg_l": {
+          "unspecified": "< 0,18"
+        },
+        "iron_mg_l": {
+          "unspecified": "0,75"
+        },
+        "manganese_mg_l": {
+          "unspecified": "0,27"
+        },
         "ph": {
           "total": "7,83"
         }
@@ -732,8 +998,36 @@
       "region": "Valparaíso",
       "date": "2026-12-26",
       "values": {
+        "arsenic_mg_l": {
+          "unspecified": "0,007"
+        },
+        "copper_mg_l": {
+          "unspecified": "< 0,18"
+        },
+        "iron_mg_l": {
+          "unspecified": "0,52"
+        },
+        "manganese_mg_l": {
+          "unspecified": "0,15"
+        },
         "ph": {
-          "total": "8"
+          "total": "7,09"
+        },
+        "sulfate_mg_l": {
+          "total": "268"
+        }
+      }
+    },
+    {
+      "id": "VAL-M046",
+      "canal": "El Asilo",
+      "point": "Canal El Asilo — San Antonio (agua de riego)",
+      "commune": "San Antonio",
+      "region": "Valparaíso",
+      "date": "2026-12-28",
+      "values": {
+        "ph": {
+          "total": "7,9"
         }
       }
     }

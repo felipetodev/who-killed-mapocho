@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-30",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-30T15:05:00-03:00",
+    "last_updated": "2026-12-30T22:13:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. El Reporte Mapocho del 30-dic dice que ya no hay filtraciones al estero San Francisco, pero esa misma mañana la ministra del Medio Ambiente dijo que todavía quedaba cerca de un litro por segundo, y el Gobierno espera para estos días el máximo de los deshielos. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,485 mg/L (30-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA, y Los Bronces sigue paralizada hasta el 15 de enero.",
+    "status": "Emergencia activa. El Reporte Mapocho y el ministro de Minería dijeron el 30-dic que ya no hay filtraciones al estero San Francisco, pero esa misma mañana la ministra del Medio Ambiente dijo que todavía quedaba cerca de un litro por segundo, y el Gobierno espera para estos días el máximo de los deshielos. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,485 mg/L (30-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA (muestras del 23 al 26-dic), y Los Bronces sigue paralizada hasta el 15 de enero.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. La SMA cuenta al menos 17 episodios de derrames o aportes hasta el 28-dic; la cronología de ADN Radio contaba cinco derrames al 21-dic. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -2099,6 +2099,100 @@
       "sources": [
         "https://www.gob.cl/reportemapocho/",
         "https://www.cnnchile.com/pais/ministra-toledo-no-descarta-el-cierre-de-faenas-de-los-bronces-y-admite-desconocer-la-profundidad-del-impacto-en-el-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "event": "El Ministerio de Salud publicó las primeras muestras de canales de la Región Metropolitana posteriores a la reapertura, sin resultados de metales. Son 14, del 27 y 28 de diciembre, y solo informan pH, conductividad y color. El pH está dentro del rango para riego. La plataforma dice que 145 resultados de las Seremi no se publican hasta resolver observaciones; en 96 falta confirmar si el metal es total o disuelto. No dice a qué muestras corresponden.",
+      "sources": [
+        "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:10",
+      "event": "La Sociedad Nacional de Agricultura dijo que el fondo de US$100 millones no reemplaza la reparación de los daños. Lo llamó \"un primer paso\" y pidió a Anglo American informar cómo y cuándo lo entregará. También pidió al Ministerio de Agricultura completar el catastro de daños.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/sna-responde-a-compensacion-de-anglo-american-en-ningun-caso-reemplaza-la-reparacion-integral-de-los-danos/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:09",
+      "event": "El ministro de Minería dijo que no hay derrames ni filtraciones y que las obras han resistido el aumento de los deshielos. \"No hay contaminación al estero, ni ayer ni hoy\", afirmó Daniel Mas. El Reporte Mapocho de ese día informa que el día anterior todavía había filtraciones de 1 litro por segundo. El ministro pidió que los primeros pagos del fondo de Anglo American se hagan en enero y dijo que el Gobierno estima daños mayores a US$100 millones, sin una cifra todavía.",
+      "sources": [
+        "https://www.t13.cl/noticia/nacional/ministro-mas-actualiza-estado-bronces-han-aumentado-deshielos-pero-infraestruct-30-12-2026",
+        "https://www.latercera.com/nacional/noticia/mas-senala-que-fondos-compensatorios-de-anglo-american-son-insuficientes-nuestras-estimaciones-son-que-los-danos-son-mayores/",
+        "https://www.latercera.com/nacional/noticia/los-bronces-gobierno-asegura-que-obras-resisten-el-aumento-de-los-deshielos-y-pide-a-la-empresa-iniciar-compensaciones-en-enero/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:43",
+      "event": "Cuatro subsecretarías empezaron a trabajar en el Plan Una Salud Cuenca Mapocho. Son Salud Pública, Medio Ambiente, Agricultura y Pesca. Acordaron formar equipos técnicos que se reunirán cada semana. El plan se había anunciado el 28 de diciembre.",
+      "sources": [
+        "https://www.minsal.cl/autoridades-de-gobierno-activan-mesa-intersectorial-una-salud-cuenca-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:48",
+      "event": "El tranque Pérez Caldera tendrá más vigilancia: llegó un escáner láser que detecta desplazamientos del muro. Según el ministro de Minería, el tranque está al 87% de su capacidad y hay \"bastante seguridad\" sobre su estabilidad. El Centro Sismológico Nacional también instaló allí tres sismógrafos. Anglo American empezó a probar soda cáustica para neutralizar el líquido acumulado, según La Tercera.",
+      "sources": [
+        "https://www.meganoticias.cl/nacional/539842-ministro-mas-maquinaria-monitoreo-estabilidad-tranque-perez-caldera-los-bronces-30-12-2026.html",
+        "https://www.csn.uchile.cl/csn-instala-sismografos-para-monitorear-el-tranque-perez-caldera-de-minera-los-bronces/",
+        "https://www.latercera.com/nacional/noticia/los-bronces-gobierno-asegura-que-obras-resisten-el-aumento-de-los-deshielos-y-pide-a-la-empresa-iniciar-compensaciones-en-enero/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:27",
+      "event": "Anglo American nombró a René Aguilar para dirigir la respuesta a los daños de los derrames. Será vicepresidente de recuperación ambiental y social, un cargo nuevo. Dijo que su primera tarea es diseñar, con el Ministerio de Minería, cómo entregar la ayuda urgente.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/anglo-american-suma-a-rene-aguilar-para-abordar-los-impactos-ambientales-del-derrame-de-los-bronces/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:21",
+      "event": "La comisión investigadora de la Cámara revisará los hechos desde marzo de 2022, incluido el gobierno de Gabriel Boric. En 2025, la DGA encontró manganeso y arsénico sobre los valores de referencia para agua potable en el río San Francisco. No determinó el origen y envió el caso a la SMA, que todavía no ha formulado cargos por ese episodio.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/30/los-bronces-diputados-indagaran-episodio-de-contaminacion-del-mapocho-durante-gobierno-de-boric.shtml"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "18:45",
+      "event": "El ministro de Agricultura dijo que evaluar los daños agrícolas tomará varias semanas. Jaime Campos visitó Curacaví, donde volvió el riego por el canal Las Mercedes. La visión completa, dijo, solo se tendrá cuando termine la temporada agrícola.",
+      "sources": [
+        "https://www.radioagricultura.cl/noticias/nacional/ministro-campos-constata-recuperacion-del-riego-en-curacavi-y-precisa-que-la-evaluacion-requerira-varias-semanas_20261230/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "19:35",
+      "event": "Una nueva protesta frente a las oficinas de Anglo American cortó el tránsito en la avenida Vitacura. Reunió a cerca de un centenar de personas, según La Tercera, y a cientos, según Agencia Uno. Pedían que la empresa deje el país.",
+      "sources": [
+        "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/30/manifestantes-cortan-el-transito-en-nueva-protesta-frente-a-oficinas-de-anglo-american-en-las-condes.shtml",
+        "https://www.latercera.com/nacional/noticia/manifestantes-realizan-nueva-protesta-contra-anglo-american-frente-a-sus-oficinas-en-las-condes/",
+        "https://x.com/agenciaunochile/status/2138432570417385856"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:00",
+      "event": "La fiscal Lorena Parra dijo que hay reportes de animales muertos en otros lugares, además del Club de Golf Los Leones. Llegaron a las policías y a organismos ambientales, y falta hacer los peritajes que digan si la causa fue la contaminación. Dijo a Teletrece que \"se está produciendo un grave daño ambiental\" y que el presidente mundial de Anglo American declaró como imputado y entregó su celular.",
+      "sources": [
+        "https://www.t13.cl/noticia/reportajes-teletrece/exclusivo-fiscal-revela-nuevos-hallazgos-por-contaminacion-existirian-otros-lug-30-12-2026"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:23",
+      "event": "La senadora Karol Cariola y organizaciones de San Antonio presentaron un recurso de protección por la contaminación del río Maipo. Va contra Anglo American, la SMA, la DGA y otros organismos. Piden a la Corte de Apelaciones de Valparaíso que se analice el agua potable rural, se publiquen los registros del Maipo de los últimos diez años y se impidan nuevos vertimientos.",
+      "sources": [
+        "https://www.soychile.cl/san-antonio/politica/2026/12/30/977996/recurso-proteccion-sanantonio-rio-maipo.html",
+        "https://puranoticia.pnt.cl/region-valparaiso/senadora-cariola-presenta-recurso-de-proteccion-por-contaminacion-del-rio"
       ]
     }
   ],
@@ -4520,6 +4614,16 @@
           "fact": "Anglo American anunció un fondo inicial de US$100 millones para agricultores, empresas y personas afectadas. No detalló plazos ni cómo se repartirá. Dice que entregarlo no implica reconocer responsabilidad legal.",
           "as_of": "2026-12-30T11:44-03:00",
           "source": "https://www.latercera.com/pulso/noticia/anglo-american-anuncia-fondo-de-us100-millones-para-los-afectados-por-el-derrame-de-los-bronces/"
+        },
+        {
+          "fact": "El Gobierno pidió a Anglo American que los primeros pagos del fondo de US$100 millones se hagan en enero. Estima que los daños son mayores, pero todavía no tiene una cifra.",
+          "as_of": "2026-12-30T16:27-03:00",
+          "source": "https://www.latercera.com/nacional/noticia/mas-senala-que-fondos-compensatorios-de-anglo-american-son-insuficientes-nuestras-estimaciones-son-que-los-danos-son-mayores/"
+        },
+        {
+          "fact": "Las principales cadenas de supermercados reforzaron los controles de sus hortalizas. Walmart dice que aumentó sus compras en la Región de Coquimbo y en otras zonas del norte y el sur.",
+          "as_of": "2026-12-30T20:40-03:00",
+          "source": "https://www.latercera.com/pulso/noticia/supermercados-refuerzan-controles-de-inocuidad-por-contingencia-en-rio-mapocho-y-buscan-abastecimiento-en-otras-regiones/"
         }
       ],
       "gaps": [
@@ -4553,8 +4657,8 @@
       "url": "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html",
       "http_status": 200,
       "format": "HTML con los datos incluidos en la página; ofrece descarga en CSV",
-      "update_frequency": "No informada; última actualización: 29-12-2026",
-      "integration_notes": "93 muestras de las Seremi de Salud Metropolitana y de Valparaíso (27-nov al 27-dic) y el histórico de la DGA. Datos provisorios y preliminares."
+      "update_frequency": "No informada; última actualización: 30-12-2026",
+      "integration_notes": "119 muestras de las Seremi de Salud Metropolitana y de Valparaíso (27-nov al 29-dic), el histórico de la DGA y controles de agua potable de la SISS. Datos provisorios y preliminares."
     },
     {
       "name": "DGA - Red Hidrométrica Nacional (ArcGIS REST)",

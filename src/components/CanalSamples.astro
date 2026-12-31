@@ -42,6 +42,15 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
     {manganese.measured} muestras en que se midió, y el cobre, en{" "}
     {copper.exceeding} de {copper.measured}.
   </p>
+  {canalSummary.missingMetalsSinceReopening && (
+    <p class="mt-4 max-w-2xl">
+      En los canales de la Región Metropolitana todavía no hay metales
+      publicados desde que reabrieron las bocatomas, el 25 de diciembre. De las{" "}
+      {canalSummary.sinceReopening} muestras posteriores, esta tabla solo puede
+      mostrar el pH. La última con metales es del{" "}
+      {formatDayMonthCL(canalSummary.latestWithMetals)}.
+    </p>
+  )}
   <p class="scroll-hint meta mt-4">
     Desliza la tabla hacia el lado para ver todos los parámetros.
   </p>
@@ -121,13 +130,6 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
       reabrieron el 25. Según ACHIPIA, en esas condiciones las muestras de los
       canales son de agua retenida, no de agua en tránsito.
     </li>
-    {canalSummary.missingSinceReopening && (
-      <li>
-        La última muestra de un canal de la Región Metropolitana es del{" "}
-        {formatDayMonthCL(canalSummary.latestMetropolitan)}: no hay ninguna
-        desde la reapertura.
-      </li>
-    )}
     <li>
       La fuente no dice cuánto de estos metales viene de los derrames. Según
       ACHIPIA, la salinidad del agua, que incluye el sulfato, ya estaba sobre la
