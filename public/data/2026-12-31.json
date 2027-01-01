@@ -2,9 +2,9 @@
   "snapshot_date": "2026-12-31",
   "metadata": {
     "title": "Emergencia ambiental Los Bronces (Anglo American) - río San Francisco / río Mapocho, Región Metropolitana",
-    "last_updated": "2026-12-31T16:12:00-03:00",
+    "last_updated": "2026-12-31T23:56:00-03:00",
     "timezone": "America/Santiago (UTC-3)",
-    "status": "Emergencia activa. El ministro de Minería dijo el 31-dic que no hay derrames ni filtraciones, pero el Reporte Mapocho de ese día todavía menciona filtraciones de remanentes, que según la SMA no llegan al río; la DGA dice que el máximo de los deshielos ya pasó. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,400 mg/L (31-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA (muestras del 23 al 26-dic), y Los Bronces sigue paralizada hasta el 15 de enero.",
+    "status": "Emergencia activa. El ministro de Minería dijo el 31-dic que no hay derrames ni filtraciones, pero el Reporte Mapocho de ese día todavía menciona filtraciones de remanentes, que según la SMA no llegan al río; el tranque Pérez Caldera se vacía más lento de lo que pide el Gobierno. El agua potable se mantiene sin incumplimientos y el manganeso en la bocatoma San Enrique bajó a 0,400 mg/L (31-dic 07:00), pero seis plantas de Aguas Andinas siguen detenidas: el límite para volver a captar es 0,6 mg/L de forma sostenida; las 19 bocatomas de riego están abiertas, con manganeso y cobre sobre la norma de riego según ACHIPIA (muestras del 23 al 26-dic), y Los Bronces sigue paralizada hasta el 15 de enero.",
     "summary": "Desde el 25-nov-2026, la mina Los Bronces de Anglo American Sur (Lo Barnechea) descargó soluciones mineras (PLS y neutralizadas; el 19-dic solución ácida sin neutralizar, pH 3,6) al estero San Francisco, afluente del Mapocho. La SMA cuenta al menos 17 episodios de derrames o aportes hasta el 28-dic; la cronología de ADN Radio contaba cinco derrames al 21-dic. Hubo alzas de manganeso, cobre, hierro, aluminio, sulfatos y otros metales. Se suspendió la captación de agua potable desde el Mapocho en el sector oriente (sin afectar la calidad del agua de la llave), se cerraron 19 bocatomas de riego (reabiertas el 25-dic), se declaró alerta sanitaria y emergencia agrícola en la RM, y hay procesos sancionatorios y penales contra la empresa.",
     "sources_index": {
       "adn_cronologia": "https://www.adnradio.cl/2026/12/21/cinco-derrames-en-25-dias-la-cronologia-completa-de-la-crisis-ambiental-de-anglo-american-en-el-mapocho/",
@@ -2346,7 +2346,7 @@
     {
       "date": "2026-12-31",
       "time": "15:53",
-      "event": "El tranque Pérez Caldera se vacía más lento de lo que pide el Gobierno. El Reporte Mapocho informa que se retiran 24 litros por segundo; un día antes eran 70. El ministro Mas habló de 36, con una meta de 70, según Diario Financiero, y de 30, con una meta de 100, según Nueva Minería. Esta revista también dice que las obras exigidas subieron de 22 a 30, con 18 listas.",
+      "event": "El tranque Pérez Caldera se vacía más lento de lo que pide el Gobierno. El Reporte Mapocho informa que se retiran 24 litros por segundo; un día antes eran 70. El ministro Mas habló de 36, con una meta de 70, según Diario Financiero, y de 30, con una meta de 100, según Nueva Minería.",
       "sources": [
         "https://www.gob.cl/reportemapocho/",
         "https://www.df.cl/economia-y-politica/pais/mas-insiste-en-que-la-emergencia-ambiental-por-los-bronces-esta-controlada",
@@ -2359,6 +2359,68 @@
       "sources": [
         "https://www.gob.cl/reportemapocho/",
         "https://www.df.cl/economia-y-politica/pais/mas-insiste-en-que-la-emergencia-ambiental-por-los-bronces-esta-controlada"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "event": "La Municipalidad de San Antonio presentó un recurso de protección contra Anglo American por los riesgos para el río Maipo. Pide a la Corte de Apelaciones de Valparaíso que impida nuevas descargas y que haya un monitoreo independiente. Propone evaluar muestreos en San Juan, Cuncumén, el puente Lo Gallardo y la desembocadura. El Concejo Municipal lo aprobó por unanimidad.",
+      "sources": [
+        "https://sanantoniofotos.cl/presentan-recurso-de-proteccion-contra-anglo-american-por-descargas-de-los-bronces-y-contaminacion-del-rio-maipo/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "17:15",
+      "event": "El Ministerio de Salud dijo que las lechugas se pueden consumir. Se basa en las 11 muestras de Curacaví y María Pinto del 21 de diciembre: el máximo de cobre fue 0,95 mg/kg, con un límite de 10, y en zinc una llegó a casi la mitad del límite, de 100. El INTA, que hizo los análisis, dice que son pocas muestras para certificar que las hortalizas son inocuas. Salud seguirá midiendo suelos y hortalizas.",
+      "sources": [
+        "https://www.t13.cl/noticia/nacional/minsal-revela-resultados-muestras-lechugas-regadas-aguas-del-mapocho-31-12-2026",
+        "https://www.pauta.cl/actualidad/2026/12/31/minsal-reporta-resultados-favorables-en-analisis-de-lechugas-regadas-con-aguas-del-mapocho.html",
+        "https://www.adnradio.cl/2026/12/31/minsal-descarta-riesgos-y-confirma-que-se-pueden-consumir-lechugas-tras-analisis-en-la-cuenca-del-mapocho/",
+        "https://inta.uchile.cl/noticias/249056/inta-entrega-primeros-resultados-de-analisis-de-agua-suelo-y-hortalizas"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "17:30",
+      "event": "El tranque Pérez Caldera no se vaciará en el plazo anunciado si sigue al ritmo actual, reconoció el ministro de Minería. Se retiran 30 litros por segundo y la meta es 100. El plazo era de unos 70 días. El Gobierno exige más bombas. También subió de 22 a 30 las obras que debe hacer Anglo American; 18 están listas.",
+      "sources": [
+        "https://www.df.cl/empresas/actualidad/gobierno-eleva-a-30-las-medidas-exigidas-a-anglo-american-y-advierte-que-el",
+        "https://www.adnradio.cl/2026/12/31/los-bronces-y-las-tres-tensiones-del-ultimo-dia-del-ano-bombeo-insuficiente-choque-por-denuncias-y-presion-agricola/",
+        "https://www.nuevamineria.com/revista/los-bronces-eleva-a-30-las-medidas-de-mitigacion-y-alcanza-un-60-de-avance-en-su-ejecucion/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "17:30",
+      "event": "El primer informe sobre los daños a la biodiversidad del Mapocho estará a fines de marzo. Lo prepara el Servicio de Biodiversidad y Áreas Protegidas, que desde el 21 de diciembre inspecciona la cuenca, desde Pérez Caldera hasta la desembocadura del Maipo. Advierte que los efectos pueden aparecer meses o años después.",
+      "sources": [
+        "https://www.df.cl/empresas/actualidad/gobierno-eleva-a-30-las-medidas-exigidas-a-anglo-american-y-advierte-que-el",
+        "https://g5noticias.cl/2026/12/31/sbap-desarrolla-programa-de-monitoreo-para-evaluar-el-impacto-en-la-biodiversidad-de-la-cuenca-del-rio-mapocho/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "18:05",
+      "event": "La Sociedad Nacional de Minería suspendió temporalmente a Anglo American Sur. El directorio de Sonami lo acordó el 28 de diciembre y también convocó a su Comisión de Ética. Dice que busca resguardar la independencia del gremio y que la empresa se concentre en superar la emergencia.",
+      "sources": [
+        "https://www.latercera.com/pulso/noticia/sonami-suspende-la-participacion-de-anglo-american-sur-en-el-gremio-minero-por-crisis-ambiental-que-genero-los-bronces/",
+        "https://www.df.cl/empresas/mineria/sonami-suspende-la-participacion-de-anglo-american-en-el-gremio-en-medio-de"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "21:25",
+      "event": "El Presidente Kast mencionó la emergencia en la cadena nacional de fin de año. Dijo que el Gobierno seguirá \"hasta que esta emergencia se resuelva\", exigiendo para los responsables \"las máximas sanciones que establece la ley\".",
+      "sources": [
+        "https://www.radioagricultura.cl/noticias/nacional/presidente-kast-en-cadena-nacional-de-fin-de-ano-2027-sera-el-ano-del-crecimiento-y-del-empleo_20261231/"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:08",
+      "event": "La Fiscalía dice que busca a quienes tienen la responsabilidad de que la mina funcione bien, no al trabajador de turno. La fiscal regional Lorena Parra contó a T13 que policías y organismos ambientales han recibido más reportes de animales muertos. Uno es de El Monte, con peces muertos y otros que nadaban de forma errática. Todavía no está probado que la causa sea el derrame.",
+      "sources": [
+        "https://www.t13.cl/videos/nacional/los-bronces-fiscalia-busca-culpables-todos-niveles"
       ]
     }
   ],
@@ -4715,7 +4777,7 @@
           "source": "https://www.induambiente.com/gobierno-descarta-nuevas-filtraciones-desde-los-bronces-y-destaca-avance-en-cumplimiento-de-exigencias"
         },
         {
-          "fact": "El INTA midió en Curacaví manganeso 12,6 veces sobre el límite de riego: 2,526 mg/L el 21-dic, antes de reabrir las bocatomas. Las 11 lechugas analizadas cumplen los límites de cobre y zinc, pero son pocas muestras para certificar que las hortalizas son inocuas.",
+          "fact": "El INTA midió en Curacaví manganeso 12,6 veces sobre el límite de riego: 2,526 mg/L el 21-dic, antes de reabrir las bocatomas. Las 11 lechugas analizadas cumplen los límites de cobre y zinc, pero son pocas muestras para certificar que las hortalizas son inocuas. El Ministerio de Salud dice que las lechugas se pueden consumir.",
           "as_of": "2026-12-31",
           "source": "https://inta.uchile.cl/noticias/249056/inta-entrega-primeros-resultados-de-analisis-de-agua-suelo-y-hortalizas"
         },
