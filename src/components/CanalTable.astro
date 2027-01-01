@@ -1,22 +1,18 @@
 ---
+import { sampleOrigin } from "../lib/canal-samples";
 import {
   CANAL_KEYS,
+  canalLimit,
   readCanalValue,
   type CanalSample,
-} from "../lib/canal-samples";
+} from "../lib/canal-values";
 import { formatDayShortCL } from "../lib/format";
 import { param } from "../lib/lab-chart";
 
 interface Props {
-  groups: { name?: string; samples: CanalSample[] }[];
+  groups: { name: string; samples: CanalSample[] }[];
 }
 const { groups } = Astro.props;
-
-const MARKS = { total: "", dissolved: "d", unspecified: "n" };
-const limitText = (key: (typeof CANAL_KEYS)[number]) =>
-  key === "ph"
-    ? "Límite: 5,5 a 9"
-    : `Límite: ${param(key).limit?.toLocaleString("es-CL")} mg/L`;
 ---
 
 <p class="scroll-hint meta mt-4">
@@ -31,29 +27,25 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
         {CANAL_KEYS.map((key) => (
           <th scope="col">
             {param(key).label}
-            <span class="limit">{limitText(key)}</span>
+            <span class="limit">Límite: {canalLimit(key)}</span>
           </th>
         ))}
       </tr>
     </thead>
     {groups.map(({ name, samples }) => (
       <tbody>
-        {name && (
-          <tr class="group">
-            <th scope="rowgroup" colspan={CANAL_KEYS.length + 2}>
-              {name}
-            </th>
-          </tr>
-        )}
+        <tr class="group">
+          <th scope="rowgroup" colspan={CANAL_KEYS.length + 2}>
+            {name}
+          </th>
+        </tr>
         {samples.map((sample) => (
           <tr>
             <td>{formatDayShortCL(`${sample.date}T12:00:00Z`)}</td>
             <td class="wrap">
               {sample.point}
               <span class="block text-[0.8125rem] text-ink-soft">
-                {[sample.commune, sample.institution]
-                  .filter(Boolean)
-                  .join(" · ")}
+                {sampleOrigin(sample)}
               </span>
             </td>
             {CANAL_KEYS.map((key) => {
@@ -61,9 +53,7 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
               return (
                 <td class:list={[value?.exceeds && "exceeds"]}>
                   {value?.text ?? "—"}
-                  {value && MARKS[value.fraction] && (
-                    <sup>{MARKS[value.fraction]}</sup>
-                  )}
+                  {value?.mark && <sup>{value.mark}</sup>}
                 </td>
               );
             })}

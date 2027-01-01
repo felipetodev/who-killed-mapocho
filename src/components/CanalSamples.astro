@@ -1,16 +1,17 @@
 ---
 import {
+  calendarCanals,
   canals,
   canalSummary,
   countSinceReopening,
-  latestSamples,
   metalsWithinLimit,
 } from "../lib/canal-samples";
 import { formatDateCL, formatDayMonthCL } from "../lib/format";
 import { param } from "../lib/lab-chart";
 import { STANDARD_URL } from "../lib/map";
+import CanalCalendar from "./CanalCalendar";
 import CanalTable from "./CanalTable.astro";
-import Disclosure from "./Disclosure.astro";
+import "../styles/canals.css";
 
 const manganese = countSinceReopening("manganese_mg_l");
 const copper = countSinceReopening("copper_mg_l");
@@ -48,19 +49,22 @@ const withinLimit = list.format(
     {withinLimit &&
       `En ese período, ${withinLimit} no superaron su límite en ninguna.`}
   </p>
-  <h3 class="mt-8 text-lg font-semibold">Último resultado de cada canal</h3>
-  <CanalTable groups={[{ samples: latestSamples }]} />
-  <Disclosure
-    label={`Ver las ${canalSummary.total} muestras, canal por canal`}
-    class="mt-4"
-  >
+  <CanalCalendar
+    client:load
+    canals={calendarCanals}
+    from={canalSummary.from}
+    to={canalSummary.to}
+  />
+  <noscript>
+    <h3 class="mt-8 text-lg font-semibold">Todas las muestras</h3>
     <CanalTable groups={canals} />
-  </Disclosure>
+  </noscript>
   <ul class="meta mt-4 grid max-w-3xl gap-2">
     <li>
-      La primera tabla muestra los resultados más recientes de cada canal que
-      traen metales. En la tabla completa, los canales van ordenados según su
-      manganeso más alto.
+      Los canales están ordenados según su último dato de manganeso, del más
+      alto al más bajo. Al final van los que no tienen mediciones de manganeso
+      desde la reapertura del 25 de diciembre: sus valores son más antiguos y
+      pueden no reflejar cómo está el agua hoy.
     </li>
     <li>
       En rojo, los valores fuera del límite para riego (
