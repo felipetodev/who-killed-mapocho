@@ -1,0 +1,67 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+---
+
+<details class:list={["more", className]}>
+  <summary class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium">
+    {label}
+    <svg
+      class="chev h-4 w-4"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="m3.5 6 4.5 4.5L12.5 6"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </summary>
+  <slot />
+</details>
+
+<style>
+  .more {
+    interpolate-size: allow-keywords;
+  }
+  .more summary {
+    list-style: none;
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 160ms ease-out,
+      content-visibility 220ms allow-discrete;
+  }
+  .more[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+  .chev {
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .more[open] .chev {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .more::details-content {
+      transition: opacity 160ms ease-out;
+    }
+    .chev {
+      transition: none;
+    }
+  }
+</style>

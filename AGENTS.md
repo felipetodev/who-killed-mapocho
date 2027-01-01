@@ -108,9 +108,9 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 ### Muestras canal por canal (`/laboratorio#canales`)
 
 - `bun run canales` copia las muestras de canales de riego de la [plataforma del Ministerio de Salud](https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html) en `src/data/canal_samples.json`. El archivo no se edita a mano. Si la lectura falla o la página cambia, no lo toca. La página pesa unos 3 MB y trae los resultados comprimidos en un solo texto (`unpackResults`).
-- Solo se copian los puntos de las Seremi de Salud cuyo nombre empieza con "Canal" o "Bocatoma, Canal". El río, los esteros y el agua potable quedan fuera.
+- Solo se copian los puntos de las Seremi de Salud y del Ministerio de Agricultura cuyo nombre empieza con "Canal" o "Bocatoma". El río, los esteros y el agua potable quedan fuera. Si la plataforma cambia el nombre de una institución, hay que agregarlo en `INSTITUTIONS`.
 - `src/lib/canal-samples.ts` elige el metal total; si no viene, el que no precisa la fracción, y si no, el disuelto. La tabla marca los dos últimos con "n" y "d". Los límites son los de `lab-chart.ts`.
-- El aviso de que faltan metales desde la reapertura desaparece solo cuando haya una muestra de la Región Metropolitana, del 25 de diciembre o posterior, que traiga alguno.
+- Arriba va el último resultado con metales de cada canal (`latestSamples`), y abajo, plegadas, todas las muestras. Los totales del texto se calculan solos desde la reapertura, el 25 de diciembre (`REOPENED`). Los de `emergency_data.json` se escriben a mano: hay que actualizarlos si cambian.
 
 ### Mapa del río
 

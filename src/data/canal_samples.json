@@ -1,9 +1,10 @@
 {
   "source": "https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "samples": [
     {
       "id": "RM-M001",
+      "institution": "Seremi de Salud",
       "canal": "El Bollo",
       "point": "Canal El Bollo — Lo Barnechea (sector bocatoma)",
       "commune": "Lo Barnechea",
@@ -20,6 +21,7 @@
     },
     {
       "id": "RM-M002",
+      "institution": "Seremi de Salud",
       "canal": "El Bollo",
       "point": "Canal El Bollo — Las Condes",
       "commune": "Las Condes",
@@ -36,6 +38,7 @@
     },
     {
       "id": "RM-M003",
+      "institution": "Seremi de Salud",
       "canal": "Casas de Pudahuel",
       "point": "Canal Casas de Pudahuel",
       "commune": "Pudahuel",
@@ -52,6 +55,7 @@
     },
     {
       "id": "RM-M005",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Bocatoma, Canal Las Mercedes",
       "commune": "Padre Hurtado",
@@ -68,6 +72,7 @@
     },
     {
       "id": "RM-M006",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza alto",
       "point": "Canal Esperanza alto",
       "commune": "Padre Hurtado",
@@ -84,6 +89,7 @@
     },
     {
       "id": "RM-M007",
+      "institution": "Seremi de Salud",
       "canal": "Santa Cruz",
       "point": "Canal Santa Cruz",
       "commune": "Peñaflor",
@@ -100,6 +106,7 @@
     },
     {
       "id": "RM-M008",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza bajo",
       "point": "Canal Esperanza bajo",
       "commune": "Padre Hurtado",
@@ -116,6 +123,7 @@
     },
     {
       "id": "RM-M009",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, El Buque",
       "commune": "Curacaví",
@@ -132,6 +140,7 @@
     },
     {
       "id": "RM-M010",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Santa Luisa",
       "commune": "María Pinto",
@@ -148,6 +157,7 @@
     },
     {
       "id": "RM-M011",
+      "institution": "Seremi de Salud",
       "canal": "Mallarauco",
       "point": "Canal Mallarauco",
       "commune": "Melipilla",
@@ -164,6 +174,7 @@
     },
     {
       "id": "RM-M012",
+      "institution": "Seremi de Salud",
       "canal": "Lo Aguirre",
       "point": "Canal Lo Aguirre",
       "commune": "Talagante",
@@ -180,6 +191,7 @@
     },
     {
       "id": "RM-M013",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Bocatoma",
       "commune": "Maipú",
@@ -212,6 +224,7 @@
     },
     {
       "id": "RM-M014",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza alto",
       "point": "Canal Esperanza alto",
       "commune": "Padre Hurtado",
@@ -248,6 +261,7 @@
     },
     {
       "id": "RM-M015",
+      "institution": "Seremi de Salud",
       "canal": "Santa Cruz",
       "point": "Canal Santa Cruz",
       "commune": "Peñaflor",
@@ -280,6 +294,7 @@
     },
     {
       "id": "RM-M016",
+      "institution": "Seremi de Salud",
       "canal": "Lo Aguirre",
       "point": "Canal Lo Aguirre",
       "commune": "Talagante",
@@ -312,6 +327,7 @@
     },
     {
       "id": "RM-M017",
+      "institution": "Seremi de Salud",
       "canal": "El Castillo",
       "point": "Canal El Castillo",
       "commune": "Talagante",
@@ -340,6 +356,7 @@
     },
     {
       "id": "RM-M019",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Santa Luisa",
       "commune": "María Pinto",
@@ -372,6 +389,7 @@
     },
     {
       "id": "RM-M020",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, El Buque",
       "commune": "Curacaví",
@@ -404,6 +422,7 @@
     },
     {
       "id": "RM-M021",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza bajo",
       "point": "Canal Esperanza bajo",
       "commune": "Padre Hurtado",
@@ -436,6 +455,7 @@
     },
     {
       "id": "RM-M022",
+      "institution": "Seremi de Salud",
       "canal": "Mallarauco",
       "point": "Canal Mallarauco",
       "commune": "Melipilla",
@@ -472,6 +492,7 @@
     },
     {
       "id": "RM-M028",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Bocatoma",
       "commune": "Maipú",
@@ -499,6 +520,7 @@
     },
     {
       "id": "RM-M029",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Bocatoma, Canal Las Mercedes",
       "commune": "Padre Hurtado",
@@ -530,6 +552,7 @@
     },
     {
       "id": "RM-M030",
+      "institution": "Seremi de Salud",
       "canal": "Lo Aguirre",
       "point": "Canal Lo Aguirre",
       "commune": "Talagante",
@@ -561,6 +584,7 @@
     },
     {
       "id": "RM-M031",
+      "institution": "Seremi de Salud",
       "canal": "El Castillo",
       "point": "Canal El Castillo",
       "commune": "Talagante",
@@ -592,6 +616,7 @@
     },
     {
       "id": "RM-M032",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza bajo",
       "point": "Canal Esperanza bajo",
       "commune": "Padre Hurtado",
@@ -623,6 +648,7 @@
     },
     {
       "id": "RM-M034",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Santa Luisa",
       "commune": "María Pinto",
@@ -651,6 +677,7 @@
     },
     {
       "id": "RM-M035",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, El Buque",
       "commune": "Curacaví",
@@ -679,6 +706,7 @@
     },
     {
       "id": "RM-M037",
+      "institution": "Seremi de Salud",
       "canal": "Casas de Pudahuel",
       "point": "Canal Casas de Pudahuel",
       "commune": "Pudahuel",
@@ -707,6 +735,7 @@
     },
     {
       "id": "RM-M040",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Bocatoma",
       "commune": "Maipú",
@@ -732,6 +761,7 @@
     },
     {
       "id": "RM-M041",
+      "institution": "Seremi de Salud",
       "canal": "El Bollo",
       "point": "Canal El Bollo — Lo Barnechea (sector bocatoma)",
       "commune": "Lo Barnechea",
@@ -757,6 +787,7 @@
     },
     {
       "id": "RM-M054",
+      "institution": "Seremi de Salud",
       "canal": "Santa Cruz",
       "point": "Canal Santa Cruz",
       "commune": "Padre Hurtado",
@@ -770,6 +801,7 @@
     },
     {
       "id": "RM-M055",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza bajo",
       "point": "Canal Esperanza bajo",
       "commune": "Padre Hurtado",
@@ -783,6 +815,7 @@
     },
     {
       "id": "RM-M056",
+      "institution": "Seremi de Salud",
       "canal": "Los Patos",
       "point": "Canal Los Patos",
       "commune": "Melipilla",
@@ -796,6 +829,7 @@
     },
     {
       "id": "RM-M057",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Santa Luisa",
       "commune": "María Pinto",
@@ -809,6 +843,7 @@
     },
     {
       "id": "RM-M058",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, El Buque",
       "commune": "Curacaví",
@@ -822,6 +857,7 @@
     },
     {
       "id": "RM-M059",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Bocatoma",
       "commune": "Maipú",
@@ -835,6 +871,7 @@
     },
     {
       "id": "RM-M060",
+      "institution": "Seremi de Salud",
       "canal": "Santa Cruz",
       "point": "Canal Santa Cruz",
       "commune": "Padre Hurtado",
@@ -848,6 +885,7 @@
     },
     {
       "id": "RM-M061",
+      "institution": "Seremi de Salud",
       "canal": "Santa Cruz",
       "point": "Canal Santa Cruz",
       "commune": "Peñaflor",
@@ -861,6 +899,7 @@
     },
     {
       "id": "RM-M062",
+      "institution": "Seremi de Salud",
       "canal": "Lo Aguirre",
       "point": "Canal Lo Aguirre",
       "commune": "Talagante",
@@ -874,6 +913,7 @@
     },
     {
       "id": "RM-M063",
+      "institution": "Seremi de Salud",
       "canal": "El Castillo",
       "point": "Canal El Castillo",
       "commune": "Talagante",
@@ -887,6 +927,7 @@
     },
     {
       "id": "RM-M064",
+      "institution": "Seremi de Salud",
       "canal": "Esperanza bajo",
       "point": "Canal Esperanza bajo",
       "commune": "Padre Hurtado",
@@ -900,6 +941,7 @@
     },
     {
       "id": "RM-M065",
+      "institution": "Seremi de Salud",
       "canal": "Los Patos",
       "point": "Canal Los Patos",
       "commune": "Melipilla",
@@ -913,6 +955,7 @@
     },
     {
       "id": "RM-M066",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, Santa Luisa",
       "commune": "María Pinto",
@@ -926,6 +969,7 @@
     },
     {
       "id": "RM-M067",
+      "institution": "Seremi de Salud",
       "canal": "Las Mercedes",
       "point": "Canal Las Mercedes, La Canda",
       "commune": "Curacaví",
@@ -939,6 +983,7 @@
     },
     {
       "id": "VAL-M016",
+      "institution": "Seremi de Salud",
       "canal": "El Asilo",
       "point": "Canal El Asilo — San Antonio (agua de riego)",
       "commune": "San Antonio",
@@ -967,6 +1012,7 @@
     },
     {
       "id": "VAL-M024",
+      "institution": "Seremi de Salud",
       "canal": "El Asilo",
       "point": "Canal El Asilo — San Antonio (agua de riego)",
       "commune": "San Antonio",
@@ -992,6 +1038,7 @@
     },
     {
       "id": "VAL-M030",
+      "institution": "Seremi de Salud",
       "canal": "El Asilo",
       "point": "Canal El Asilo — San Antonio (agua de riego)",
       "commune": "San Antonio",
@@ -1020,6 +1067,7 @@
     },
     {
       "id": "VAL-M046",
+      "institution": "Seremi de Salud",
       "canal": "El Asilo",
       "point": "Canal El Asilo — San Antonio (agua de riego)",
       "commune": "San Antonio",
@@ -1028,6 +1076,7637 @@
       "values": {
         "ph": {
           "total": "7,9"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00001",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "43,87"
+        },
+        "arsenic_mg_l": {
+          "total": "0,023"
+        },
+        "copper_mg_l": {
+          "total": "20,64"
+        },
+        "iron_mg_l": {
+          "total": "34,84"
+        },
+        "manganese_mg_l": {
+          "total": "15,62"
+        },
+        "sulfate_mg_l": {
+          "total": "415"
+        },
+        "ph": {
+          "total": "5,227"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00002",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "32,34"
+        },
+        "arsenic_mg_l": {
+          "total": "0,016"
+        },
+        "copper_mg_l": {
+          "total": "10,44"
+        },
+        "iron_mg_l": {
+          "total": "26,65"
+        },
+        "manganese_mg_l": {
+          "total": "11,7"
+        },
+        "sulfate_mg_l": {
+          "total": "351"
+        },
+        "ph": {
+          "total": "7,55"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00004",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "44,61"
+        },
+        "arsenic_mg_l": {
+          "total": "0,053"
+        },
+        "copper_mg_l": {
+          "total": "0,149"
+        },
+        "iron_mg_l": {
+          "total": "69,08"
+        },
+        "manganese_mg_l": {
+          "total": "2,49"
+        },
+        "sulfate_mg_l": {
+          "total": "214"
+        },
+        "ph": {
+          "total": "8,04"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00007",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-02",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "25,24"
+        },
+        "arsenic_mg_l": {
+          "total": "0,023"
+        },
+        "copper_mg_l": {
+          "total": "3,98"
+        },
+        "iron_mg_l": {
+          "total": "31,02"
+        },
+        "manganese_mg_l": {
+          "total": "5,56"
+        },
+        "sulfate_mg_l": {
+          "total": "246"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00010",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-03",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "45,09"
+        },
+        "arsenic_mg_l": {
+          "total": "0,03"
+        },
+        "copper_mg_l": {
+          "total": "3,47"
+        },
+        "iron_mg_l": {
+          "total": "36,01"
+        },
+        "manganese_mg_l": {
+          "total": "7,18"
+        },
+        "sulfate_mg_l": {
+          "total": "261"
+        },
+        "ph": {
+          "total": "7,08"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00013",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-03",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "51,38"
+        },
+        "arsenic_mg_l": {
+          "total": "0,07"
+        },
+        "copper_mg_l": {
+          "total": "0,203"
+        },
+        "iron_mg_l": {
+          "total": "63,63"
+        },
+        "manganese_mg_l": {
+          "total": "3,2"
+        },
+        "sulfate_mg_l": {
+          "total": "238"
+        },
+        "ph": {
+          "total": "7,81"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00015",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-03",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "69,21"
+        },
+        "arsenic_mg_l": {
+          "total": "0,035"
+        },
+        "copper_mg_l": {
+          "total": "8,23"
+        },
+        "iron_mg_l": {
+          "total": "44,26"
+        },
+        "manganese_mg_l": {
+          "total": "18,02"
+        },
+        "sulfate_mg_l": {
+          "total": "464"
+        },
+        "ph": {
+          "total": "7,42"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00016",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-03",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "65,31"
+        },
+        "arsenic_mg_l": {
+          "total": "0,026"
+        },
+        "copper_mg_l": {
+          "total": "8,38"
+        },
+        "iron_mg_l": {
+          "total": "29,97"
+        },
+        "manganese_mg_l": {
+          "total": "23,16"
+        },
+        "sulfate_mg_l": {
+          "total": "555"
+        },
+        "ph": {
+          "total": "6,208"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00019",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-04",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "72,15"
+        },
+        "arsenic_mg_l": {
+          "total": "0,061"
+        },
+        "copper_mg_l": {
+          "total": "5,65"
+        },
+        "iron_mg_l": {
+          "total": "83,01"
+        },
+        "manganese_mg_l": {
+          "total": "11,28"
+        },
+        "sulfate_mg_l": {
+          "total": "360"
+        },
+        "ph": {
+          "total": "7,61"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00022",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-04",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "67,18"
+        },
+        "arsenic_mg_l": {
+          "total": "0,08"
+        },
+        "copper_mg_l": {
+          "total": "0,286"
+        },
+        "iron_mg_l": {
+          "total": "100"
+        },
+        "manganese_mg_l": {
+          "total": "4,32"
+        },
+        "sulfate_mg_l": {
+          "total": "237"
+        },
+        "ph": {
+          "total": "7,82"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00024",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-04",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "60,46"
+        },
+        "arsenic_mg_l": {
+          "total": "0,03"
+        },
+        "copper_mg_l": {
+          "total": "10,26"
+        },
+        "iron_mg_l": {
+          "total": "42,05"
+        },
+        "manganese_mg_l": {
+          "total": "16,59"
+        },
+        "sulfate_mg_l": {
+          "total": "535"
+        },
+        "ph": {
+          "total": "8,11"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00025",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-04",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "86,24"
+        },
+        "arsenic_mg_l": {
+          "total": "0,042"
+        },
+        "copper_mg_l": {
+          "total": "12,84"
+        },
+        "iron_mg_l": {
+          "total": "53,74"
+        },
+        "manganese_mg_l": {
+          "total": "24,87"
+        },
+        "sulfate_mg_l": {
+          "total": "712"
+        },
+        "ph": {
+          "total": "6,068"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00026",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-04",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "53,46"
+        },
+        "arsenic_mg_l": {
+          "total": "0,039"
+        },
+        "copper_mg_l": {
+          "total": "3,83"
+        },
+        "iron_mg_l": {
+          "total": "59,12"
+        },
+        "manganese_mg_l": {
+          "total": "9,37"
+        },
+        "sulfate_mg_l": {
+          "total": "348"
+        },
+        "ph": {
+          "total": "7,26"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00029",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-05",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "32,14"
+        },
+        "arsenic_mg_l": {
+          "total": "0,021"
+        },
+        "copper_mg_l": {
+          "total": "2,86"
+        },
+        "iron_mg_l": {
+          "total": "32,12"
+        },
+        "manganese_mg_l": {
+          "total": "7,62"
+        },
+        "sulfate_mg_l": {
+          "total": "366"
+        },
+        "ph": {
+          "total": "7,62"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00032",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-05",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "45,23"
+        },
+        "arsenic_mg_l": {
+          "total": "0,024"
+        },
+        "copper_mg_l": {
+          "total": "4,23"
+        },
+        "iron_mg_l": {
+          "total": "39,54"
+        },
+        "manganese_mg_l": {
+          "total": "10,86"
+        },
+        "sulfate_mg_l": {
+          "total": "367"
+        },
+        "ph": {
+          "total": "7,28"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00034",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-05",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "58,25"
+        },
+        "arsenic_mg_l": {
+          "total": "0,045"
+        },
+        "copper_mg_l": {
+          "total": "0,183"
+        },
+        "iron_mg_l": {
+          "total": "79,3"
+        },
+        "manganese_mg_l": {
+          "total": "2,92"
+        },
+        "sulfate_mg_l": {
+          "total": "220"
+        },
+        "ph": {
+          "total": "7,61"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00035",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-05",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "74,65"
+        },
+        "arsenic_mg_l": {
+          "total": "0,028"
+        },
+        "copper_mg_l": {
+          "total": "9,51"
+        },
+        "iron_mg_l": {
+          "total": "56,17"
+        },
+        "manganese_mg_l": {
+          "total": "19,09"
+        },
+        "sulfate_mg_l": {
+          "total": "543"
+        },
+        "ph": {
+          "total": "6,04"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00036",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-05",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "76,74"
+        },
+        "arsenic_mg_l": {
+          "total": "0,021"
+        },
+        "copper_mg_l": {
+          "total": "13,3"
+        },
+        "iron_mg_l": {
+          "total": "37,21"
+        },
+        "manganese_mg_l": {
+          "total": "25,22"
+        },
+        "sulfate_mg_l": {
+          "total": "715"
+        },
+        "ph": {
+          "total": "5,246"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00037",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-06",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "33,02"
+        },
+        "arsenic_mg_l": {
+          "total": "0,018"
+        },
+        "copper_mg_l": {
+          "total": "6,68"
+        },
+        "iron_mg_l": {
+          "total": "22,77"
+        },
+        "manganese_mg_l": {
+          "total": "13,4"
+        },
+        "sulfate_mg_l": {
+          "total": "479"
+        },
+        "ph": {
+          "total": "7,146"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00038",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-06",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "22,15"
+        },
+        "arsenic_mg_l": {
+          "total": "0,016"
+        },
+        "copper_mg_l": {
+          "total": "2,48"
+        },
+        "iron_mg_l": {
+          "total": "23,47"
+        },
+        "manganese_mg_l": {
+          "total": "3,43"
+        },
+        "sulfate_mg_l": {
+          "total": "156"
+        },
+        "ph": {
+          "total": "7,761"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00040",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-06",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "40,8"
+        },
+        "arsenic_mg_l": {
+          "total": "0,037"
+        },
+        "copper_mg_l": {
+          "total": "0,103"
+        },
+        "iron_mg_l": {
+          "total": "48,7"
+        },
+        "manganese_mg_l": {
+          "total": "2,45"
+        },
+        "sulfate_mg_l": {
+          "total": "252"
+        },
+        "ph": {
+          "total": "7,938"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00044",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-06",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "47,63"
+        },
+        "arsenic_mg_l": {
+          "total": "0,032"
+        },
+        "copper_mg_l": {
+          "total": "5,46"
+        },
+        "iron_mg_l": {
+          "total": "48,24"
+        },
+        "manganese_mg_l": {
+          "total": "11,07"
+        },
+        "sulfate_mg_l": {
+          "total": "414"
+        },
+        "ph": {
+          "total": "7,825"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00046",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-06",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "25,06"
+        },
+        "arsenic_mg_l": {
+          "total": "0,018"
+        },
+        "copper_mg_l": {
+          "total": "3,02"
+        },
+        "iron_mg_l": {
+          "total": "25,33"
+        },
+        "manganese_mg_l": {
+          "total": "7,09"
+        },
+        "sulfate_mg_l": {
+          "total": "372"
+        },
+        "ph": {
+          "total": "7,313"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00048",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-07",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "19,89"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0056"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0061"
+        },
+        "copper_mg_l": {
+          "total": "4,48"
+        },
+        "iron_mg_l": {
+          "total": "10,13"
+        },
+        "manganese_mg_l": {
+          "total": "5,68"
+        },
+        "sulfate_mg_l": {
+          "total": "248"
+        },
+        "ph": {
+          "total": "6,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00049",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-07",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "17,78"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0098"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0039"
+        },
+        "copper_mg_l": {
+          "total": "3,13"
+        },
+        "iron_mg_l": {
+          "total": "11,07"
+        },
+        "manganese_mg_l": {
+          "total": "4,28"
+        },
+        "sulfate_mg_l": {
+          "total": "251"
+        },
+        "ph": {
+          "total": "6,9"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00050",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-07",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "38,07"
+        },
+        "arsenic_mg_l": {
+          "total": "0,03"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0004"
+        },
+        "copper_mg_l": {
+          "total": "0,316"
+        },
+        "iron_mg_l": {
+          "total": "36,9"
+        },
+        "manganese_mg_l": {
+          "total": "1,37"
+        },
+        "sulfate_mg_l": {
+          "total": "213"
+        },
+        "ph": {
+          "total": "6,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00055",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-07",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "22,94"
+        },
+        "arsenic_mg_l": {
+          "total": "0,019"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0022"
+        },
+        "copper_mg_l": {
+          "total": "1,32"
+        },
+        "iron_mg_l": {
+          "total": "19,72"
+        },
+        "manganese_mg_l": {
+          "total": "2,25"
+        },
+        "sulfate_mg_l": {
+          "total": "150"
+        },
+        "ph": {
+          "total": "7,61"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00057",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-07",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "12,86"
+        },
+        "arsenic_mg_l": {
+          "total": "0,011"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0009"
+        },
+        "copper_mg_l": {
+          "total": "0,614"
+        },
+        "iron_mg_l": {
+          "total": "10,22"
+        },
+        "manganese_mg_l": {
+          "total": "1,38"
+        },
+        "sulfate_mg_l": {
+          "total": "202"
+        },
+        "ph": {
+          "total": "7,674"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00060",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-08",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "27,76"
+        },
+        "arsenic_mg_l": {
+          "total": "0,02"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0022"
+        },
+        "copper_mg_l": {
+          "total": "1,74"
+        },
+        "iron_mg_l": {
+          "total": "32,19"
+        },
+        "manganese_mg_l": {
+          "total": "2,64"
+        },
+        "sulfate_mg_l": {
+          "total": "81,41"
+        },
+        "ph": {
+          "total": "7,28"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00064",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-08",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "49,97"
+        },
+        "arsenic_mg_l": {
+          "total": "0,03"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,181"
+        },
+        "iron_mg_l": {
+          "total": "62,44"
+        },
+        "manganese_mg_l": {
+          "total": "2"
+        },
+        "sulfate_mg_l": {
+          "total": "212"
+        },
+        "ph": {
+          "total": "7,26"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00066",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-08",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "14,4"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0062"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0019"
+        },
+        "copper_mg_l": {
+          "total": "1,81"
+        },
+        "iron_mg_l": {
+          "total": "14,88"
+        },
+        "manganese_mg_l": {
+          "total": "1,7"
+        },
+        "sulfate_mg_l": {
+          "total": "81,41"
+        },
+        "ph": {
+          "total": "7,04"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00067",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-08",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "10,53"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0033"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0025"
+        },
+        "copper_mg_l": {
+          "total": "2,18"
+        },
+        "iron_mg_l": {
+          "total": "7,33"
+        },
+        "manganese_mg_l": {
+          "total": "1,78"
+        },
+        "sulfate_mg_l": {
+          "total": "94,95"
+        },
+        "ph": {
+          "total": "5,52"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00069",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-08",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "10,27"
+        },
+        "arsenic_mg_l": {
+          "total": "0,008"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0011"
+        },
+        "copper_mg_l": {
+          "total": "0,797"
+        },
+        "iron_mg_l": {
+          "total": "11,72"
+        },
+        "manganese_mg_l": {
+          "total": "1,3"
+        },
+        "sulfate_mg_l": {
+          "total": "184"
+        },
+        "ph": {
+          "total": "7,742"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00070",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-09",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "13,13"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0056"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0039"
+        },
+        "copper_mg_l": {
+          "total": "3,17"
+        },
+        "iron_mg_l": {
+          "total": "7,08"
+        },
+        "manganese_mg_l": {
+          "total": "3,39"
+        },
+        "sulfate_mg_l": {
+          "total": "159"
+        },
+        "ph": {
+          "total": "6,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00071",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-09",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "14,9"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0082"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0037"
+        },
+        "copper_mg_l": {
+          "total": "2,85"
+        },
+        "iron_mg_l": {
+          "total": "9,18"
+        },
+        "manganese_mg_l": {
+          "total": "3,26"
+        },
+        "sulfate_mg_l": {
+          "total": "163"
+        },
+        "ph": {
+          "total": "7,01"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00073",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-09",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "38,54"
+        },
+        "arsenic_mg_l": {
+          "total": "0,026"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,125"
+        },
+        "iron_mg_l": {
+          "total": "42,81"
+        },
+        "manganese_mg_l": {
+          "total": "1,82"
+        },
+        "sulfate_mg_l": {
+          "total": "216"
+        },
+        "ph": {
+          "total": "7,29"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00077",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-09",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "23,62"
+        },
+        "arsenic_mg_l": {
+          "total": "0,016"
+        },
+        "cadmium_mg_l": {
+          "total": "0,002"
+        },
+        "copper_mg_l": {
+          "total": "0,935"
+        },
+        "iron_mg_l": {
+          "total": "20,9"
+        },
+        "manganese_mg_l": {
+          "total": "1,64"
+        },
+        "sulfate_mg_l": {
+          "total": "125"
+        },
+        "ph": {
+          "total": "6,63"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00079",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-09",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "13,13"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0056"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0039"
+        },
+        "copper_mg_l": {
+          "total": "3,17"
+        },
+        "iron_mg_l": {
+          "total": "7,08"
+        },
+        "manganese_mg_l": {
+          "total": "3,39"
+        },
+        "sulfate_mg_l": {
+          "total": "165"
+        },
+        "ph": {
+          "total": "6,83"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00080",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-09",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "8,42"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0061"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0013"
+        },
+        "copper_mg_l": {
+          "total": "0,442"
+        },
+        "iron_mg_l": {
+          "total": "8,19"
+        },
+        "manganese_mg_l": {
+          "total": "1,04"
+        },
+        "sulfate_mg_l": {
+          "total": "180"
+        },
+        "ph": {
+          "total": "7,651"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00082",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-10",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "4,69"
+        },
+        "arsenic_mg_l": {
+          "total": "< 0,00018"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0021"
+        },
+        "copper_mg_l": {
+          "total": "0,88"
+        },
+        "iron_mg_l": {
+          "total": "3,85"
+        },
+        "manganese_mg_l": {
+          "total": "2,2"
+        },
+        "sulfate_mg_l": {
+          "total": "94,27"
+        },
+        "ph": {
+          "total": "6,7"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00083",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-10",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "6,95"
+        },
+        "arsenic_mg_l": {
+          "total": "< 0,00018"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0014"
+        },
+        "copper_mg_l": {
+          "total": "0,398"
+        },
+        "iron_mg_l": {
+          "total": "7,09"
+        },
+        "manganese_mg_l": {
+          "total": "1,83"
+        },
+        "sulfate_mg_l": {
+          "total": "81,1"
+        },
+        "ph": {
+          "total": "6,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00085",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-10",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "32,18"
+        },
+        "arsenic_mg_l": {
+          "total": "0,02"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00003"
+        },
+        "copper_mg_l": {
+          "total": "0,096"
+        },
+        "iron_mg_l": {
+          "total": "36,55"
+        },
+        "manganese_mg_l": {
+          "total": "1,61"
+        },
+        "sulfate_mg_l": {
+          "total": "208"
+        },
+        "ph": {
+          "total": "7,31"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00089",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-10",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "22,39"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,068"
+        },
+        "iron_mg_l": {
+          "total": "26,99"
+        },
+        "manganese_mg_l": {
+          "total": "1,8"
+        },
+        "sulfate_mg_l": {
+          "total": "125"
+        },
+        "ph": {
+          "total": "6,57"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00091",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-10",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "5,63"
+        },
+        "arsenic_mg_l": {
+          "total": "< 0,00018"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0021"
+        },
+        "copper_mg_l": {
+          "total": "1,01"
+        },
+        "iron_mg_l": {
+          "total": "5,02"
+        },
+        "manganese_mg_l": {
+          "total": "2,12"
+        },
+        "sulfate_mg_l": {
+          "total": "94,27"
+        },
+        "ph": {
+          "total": "7,42"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00092",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-10",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "26,77"
+        },
+        "arsenic_mg_l": {
+          "total": "0,015"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00003"
+        },
+        "copper_mg_l": {
+          "total": "0,152"
+        },
+        "iron_mg_l": {
+          "total": "32,25"
+        },
+        "manganese_mg_l": {
+          "total": "1,53"
+        },
+        "sulfate_mg_l": {
+          "total": "192"
+        },
+        "ph": {
+          "total": "7,618"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00094",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "24,06"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0085"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0062"
+        },
+        "copper_mg_l": {
+          "total": "5"
+        },
+        "iron_mg_l": {
+          "total": "8,82"
+        },
+        "manganese_mg_l": {
+          "total": "3,85"
+        },
+        "sulfate_mg_l": {
+          "total": "171"
+        },
+        "ph": {
+          "total": "5,64"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00095",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "12,21"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0069"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0025"
+        },
+        "copper_mg_l": {
+          "total": "1,71"
+        },
+        "iron_mg_l": {
+          "total": "5,88"
+        },
+        "manganese_mg_l": {
+          "total": "1,76"
+        },
+        "sulfate_mg_l": {
+          "total": "103"
+        },
+        "ph": {
+          "total": "6,9"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00097",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "47,95"
+        },
+        "arsenic_mg_l": {
+          "total": "0,03"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00003"
+        },
+        "copper_mg_l": {
+          "total": "0,098"
+        },
+        "iron_mg_l": {
+          "total": "32,34"
+        },
+        "manganese_mg_l": {
+          "total": "1,41"
+        },
+        "sulfate_mg_l": {
+          "total": "214"
+        },
+        "ph": {
+          "total": "7,59"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00101",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "15,86"
+        },
+        "arsenic_mg_l": {
+          "total": "0,012"
+        },
+        "cadmium_mg_l": {
+          "total": "0,001"
+        },
+        "copper_mg_l": {
+          "total": "0,683"
+        },
+        "iron_mg_l": {
+          "total": "10,65"
+        },
+        "manganese_mg_l": {
+          "total": "1,27"
+        },
+        "sulfate_mg_l": {
+          "total": "134"
+        },
+        "ph": {
+          "total": "7,24"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00103",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-11",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "11,9"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0091"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,333"
+        },
+        "iron_mg_l": {
+          "total": "8,15"
+        },
+        "manganese_mg_l": {
+          "total": "0,785"
+        },
+        "sulfate_mg_l": {
+          "total": "206"
+        },
+        "ph": {
+          "total": "7,602"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00105",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-12",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "21,83"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0095"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0065"
+        },
+        "copper_mg_l": {
+          "total": "1,66"
+        },
+        "iron_mg_l": {
+          "total": "11,52"
+        },
+        "manganese_mg_l": {
+          "total": "2,56"
+        },
+        "sulfate_mg_l": {
+          "total": "105"
+        },
+        "ph": {
+          "total": "7,321"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00106",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-12",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "25,96"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0084"
+        },
+        "cadmium_mg_l": {
+          "total": "0,002"
+        },
+        "copper_mg_l": {
+          "total": "1,11"
+        },
+        "iron_mg_l": {
+          "total": "14,06"
+        },
+        "manganese_mg_l": {
+          "total": "1,93"
+        },
+        "sulfate_mg_l": {
+          "total": "78"
+        },
+        "ph": {
+          "total": "7,528"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00108",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-12",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "44,48"
+        },
+        "arsenic_mg_l": {
+          "total": "0,027"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,06"
+        },
+        "iron_mg_l": {
+          "total": "30,38"
+        },
+        "manganese_mg_l": {
+          "total": "1,62"
+        },
+        "sulfate_mg_l": {
+          "total": "233"
+        },
+        "ph": {
+          "total": "8,091"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00113",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-12",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "46,33"
+        },
+        "arsenic_mg_l": {
+          "total": "0,019"
+        },
+        "cadmium_mg_l": {
+          "total": "0,002"
+        },
+        "copper_mg_l": {
+          "total": "1,2"
+        },
+        "iron_mg_l": {
+          "total": "28,72"
+        },
+        "manganese_mg_l": {
+          "total": "2,42"
+        },
+        "sulfate_mg_l": {
+          "total": "113"
+        },
+        "ph": {
+          "total": "7,681"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00115",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-12",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "79,57"
+        },
+        "arsenic_mg_l": {
+          "total": "0,033"
+        },
+        "cadmium_mg_l": {
+          "total": "0,002"
+        },
+        "copper_mg_l": {
+          "total": "0,936"
+        },
+        "iron_mg_l": {
+          "total": "48,07"
+        },
+        "manganese_mg_l": {
+          "total": "2,45"
+        },
+        "sulfate_mg_l": {
+          "total": "192"
+        },
+        "ph": {
+          "total": "7,417"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00116",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-13",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "11,99"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,272"
+        },
+        "iron_mg_l": {
+          "total": "8,87"
+        },
+        "manganese_mg_l": {
+          "total": "0,947"
+        },
+        "sulfate_mg_l": {
+          "total": "190"
+        },
+        "ph": {
+          "total": "7,567"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00118",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-13",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "17,52"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0076"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0022"
+        },
+        "copper_mg_l": {
+          "total": "1,81"
+        },
+        "iron_mg_l": {
+          "total": "10,47"
+        },
+        "manganese_mg_l": {
+          "total": "2,53"
+        },
+        "sulfate_mg_l": {
+          "total": "92,16"
+        },
+        "ph": {
+          "total": "7,562"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00119",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-13",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "21,46"
+        },
+        "arsenic_mg_l": {
+          "total": "0,012"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0018"
+        },
+        "copper_mg_l": {
+          "total": "1,36"
+        },
+        "iron_mg_l": {
+          "total": "15,34"
+        },
+        "manganese_mg_l": {
+          "total": "2,36"
+        },
+        "sulfate_mg_l": {
+          "total": "81,62"
+        },
+        "ph": {
+          "total": "7,778"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00121",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-13",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "33,87"
+        },
+        "arsenic_mg_l": {
+          "total": "0,036"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,091"
+        },
+        "iron_mg_l": {
+          "total": "34,25"
+        },
+        "manganese_mg_l": {
+          "total": "1,6"
+        },
+        "sulfate_mg_l": {
+          "total": "221"
+        },
+        "ph": {
+          "total": "8,129"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00125",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-13",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "19,28"
+        },
+        "arsenic_mg_l": {
+          "total": "0,016"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0011"
+        },
+        "copper_mg_l": {
+          "total": "0,538"
+        },
+        "iron_mg_l": {
+          "total": "15,23"
+        },
+        "manganese_mg_l": {
+          "total": "1,56"
+        },
+        "sulfate_mg_l": {
+          "total": "113"
+        },
+        "ph": {
+          "total": "7,718"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00127",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-14",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "11,11"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0086"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0003"
+        },
+        "copper_mg_l": {
+          "total": "0,286"
+        },
+        "iron_mg_l": {
+          "total": "7,83"
+        },
+        "manganese_mg_l": {
+          "total": "0,705"
+        },
+        "sulfate_mg_l": {
+          "total": "184"
+        },
+        "ph": {
+          "total": "7,549"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00130",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, bocatoma (BC7)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-14",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "11,1"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0088"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,771"
+        },
+        "iron_mg_l": {
+          "total": "7,82"
+        },
+        "manganese_mg_l": {
+          "total": "0,941"
+        },
+        "sulfate_mg_l": {
+          "total": "138"
+        },
+        "ph": {
+          "total": "7,832"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00134",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Carlos",
+      "point": "Canal San Carlos (BC4)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-14",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "21,44"
+        },
+        "arsenic_mg_l": {
+          "total": "0,016"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00003"
+        },
+        "copper_mg_l": {
+          "total": "0,035"
+        },
+        "iron_mg_l": {
+          "total": "15,5"
+        },
+        "manganese_mg_l": {
+          "total": "0,738"
+        },
+        "sulfate_mg_l": {
+          "total": "221"
+        },
+        "ph": {
+          "total": "8,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00136",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Unido",
+      "point": "Canal Unido (BC2)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-14",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "14,82"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0074"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0027"
+        },
+        "copper_mg_l": {
+          "total": "1,93"
+        },
+        "iron_mg_l": {
+          "total": "6,75"
+        },
+        "manganese_mg_l": {
+          "total": "3,07"
+        },
+        "sulfate_mg_l": {
+          "total": "119"
+        },
+        "ph": {
+          "total": "8,306"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00137",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Bollo",
+      "point": "Canal El Bollo (BC1)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-14",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "11,34"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0051"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0042"
+        },
+        "copper_mg_l": {
+          "total": "2,5"
+        },
+        "iron_mg_l": {
+          "total": "4,05"
+        },
+        "manganese_mg_l": {
+          "total": "3,91"
+        },
+        "sulfate_mg_l": {
+          "total": "139"
+        },
+        "ph": {
+          "total": "7,996"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00138",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre (BC12)",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-15",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "8,46"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0075"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0007"
+        },
+        "copper_mg_l": {
+          "total": "0,447"
+        },
+        "iron_mg_l": {
+          "total": "11,2"
+        },
+        "manganese_mg_l": {
+          "total": "0,974"
+        },
+        "sulfate_mg_l": {
+          "total": "218"
+        },
+        "ph": {
+          "total": "7,559"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00140",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-19",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "17,358"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0176"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00145"
+        },
+        "copper_mg_l": {
+          "total": "1,3545"
+        },
+        "iron_mg_l": {
+          "total": "16,56"
+        },
+        "manganese_mg_l": {
+          "total": "0,966"
+        },
+        "sulfate_mg_l": {
+          "total": "165,1"
+        },
+        "ph": {
+          "total": "7,85"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00141",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-19",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "10,083"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0125"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,30455"
+        },
+        "iron_mg_l": {
+          "total": "9,251"
+        },
+        "manganese_mg_l": {
+          "total": "0,562"
+        },
+        "sulfate_mg_l": {
+          "total": "168,7"
+        },
+        "ph": {
+          "total": "7,57"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00142",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-19",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "17,373"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0162"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00095"
+        },
+        "copper_mg_l": {
+          "total": "0,3099"
+        },
+        "iron_mg_l": {
+          "total": "16,944"
+        },
+        "manganese_mg_l": {
+          "total": "0,767"
+        },
+        "sulfate_mg_l": {
+          "total": "183,5"
+        },
+        "ph": {
+          "total": "7,74"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00143",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-19",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "16,8"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01755"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0012"
+        },
+        "copper_mg_l": {
+          "total": "0,90285"
+        },
+        "iron_mg_l": {
+          "total": "15,931"
+        },
+        "manganese_mg_l": {
+          "total": "0,868"
+        },
+        "sulfate_mg_l": {
+          "total": "185,9"
+        },
+        "ph": {
+          "total": "7,76"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00144",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "5,035"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00372"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00585"
+        },
+        "copper_mg_l": {
+          "total": "2,11"
+        },
+        "iron_mg_l": {
+          "total": "0,459"
+        },
+        "manganese_mg_l": {
+          "total": "5,476"
+        },
+        "sulfate_mg_l": {
+          "total": "383,4"
+        },
+        "ph": {
+          "total": "7,2"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00145",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,513"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0028"
+        },
+        "cadmium_mg_l": {
+          "total": "0,009"
+        },
+        "copper_mg_l": {
+          "total": "2,43"
+        },
+        "iron_mg_l": {
+          "total": "0,404"
+        },
+        "manganese_mg_l": {
+          "total": "6,671"
+        },
+        "sulfate_mg_l": {
+          "total": "397,4"
+        },
+        "ph": {
+          "total": "6,45"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00146",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "3,006"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00265"
+        },
+        "cadmium_mg_l": {
+          "total": "0,01025"
+        },
+        "copper_mg_l": {
+          "total": "5,92"
+        },
+        "iron_mg_l": {
+          "total": "0,33"
+        },
+        "manganese_mg_l": {
+          "total": "7,797"
+        },
+        "sulfate_mg_l": {
+          "total": "405,9"
+        },
+        "ph": {
+          "total": "6,18"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00147",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "7,31"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00432"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00825"
+        },
+        "copper_mg_l": {
+          "total": "5,8"
+        },
+        "iron_mg_l": {
+          "total": "0,735"
+        },
+        "manganese_mg_l": {
+          "total": "6,115"
+        },
+        "sulfate_mg_l": {
+          "total": "359,6"
+        },
+        "ph": {
+          "total": "6,28"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00148",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,569"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00433"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00025"
+        },
+        "copper_mg_l": {
+          "total": "0,0695"
+        },
+        "iron_mg_l": {
+          "total": "0,451"
+        },
+        "manganese_mg_l": {
+          "total": "0,169"
+        },
+        "sulfate_mg_l": {
+          "total": "237,3"
+        },
+        "ph": {
+          "total": "7,03"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00149",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,221"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00432"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,09"
+        },
+        "iron_mg_l": {
+          "total": "0,149"
+        },
+        "manganese_mg_l": {
+          "total": "0,118"
+        },
+        "sulfate_mg_l": {
+          "total": "270,4"
+        },
+        "ph": {
+          "total": "6,72"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00150",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "10,471"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0069"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0056"
+        },
+        "copper_mg_l": {
+          "total": "4,085"
+        },
+        "iron_mg_l": {
+          "total": "0,962"
+        },
+        "manganese_mg_l": {
+          "total": "5,197"
+        },
+        "sulfate_mg_l": {
+          "total": "379"
+        },
+        "ph": {
+          "total": "7,43"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00151",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-20",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "10,045"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0082"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00605"
+        },
+        "copper_mg_l": {
+          "total": "4,785"
+        },
+        "iron_mg_l": {
+          "total": "1,267"
+        },
+        "manganese_mg_l": {
+          "total": "4,882"
+        },
+        "sulfate_mg_l": {
+          "total": "356,3"
+        },
+        "ph": {
+          "total": "7,13"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00152",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,24"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00152"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00343"
+        },
+        "copper_mg_l": {
+          "total": "0,3685"
+        },
+        "iron_mg_l": {
+          "total": "0,099"
+        },
+        "manganese_mg_l": {
+          "total": "3,205"
+        },
+        "sulfate_mg_l": {
+          "total": "290,3"
+        },
+        "ph": {
+          "total": "7,09"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00153",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,342"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00207"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00259"
+        },
+        "copper_mg_l": {
+          "total": "0,281"
+        },
+        "iron_mg_l": {
+          "total": "0,121"
+        },
+        "manganese_mg_l": {
+          "total": "2,879"
+        },
+        "sulfate_mg_l": {
+          "total": "294,6"
+        },
+        "ph": {
+          "total": "7,26"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00154",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,138"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00355"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00303"
+        },
+        "copper_mg_l": {
+          "total": "1,46"
+        },
+        "iron_mg_l": {
+          "total": "0,342"
+        },
+        "manganese_mg_l": {
+          "total": "2,495"
+        },
+        "sulfate_mg_l": {
+          "total": "262,6"
+        },
+        "ph": {
+          "total": "7,45"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00155",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,074"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00351"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0001"
+        },
+        "copper_mg_l": {
+          "total": "0,0187"
+        },
+        "iron_mg_l": {
+          "total": "0,047"
+        },
+        "manganese_mg_l": {
+          "total": "0,104"
+        },
+        "sulfate_mg_l": {
+          "total": "325,3"
+        },
+        "ph": {
+          "total": "6,78"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00156",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,108"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00352"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,02635"
+        },
+        "iron_mg_l": {
+          "total": "0,07"
+        },
+        "manganese_mg_l": {
+          "total": "0,114"
+        },
+        "sulfate_mg_l": {
+          "total": "310,9"
+        },
+        "ph": {
+          "total": "6,78"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00157",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-21",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "4,406"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0075"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00311"
+        },
+        "copper_mg_l": {
+          "total": "2,295"
+        },
+        "iron_mg_l": {
+          "total": "0,598"
+        },
+        "manganese_mg_l": {
+          "total": "2,183"
+        },
+        "sulfate_mg_l": {
+          "total": "278,2"
+        },
+        "ph": {
+          "total": "7,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00158",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00379"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00022"
+        },
+        "copper_mg_l": {
+          "total": "0,0097"
+        },
+        "iron_mg_l": {
+          "total": "0,033"
+        },
+        "manganese_mg_l": {
+          "total": "0,081"
+        },
+        "sulfate_mg_l": {
+          "total": "340,6"
+        },
+        "ph": {
+          "total": "6,25"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00159",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00374"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00021"
+        },
+        "copper_mg_l": {
+          "total": "0,0147"
+        },
+        "iron_mg_l": {
+          "total": "0,037"
+        },
+        "manganese_mg_l": {
+          "total": "0,089"
+        },
+        "sulfate_mg_l": {
+          "total": "323,95"
+        },
+        "ph": {
+          "total": "6,95"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00160",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,038"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00655"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0011"
+        },
+        "copper_mg_l": {
+          "total": "0,625"
+        },
+        "iron_mg_l": {
+          "total": "1,061"
+        },
+        "manganese_mg_l": {
+          "total": "0,737"
+        },
+        "sulfate_mg_l": {
+          "total": "183,6"
+        },
+        "ph": {
+          "total": "7,74"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00161",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,283"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0075"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0009"
+        },
+        "copper_mg_l": {
+          "total": "0,4965"
+        },
+        "iron_mg_l": {
+          "total": "0,722"
+        },
+        "manganese_mg_l": {
+          "total": "0,49"
+        },
+        "sulfate_mg_l": {
+          "total": "196,7"
+        },
+        "ph": {
+          "total": "7,51"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00162",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,898"
+        },
+        "arsenic_mg_l": {
+          "total": "0,006"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00109"
+        },
+        "copper_mg_l": {
+          "total": "0,575"
+        },
+        "iron_mg_l": {
+          "total": "0,961"
+        },
+        "manganese_mg_l": {
+          "total": "0,793"
+        },
+        "sulfate_mg_l": {
+          "total": "206,5"
+        },
+        "ph": {
+          "total": "7,7"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00163",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,142"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00625"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00091"
+        },
+        "copper_mg_l": {
+          "total": "0,4215"
+        },
+        "iron_mg_l": {
+          "total": "0,531"
+        },
+        "manganese_mg_l": {
+          "total": "0,531"
+        },
+        "sulfate_mg_l": {
+          "total": "215,1"
+        },
+        "ph": {
+          "total": "7,66"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00164",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,184"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00188"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00429"
+        },
+        "copper_mg_l": {
+          "total": "0,218"
+        },
+        "iron_mg_l": {
+          "total": "0,088"
+        },
+        "manganese_mg_l": {
+          "total": "4,327"
+        },
+        "sulfate_mg_l": {
+          "total": "334,6"
+        },
+        "ph": {
+          "total": "7,43"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00165",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-22",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,257"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00202"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00288"
+        },
+        "copper_mg_l": {
+          "total": "0,1685"
+        },
+        "iron_mg_l": {
+          "total": "0,135"
+        },
+        "manganese_mg_l": {
+          "total": "3,263"
+        },
+        "sulfate_mg_l": {
+          "total": "313,9"
+        },
+        "ph": {
+          "total": "7,32"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00166",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,17"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0067"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00044"
+        },
+        "copper_mg_l": {
+          "total": "0,3165"
+        },
+        "iron_mg_l": {
+          "total": "0,655"
+        },
+        "manganese_mg_l": {
+          "total": "0,348"
+        },
+        "sulfate_mg_l": {
+          "total": "203,8"
+        },
+        "ph": {
+          "total": "7,62"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00167",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,257"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00735"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0007"
+        },
+        "copper_mg_l": {
+          "total": "0,4575"
+        },
+        "iron_mg_l": {
+          "total": "1,475"
+        },
+        "manganese_mg_l": {
+          "total": "0,564"
+        },
+        "sulfate_mg_l": {
+          "total": "181,8"
+        },
+        "ph": {
+          "total": "7,86"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00168",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,625"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00615"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0007"
+        },
+        "copper_mg_l": {
+          "total": "0,308"
+        },
+        "iron_mg_l": {
+          "total": "1,215"
+        },
+        "manganese_mg_l": {
+          "total": "0,422"
+        },
+        "sulfate_mg_l": {
+          "total": "199,9"
+        },
+        "ph": {
+          "total": "7,89"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00169",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,093"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0066"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,3425"
+        },
+        "iron_mg_l": {
+          "total": "0,583"
+        },
+        "manganese_mg_l": {
+          "total": "0,394"
+        },
+        "sulfate_mg_l": {
+          "total": "219,7"
+        },
+        "ph": {
+          "total": "7,73"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00170",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,078"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00306"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,0145"
+        },
+        "iron_mg_l": {
+          "total": "0,071"
+        },
+        "manganese_mg_l": {
+          "total": "0,081"
+        },
+        "sulfate_mg_l": {
+          "total": "330,1"
+        },
+        "ph": {
+          "total": "6,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00171",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-23",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00338"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00009"
+        },
+        "copper_mg_l": {
+          "total": "0,0137"
+        },
+        "iron_mg_l": {
+          "total": "0,034"
+        },
+        "manganese_mg_l": {
+          "total": "0,066"
+        },
+        "sulfate_mg_l": {
+          "total": "326,3"
+        },
+        "ph": {
+          "total": "6,8"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00172",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0039"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,00875"
+        },
+        "iron_mg_l": {
+          "total": "0,04"
+        },
+        "manganese_mg_l": {
+          "total": "0,064"
+        },
+        "sulfate_mg_l": {
+          "total": "340,2"
+        },
+        "ph": {
+          "total": "6,87"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00173",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,671"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01045"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00115"
+        },
+        "copper_mg_l": {
+          "total": "0,3255"
+        },
+        "iron_mg_l": {
+          "total": "0,861"
+        },
+        "manganese_mg_l": {
+          "total": "1,18"
+        },
+        "sulfate_mg_l": {
+          "total": "215,1"
+        },
+        "ph": {
+          "total": "8,1"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00174",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,172"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0061"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00045"
+        },
+        "copper_mg_l": {
+          "total": "0,2486"
+        },
+        "iron_mg_l": {
+          "total": "1,567"
+        },
+        "manganese_mg_l": {
+          "total": "0,327"
+        },
+        "sulfate_mg_l": {
+          "total": "205,3"
+        },
+        "ph": {
+          "total": "7,78"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00175",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "3,009"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00725"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,30405"
+        },
+        "iron_mg_l": {
+          "total": "2,466"
+        },
+        "manganese_mg_l": {
+          "total": "0,388"
+        },
+        "sulfate_mg_l": {
+          "total": "179,8"
+        },
+        "ph": {
+          "total": "7,55"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00176",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,249"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0086"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00057"
+        },
+        "copper_mg_l": {
+          "total": "0,2895"
+        },
+        "iron_mg_l": {
+          "total": "1,057"
+        },
+        "manganese_mg_l": {
+          "total": "0,304"
+        },
+        "sulfate_mg_l": {
+          "total": "207,2"
+        },
+        "ph": {
+          "total": "7,62"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00177",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,659"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0066"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00033"
+        },
+        "copper_mg_l": {
+          "total": "0,155"
+        },
+        "iron_mg_l": {
+          "total": "0,475"
+        },
+        "manganese_mg_l": {
+          "total": "0,236"
+        },
+        "sulfate_mg_l": {
+          "total": "224,4"
+        },
+        "ph": {
+          "total": "7,34"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00178",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,409"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00745"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00043"
+        },
+        "copper_mg_l": {
+          "total": "0,239"
+        },
+        "iron_mg_l": {
+          "total": "0,987"
+        },
+        "manganese_mg_l": {
+          "total": "0,334"
+        },
+        "sulfate_mg_l": {
+          "total": "208,996"
+        },
+        "ph": {
+          "total": "7,93"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00179",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,298"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00565"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,01175"
+        },
+        "iron_mg_l": {
+          "total": "0,283"
+        },
+        "manganese_mg_l": {
+          "total": "0,039"
+        },
+        "sulfate_mg_l": {
+          "total": "310,04"
+        },
+        "ph": {
+          "total": "7,7"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00180",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,14"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0088"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00053"
+        },
+        "copper_mg_l": {
+          "total": "0,258"
+        },
+        "iron_mg_l": {
+          "total": "0,843"
+        },
+        "manganese_mg_l": {
+          "total": "0,274"
+        },
+        "sulfate_mg_l": {
+          "total": "218,196"
+        },
+        "ph": {
+          "total": "7,55"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00181",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,913"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00665"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00038"
+        },
+        "copper_mg_l": {
+          "total": "0,158"
+        },
+        "iron_mg_l": {
+          "total": "0,705"
+        },
+        "manganese_mg_l": {
+          "total": "0,239"
+        },
+        "sulfate_mg_l": {
+          "total": "211,271"
+        },
+        "ph": {
+          "total": "7,85"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00182",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,938"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0081"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00048"
+        },
+        "copper_mg_l": {
+          "total": "0,2315"
+        },
+        "iron_mg_l": {
+          "total": "0,513"
+        },
+        "manganese_mg_l": {
+          "total": "0,325"
+        },
+        "sulfate_mg_l": {
+          "total": "215,975"
+        },
+        "ph": {
+          "total": "7,79"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00183",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,345"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00825"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00051"
+        },
+        "copper_mg_l": {
+          "total": "0,261"
+        },
+        "iron_mg_l": {
+          "total": "0,935"
+        },
+        "manganese_mg_l": {
+          "total": "0,315"
+        },
+        "sulfate_mg_l": {
+          "total": "222,802"
+        },
+        "ph": {
+          "total": "7,79"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00184",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,867"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01235"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00074"
+        },
+        "copper_mg_l": {
+          "total": "0,391"
+        },
+        "iron_mg_l": {
+          "total": "0,565"
+        },
+        "manganese_mg_l": {
+          "total": "0,264"
+        },
+        "sulfate_mg_l": {
+          "total": "222,098"
+        },
+        "ph": {
+          "total": "7,8"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00185",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Bocatoma Las Mercedes",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,234"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00915"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00056"
+        },
+        "copper_mg_l": {
+          "total": "0,292"
+        },
+        "iron_mg_l": {
+          "total": "1,057"
+        },
+        "manganese_mg_l": {
+          "total": "0,308"
+        },
+        "sulfate_mg_l": {
+          "total": "205,71"
+        },
+        "ph": {
+          "total": "7,62"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00186",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,298"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00065"
+        },
+        "copper_mg_l": {
+          "total": "0,2515"
+        },
+        "iron_mg_l": {
+          "total": "1,011"
+        },
+        "manganese_mg_l": {
+          "total": "0,31"
+        },
+        "sulfate_mg_l": {
+          "total": "201,25"
+        },
+        "ph": {
+          "total": "7,79"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00187",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,981"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00715"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00046"
+        },
+        "copper_mg_l": {
+          "total": "0,223"
+        },
+        "iron_mg_l": {
+          "total": "0,64"
+        },
+        "manganese_mg_l": {
+          "total": "0,3"
+        },
+        "sulfate_mg_l": {
+          "total": "212,223"
+        },
+        "ph": {
+          "total": "7,48"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00188",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-24",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,504"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00575"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00021"
+        },
+        "copper_mg_l": {
+          "total": "0,0775"
+        },
+        "iron_mg_l": {
+          "total": "0,424"
+        },
+        "manganese_mg_l": {
+          "total": "0,213"
+        },
+        "sulfate_mg_l": {
+          "total": "217,497"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00189",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,476"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00815"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00103"
+        },
+        "copper_mg_l": {
+          "total": "0,29"
+        },
+        "iron_mg_l": {
+          "total": "0,957"
+        },
+        "manganese_mg_l": {
+          "total": "0,312"
+        },
+        "sulfate_mg_l": {
+          "total": "205,892"
+        },
+        "ph": {
+          "total": "7,55"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00190",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,745"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0082"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00043"
+        },
+        "copper_mg_l": {
+          "total": "0,2115"
+        },
+        "iron_mg_l": {
+          "total": "1,286"
+        },
+        "manganese_mg_l": {
+          "total": "0,229"
+        },
+        "sulfate_mg_l": {
+          "total": "225,662"
+        },
+        "ph": {
+          "total": "7,95"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00191",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,991"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00755"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0004"
+        },
+        "copper_mg_l": {
+          "total": "0,231"
+        },
+        "iron_mg_l": {
+          "total": "0,674"
+        },
+        "manganese_mg_l": {
+          "total": "0,254"
+        },
+        "sulfate_mg_l": {
+          "total": "214,7"
+        },
+        "ph": {
+          "total": "7,84"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00192",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,509"
+        },
+        "arsenic_mg_l": {
+          "total": "0,008"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00056"
+        },
+        "copper_mg_l": {
+          "total": "0,249"
+        },
+        "iron_mg_l": {
+          "total": "1,079"
+        },
+        "manganese_mg_l": {
+          "total": "0,291"
+        },
+        "sulfate_mg_l": {
+          "total": "217,552"
+        },
+        "ph": {
+          "total": "7,88"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00193",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,863"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0068"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0004"
+        },
+        "copper_mg_l": {
+          "total": "0,1955"
+        },
+        "iron_mg_l": {
+          "total": "0,698"
+        },
+        "manganese_mg_l": {
+          "total": "0,23"
+        },
+        "sulfate_mg_l": {
+          "total": "200,7"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00194",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,394"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00765"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00045"
+        },
+        "copper_mg_l": {
+          "total": "0,295"
+        },
+        "iron_mg_l": {
+          "total": "0,921"
+        },
+        "manganese_mg_l": {
+          "total": "0,305"
+        },
+        "sulfate_mg_l": {
+          "total": "201,7"
+        },
+        "ph": {
+          "total": "7,94"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00195",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,432"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0077"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00067"
+        },
+        "copper_mg_l": {
+          "total": "0,244"
+        },
+        "iron_mg_l": {
+          "total": "1,039"
+        },
+        "manganese_mg_l": {
+          "total": "0,302"
+        },
+        "sulfate_mg_l": {
+          "total": "196,4"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00196",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00485"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00005"
+        },
+        "copper_mg_l": {
+          "total": "0,0095"
+        },
+        "iron_mg_l": {
+          "total": "0,092"
+        },
+        "manganese_mg_l": {
+          "total": "0,026"
+        },
+        "sulfate_mg_l": {
+          "total": "327,4"
+        },
+        "ph": {
+          "total": "7,59"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00197",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,12"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0071"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0006"
+        },
+        "copper_mg_l": {
+          "total": "0,2695"
+        },
+        "iron_mg_l": {
+          "total": "0,698"
+        },
+        "manganese_mg_l": {
+          "total": "0,279"
+        },
+        "sulfate_mg_l": {
+          "total": "216,6"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00198",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,131"
+        },
+        "arsenic_mg_l": {
+          "total": "0,007"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00048"
+        },
+        "copper_mg_l": {
+          "total": "0,262"
+        },
+        "iron_mg_l": {
+          "total": "0,723"
+        },
+        "manganese_mg_l": {
+          "total": "0,279"
+        },
+        "sulfate_mg_l": {
+          "total": "213,2"
+        },
+        "ph": {
+          "total": "7,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00199",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,361"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0077"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00217"
+        },
+        "copper_mg_l": {
+          "total": "0,2345"
+        },
+        "iron_mg_l": {
+          "total": "0,96"
+        },
+        "manganese_mg_l": {
+          "total": "0,272"
+        },
+        "sulfate_mg_l": {
+          "total": "228,6"
+        },
+        "ph": {
+          "total": "7,88"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00200",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00525"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00033"
+        },
+        "copper_mg_l": {
+          "total": "0,01285"
+        },
+        "iron_mg_l": {
+          "total": "0,324"
+        },
+        "manganese_mg_l": {
+          "total": "0,061"
+        },
+        "sulfate_mg_l": {
+          "total": "137,5"
+        },
+        "ph": {
+          "total": "7,49"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00201",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00461"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00013"
+        },
+        "copper_mg_l": {
+          "total": "0,0053"
+        },
+        "iron_mg_l": {
+          "total": "< 0,005"
+        },
+        "manganese_mg_l": {
+          "total": "< 0,016"
+        },
+        "sulfate_mg_l": {
+          "total": "338,8"
+        },
+        "ph": {
+          "total": "7,87"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00202",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,563"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0076"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00113"
+        },
+        "copper_mg_l": {
+          "total": "0,274"
+        },
+        "iron_mg_l": {
+          "total": "1,1"
+        },
+        "manganese_mg_l": {
+          "total": "0,319"
+        },
+        "sulfate_mg_l": {
+          "total": "198,2"
+        },
+        "ph": {
+          "total": "6,75"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00203",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,464"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00775"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00047"
+        },
+        "copper_mg_l": {
+          "total": "0,2695"
+        },
+        "iron_mg_l": {
+          "total": "1,053"
+        },
+        "manganese_mg_l": {
+          "total": "0,301"
+        },
+        "sulfate_mg_l": {
+          "total": "219,4"
+        },
+        "ph": {
+          "total": "7,81"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00204",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,386"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00875"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00051"
+        },
+        "copper_mg_l": {
+          "total": "0,281"
+        },
+        "iron_mg_l": {
+          "total": "1,01"
+        },
+        "manganese_mg_l": {
+          "total": "0,283"
+        },
+        "sulfate_mg_l": {
+          "total": "229,4"
+        },
+        "ph": {
+          "total": "7,81"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00205",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,903"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0077"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00056"
+        },
+        "copper_mg_l": {
+          "total": "0,2185"
+        },
+        "iron_mg_l": {
+          "total": "0,734"
+        },
+        "manganese_mg_l": {
+          "total": "0,234"
+        },
+        "sulfate_mg_l": {
+          "total": "207,7"
+        },
+        "ph": {
+          "total": "7,85"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00206",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,988"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00725"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00047"
+        },
+        "copper_mg_l": {
+          "total": "0,218"
+        },
+        "iron_mg_l": {
+          "total": "0,765"
+        },
+        "manganese_mg_l": {
+          "total": "0,265"
+        },
+        "sulfate_mg_l": {
+          "total": "211,3"
+        },
+        "ph": {
+          "total": "7,98"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00207",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00448"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00007"
+        },
+        "copper_mg_l": {
+          "total": "0,0072"
+        },
+        "iron_mg_l": {
+          "total": "0,057"
+        },
+        "manganese_mg_l": {
+          "total": "0,025"
+        },
+        "sulfate_mg_l": {
+          "total": "348,1"
+        },
+        "ph": {
+          "total": "7,72"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00208",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,369"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0052"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00032"
+        },
+        "copper_mg_l": {
+          "total": "0,0575"
+        },
+        "iron_mg_l": {
+          "total": "0,238"
+        },
+        "manganese_mg_l": {
+          "total": "0,196"
+        },
+        "sulfate_mg_l": {
+          "total": "221,3"
+        },
+        "ph": {
+          "total": "7,88"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00209",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,291"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00545"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00074"
+        },
+        "copper_mg_l": {
+          "total": "0,183"
+        },
+        "iron_mg_l": {
+          "total": "0,184"
+        },
+        "manganese_mg_l": {
+          "total": "0,182"
+        },
+        "sulfate_mg_l": {
+          "total": "218,1"
+        },
+        "ph": {
+          "total": "7,95"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00210",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00745"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00045"
+        },
+        "copper_mg_l": {
+          "total": "0,21"
+        },
+        "iron_mg_l": {
+          "total": "0,703"
+        },
+        "manganese_mg_l": {
+          "total": "0,271"
+        },
+        "sulfate_mg_l": {
+          "total": "217,2"
+        },
+        "ph": {
+          "total": "7,51"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00211",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,877"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0073"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00061"
+        },
+        "copper_mg_l": {
+          "total": "0,2075"
+        },
+        "iron_mg_l": {
+          "total": "0,625"
+        },
+        "manganese_mg_l": {
+          "total": "0,274"
+        },
+        "sulfate_mg_l": {
+          "total": "217,9"
+        },
+        "ph": {
+          "total": "7,45"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00212",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,91"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00795"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00077"
+        },
+        "copper_mg_l": {
+          "total": "0,221"
+        },
+        "iron_mg_l": {
+          "total": "0,574"
+        },
+        "manganese_mg_l": {
+          "total": "0,282"
+        },
+        "sulfate_mg_l": {
+          "total": "223,1"
+        },
+        "ph": {
+          "total": "7,5"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00213",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,787"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0074"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00048"
+        },
+        "copper_mg_l": {
+          "total": "0,21"
+        },
+        "iron_mg_l": {
+          "total": "0,53"
+        },
+        "manganese_mg_l": {
+          "total": "0,256"
+        },
+        "sulfate_mg_l": {
+          "total": "208,4"
+        },
+        "ph": {
+          "total": "7,72"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00214",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,834"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00695"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00034"
+        },
+        "copper_mg_l": {
+          "total": "0,2025"
+        },
+        "iron_mg_l": {
+          "total": "0,585"
+        },
+        "manganese_mg_l": {
+          "total": "0,25"
+        },
+        "sulfate_mg_l": {
+          "total": "217,5"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00215",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-25",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,059"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0074"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00047"
+        },
+        "copper_mg_l": {
+          "total": "0,2395"
+        },
+        "iron_mg_l": {
+          "total": "0,711"
+        },
+        "manganese_mg_l": {
+          "total": "0,263"
+        },
+        "sulfate_mg_l": {
+          "total": "223,3"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00216",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,401"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0081"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0009"
+        },
+        "copper_mg_l": {
+          "total": "0,418"
+        },
+        "iron_mg_l": {
+          "total": "0,938"
+        },
+        "manganese_mg_l": {
+          "total": "0,352"
+        },
+        "sulfate_mg_l": {
+          "total": "197,05"
+        },
+        "ph": {
+          "total": "7,65"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00217",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,984"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0066"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0002"
+        },
+        "copper_mg_l": {
+          "total": "0,2535"
+        },
+        "iron_mg_l": {
+          "total": "0,922"
+        },
+        "manganese_mg_l": {
+          "total": "0,21"
+        },
+        "sulfate_mg_l": {
+          "total": "204,1"
+        },
+        "ph": {
+          "total": "7,37"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00218",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,027"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0073"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00064"
+        },
+        "copper_mg_l": {
+          "total": "0,4035"
+        },
+        "iron_mg_l": {
+          "total": "0,752"
+        },
+        "manganese_mg_l": {
+          "total": "0,216"
+        },
+        "sulfate_mg_l": {
+          "total": "209,4"
+        },
+        "ph": {
+          "total": "7,67"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00219",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,261"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00655"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00034"
+        },
+        "copper_mg_l": {
+          "total": "0,218"
+        },
+        "iron_mg_l": {
+          "total": "0,785"
+        },
+        "manganese_mg_l": {
+          "total": "0,248"
+        },
+        "sulfate_mg_l": {
+          "total": "225,5"
+        },
+        "ph": {
+          "total": "7,86"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00220",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,315"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0073"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00055"
+        },
+        "copper_mg_l": {
+          "total": "0,296"
+        },
+        "iron_mg_l": {
+          "total": "1,024"
+        },
+        "manganese_mg_l": {
+          "total": "0,265"
+        },
+        "sulfate_mg_l": {
+          "total": "214,7"
+        },
+        "ph": {
+          "total": "8,52"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00221",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,773"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0082"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00042"
+        },
+        "copper_mg_l": {
+          "total": "0,2885"
+        },
+        "iron_mg_l": {
+          "total": "1,193"
+        },
+        "manganese_mg_l": {
+          "total": "0,319"
+        },
+        "sulfate_mg_l": {
+          "total": "207"
+        },
+        "ph": {
+          "total": "8,04"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00222",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,269"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0071"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00025"
+        },
+        "copper_mg_l": {
+          "total": "0,211"
+        },
+        "iron_mg_l": {
+          "total": "0,869"
+        },
+        "manganese_mg_l": {
+          "total": "0,231"
+        },
+        "sulfate_mg_l": {
+          "total": "193,4"
+        },
+        "ph": {
+          "total": "7,98"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00223",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,887"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0079"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00037"
+        },
+        "copper_mg_l": {
+          "total": "0,2695"
+        },
+        "iron_mg_l": {
+          "total": "1,182"
+        },
+        "manganese_mg_l": {
+          "total": "0,244"
+        },
+        "sulfate_mg_l": {
+          "total": "226,4"
+        },
+        "ph": {
+          "total": "8,03"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00224",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,007"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0067"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,252"
+        },
+        "iron_mg_l": {
+          "total": "0,874"
+        },
+        "manganese_mg_l": {
+          "total": "0,216"
+        },
+        "sulfate_mg_l": {
+          "total": "216,4"
+        },
+        "ph": {
+          "total": "7,59"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00225",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,444"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0075"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00032"
+        },
+        "copper_mg_l": {
+          "total": "0,2245"
+        },
+        "iron_mg_l": {
+          "total": "0,929"
+        },
+        "manganese_mg_l": {
+          "total": "0,263"
+        },
+        "sulfate_mg_l": {
+          "total": "199,7"
+        },
+        "ph": {
+          "total": "7,65"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00226",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Castillo y Santa Cruz",
+      "point": "Bocatoma TUC Castillo y Santa Cruz",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,545"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00765"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00033"
+        },
+        "copper_mg_l": {
+          "total": "0,3095"
+        },
+        "iron_mg_l": {
+          "total": "0,865"
+        },
+        "manganese_mg_l": {
+          "total": "0,296"
+        },
+        "sulfate_mg_l": {
+          "total": "199"
+        },
+        "ph": {
+          "total": "7,98"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00227",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,902"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00625"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00045"
+        },
+        "copper_mg_l": {
+          "total": "0,179"
+        },
+        "iron_mg_l": {
+          "total": "0,583"
+        },
+        "manganese_mg_l": {
+          "total": "0,242"
+        },
+        "sulfate_mg_l": {
+          "total": "221,8"
+        },
+        "ph": {
+          "total": "7,51"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00228",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,022"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00685"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00034"
+        },
+        "copper_mg_l": {
+          "total": "0,1825"
+        },
+        "iron_mg_l": {
+          "total": "0,661"
+        },
+        "manganese_mg_l": {
+          "total": "0,244"
+        },
+        "sulfate_mg_l": {
+          "total": "223,01"
+        },
+        "ph": {
+          "total": "7,42"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00229",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,913"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0129"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00069"
+        },
+        "copper_mg_l": {
+          "total": "0,381"
+        },
+        "iron_mg_l": {
+          "total": "0,597"
+        },
+        "manganese_mg_l": {
+          "total": "0,229"
+        },
+        "sulfate_mg_l": {
+          "total": "223,7"
+        },
+        "ph": {
+          "total": "7,85"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00230",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,884"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00605"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00024"
+        },
+        "copper_mg_l": {
+          "total": "0,163"
+        },
+        "iron_mg_l": {
+          "total": "0,517"
+        },
+        "manganese_mg_l": {
+          "total": "0,205"
+        },
+        "sulfate_mg_l": {
+          "total": "228,8"
+        },
+        "ph": {
+          "total": "7,74"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00231",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,204"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00705"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0004"
+        },
+        "copper_mg_l": {
+          "total": "0,227"
+        },
+        "iron_mg_l": {
+          "total": "0,716"
+        },
+        "manganese_mg_l": {
+          "total": "0,281"
+        },
+        "sulfate_mg_l": {
+          "total": "233,9"
+        },
+        "ph": {
+          "total": "7,82"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00232",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,717"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0077"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00037"
+        },
+        "copper_mg_l": {
+          "total": "0,2335"
+        },
+        "iron_mg_l": {
+          "total": "1,128"
+        },
+        "manganese_mg_l": {
+          "total": "0,265"
+        },
+        "sulfate_mg_l": {
+          "total": "204,9"
+        },
+        "ph": {
+          "total": "7,9"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00233",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,12"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0066"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0003"
+        },
+        "copper_mg_l": {
+          "total": "0,262"
+        },
+        "iron_mg_l": {
+          "total": "1,013"
+        },
+        "manganese_mg_l": {
+          "total": "0,261"
+        },
+        "sulfate_mg_l": {
+          "total": "224,5"
+        },
+        "ph": {
+          "total": "7,5"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00234",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,98"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00695"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00052"
+        },
+        "copper_mg_l": {
+          "total": "0,3075"
+        },
+        "iron_mg_l": {
+          "total": "0,637"
+        },
+        "manganese_mg_l": {
+          "total": "0,274"
+        },
+        "sulfate_mg_l": {
+          "total": "227,8"
+        },
+        "ph": {
+          "total": "7,48"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00235",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,029"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0068"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0002"
+        },
+        "copper_mg_l": {
+          "total": "0,187"
+        },
+        "iron_mg_l": {
+          "total": "0,719"
+        },
+        "manganese_mg_l": {
+          "total": "0,2"
+        },
+        "sulfate_mg_l": {
+          "total": "196,3"
+        },
+        "ph": {
+          "total": "7,89"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00236",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,681"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00665"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00076"
+        },
+        "copper_mg_l": {
+          "total": "0,2425"
+        },
+        "iron_mg_l": {
+          "total": "0,528"
+        },
+        "manganese_mg_l": {
+          "total": "0,229"
+        },
+        "sulfate_mg_l": {
+          "total": "214,9"
+        },
+        "ph": {
+          "total": "7,67"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00237",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Castillo y Santa Cruz",
+      "point": "Bocatoma TUC Castillo y Santa Cruz",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,344"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0075"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00039"
+        },
+        "copper_mg_l": {
+          "total": "0,33"
+        },
+        "iron_mg_l": {
+          "total": "0,961"
+        },
+        "manganese_mg_l": {
+          "total": "0,295"
+        },
+        "sulfate_mg_l": {
+          "total": "199,5"
+        },
+        "ph": {
+          "total": "7,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00238",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "< 0,062"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00375"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,0186"
+        },
+        "iron_mg_l": {
+          "total": "0,083"
+        },
+        "manganese_mg_l": {
+          "total": "0,022"
+        },
+        "sulfate_mg_l": {
+          "total": "345,8"
+        },
+        "ph": {
+          "total": "7,88"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00239",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,254"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00475"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,0255"
+        },
+        "iron_mg_l": {
+          "total": "0,187"
+        },
+        "manganese_mg_l": {
+          "total": "0,12"
+        },
+        "sulfate_mg_l": {
+          "total": "305,2"
+        },
+        "ph": {
+          "total": "7,45"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00240",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,506"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00469"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00019"
+        },
+        "copper_mg_l": {
+          "total": "0,0965"
+        },
+        "iron_mg_l": {
+          "total": "0,332"
+        },
+        "manganese_mg_l": {
+          "total": "0,154"
+        },
+        "sulfate_mg_l": {
+          "total": "227,4"
+        },
+        "ph": {
+          "total": "7,57"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00241",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,755"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00473"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0002"
+        },
+        "copper_mg_l": {
+          "total": "0,1615"
+        },
+        "iron_mg_l": {
+          "total": "0,528"
+        },
+        "manganese_mg_l": {
+          "total": "0,207"
+        },
+        "sulfate_mg_l": {
+          "total": "227,1"
+        },
+        "ph": {
+          "total": "7,92"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00242",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,1"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0081"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00046"
+        },
+        "copper_mg_l": {
+          "total": "0,346"
+        },
+        "iron_mg_l": {
+          "total": "0,884"
+        },
+        "manganese_mg_l": {
+          "total": "0,272"
+        },
+        "sulfate_mg_l": {
+          "total": "224,4"
+        },
+        "ph": {
+          "total": "7,49"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00243",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,743"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00625"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00027"
+        },
+        "copper_mg_l": {
+          "total": "0,283"
+        },
+        "iron_mg_l": {
+          "total": "0,447"
+        },
+        "manganese_mg_l": {
+          "total": "0,247"
+        },
+        "sulfate_mg_l": {
+          "total": "233"
+        },
+        "ph": {
+          "total": "7,34"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00244",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,148"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0072"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00044"
+        },
+        "copper_mg_l": {
+          "total": "0,292"
+        },
+        "iron_mg_l": {
+          "total": "0,889"
+        },
+        "manganese_mg_l": {
+          "total": "0,264"
+        },
+        "sulfate_mg_l": {
+          "total": "203,8"
+        },
+        "ph": {
+          "total": "7,32"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00245",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,919"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00645"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00025"
+        },
+        "copper_mg_l": {
+          "total": "0,155"
+        },
+        "iron_mg_l": {
+          "total": "0,685"
+        },
+        "manganese_mg_l": {
+          "total": "0,204"
+        },
+        "sulfate_mg_l": {
+          "total": "224,6"
+        },
+        "ph": {
+          "total": "7,8"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00246",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-26",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,125"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0066"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00024"
+        },
+        "copper_mg_l": {
+          "total": "0,1835"
+        },
+        "iron_mg_l": {
+          "total": "0,723"
+        },
+        "manganese_mg_l": {
+          "total": "0,24"
+        },
+        "sulfate_mg_l": {
+          "total": "231,9"
+        },
+        "ph": {
+          "total": "7,92"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00247",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,91"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0101"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00051"
+        },
+        "copper_mg_l": {
+          "total": "0,404"
+        },
+        "iron_mg_l": {
+          "total": "2,067"
+        },
+        "manganese_mg_l": {
+          "total": "0,38"
+        },
+        "sulfate_mg_l": {
+          "total": "186,5"
+        },
+        "ph": {
+          "total": "7,57"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00248",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,527"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0083"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00084"
+        },
+        "copper_mg_l": {
+          "total": "0,2285"
+        },
+        "iron_mg_l": {
+          "total": "1,046"
+        },
+        "manganese_mg_l": {
+          "total": "0,238"
+        },
+        "sulfate_mg_l": {
+          "total": "191,6"
+        },
+        "ph": {
+          "total": "7,27"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00249",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,225"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00705"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00027"
+        },
+        "copper_mg_l": {
+          "total": "0,1515"
+        },
+        "iron_mg_l": {
+          "total": "0,993"
+        },
+        "manganese_mg_l": {
+          "total": "0,176"
+        },
+        "sulfate_mg_l": {
+          "total": "223,7"
+        },
+        "ph": {
+          "total": "7,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00250",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,996"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00735"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00079"
+        },
+        "copper_mg_l": {
+          "total": "0,157"
+        },
+        "iron_mg_l": {
+          "total": "0,894"
+        },
+        "manganese_mg_l": {
+          "total": "0,196"
+        },
+        "sulfate_mg_l": {
+          "total": "221,2"
+        },
+        "ph": {
+          "total": "7,91"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00251",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,472"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0068"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00043"
+        },
+        "copper_mg_l": {
+          "total": "0,2335"
+        },
+        "iron_mg_l": {
+          "total": "0,914"
+        },
+        "manganese_mg_l": {
+          "total": "0,201"
+        },
+        "sulfate_mg_l": {
+          "total": "212,97"
+        },
+        "ph": {
+          "total": "7,49"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00252",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,498"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0079"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00033"
+        },
+        "copper_mg_l": {
+          "total": "0,2315"
+        },
+        "iron_mg_l": {
+          "total": "1,279"
+        },
+        "manganese_mg_l": {
+          "total": "0,248"
+        },
+        "sulfate_mg_l": {
+          "total": "199,8"
+        },
+        "ph": {
+          "total": "7,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00253",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,554"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00775"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00047"
+        },
+        "copper_mg_l": {
+          "total": "0,2465"
+        },
+        "iron_mg_l": {
+          "total": "1,207"
+        },
+        "manganese_mg_l": {
+          "total": "0,256"
+        },
+        "sulfate_mg_l": {
+          "total": "189,7"
+        },
+        "ph": {
+          "total": "7,75"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00254",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,915"
+        },
+        "arsenic_mg_l": {
+          "total": "0,008"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00066"
+        },
+        "copper_mg_l": {
+          "total": "0,2935"
+        },
+        "iron_mg_l": {
+          "total": "1,473"
+        },
+        "manganese_mg_l": {
+          "total": "0,223"
+        },
+        "sulfate_mg_l": {
+          "total": "202,5"
+        },
+        "ph": {
+          "total": "7,6"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00255",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,458"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00805"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00036"
+        },
+        "copper_mg_l": {
+          "total": "0,26"
+        },
+        "iron_mg_l": {
+          "total": "1,196"
+        },
+        "manganese_mg_l": {
+          "total": "0,24"
+        },
+        "sulfate_mg_l": {
+          "total": "193,7"
+        },
+        "ph": {
+          "total": "7,9"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00256",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,326"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00755"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0002"
+        },
+        "copper_mg_l": {
+          "total": "0,2295"
+        },
+        "iron_mg_l": {
+          "total": "1,073"
+        },
+        "manganese_mg_l": {
+          "total": "0,242"
+        },
+        "sulfate_mg_l": {
+          "total": "192,8"
+        },
+        "ph": {
+          "total": "7,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00257",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Castillo y Santa Cruz",
+      "point": "Bocatoma TUC Castillo y Santa Cruz",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,441"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00705"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00025"
+        },
+        "copper_mg_l": {
+          "total": "0,1805"
+        },
+        "iron_mg_l": {
+          "total": "1,174"
+        },
+        "manganese_mg_l": {
+          "total": "0,248"
+        },
+        "sulfate_mg_l": {
+          "total": "191,2"
+        },
+        "ph": {
+          "total": "7,99"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00258",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,309"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0075"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00022"
+        },
+        "copper_mg_l": {
+          "total": "0,1955"
+        },
+        "iron_mg_l": {
+          "total": "1,2"
+        },
+        "manganese_mg_l": {
+          "total": "0,235"
+        },
+        "sulfate_mg_l": {
+          "total": "195,6"
+        },
+        "ph": {
+          "total": "7,91"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00259",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,927"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00625"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00031"
+        },
+        "copper_mg_l": {
+          "total": "0,149"
+        },
+        "iron_mg_l": {
+          "total": "0,764"
+        },
+        "manganese_mg_l": {
+          "total": "0,188"
+        },
+        "sulfate_mg_l": {
+          "total": "228,6"
+        },
+        "ph": {
+          "total": "7,42"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00260",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,789"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0057"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00023"
+        },
+        "copper_mg_l": {
+          "total": "0,159"
+        },
+        "iron_mg_l": {
+          "total": "0,481"
+        },
+        "manganese_mg_l": {
+          "total": "0,193"
+        },
+        "sulfate_mg_l": {
+          "total": "217,3"
+        },
+        "ph": {
+          "total": "7,4"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00261",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,872"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00635"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00055"
+        },
+        "copper_mg_l": {
+          "total": "0,1535"
+        },
+        "iron_mg_l": {
+          "total": "0,704"
+        },
+        "manganese_mg_l": {
+          "total": "0,179"
+        },
+        "sulfate_mg_l": {
+          "total": "222,9"
+        },
+        "ph": {
+          "total": "7,71"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00262",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,003"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0059"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00032"
+        },
+        "copper_mg_l": {
+          "total": "0,1295"
+        },
+        "iron_mg_l": {
+          "total": "0,782"
+        },
+        "manganese_mg_l": {
+          "total": "0,192"
+        },
+        "sulfate_mg_l": {
+          "total": "229,7"
+        },
+        "ph": {
+          "total": "7,65"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00263",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,089"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00645"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,1505"
+        },
+        "iron_mg_l": {
+          "total": "0,842"
+        },
+        "manganese_mg_l": {
+          "total": "0,187"
+        },
+        "sulfate_mg_l": {
+          "total": "236,5"
+        },
+        "ph": {
+          "total": "7,7"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00264",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,533"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0082"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00029"
+        },
+        "copper_mg_l": {
+          "total": "0,231"
+        },
+        "iron_mg_l": {
+          "total": "1,289"
+        },
+        "manganese_mg_l": {
+          "total": "0,257"
+        },
+        "sulfate_mg_l": {
+          "total": "189,4"
+        },
+        "ph": {
+          "total": "8"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00265",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,261"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00715"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00021"
+        },
+        "copper_mg_l": {
+          "total": "0,187"
+        },
+        "iron_mg_l": {
+          "total": "1,058"
+        },
+        "manganese_mg_l": {
+          "total": "0,215"
+        },
+        "sulfate_mg_l": {
+          "total": "216,2"
+        },
+        "ph": {
+          "total": "7,85"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00266",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,977"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0065"
+        },
+        "cadmium_mg_l": {
+          "total": "< 0,00004"
+        },
+        "copper_mg_l": {
+          "total": "0,1515"
+        },
+        "iron_mg_l": {
+          "total": "0,871"
+        },
+        "manganese_mg_l": {
+          "total": "0,188"
+        },
+        "sulfate_mg_l": {
+          "total": "189,2"
+        },
+        "ph": {
+          "total": "7,77"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00267",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,081"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00825"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00038"
+        },
+        "copper_mg_l": {
+          "total": "0,257"
+        },
+        "iron_mg_l": {
+          "total": "1,294"
+        },
+        "manganese_mg_l": {
+          "total": "0,24"
+        },
+        "sulfate_mg_l": {
+          "total": "202"
+        },
+        "ph": {
+          "total": "7,43"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00268",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,651"
+        },
+        "arsenic_mg_l": {
+          "total": "0,006"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00042"
+        },
+        "copper_mg_l": {
+          "total": "0,251"
+        },
+        "iron_mg_l": {
+          "total": "0,777"
+        },
+        "manganese_mg_l": {
+          "total": "0,263"
+        },
+        "sulfate_mg_l": {
+          "total": "200,3"
+        },
+        "ph": {
+          "total": "6,78"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00269",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Castillo y Santa Cruz",
+      "point": "Bocatoma TUC Castillo y Santa Cruz",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,345"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00835"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00044"
+        },
+        "copper_mg_l": {
+          "total": "0,2965"
+        },
+        "iron_mg_l": {
+          "total": "1,622"
+        },
+        "manganese_mg_l": {
+          "total": "0,306"
+        },
+        "sulfate_mg_l": {
+          "total": "196,8"
+        },
+        "ph": {
+          "total": "7,73"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00270",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,399"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0082"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00045"
+        },
+        "copper_mg_l": {
+          "total": "0,315"
+        },
+        "iron_mg_l": {
+          "total": "1,847"
+        },
+        "manganese_mg_l": {
+          "total": "0,301"
+        },
+        "sulfate_mg_l": {
+          "total": "206,6"
+        },
+        "ph": {
+          "total": "7,81"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00271",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,174"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00815"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0004"
+        },
+        "copper_mg_l": {
+          "total": "0,3625"
+        },
+        "iron_mg_l": {
+          "total": "1,347"
+        },
+        "manganese_mg_l": {
+          "total": "0,295"
+        },
+        "sulfate_mg_l": {
+          "total": "206,8"
+        },
+        "ph": {
+          "total": "6,63"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00272",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,599"
+        },
+        "arsenic_mg_l": {
+          "total": "0,007"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00036"
+        },
+        "copper_mg_l": {
+          "total": "0,2825"
+        },
+        "iron_mg_l": {
+          "total": "1,022"
+        },
+        "manganese_mg_l": {
+          "total": "0,219"
+        },
+        "sulfate_mg_l": {
+          "total": "202,2"
+        },
+        "ph": {
+          "total": "6,58"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00273",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,836"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00825"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00041"
+        },
+        "copper_mg_l": {
+          "total": "0,36"
+        },
+        "iron_mg_l": {
+          "total": "1,197"
+        },
+        "manganese_mg_l": {
+          "total": "0,276"
+        },
+        "sulfate_mg_l": {
+          "total": "211,7"
+        },
+        "ph": {
+          "total": "7,67"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00274",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,284"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00695"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00035"
+        },
+        "copper_mg_l": {
+          "total": "0,2725"
+        },
+        "iron_mg_l": {
+          "total": "0,76"
+        },
+        "manganese_mg_l": {
+          "total": "0,209"
+        },
+        "sulfate_mg_l": {
+          "total": "214,3"
+        },
+        "ph": {
+          "total": "7,66"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00275",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,394"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00735"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00032"
+        },
+        "copper_mg_l": {
+          "total": "0,302"
+        },
+        "iron_mg_l": {
+          "total": "0,812"
+        },
+        "manganese_mg_l": {
+          "total": "0,22"
+        },
+        "sulfate_mg_l": {
+          "total": "211,3"
+        },
+        "ph": {
+          "total": "7,66"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00276",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,358"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00785"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00061"
+        },
+        "copper_mg_l": {
+          "total": "0,284"
+        },
+        "iron_mg_l": {
+          "total": "0,897"
+        },
+        "manganese_mg_l": {
+          "total": "0,262"
+        },
+        "sulfate_mg_l": {
+          "total": "215,7"
+        },
+        "ph": {
+          "total": "7,46"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00277",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-27",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,895"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00745"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00048"
+        },
+        "copper_mg_l": {
+          "total": "0,2985"
+        },
+        "iron_mg_l": {
+          "total": "1,151"
+        },
+        "manganese_mg_l": {
+          "total": "0,264"
+        },
+        "sulfate_mg_l": {
+          "total": "214,7"
+        },
+        "ph": {
+          "total": "7,55"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00278",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza alto",
+      "point": "Bocatoma Esperanza Alto",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,672"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00795"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00067"
+        },
+        "copper_mg_l": {
+          "total": "0,363"
+        },
+        "iron_mg_l": {
+          "total": "1,206"
+        },
+        "manganese_mg_l": {
+          "total": "0,267"
+        },
+        "sulfate_mg_l": {
+          "total": "173,02"
+        },
+        "ph": {
+          "total": "7,86"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00279",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Bombilla",
+      "point": "Bocatoma Bombilla",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,659"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00995"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00065"
+        },
+        "copper_mg_l": {
+          "total": "0,635"
+        },
+        "iron_mg_l": {
+          "total": "1,508"
+        },
+        "manganese_mg_l": {
+          "total": "0,36"
+        },
+        "sulfate_mg_l": {
+          "total": "173,4"
+        },
+        "ph": {
+          "total": "7,96"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00280",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Castillo y Santa Cruz",
+      "point": "Bocatoma TUC Castillo y Santa Cruz",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,92"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0093"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00067"
+        },
+        "copper_mg_l": {
+          "total": "0,465"
+        },
+        "iron_mg_l": {
+          "total": "1,335"
+        },
+        "manganese_mg_l": {
+          "total": "0,298"
+        },
+        "sulfate_mg_l": {
+          "total": "181,4"
+        },
+        "ph": {
+          "total": "7,89"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00281",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Romero",
+      "point": "Bocatoma Romero",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,239"
+        },
+        "arsenic_mg_l": {
+          "total": "0,01"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00054"
+        },
+        "copper_mg_l": {
+          "total": "0,489"
+        },
+        "iron_mg_l": {
+          "total": "1,597"
+        },
+        "manganese_mg_l": {
+          "total": "0,32"
+        },
+        "sulfate_mg_l": {
+          "total": "178,9"
+        },
+        "ph": {
+          "total": "7,93"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00282",
+      "institution": "Ministerio de Agricultura",
+      "canal": "El Paico",
+      "point": "Bocatoma El Paico",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,021"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00745"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00052"
+        },
+        "copper_mg_l": {
+          "total": "0,196"
+        },
+        "iron_mg_l": {
+          "total": "0,816"
+        },
+        "manganese_mg_l": {
+          "total": "0,216"
+        },
+        "sulfate_mg_l": {
+          "total": "214,3"
+        },
+        "ph": {
+          "total": "7,68"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00283",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San Miguel",
+      "point": "Bocatoma San Miguel",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,044"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00795"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00049"
+        },
+        "copper_mg_l": {
+          "total": "0,2155"
+        },
+        "iron_mg_l": {
+          "total": "0,907"
+        },
+        "manganese_mg_l": {
+          "total": "0,224"
+        },
+        "sulfate_mg_l": {
+          "total": "217,3"
+        },
+        "ph": {
+          "total": "7,78"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00284",
+      "institution": "Ministerio de Agricultura",
+      "canal": "TUC Chiñihue y Chacón",
+      "point": "Bocatoma TUC Chiñihue y Chacón",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,667"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0068"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00046"
+        },
+        "copper_mg_l": {
+          "total": "0,19"
+        },
+        "iron_mg_l": {
+          "total": "0,369"
+        },
+        "manganese_mg_l": {
+          "total": "0,223"
+        },
+        "sulfate_mg_l": {
+          "total": "220,2"
+        },
+        "ph": {
+          "total": "7,75"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00285",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Manresas",
+      "point": "Bocatoma Las Manresas",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,855"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00815"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00111"
+        },
+        "copper_mg_l": {
+          "total": "0,18"
+        },
+        "iron_mg_l": {
+          "total": "0,72"
+        },
+        "manganese_mg_l": {
+          "total": "0,198"
+        },
+        "sulfate_mg_l": {
+          "total": "226,6"
+        },
+        "ph": {
+          "total": "7,62"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00286",
+      "institution": "Ministerio de Agricultura",
+      "canal": "San José o Viejo",
+      "point": "Bocatoma San José o Viejo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,972"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00675"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00037"
+        },
+        "copper_mg_l": {
+          "total": "0,1815"
+        },
+        "iron_mg_l": {
+          "total": "0,749"
+        },
+        "manganese_mg_l": {
+          "total": "0,207"
+        },
+        "sulfate_mg_l": {
+          "total": "232,8"
+        },
+        "ph": {
+          "total": "7,73"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00287",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Bocatoma Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,417"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00845"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00048"
+        },
+        "copper_mg_l": {
+          "total": "0,3055"
+        },
+        "iron_mg_l": {
+          "total": "1,238"
+        },
+        "manganese_mg_l": {
+          "total": "0,283"
+        },
+        "sulfate_mg_l": {
+          "total": "189,4"
+        },
+        "ph": {
+          "total": "7,81"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00288",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Bocatoma Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,465"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00895"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00068"
+        },
+        "copper_mg_l": {
+          "total": "0,3335"
+        },
+        "iron_mg_l": {
+          "total": "1,19"
+        },
+        "manganese_mg_l": {
+          "total": "0,292"
+        },
+        "sulfate_mg_l": {
+          "total": "199,2"
+        },
+        "ph": {
+          "total": "7,76"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00289",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Bocatoma Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,044"
+        },
+        "arsenic_mg_l": {
+          "total": "0,0071"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00048"
+        },
+        "copper_mg_l": {
+          "total": "0,181"
+        },
+        "iron_mg_l": {
+          "total": "0,8"
+        },
+        "manganese_mg_l": {
+          "total": "0,197"
+        },
+        "sulfate_mg_l": {
+          "total": "224"
+        },
+        "ph": {
+          "total": "7,15"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00290",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Lo Aguirre",
+      "point": "Canal Lo Aguirre",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "0,815"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00705"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00062"
+        },
+        "copper_mg_l": {
+          "total": "0,1595"
+        },
+        "iron_mg_l": {
+          "total": "0,616"
+        },
+        "manganese_mg_l": {
+          "total": "0,185"
+        },
+        "sulfate_mg_l": {
+          "total": "227,2"
+        },
+        "ph": {
+          "total": "7,67"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00291",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Esperanza bajo",
+      "point": "Canal Esperanza Bajo",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,661"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00905"
+        },
+        "cadmium_mg_l": {
+          "total": "0,00052"
+        },
+        "copper_mg_l": {
+          "total": "0,294"
+        },
+        "iron_mg_l": {
+          "total": "1,386"
+        },
+        "manganese_mg_l": {
+          "total": "0,306"
+        },
+        "sulfate_mg_l": {
+          "total": "189,7"
+        },
+        "ph": {
+          "total": "7,91"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00292",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Las Mercedes",
+      "point": "Canal Las Mercedes, sector bocatoma",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "2,18"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00915"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0005"
+        },
+        "copper_mg_l": {
+          "total": "0,4995"
+        },
+        "iron_mg_l": {
+          "total": "1,642"
+        },
+        "manganese_mg_l": {
+          "total": "0,34"
+        },
+        "sulfate_mg_l": {
+          "total": "176,6"
+        },
+        "ph": {
+          "total": "7,7"
+        }
+      }
+    },
+    {
+      "id": "AGR-M00293",
+      "institution": "Ministerio de Agricultura",
+      "canal": "Mallarauco",
+      "point": "Canal Mallarauco",
+      "commune": null,
+      "region": "Metropolitana",
+      "date": "2026-12-28",
+      "values": {
+        "aluminum_mg_l": {
+          "total": "1,396"
+        },
+        "arsenic_mg_l": {
+          "total": "0,00915"
+        },
+        "cadmium_mg_l": {
+          "total": "0,0008"
+        },
+        "copper_mg_l": {
+          "total": "0,216"
+        },
+        "iron_mg_l": {
+          "total": "1,108"
+        },
+        "manganese_mg_l": {
+          "total": "0,229"
+        },
+        "sulfate_mg_l": {
+          "total": "222,2"
+        },
+        "ph": {
+          "total": "7,71"
         }
       }
     }
