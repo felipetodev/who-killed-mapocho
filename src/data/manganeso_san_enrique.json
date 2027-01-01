@@ -63,5 +63,10 @@
     "fecha": "2026-12-31T07:00-03:00",
     "valor": "0,400",
     "fuente": "https://www.gob.cl/reportemapocho/"
+  },
+  {
+    "fecha": "2027-01-01T07:00-03:00",
+    "valor": "0,416",
+    "fuente": "https://www.gob.cl/reportemapocho/"
   }
 ]

@@ -1,0 +1,96 @@
+---
+import { sampleOrigin } from "../lib/canal-samples";
+import {
+  CANAL_KEYS,
+  canalLimit,
+  readCanalValue,
+  type CanalSample,
+} from "../lib/canal-values";
+import { formatDayShortCL } from "../lib/format";
+import { param } from "../lib/lab-chart";
+
+interface Props {
+  groups: { name: string; samples: CanalSample[] }[];
+}
+const { groups } = Astro.props;
+---
+
+<p class="scroll-hint meta mt-4">
+  Desliza la tabla hacia el lado para ver todos los parámetros.
+</p>
+<div class="table-wrap mt-6">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Fecha</th>
+        <th scope="col">Punto de muestreo</th>
+        {CANAL_KEYS.map((key) => (
+          <th scope="col">
+            {param(key).label}
+            <span class="limit">Límite: {canalLimit(key)}</span>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    {groups.map(({ name, samples }) => (
+      <tbody>
+        <tr class="group">
+          <th scope="rowgroup" colspan={CANAL_KEYS.length + 2}>
+            {name}
+          </th>
+        </tr>
+        {samples.map((sample) => (
+          <tr>
+            <td>{formatDayShortCL(`${sample.date}T12:00:00Z`)}</td>
+            <td class="wrap">
+              {sample.point}
+              <span class="block text-[0.8125rem] text-ink-soft">
+                {sampleOrigin(sample)}
+              </span>
+            </td>
+            {CANAL_KEYS.map((key) => {
+              const value = readCanalValue(sample, key);
+              return (
+                <td class:list={[value?.exceeds && "exceeds"]}>
+                  {value?.text ?? "—"}
+                  {value?.mark && <sup>{value.mark}</sup>}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>
+
+<style>
+  .limit {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  .group th {
+    position: static;
+    padding-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .data-table tbody:not(:last-child) tr:last-child td {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (max-width: 767px) {
+    .data-table td.wrap {
+      min-width: 9rem;
+    }
+  }
+  .exceeds {
+    font-weight: 600;
+    color: var(--color-spill);
+  }
+  sup {
+    margin-left: 0.15em;
+    font-weight: 400;
+  }
+</style>

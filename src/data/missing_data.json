@@ -148,8 +148,8 @@
     {
       "id": "seremi-canales-sin-muestras-recientes",
       "path": "canal_samples.json · samples",
-      "missing": "La plataforma del Ministerio de Salud no trae muestras de los canales de la Región Metropolitana posteriores al 23 de diciembre: no hay ninguna desde que se reabrieron las bocatomas, el 25.",
-      "on_site": "La tabla \"Muestras canal por canal\", en Laboratorio, lo dice. Los canales no aparecen en el mapa ni en el gráfico."
+      "missing": "Las muestras que la Seremi de Salud Metropolitana tomó en los canales desde que se reabrieron las bocatomas, el 25 de diciembre, solo traen el pH. Las del Ministerio de Agricultura sí traen metales, pero llegan hasta el 28 de diciembre y no dicen la comuna.",
+      "on_site": "La tabla \"Muestras canal por canal\", en Laboratorio, muestra las dos fuentes y dice cuántas muestras no traen metales. Los canales no aparecen en el mapa ni en el gráfico."
     }
   ]
 }

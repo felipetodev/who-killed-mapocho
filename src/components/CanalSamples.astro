@@ -1,26 +1,30 @@
 ---
 import {
-  CANAL_KEYS,
+  calendarCanals,
   canals,
   canalSummary,
-  countExceeding,
-  readCanalValue,
+  countSinceReopening,
+  metalsWithinLimit,
 } from "../lib/canal-samples";
-import {
-  formatDateCL,
-  formatDayMonthCL,
-  formatDayShortCL,
-} from "../lib/format";
+import { formatDateCL, formatDayMonthCL } from "../lib/format";
 import { param } from "../lib/lab-chart";
 import { STANDARD_URL } from "../lib/map";
+import CanalCalendar from "./CanalCalendar";
+import CanalTable from "./CanalTable.astro";
+import "../styles/canals.css";
 
-const manganese = countExceeding("manganese_mg_l");
-const copper = countExceeding("copper_mg_l");
-const MARKS = { total: "", dissolved: "d", unspecified: "n" };
-const limitText = (key: (typeof CANAL_KEYS)[number]) =>
-  key === "ph"
-    ? "Límite: 5,5 a 9"
-    : `Límite: ${param(key).limit?.toLocaleString("es-CL")} mg/L`;
+const manganese = countSinceReopening("manganese_mg_l");
+const copper = countSinceReopening("copper_mg_l");
+const list = new Intl.ListFormat("es", { type: "conjunction" });
+const origins = list.format(
+  canalSummary.sources.map(
+    ({ institution, count }) =>
+      `${count} ${institution.startsWith("Seremi") ? "de las" : "del"} ${institution}`,
+  ),
+);
+const withinLimit = list.format(
+  metalsWithinLimit.map((key) => `el ${param(key).phrase}`),
+);
 ---
 
 <section id="canales" class="mt-20" aria-labelledby="canals-heading">
@@ -28,9 +32,9 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
     Muestras canal por canal
   </h2>
   <p class="meta mt-3 max-w-2xl">
-    {canalSummary.total} muestras de las Seremi de Salud, del{" "}
+    {canalSummary.total} muestras de canales y bocatomas: {origins}. Son del{" "}
     {formatDayMonthCL(canalSummary.from)} al {formatDayMonthCL(canalSummary.to)}
-    . Son datos preliminares. Fuente:{" "}
+    , con datos preliminares. Fuente:{" "}
     <a class="link" href={canalSummary.source} rel="noreferrer">
       Ministerio de Salud
     </a>
@@ -38,79 +42,29 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
     DGA.
   </p>
   <p class="mt-6 max-w-2xl text-lg">
-    El manganeso superó el límite para riego en {manganese.exceeding} de las{" "}
-    {manganese.measured} muestras en que se midió, y el cobre, en{" "}
-    {copper.exceeding} de {copper.measured}.
+    Desde que reabrieron las bocatomas del Mapocho, el 25 de diciembre, el
+    manganeso superó el límite para riego en {manganese.exceeding} de las{" "}
+    {manganese.measured} muestras de la Región Metropolitana en que se midió, y
+    el cobre, en {copper.exceeding} de {copper.measured}.{" "}
+    {withinLimit &&
+      `En ese período, ${withinLimit} no superaron su límite en ninguna.`}
   </p>
-  {canalSummary.missingMetalsSinceReopening && (
-    <p class="mt-4 max-w-2xl">
-      En los canales de la Región Metropolitana todavía no hay metales
-      publicados desde que reabrieron las bocatomas, el 25 de diciembre. De las{" "}
-      {canalSummary.sinceReopening} muestras posteriores, esta tabla solo puede
-      mostrar el pH. La última con metales es del{" "}
-      {formatDayMonthCL(canalSummary.latestWithMetals)}.
-    </p>
-  )}
-  <p class="scroll-hint meta mt-4">
-    Desliza la tabla hacia el lado para ver todos los parámetros.
-  </p>
-  <div class="table-wrap mt-6">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th scope="col">Fecha</th>
-          <th scope="col">Punto de muestreo</th>
-          {CANAL_KEYS.map((key) => (
-            <th scope="col">
-              {param(key).label}
-              <span class="limit">{limitText(key)}</span>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      {canals.map((canal) => (
-        <tbody>
-          <tr class="group">
-            <th scope="rowgroup" colspan={CANAL_KEYS.length + 2}>
-              {canal.name}
-            </th>
-          </tr>
-          {canal.samples.map((sample) => (
-            <tr>
-              <td>{formatDayShortCL(`${sample.date}T12:00:00Z`)}</td>
-              <td class="wrap">
-                {sample.point === canal.name ? (
-                  sample.commune
-                ) : (
-                  <>
-                    {sample.point}
-                    <span class="block text-[0.8125rem] text-ink-soft">
-                      {sample.commune}
-                    </span>
-                  </>
-                )}
-              </td>
-              {CANAL_KEYS.map((key) => {
-                const value = readCanalValue(sample, key);
-                return (
-                  <td class:list={[value?.exceeds && "exceeds"]}>
-                    {value?.text ?? "—"}
-                    {value && MARKS[value.fraction] && (
-                      <sup>{MARKS[value.fraction]}</sup>
-                    )}
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      ))}
-    </table>
-  </div>
+  <CanalCalendar
+    client:load
+    canals={calendarCanals}
+    from={canalSummary.from}
+    to={canalSummary.to}
+  />
+  <noscript>
+    <h3 class="mt-8 text-lg font-semibold">Todas las muestras</h3>
+    <CanalTable groups={canals} />
+  </noscript>
   <ul class="meta mt-4 grid max-w-3xl gap-2">
     <li>
-      Los canales van ordenados según su manganeso más alto, y las muestras, de
-      la más reciente a la más antigua.
+      Los canales están ordenados según su último dato de manganeso, del más
+      alto al más bajo. Al final van los que no tienen mediciones de manganeso
+      desde la reapertura del 25 de diciembre: sus valores son más antiguos y
+      pueden no reflejar cómo está el agua hoy.
     </li>
     <li>
       En rojo, los valores fuera del límite para riego (
@@ -130,6 +84,12 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
       reabrieron el 25. Según ACHIPIA, en esas condiciones las muestras de los
       canales son de agua retenida, no de agua en tránsito.
     </li>
+    {canalSummary.withoutMetalsSinceReopening > 0 && (
+      <li>
+        {canalSummary.withoutMetalsSinceReopening} muestras tomadas desde la
+        reapertura todavía no traen metales.
+      </li>
+    )}
     <li>
       La fuente no dice cuánto de estos metales viene de los derrames. Según
       ACHIPIA, la salinidad del agua, que incluye el sulfato, ya estaba sobre la
@@ -137,34 +97,3 @@ const limitText = (key: (typeof CANAL_KEYS)[number]) =>
     </li>
   </ul>
 </section>
-
-<style>
-  .limit {
-    display: block;
-    font-size: 0.8125rem;
-    font-weight: 400;
-  }
-  .group th {
-    position: static;
-    padding-top: 1.5rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-  .data-table tbody:not(:last-child) tr:last-child td {
-    border-bottom: 1px solid var(--color-rule);
-  }
-  @media (max-width: 767px) {
-    .data-table td.wrap {
-      min-width: 9rem;
-    }
-  }
-  .exceeds {
-    font-weight: 600;
-    color: var(--color-spill);
-  }
-  sup {
-    margin-left: 0.15em;
-    font-weight: 400;
-  }
-</style>

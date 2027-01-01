@@ -108,9 +108,11 @@ Se usan los widgets oficiales de X e Instagram. `react-tweet` no sirve por ahora
 ### Muestras canal por canal (`/laboratorio#canales`)
 
 - `bun run canales` copia las muestras de canales de riego de la [plataforma del Ministerio de Salud](https://repositoriodeis.minsal.cl/Publicaciones/vigilancia_calidad_de_aguas.html) en `src/data/canal_samples.json`. El archivo no se edita a mano. Si la lectura falla o la página cambia, no lo toca. La página pesa unos 3 MB y trae los resultados comprimidos en un solo texto (`unpackResults`).
-- Solo se copian los puntos de las Seremi de Salud cuyo nombre empieza con "Canal" o "Bocatoma, Canal". El río, los esteros y el agua potable quedan fuera.
-- `src/lib/canal-samples.ts` elige el metal total; si no viene, el que no precisa la fracción, y si no, el disuelto. La tabla marca los dos últimos con "n" y "d". Los límites son los de `lab-chart.ts`.
-- El aviso de que faltan metales desde la reapertura desaparece solo cuando haya una muestra de la Región Metropolitana, del 25 de diciembre o posterior, que traiga alguno.
+- Solo se copian los puntos de las Seremi de Salud y del Ministerio de Agricultura cuyo nombre empieza con "Canal" o "Bocatoma". El río, los esteros y el agua potable quedan fuera. Si la plataforma cambia el nombre de una institución, hay que agregarlo en `INSTITUTIONS`.
+- `readCanalValue` (`src/lib/canal-values.ts`) elige el metal total; si no viene, el que no precisa la fracción, y si no, el disuelto. El sitio marca los dos últimos con "n" y "d". Los límites son los de `lab-chart.ts`.
+- `src/components/CanalCalendar.tsx` muestra un calendario de canales por día: el color dice cuántas veces se supera el límite y, al tocar un día, aparecen sus muestras. Las columnas van de la primera a la última fecha de los datos y se agregan solas. La franja gris es el cierre de las bocatomas del Mapocho (`CLOSED` y `REOPENED`, en `canal-values.ts`).
+- Sin JavaScript se ve el calendario del manganeso y la tabla con todas las muestras (`CanalTable.astro`), que está en el `<noscript>`.
+- Los totales del texto se calculan solos desde la reapertura, el 25 de diciembre (`REOPENED`). Los de `emergency_data.json` se escriben a mano: hay que actualizarlos si cambian.
 
 ### Mapa del río
 

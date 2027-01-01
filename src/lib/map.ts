@@ -381,7 +381,7 @@ export function buildPlaces(data: EmergencyData): Place[] {
       approximate:
         "Punto aproximado: la ubicación exacta de la bocatoma no está en las fuentes.",
       facts: findFacts(
-        "bocatoma San Enrique: 0,400 mg/L (31-dic 07:00",
+        "bocatoma San Enrique: 0,416 mg/L (1-ene 07:00",
         "6 de 8 plantas del sector oriente",
       ),
     },
